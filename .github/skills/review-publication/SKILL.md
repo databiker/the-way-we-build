@@ -1,0 +1,19 @@
+---
+name: review-publication
+description: Review a manuscript, session outline, illustration, or exported PDF or PowerPoint for learner readiness, technical accuracy, visual fidelity, and consistency across formats.
+---
+
+# Review a publication
+
+Identify the requested artifact, the target chapter and audience, and the related source. Review what is supplied. Make edits when the request includes a fix.
+
+| When reviewing | What to examine |
+| --- | --- |
+| Chapter or lesson | Walk through it from the learner’s starting knowledge in the [story map](../../../STORY.md). Flag the first unexplained dependency, weak transition, or exercise whose result the reader cannot check. Verify material product claims against current primary documentation. |
+| Session outline | Compare the example and expected outcome to the manuscript, or to the provisional outline if no manuscript exists. Check that the facilitator can run the prompt, demonstration, and discussion in the available time. |
+| Illustration or layout | Inspect it at reading or projection size against the [visual guide](../../../docs/visual-guide.md). Check whether the artwork conveys the intended relationship and labels remain readable. |
+| PDF or PowerPoint | Open or render the actual file. Check page breaks, clipped labels, and readability. For a digital book, confirm the main text can be selected or extracted. For an editable deck, inspect actual text objects. A screenshot can establish appearance only. |
+
+Lead with findings that would mislead or stop a learner. For each, point to the exact passage, page, slide, or frame, explain the effect, and give the smallest useful correction. State which artifacts or claims you verified and which remain open. If nothing material surfaced, say that.
+
+**Calibration.** A Week 1 exercise asking a beginner to diagnose a Fabric shortcut assumes ideas taught in later chapters. Point to the chapter where that material enters and suggest an example the beginner already understands.

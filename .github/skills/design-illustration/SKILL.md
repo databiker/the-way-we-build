@@ -1,0 +1,13 @@
+---
+name: design-illustration
+description: Brief, create, or revise an instructional illustration for a book page or slide. Use for visual metaphors, system diagrams, storybook artwork, and Figma compositions for The Way We Build.
+---
+
+# Design an instructional illustration
+
+1. Read the target lesson and the [visual guide](../../../docs/visual-guide.md). Name the single relationship, action, or distinction the learner should see. Check that the labels and objects belong at this point in the [story](../../../STORY.md).
+2. Choose the composition that teaches that idea. Use the [reasoning comparison](../../../design/references/reasoning-effort-slide.webp) for parallel choices, or the [workshop diagram](../../../design/references/workshop-and-factory.webp) for roles, boundaries, and flow. Reuse the existing art when it carries the meaning.
+3. For a brief, give the illustrator the scene, objects or actors, meaningful connections, exact label copy, and intended placement on the page or slide. Write alt text describing the teaching point. For requested artwork, use that brief to produce the asset. Keep labels, connectors that encode relationships, and lesson text separately editable where the format allows.
+4. Check the result at its intended size. Follow each arrow and read each label against the lesson. For a generation or export, inspect the actual image. If only a brief was requested, return the brief and the source reference.
+
+**Example.** For the context window, show the same engineer using two different-sized desks. Keeping the engineer constant helps a reader see which variable changed.
