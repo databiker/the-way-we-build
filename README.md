@@ -8,7 +8,7 @@ An illustrated book and a companion series of live workshops about engineering w
 - [lessons.tsv](lessons.tsv) preserves the initial draft of all 62 lessons. Each row contains the chapter number, title, teaching point, definition, story example, practical check, and takeaway, in that order. The file has no header row.
 - The [Figma design workspace](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH) holds the lesson and handbook layouts.
 
-The first editorial milestone is Chapter 1, *The agent*. A learner should be able to compare two runs of the same local task and explain how changing one setting affected the result.
+The [Chapter 1 section outline](chapters/01-the-agent.md) breaks *The agent* into four sections, drawing on all nine seed lessons. It ends with the learner adding a test in GitHub Copilot and comparing two runs of the same local task.
 
 ## Working on the book
 
