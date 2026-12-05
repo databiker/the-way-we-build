@@ -1,6 +1,6 @@
 # Chapter 2 · The Fabric world
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
