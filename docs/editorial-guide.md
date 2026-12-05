@@ -20,7 +20,13 @@ The learner chooses a goal and judges the result. The illustrated engineer makes
 
 Use an analogy for one relationship at a time. A larger desk illustrates how much context fits. The model’s training stays the same when the desk gets bigger. A doorway illustrates a shortcut’s reference to data elsewhere. Permission to read the target still needs its own explanation.
 
-For a technical claim that can change, cite the relevant product documentation near the claim. For an exercise, describe what was actually observed in a training environment. A plausible answer from an agent still needs checking.
+## Research before writing
+
+The worker, desk, file cabinet, workshop and factory form a connected mental model that helps the reader carry ideas across chapters. They are teaching devices, not a theory of how a model or runtime behaves. Establish the real mechanism and evidence first; change the analogy when it conflicts with that evidence.
+
+Use the [research-section skill](../.github/skills/research-section/SKILL.md) to discover original papers, technical reports, official documentation, specifications, original engineering posts and talks that support the intended explanation. Match the source to the claim: a product specification can establish supported behavior, a study can establish a result under its conditions, and an engineering case study can illustrate a practice. Neither analogy nor a confident explanation proves effectiveness.
+
+Keep citations close to the claims they support. Record unresolved questions and useful evidence in optional Research notes within the same section, not in a second content hierarchy. Distinguish published evidence, local observations, proposed exercises and our own engineering recommendations. Do not report a proposed experiment as observed. Omit editorial research notes from the published book and companion slides. Reuse sufficient existing research; do not make source collection a ceremony.
 
 ## Brief each lesson once
 

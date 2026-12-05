@@ -1,0 +1,37 @@
+---
+name: research-section
+description: Discover and verify the technical foundations of a section or chapter of The Way We Build before drafting. Use for authoritative papers, documentation, standards, original engineering posts, talks, demonstrations, source notes and the limits of teaching analogies.
+---
+
+# Research a section
+
+The story is a mental model for the reader, not evidence that a technical claim is true. Research discovers how the real system works, what evidence supports an engineering practice and where the analogy stops working. It may change the proposed explanation.
+
+## Inputs
+
+A chapter or section, its intended learner outcome, the existing narrative outline and any supplied sources or questions. Start with the [book index](../../../README.md#read-the-book), the chapter overview and the relevant section. Read the [editorial guide](../../../docs/editorial-guide.md) and nearby lessons only as needed. For a chapter-wide request, research its sections in reading order or as independent investigations, keeping each finding with its canonical section.
+
+## Process
+
+1. Identify the technical questions and substantive claims that the reader must be able to trust. Separate the scene or analogy from the mechanism it represents. For the desk, for example, investigate context windows, context assembly, retrieval and the treatment of long conversations; do not infer how an agent works from the furniture.
+2. Find the best original evidence for each question. Prefer original research papers and technical reports for empirical or foundational claims; official documentation, specifications and versioned implementation sources for current product behavior; original engineering write-ups, conference talks and demonstrations for practices and design decisions. A credible secondary source can orient the search, but use the original source where possible. Do not require an arbitrary source count or use a paper merely because it is academic.
+3. Open the actual source. Read the relevant passage, methods or results; for a talk, inspect the transcript or relevant segment. Record the title, author or organization, publication date or version when available, stable URL and relevant section, page or timestamp. Search snippets, generated summaries and inaccessible sources are not verified evidence. Respect supplied source boundaries and label additional research.
+4. Synthesize the findings, including contrary evidence and important limitations. Distinguish documented behavior, measured findings, an author's experience, local observations and our proposed engineering design. Check that current product claims still apply to the relevant version, configuration and permissions. An empirical finding does not establish universal behavior. A proposed exercise is not a completed experiment.
+5. Map the verified findings back to the learner's question. State what the analogy explains, where it breaks down and what must be explained literally. Recommend changes to the outline, examples or exercises when the evidence requires them. Do not expand the scope just because a source raises an interesting adjacent topic.
+
+## Output and handoff
+
+Return a concise set of findings grouped by the stable lesson IDs. Record useful evidence in an optional `## Research notes` block within the existing section file, immediately before its navigation footer. Use one entry per source-backed claim or closely related group, for example:
+
+- **Lesson NN.NN — claim or question.** Finding: the supported mechanism or result. Evidence: source title, author/organization, date/version, link and precise locator. Limit: relevant scope, uncertainty or conflicting evidence.
+- **Open question — NN.NN.** What remains unverified, why it matters and the next source or experiment needed.
+
+Use exact citations for what the source actually establishes; never fabricate a citation, page, timestamp or result. A link to a source already used by the section is enough when the existing citation clearly supports the same claim. Reuse or update existing notes rather than create another inventory. Keep the notes short, with paraphrases and precise links rather than copied source material.
+
+Research alone does not rewrite the manuscript or mark it reviewed. The [draft-section skill](../draft-section/SKILL.md) uses these findings to develop the narrative and place readable citations near its factual claims. Preserve evidence and open questions; when notes have been fully incorporated, remove redundant entries. Research notes are authoring material, not reader-facing manuscript or slide copy.
+
+Stop when the intended explanation has sufficient evidence or the remaining uncertainties have been explicitly identified. If source access is unavailable, say so and leave the affected claims unresolved. Do not create a central research directory, duplicated narrative, speculative bibliography or mandatory research report.
+
+## Example
+
+For [From the file drawer to the desk](../../../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk.md), investigate what a model's context contains, how the agent can retrieve project records and how working context changes over a conversation. Find current product documentation and relevant original research where it adds explanatory value. The desk represents limited active context, not model training or the entire repository; the drawer represents discoverable information, not automatic model knowledge. If a source contradicts a part of the story, recommend fixing the story.

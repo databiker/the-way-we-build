@@ -43,6 +43,7 @@ Run `python3 scripts/chapter_outline.py 1` from the repository root to read Chap
 | Skill | Example request |
 | --- | --- |
 | [Draft a chapter](.github/skills/draft-chapter/SKILL.md) | Create or reorganize the Planning Factory chapter overview and section plan. |
+| [Research a section](.github/skills/research-section/SKILL.md) | Ground the desk and file drawer analogy in authoritative sources; identify its limits. |
 | [Draft a section](.github/skills/draft-section/SKILL.md) | Develop the section on dependency-aware planning into narrative prose. |
 | [Adapt a live session](.github/skills/adapt-live-session/SKILL.md) | Turn the door-latch lesson into a ten-minute comparison activity. |
 | [Design an illustration](.github/skills/design-illustration/SKILL.md) | Brief an illustration of context as desk space. |
