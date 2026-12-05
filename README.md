@@ -28,7 +28,7 @@ Start at the chapter landing page, read its overview and section briefs in order
 
 ## Work on the book
 
-Start here, then open the relevant chapter README and choose the authoring skill below. Read only the target section, its research if present and the adjacent material needed for the assignment.
+Start here, then open the relevant chapter README and choose the authoring skill below. For whole-book planning or structural review, use the [book planning and review loop](#book-planning-and-review-loop). For bounded chapter or section work, read only the target material, its research if present and the adjacent material needed for the assignment.
 
 | Location | Owns |
 | --- | --- |
@@ -58,6 +58,17 @@ Update directly affected artifacts within the assignment's scope. Report necessa
 Material changes to reviewed content require renewed review. Return materially edited reviewed manuscripts to `Draft manuscript` and materially revised reviewed chapter plans to the appropriate draft status; report invalidated reviews of dependent artifacts not edited in this assignment. Use Git for history. Run the structural checker after navigation or file structure changes.
 
 GitHub Actions also runs the existing checker on pushes and pull requests; it checks structure, not editorial or technical correctness.
+
+### Book planning and review loop
+
+Use this loop when planning or reassessing the whole book, or when a chapter exposes a gap that crosses chapter boundaries. A chapter can meet its brief while the book still lacks the depth needed to achieve its purpose.
+
+1. **Establish the destination.** Use the project intent to define the audience, starting knowledge and what the reader should be able to build, explain and verify by the end. Record this in the [editorial guide](docs/editorial-guide.md), marking unresolved assumptions. Do not lower the destination to fit existing drafts.
+2. **Audit and reshape.** Follow the book index through all chapter outcomes and section briefs; inspect manuscripts, exercises and evidence where needed to judge the plan. Challenge whether the briefs are sufficient. Check coverage and practical depth across Fabric engineering and agentic work, prerequisites, sequencing, repetition and the continuing example. Identify where the reader must move from recognizing a concept to applying it, making engineering decisions and checking results. Use existing [research](.github/skills/research-section/SKILL.md) for uncertain foundations and [chapter planning](.github/skills/draft-chapter/SKILL.md) to expand, split, combine or reorder material. Update the existing index, chapter briefs and affected canonical artifacts under the alignment rule; do not create a parallel outline or coverage tracker.
+3. **Review and repeat.** Self-check, then obtain [fresh-context review](.github/skills/review-publication/SKILL.md#fresh-context-review) of the proposed book plan in the same work order. Review against the destination, including the adequacy of chapter outcomes. Resolve material findings through research or planning and return the revised plan for re-evaluation. Finish the plan when no material in-scope coverage, depth or progression findings remain; report blockers and unverified assumptions in the existing handoff.
+4. **Test through drafting.** Select a representative chapter whose development will test a material planning assumption. When drafting is in scope, run the existing [chapter manuscript loop](.github/skills/draft-chapter/SKILL.md#chapter-manuscript-loop) and feed structural findings back into this loop. For a plan-only assignment, name that next test and leave it pending. A reviewed plan is not evidence that its chapters are developed or its exercises work.
+
+Hand off through the existing contribution and PR process, including the process improvement assessment below. A bounded chapter assignment reports broader planning gaps; it does not silently expand into a whole-book rewrite.
 
 ### Process improvement loop
 
