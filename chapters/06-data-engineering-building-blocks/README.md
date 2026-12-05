@@ -1,10 +1,10 @@
 # Chapter 6 · Data engineering building blocks
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
-The customer data is accessible. Introduce the basic building blocks used to ingest and transform data, then show how a repeatable pattern can serve more than one source.
+The customer data is accessible. Follow two tiny synthetic deliveries through a notebook, shared code and validated settings, then let a pipeline coordinate them. Inspect the records after a deliberate post-write failure and a repaired run. The supplied local rehearsal checks the shared procedure; the Fabric path remains an untested tenant exercise.
 
 **Learner's question:** How do I bring in the next table?
 
@@ -41,3 +41,4 @@ The customer data is accessible. Introduce the basic building blocks used to ing
 **Bridge to [Chapter 7](../07-medallion-architecture-and-products/README.md).** How do raw records become a churn data product?
 
 [Book index](../../README.md#read-the-book)
+

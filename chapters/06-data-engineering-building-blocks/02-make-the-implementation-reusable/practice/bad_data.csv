@@ -1,0 +1,2 @@
+event_id,customer_id,month,status,region,seats
+e4,C101,2026-02,active,west,twelve
