@@ -14,7 +14,7 @@ description: Plan, reorganize or develop a whole chapter of The Way We Build. Us
 
 ## Chapter manuscript loop
 
-Keep the chapter in one work order; defer section PR handoffs to one chapter PR.
+For a chapter assignment, keep the chapter in one work order and defer section PR handoffs to one chapter PR. Within a [whole-book manuscript assignment](../../../README.md#book-manuscript-loop), return the chapter's artifacts and review disposition to that loop instead of opening a separate chapter PR or work order.
 
 1. **Assess and develop.** Compare the current sections with the chapter's intended outcome and briefs. Develop only sections needing work, in reading order, through the existing [section loop](../draft-section/SKILL.md). Reuse sufficient evidence and applicable reviews.
 2. **Integrate.** Read the assembled chapter from the learner's starting point. Check prerequisites, transitions, consistent examples, repetition and whether the exercises demonstrate the chapter outcome. Route section gaps back through the section loop; revise the chapter plan for structural gaps within scope. Apply the alignment rule above; do not weaken the intended outcome to fit the draft. Report gaps in the book's destination, depth or cross-chapter progression for the [book planning and review loop](../../../README.md#book-planning-and-review-loop).

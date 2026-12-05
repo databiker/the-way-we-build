@@ -28,7 +28,7 @@ Start at the chapter landing page, read its overview and section briefs in order
 
 ## Work on the book
 
-Start here, then open the relevant chapter README and choose the authoring skill below. For whole-book planning or structural review, use the [book planning and review loop](#book-planning-and-review-loop). For bounded chapter or section work, read only the target material, its research if present and the adjacent material needed for the assignment.
+Start here, then open the relevant chapter README and choose the authoring skill below. For whole-book manuscript development, use the [book manuscript loop](#book-manuscript-loop); for planning or structural review, use the [book planning and review loop](#book-planning-and-review-loop). For bounded chapter or section work, read only the target material, its research if present and the adjacent material needed for the assignment.
 
 | Location | Owns |
 | --- | --- |
@@ -69,6 +69,19 @@ Use this loop when planning or reassessing the whole book, or when a chapter exp
 4. **Test through drafting.** Select a representative chapter whose development will test a material planning assumption. When drafting is in scope, run the existing [chapter manuscript loop](.github/skills/draft-chapter/SKILL.md#chapter-manuscript-loop) and feed structural findings back into this loop. For a plan-only assignment, name that next test and leave it pending. A reviewed plan is not evidence that its chapters are developed or its exercises work.
 
 Hand off through the existing contribution and PR process, including the process improvement assessment below. A bounded chapter assignment reports broader planning gaps; it does not silently expand into a whole-book rewrite.
+
+### Book manuscript loop
+
+Use this loop to develop the whole book into a reviewed manuscript from one outcome-only work order. Keep chapter work within that assignment and defer chapter PR handoffs to one book PR.
+
+1. **Assess.** Read the [guiding intent and learner destination](docs/editorial-guide.md#guiding-intent), then follow the book index through chapter briefs, manuscripts, evidence and applicable reviews. Identify what still needs development or renewed review. Reuse sufficient work; route gaps in scope, depth or sequencing through the [book planning loop](#book-planning-and-review-loop).
+2. **Develop.** Work through the [chapter manuscript loop](.github/skills/draft-chapter/SKILL.md#chapter-manuscript-loop) in reading order, resolving prerequisites and shared examples or practice assets at their owning chapters before dependent work. Continue through every required chapter; a representative chapter does not complete this assignment.
+3. **Integrate, review and repeat.** Read the assembled manuscript as the learner, then obtain [fresh-context review](.github/skills/review-publication/SKILL.md#fresh-context-review) of the whole book, reusing applicable chapter reviews. Check progression from familiar mental models to advanced practice, cross-chapter prerequisites, transitions, terminology, continuing examples and whether the exercises support the learner destination. Route material findings back through chapter development or book planning, apply the [alignment rule](#maintain-alignment), and return affected material and its surrounding context for re-evaluation. Do not lower the intended outcome to fit the draft.
+4. **Finish or report blockers.** Finish when every required chapter is developed and reviewed, the assembled book supports its guiding intent and learner outcomes, and no material in-scope findings remain. If blocked, continue independent work and report the blocker with readiness unresolved. Distinguish reviewed manuscripts, executed exercises and publication readiness; retain unverified assumptions and verification limits in the handoff.
+
+Checkpoint coherent changes in Git. Before a context handoff, record the candidate commit, applicable review versions and dispositions, unresolved findings and next action in the existing work-order or PR handoff. Resume from that record and the canonical files without restarting completed work or requiring new chapter work orders.
+
+Hand off through the existing [contribution instructions](.github/copilot-instructions.md) and [PR template](.github/pull_request_template.md), including the process improvement assessment below. Human merge approval remains required.
 
 ### Process improvement loop
 
