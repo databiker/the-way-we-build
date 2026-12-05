@@ -1,27 +1,86 @@
 # From the file drawer to the desk
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Find and manage the information an agent needs in its working context.
+The engineer knows a great deal about doors and refrigerators. But knowing how things are built is different from knowing what this team has decided to build.
 
 ### 01.04 · The size of the desk
 
-Draw the engineer at a desk beside a file drawer. The drawer holds the project records the agent can search. The desk has a limited surface, just as the model’s *context window* has a limit, measured in tokens, on how much it can consider in one request. The question and project instructions already take up room. When the agent searches the drawer, a matching line from the index or an excerpt from a drawing can join them on the desk. Ask the reader where a newly filed drawing is before anyone has looked it up. [How context works](https://code.visualstudio.com/docs/agents/concepts/context)
+Remember the door that would not close? We could give the engineer more time to think, but there was still something missing: information about *our* door. Time to think and information to think with are two different things.
 
-Tokens are units used to represent text or code. Retrieved files, tool results and conversation messages also occupy context. A larger desk does not change the engineer's training. If the interface exposes context usage, compare a short question with a task requiring several files.
+Imagine that the engineer has arrived at a new job. There is a desk, a file drawer beside it and a question waiting on a piece of paper. The drawer holds the team's drawings, specifications and decisions. The engineer has never seen these particular records before.
+
+A colleague has just filed a new refrigerator drawing. Is the engineer now able to tell us its width? Not necessarily. The drawing exists, but it has not yet been brought to the desk.
+
+In a real project, the desk represents the model's **context window**: the limited amount of information a model can work with in a request. The drawer represents project information the agent can potentially find. The software around the model assembles the context for each request. It can include standing instructions, our question, selected conversation history, relevant editor information and material retrieved from files. What is included can change from one request to the next. [How VS Code assembles context](https://code.visualstudio.com/docs/agents/concepts/context#how-vs-code-assembles-context)
+
+The size of that desk is measured in *tokens*, the units into which text and code are broken for the model. Our question and the instructions take up some of the available space. A drawing's specification, an earlier conversation message or the result of a search can take up more. Depending on the model and runtime, the total context budget may also need room for the response and reasoning. An advertised context length is not a promise that we can fill it with that many tokens of documents. [Managing the context window](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window)
+
+A bigger desk can accommodate more information. It does not change what the engineer learned during training. And a full drawer is not the same as a full desk: the model does not automatically receive everything stored in a project.
+
+If your agent's interface shows context usage, try asking it a short general question, then asking a question that requires information from several project files. Keep the model the same. Compare the displayed usage and which sources were actually included, where that information is available. Do not assume that opening a folder means every file inside it has been read.
+
+We have a place to keep our information and a place to work with it. Now we need a way to decide what to bring to the desk.
 
 ### 01.05 · What belongs on the desk?
 
-Ask the engineer, “What width was approved for the refrigerator?” Leave the drawings in the drawer. A card at the front reads, “For approved dimensions, start with the drawing index. It lists the current revision for each appliance.” In a Copilot project, a root `AGENTS.md` can serve as that card. It gives standing directions across assignments. The question about width gives the engineer a reason to use them. [Project instruction files](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)
+“Could you tell me what width was approved for the refrigerator?”
 
-Follow the engineer from the index to the named drawing. An older revision in the drawer shows a different width. Have the reader verify the answer in two places. Which revision does the index mark current? What width does that drawing show? The learner can check the work even though they never supplied a filename.
+It sounds like a simple question. Yet the drawer contains two refrigerator drawings, both with perfectly legible dimensions. One belongs to an earlier design. If the engineer picks up the wrong one, a convincing answer could still be wrong.
 
-For an optional comparison, run the same refrigerator question in three fresh conversations: one with the current refrigerator specification, one with an unrelated air-compressor specification, and one with a pile of mixed blueprints. Notice unsupported answers, misunderstandings and requests for clarification. Relevant, current information matters more than its volume.
+At the front of the drawer is a small card:
+
+> For approved appliance dimensions, read `drawing-index.md` first. Follow its current-revision reference, and report the source path, revision and dimension.
+
+The card does not contain the refrigerator's width. It tells the engineer where to find the authoritative answer.
+
+In a VS Code project using the Copilot harness, a root-level `AGENTS.md` file can serve as that card. It provides standing project directions that can be included in the model's context. We could also give the agent a file explicitly, but the point of the card is that the next person asking the question need not already know its filename. A reference to another file does not mean that file's contents have been included. [Project instruction files](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)
+
+Let's follow the paper trail ourselves. Imagine a small practice project with these records. We will use text specifications instead of image drawings so the dimensions are readable and searchable.
+
+| Project file | Contents |
+| --- | --- |
+| `AGENTS.md` | The direction on the card above. |
+| `drawing-index.md` | Refrigerator: `drawings/refrigerator-r2.md` (current revision R2). |
+| `drawings/refrigerator-r1.md` | Revision: R1. Refrigerator width: 900 mm. |
+| `drawings/refrigerator-r2.md` | Revision: R2. Approved refrigerator width: 920 mm. |
+
+Which width would you report? Follow the index, open the referenced record and check its revision and dimension. The answer for this fictional project is 920 mm, from `drawings/refrigerator-r2.md`, revision R2. The older drawing still exists, but it is not the current approval.
+
+This is also how an agent can discover information it was not given in the original question. Copilot can use workspace indexing, file searches and file reads to locate relevant material. The harness can include the results in later model requests rather than sending the entire repository at once. What the agent can discover depends on the available capabilities, permissions, file types and search results. [How Copilot understands your workspace](https://code.visualstudio.com/docs/agents/reference/workspace-context)
+
+The card is guidance, not a guarantee that the agent has followed it. Even information that reaches the desk can be overlooked. Research on long-context models has found that the ability to fit information into a context window does not guarantee that the model will use it reliably. The effects vary with the model, task and arrangement of the information. [Lost in the Middle (2024)](https://aclanthology.org/2024.tacl-1.9/) · [ATLAS (2026 preprint)](https://arxiv.org/html/2605.28079v1)
+
+Nor is a thicker instruction card automatically better. Studies of repository-level instructions for coding agents have found differing effects on efficiency, without establishing that more guidance universally improves correctness. A useful starting point is a short direction that resolves something the agent would otherwise have to guess, followed by a check of whether the direction was actually followed. [Repository instruction evaluation](https://arxiv.org/html/2602.11988v3) · [AGENTS.md efficiency study](https://arxiv.org/html/2601.20404v2)
+
+When you have an agent environment available, try a small comparison. Ask the same refrigerator question in three fresh conversations, using the same model and settings:
+
+1. Supply the current refrigerator specification.
+2. Supply only an unrelated air-compressor specification.
+3. Supply the current refrigerator specification alongside the old revision and several unrelated records, including the drawing index.
+
+If you want to compare the information you supplied rather than the agent's search abilities, isolate the files available to each conversation so it cannot independently find a missing drawing. In the first condition, use a copy of the specification identified as the current approved revision. If the environment cannot isolate access, record any additional retrieval and interpret the comparison accordingly.
+
+These three conditions illustrate different evidence situations; they do not isolate the effect of context length alone. Look at the answers rather than predicting the winner. Did the agent report the correct width and revision when the evidence was available? Did it name a source? Did it acknowledge missing or conflicting information? A request for the current drawing may be a much better answer than an unsupported number. Repeat the comparison if you can; a single run is not a reliable measure of a model's abilities.
+
+This is a proposed exercise, not a report of three completed runs. You can already verify the expected answer from the example records yourself.
 
 ### 01.06 · Managing the desk
 
-Suppose the team approves a revised width during the conversation. Put the revised drawing in the project and update the index to point to it. Show a fresh conversation starting with the same standing directions. Could the engineer now find the new width and show the reader where it came from? This makes a short illustrated sidebar in the book. It also leads into tools. How did the agent actually search the index and open the drawing?
+Later that afternoon, the team approves another change. The refrigerator should now be 940 mm wide. The engineer has been working all day, and the earlier conversation still contains the answer of 920 mm.
 
-Conversations accumulate working context; long sessions may summarize earlier material to make room. A fresh conversation starts without the old chat history in its active context, although configured instructions or retrieved memory can still apply. Have the learner record durable decisions in the project, then verify that the next session can recover them.
+Where should we put the new decision?
+
+We could tell the engineer in the conversation. But tomorrow another engineer might sit down at the desk, with no record of today's discussion. So we file a new drawing, `drawings/refrigerator-r3.md`, recording revision R3 and the newly approved width of 940 mm. We update `drawing-index.md` to point to R3. The old revisions remain in the drawer, and the card still says to start with the index.
+
+Conversations can accumulate context as work progresses. When they grow long, VS Code can compact earlier conversation material into a summary to make room, and some details may be lost. A new chat does not automatically carry the earlier chat history into its active context, although applicable project instructions, saved files and supported persistent memory can still be available. Starting a new chat is different from forking the old one, which carries its history. [Managing agent sessions](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions)
+
+Try the refrigerator question again after saving the new revision and updating the index in the practice project. Start a genuinely new chat, not a fork, using the same project and standing directions. Don't mention the new width in the question. Check whether the agent finds revision R3, identifies the correct source and reports 940 mm. If the old width comes back, inspect which records it used and whether the directions were included, where the interface lets you see that.
+
+The revised answer is not established merely because we saved a file. We have made the new decision discoverable; we still need to verify that the agent recovered and used it. The example has not been run in a live Copilot workspace.
+
+The lesson is a habit worth carrying into every project: when a decision needs to survive a conversation, record it somewhere the next session can find and verify it. A chat is a useful place to work through a decision. The current project record is a better place to leave it for others.
+
+There is one part of our story we have not yet explained. The engineer walked to the drawer, found the index and opened a drawing. How did a language model actually find and open a file? That is what makes the difference between a model that can talk about our work and an agent that can participate in it.
 
 [Chapter overview](../README.md) · [Next section](../03-watch-the-agent-work/manuscript.md)
