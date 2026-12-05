@@ -8,7 +8,7 @@ The improvement card goes to the same planner as a migration requirement. It doe
 
 Use the local campaign's optimization.json as a small proposed form: version, finding/rule, affected assets, evidence, baseline, target, exclusions, consumers, risk, checks and decision. Add an accountable owner, estimated effort and approval priority to your real training proposal. Those planning judgments are not outputs of a literal search.
 
-For the actual Chapter 6 extraction, record two repeated starter expressions as baseline, one shared function with two calls as target, and unchanged independent record/answer checks as acceptance. Include both churn and growth consumers and the case-preserving exclusion. An estimated maintenance benefit is acceptable when labeled estimated; claim measured outcomes only after delivery.
+For the isolated rehearsal record three uppercase rule definitions as baseline, one shared rule with three caller locations as target, and the unchanged supplied input/output check as acceptance. Preserve the case-sensitive display_label. Mark the scratch functions as rehearsal consumers, not deployed churn/growth dependencies. For the already completed Chapter 6 extraction, link/reuse its work instead of publishing a duplicate task. An estimated maintenance benefit is acceptable when labeled estimated; claim measured outcomes only after delivery.
 
 Search existing work before creating an item. If an approved utility task already covers it, link that task and add the consumer/regression evidence. Otherwise propose the smallest bounded change, its prerequisites and rollback path for the lead's review. Reconcile current deployed/code/backlog state again before publication.
 

@@ -8,6 +8,6 @@
     {"id": "training:legacy-growth", "table": "LegacyHistory", "binding": "legacy_history.csv", "sources": ["training:source/customer-history"], "measures": {"Active Seats": "COALESCE(CALCULATE(SUM(LegacyHistory[Seats]),LegacyHistory[State]=\"active\"),0)"}, "security": "WestOnly role filters Region=WEST; denied user has no model access", "consumers": ["training:legacy-growth-report"]}
   ],
   "platform": [
-    {"id": "training:source/customer-history", "deployed": "candidate Chapter 7 shared Silver; equivalence must be verified", "planned": "WO-SILVER-VERIFY"}
+    {"id": "training:source/customer-history", "deployed": "candidate Chapter 7 Gold dbo.ch07_gold; verify exact customer-month contract", "planned": "WO-PRODUCT-VERIFY"}
   ]
 }

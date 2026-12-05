@@ -6,9 +6,9 @@ The cards are justified. Now draw only the arrows that say one result must exist
 
 ### 12.10 · Build a dependency-aware work graph
 
-Open the campaign's plan.json. WO-SILVER-VERIFY precedes CHURN-CONNECT and GROWTH-CONNECT; each connection precedes its own release. This **directed acyclic graph** has arrows with a direction and no dependency cycle. Hierarchy still names scope ownership, not order.
+Open the campaign's plan.json. WO-PRODUCT-VERIFY precedes CHURN-CONNECT and GROWTH-CONNECT; each connection precedes its own release. This **directed acyclic graph** has arrows with a direction and no dependency cycle. Hierarchy still names scope ownership, not order.
 
-campaign.py's order function rejects missing prerequisite IDs and detects a cycle. Its check injects CHURN-RELEASE as a predecessor of WO-SILVER-VERIFY; no item in that loop can start. Run the local rehearsal and inspect the exact cycle mutation before accepting its rejection. Remove it and identify the first ready item and the two connection tasks that can follow. This checks graph logic, not deployed readiness.
+campaign.py's order function rejects missing prerequisite IDs and detects a cycle. Its check injects CHURN-RELEASE as a predecessor of WO-PRODUCT-VERIFY; no item in that loop can start. Run the local rehearsal and inspect the exact cycle mutation before accepting its rejection. Remove it and identify the first ready item and the two connection tasks that can follow. This checks graph logic, not deployed readiness.
 
 For live board links use Chapter 4's predecessor/successor convention. Verify both directions from the item views and ensure one shared task serves both consumers. [Microsoft: directional work links](https://learn.microsoft.com/en-us/azure/devops/boards/queries/link-type-reference?view=azure-devops)
 

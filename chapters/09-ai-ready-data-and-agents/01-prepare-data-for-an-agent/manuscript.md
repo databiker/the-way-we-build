@@ -20,6 +20,8 @@ Have the organizer confirm supported paid capacity, enabled tenant AI settings, 
 
 Create a named training data-agent item, add the recorded model as a source and verify workspace/model IDs. Use the semantic-model-supported guidance controls, including Prep for AI where enabled, rather than following SQL-source instructions or examples. Record exactly which controls your version supports. [Microsoft: source-specific configuration](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources)
 
+After the authoring smoke check, publish the named training agent and share it with the approved test users. Give the model-denied test user access to this same published agent while withholding model Read, so the denial tests the source boundary rather than inability to open the agent. Record the published agent version, model/guidance version and memberships; test users open that published item in separate signed-in sessions. Do not infer consumer results from the author's draft chat.
+
 Ask “For February 2026, show Eligible Customers, Lost Customers and Churn Rate for all regions using the governed measures.” Expect 3,2,two-thirds. Inspect available source/query/result details for actual measures and filters. If details are hidden, record that verification limit; prose naming a measure does not prove it was called.
 
 If capacity, source support, permissions or model visibility is missing, stop the live exercise and use the next section's constructed cases. This manuscript has not created or queried a tenant agent. Keep the difference between configured, inspected and demonstrated visible.

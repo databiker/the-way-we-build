@@ -32,7 +32,7 @@ CALCULATETABLE(
 
 Expect 2, 1, 0.5. Remove the region filter for the total, change it to EAST for 1,1,1, and change month to 2026-03 for 0,0,blank. Record exact queries and results. A card that looks plausible cannot substitute for this comparison.
 
-To test a correction, import the uncorrected build(False) Gold records into a separate disposable copy with identical schema and relationships; February total becomes 2/1/0.5. Restore corrected exports, refresh and expect 3/2/two-thirds again. Preserve both captures and the unchanged measure definitions.
+For the connected route, use a disposable duplicate lakehouse/model and set the product notebook's corrected parameter false; publish and refresh that duplicate model, then restore corrected true, republish the product and refresh. Keep the shared checked target unchanged. For the local model rehearsal, rerun Chapter 7's product.py command with `--uncorrected --out /tmp/churn-product-before` (use an equivalent new writable path on Windows). It checks the separately authored gold_uncorrected_expected.csv before exporting. Import that directory's gold.csv into a separate disposable model copy with identical schema and relationships; February total becomes 2/1/0.5. Restore corrected exports, refresh and expect 3/2/two-thirds again. Preserve both captures and the unchanged measure definitions.
 
 ### 08.05 · What is Direct Lake?
 

@@ -10,7 +10,7 @@ For a required source, inspect deployed assets first and verify the contract. If
 
 Apply that sequence to three paper cases: an equivalent deployed shortcut, an absent shortcut with a matching planned item, and an absent shortcut with no item. The dispositions are reuse, link and access investigation respectively. Same name is insufficient; same storage path with incompatible security or grain may also be insufficient.
 
-The local campaign graph includes WO-SILVER-VERIFY once and two model-specific consumers. Inspect the emitted graph and identify which evidence must still be collected before that verification can close. A generated task ID is a proposed teaching label, not a published board item.
+The local campaign graph includes WO-PRODUCT-VERIFY once and two model-specific consumers. Inspect the emitted graph and identify which evidence must still be collected before that verification can close. A generated task ID is a proposed teaching label, not a published board item.
 
 ### 12.09 · Plan the permission dependency
 

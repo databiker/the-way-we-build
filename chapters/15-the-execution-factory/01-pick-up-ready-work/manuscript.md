@@ -8,7 +8,7 @@ Two workers reach for the same shared card. A board assignment field alone is no
 
 Use Chapter 14's approved graph and exact target IDs. The coordinator rechecks the prerequisite's current deployed version, evidence and owner before assigning work. If the shared source drifted or its access test is stale, hold dependent tasks even if the item says Done.
 
-For the local exercise, campaign.py's claim function accepts worker-a for WO-SILVER-VERIFY and rejects worker-b's second claim. Its single-process dictionary illustrates a coordinator decision; it is not a distributed lock or a safe multi-machine scheduler.
+For the local exercise, campaign.py's claim function accepts worker-a for WO-PRODUCT-VERIFY and rejects worker-b's second claim. Its single-process dictionary illustrates a coordinator decision; it is not a distributed lock or a safe multi-machine scheduler.
 
 In live practice, have two fresh agent sessions request that same ready item. A human coordinator records one active owner and tells the other to wait or take another independent item. Do not let both edit the shared asset and hope merge resolves it. Record a newly stale prerequisite and verify the owner stops before implementation.
 

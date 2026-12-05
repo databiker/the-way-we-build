@@ -10,11 +10,13 @@ Lay four records side by side: discovered requirement, deployed platform state, 
 
 For each of the two model discoveries, compare the source identity, row meaning, correction rules, security and freshness with Chapter 7's candidate shared data. The legacy fixture is already corrected. Trace which new-platform inputs recreate those corrected records and retain the independent known-answer comparison. If only a source name matches, equivalence remains unresolved.
 
+The shared prerequisite is **dbo.ch07_gold**, the contracted Gold product, plus Customer and Month dimensions where required. Silver remains upstream conformance. Map legacy Cust/Period/Region/State/Seats/Eligible/Lost to customer_id/month/region/status/seats/eligible/lost and compare exact records/meaning. Both models may reuse this Gold product; growth does not need its loss flags. Silver verification alone cannot establish Gold parity.
+
 Use these local training cases:
 
 | Requirement | Current evidence | Proposed disposition |
 | --- | --- | --- |
-| Customer history for both models | Shared Silver candidate; existing WO-SILVER-VERIFY | Link verification work once; reuse only after proof. |
+| Customer history for both models | Contracted Gold dbo.ch07_gold candidate; existing WO-PRODUCT-VERIFY | Link verification work once; reuse only after proof. |
 | Churn analytical measures | Chapter 8 candidate and known answers | Verify/extend the bounded model connection. |
 | Growth Active Seats | Legacy definition, no verified target measure | Propose model-specific connection/measure work. |
 | Denied discovery attempt | Upstream definition unknown | Investigate; do not approve guessed implementation. |

@@ -8,7 +8,7 @@ The blueprint is approved. The machine still needs an inspection in the room whe
 
 For this book use a **training release**, never a shared production target. Record the approved commit, deployed model/asset IDs, configuration, refresh and actual caller. Query the migrated churn model against the independent Chapter 7 answers and the separately captured legacy baseline. Verify exact eligible/lost values, blank behavior, 1e-9 raw-rate tolerance and the Chapter 8 allowed/restricted cases.
 
-Connect the second target model to the same verified customer foundation, preserving Active Seats. Compare January 23 and corrected February 11, West 11 and East zero. Do not build a second customer pipeline to make that consumer pass.
+Connect the second target model to the same verified dbo.ch07_gold through its recorded endpoint and Chapter 14 field mapping, preserving Active Seats (COALESCE of seats summed where status is active). Compare January 23 and corrected February 11, West 11 and East zero. Do not build a second customer pipeline to make that consumer pass.
 
 Only then update the item to the state supported by evidence and re-evaluate dependent readiness. Retain failed captures and the prior version; a later success does not erase the failure.
 

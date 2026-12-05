@@ -7,9 +7,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
-RECEIVING = ROOT / 'chapters/06-data-engineering-building-blocks/02-make-the-implementation-reusable/practice'
 FIELDS = ['customer_id', 'month', 'region', 'status', 'seats', 'eligible', 'lost']
 
 
@@ -18,8 +16,22 @@ def rows(path):
         return list(csv.DictReader(handle))
 
 
-def build(corrected=True):
-    bronze = rows(RECEIVING / 'january.csv') + rows(RECEIVING / 'february.csv')
+def build(corrected=True, received=None):
+    if received is None:
+        # Repository lookup belongs only to the local fixture route. Uploaded
+        # notebook resources use received mode and have no repository hierarchy.
+        relative = 'chapters/06-data-engineering-building-blocks/02-make-the-implementation-reusable/practice'
+        receiving = next((parent / relative for parent in HERE.parents
+                          if (parent / relative / 'january.csv').is_file()
+                          and (parent / relative / 'february.csv').is_file()), None)
+        if receiving is None:
+            raise RuntimeError('local fixture route requires repository; supply received table exports')
+        bronze = rows(receiving / 'january.csv') + rows(receiving / 'february.csv')
+    else:
+        # Use the actual Chapter 6 table exports on the connected route.
+        source_fields = ['event_id', 'customer_id', 'month', 'status', 'region', 'seats']
+        delivered = rows(Path(received) / 'ch06_january.csv') + rows(Path(received) / 'ch06_february.csv')
+        bronze = [{k: r[k] for k in source_fields} for r in delivered]
     bronze = [dict(r, revision='1') for r in bronze]
     if corrected:
         bronze += rows(HERE / 'corrections.csv')
@@ -77,14 +89,15 @@ def validate(gold):
             raise ValueError('lost exceeds eligible')
 
 
-def check():
-    bronze, rejected, silver, gold = build()
+def check(received=None):
+    bronze, rejected, silver, gold = build(received=received)
     validate(gold)
     expected = rows(HERE / 'gold_expected.csv')
     bag = lambda rr: Counter(tuple(r[f] for f in FIELDS) for r in rr)
     assert bag(gold) == bag(expected), 'full records differ from hand-authored oracle'
     assert (len(bronze), len(rejected), len(silver)) == (9, 1, 6)
-    _, _, _, before = build(False)
+    _, _, _, before = build(False, received=received)
+    assert bag(before) == bag(rows(HERE / 'gold_uncorrected_expected.csv')), 'uncorrected records differ'
     feb = [r for r in before if r['month'] == '2026-02']
     assert sum(int(r['eligible']) for r in feb) == 2
     assert sum(int(r['lost']) for r in feb) == 1
@@ -97,14 +110,15 @@ def check():
         assert (eligible, lost) == (int(answer['eligible']), int(answer['lost']))
         rate = lost / eligible if eligible else None
         assert (rate is None and answer['rate'] == 'BLANK') or (rate is not None and abs(rate - float(answer['rate'])) < 1e-9)
-    bad = gold + [dict(gold[0])]
+    bad = [dict(r) for r in gold]
+    bad[-1] = dict(bad[0])
     try:
         validate(bad)
     except ValueError:
         pass
     else:
         raise AssertionError('duplicate must be rejected')
-    assert build()[3] == gold, 'repeat changed output'
+    assert build(received=received)[3] == gold, 'repeat changed output'
     print('PASS: corrected records, missing key, duplicate, unknown, slices, contract rejection, repeat')
     return bronze, rejected, silver, gold
 
@@ -119,8 +133,12 @@ def write(path, records, fields):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, help='new disposable output directory')
+    parser.add_argument('--uncorrected', action='store_true', help='export the independently checked pre-correction baseline')
+    parser.add_argument('--received', type=Path, help='actual Chapter 6 table-export directory, containing ch06_january.csv and ch06_february.csv')
     args = parser.parse_args()
-    bronze, rejected, silver, gold = check()
+    bronze, rejected, silver, gold = check(args.received)
+    if args.uncorrected:
+        bronze, rejected, silver, gold = build(False, received=args.received)
     if args.out:
         args.out.mkdir(parents=True, exist_ok=False)
         write(args.out / 'gold.csv', gold, FIELDS)

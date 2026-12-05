@@ -16,7 +16,7 @@ Ask your coding agent to locate the connector schema and one actual executeQuery
 
 The order form can distinguish a month label from a number. **TypeScript** adds static types to JavaScript. Types help catch incompatible assignments before execution, but incoming data still needs runtime checks. [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
 
-Read this small display boundary; it is a teaching excerpt, not a replacement connector:
+Place the following example in the actual result component file included by the starter's TypeScript/build check; confirm it is checked and remove the scratch assignment afterward. Read this small display boundary; it is a teaching excerpt, not a replacement connector:
 
 ```typescript
 type ChurnAnswer = {
@@ -24,9 +24,10 @@ type ChurnAnswer = {
   lost: number;
   rate: number | null;
 };
+const answer: ChurnAnswer = { eligible: 2, lost: 1, rate: 0.5 };
 ```
 
-Number means a numeric value; null represents the deliberate absence of a rate. Change a disposable copy to assign "many" to eligible and run the starter's documented type/build check. Expect a type error; restore the number. Then inspect runtime validation: missing columns, nonnumeric counts and a nonfinite rate must produce an error rather than a made-up zero.
+Number means a numeric value; null represents the deliberate absence of a rate. In a disposable copy change the value `eligible: 2` in that const assignment to `eligible: "many"`, leaving its declared type unchanged, and run the starter's documented type/build check. Expect a type error; restore the number. Then inspect runtime validation: missing columns, nonnumeric counts and a nonfinite rate must produce an error rather than a made-up zero.
 
 ### 10.05 · Components and application state
 

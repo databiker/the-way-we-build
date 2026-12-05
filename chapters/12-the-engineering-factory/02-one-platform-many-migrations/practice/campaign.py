@@ -76,13 +76,13 @@ def check():
         raise AssertionError('lost unknown was accepted')
     shared = {d['id'] for d in a['dependencies']} & {d['id'] for d in b['dependencies']}
     assert shared == {'training:source/customer-history'}
-    # Proposed graph, not published work. Existing WO-SILVER-VERIFY is linked once.
-    graph = {'WO-SILVER-VERIFY': [], 'CHURN-CONNECT': ['WO-SILVER-VERIFY'],
-             'GROWTH-CONNECT': ['WO-SILVER-VERIFY'],
+    # Proposed graph, not published work. Existing WO-PRODUCT-VERIFY is linked once.
+    graph = {'WO-PRODUCT-VERIFY': [], 'CHURN-CONNECT': ['WO-PRODUCT-VERIFY'],
+             'GROWTH-CONNECT': ['WO-PRODUCT-VERIFY'],
              'CHURN-RELEASE': ['CHURN-CONNECT'], 'GROWTH-RELEASE': ['GROWTH-CONNECT']}
     sequence = order(graph)
     cyclic = {k: list(v) for k, v in graph.items()}
-    cyclic['WO-SILVER-VERIFY'] = ['CHURN-RELEASE']
+    cyclic['WO-PRODUCT-VERIFY'] = ['CHURN-RELEASE']
     try:
         order(cyclic)
     except ValueError as error:
@@ -90,8 +90,8 @@ def check():
     else:
         raise AssertionError('cycle accepted')
     owners = {}
-    assert claim(owners, 'WO-SILVER-VERIFY', 'worker-a')
-    assert not claim(owners, 'WO-SILVER-VERIFY', 'worker-b')
+    assert claim(owners, 'WO-PRODUCT-VERIFY', 'worker-a')
+    assert not claim(owners, 'WO-PRODUCT-VERIFY', 'worker-b')
     # A single-process coordinator owns this dictionary; no distributed lock claim.
     deployed, verified = 'v1', False
     deployed = 'v2-failing-validation'
@@ -121,14 +121,14 @@ def check():
     assert sum(int(r['Lost']) for r in feb) == 2
     assert sum(int(r['Seats']) for r in feb if r['State'] == 'active') == 11
     proposal = dict(version=1, kind='optimization', rule='normalization-candidate-v1',
-                    assets=['notebook-a', 'notebook-b'],
-                    evidence='same literal .strip().upper() at two inspected call sites',
-                    baseline=dict(duplicate_call_sites=2),
-                    target=dict(shared_operations=1),
-                    exclusions=['notebook-c preserves case by contract'],
-                    consumers=['training:legacy-churn', 'training:legacy-growth'],
+                    assets=['scratch:january_region', 'scratch:february_region', 'scratch:received_region'],
+                    evidence='three uppercase rules plus one case-preserving broad-search false positive in Chapter 16 rehearsal',
+                    baseline=dict(duplicate_rule_definitions=3),
+                    target=dict(shared_operations=1, caller_locations=3),
+                    exclusions=['display_label preserves case by contract'],
+                    consumers=['scratch:three-region-callers'],
                     risk='changing normalization changes keys/filters',
-                    validation='exact records, answers, identity and both consumers',
+                    validation='isolated check_local.py; real deployment would additionally require full consumer regressions',
                     decision='proposed; reconcile with existing utility work before approval')
     print('PASS: local discovery, explicit unknown, shared graph, cycle, contested claim, simulated recovery, independent legacy parity')
     return dict(churn=a, growth=b, failed=failed, plan=dict(version=1, mode='proposed',
