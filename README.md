@@ -49,6 +49,16 @@ Preserve existing lesson IDs and sources. Develop the manuscript in place; refre
 
 Run `python3 scripts/chapter_outline.py 1` from the repository root to read Chapter 1, or `python3 scripts/chapter_outline.py --list` to list chapters. Run `python3 scripts/chapter_outline.py --check` to validate chapter and section contracts, navigation, lesson IDs and relative links. Reading a chapter prints its overview and manuscripts, not research. The script follows the canonical Markdown indexes; it does not maintain a second lesson inventory.
 
+### Maintain alignment
+
+When changing an artifact, identify existing artifacts that depend on it. Assess whether the change affects their accuracy, scope, sequencing or consistency. Trace relationships through section briefs, stable lesson IDs and existing references.
+
+Update directly affected artifacts within the assignment's scope. Report necessary follow-up work outside that scope, including the affected artifact and reason. Do not regenerate unaffected material, silently expand the assignment, or create a separate dependency or status inventory.
+
+Material changes to reviewed content require renewed review. Return materially edited reviewed manuscripts to `Draft manuscript` and materially revised reviewed chapter plans to the appropriate draft status; report invalidated reviews of dependent artifacts not edited in this assignment. Use Git for history. Run the structural checker after navigation or file structure changes.
+
+GitHub Actions also runs the existing checker on pushes and pull requests; it checks structure, not editorial or technical correctness.
+
 ## Recurring authoring work
 
 | Skill | Example request |

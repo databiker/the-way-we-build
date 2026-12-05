@@ -5,7 +5,7 @@ description: Review a manuscript, session outline, illustration, or exported PDF
 
 # Review a publication
 
-Identify the requested artifact, the target chapter and section, the audience and the related canonical source. For navigation or structure changes, run `python3 scripts/chapter_outline.py --check`. Review what is supplied. Make edits when the request includes a fix.
+Identify the requested artifact or review scope, audience and related canonical source. For a chapter-wide or book-wide consistency review, start at the [book index](../../../README.md#read-the-book) and follow chapter and section order, checking briefs, manuscripts, research and existing dependent materials. Focus on changed or at-risk content unless a full review is requested. For navigation or structure changes, run `python3 scripts/chapter_outline.py --check`. Apply the [alignment rule](../../../README.md#maintain-alignment) to identify mismatched or stale dependent artifacts. Review what is supplied; make edits when the request includes a fix. Do not mark material reviewed unless the applicable checks have actually been completed.
 
 | When reviewing | What to examine |
 | --- | --- |
