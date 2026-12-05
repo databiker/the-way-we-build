@@ -20,6 +20,11 @@ The chapter files are the authoritative educational content. Each begins as an o
 - [10 · Fabric Apps](chapters/10-fabric-apps.md)
 - [11 · The engineering workshop](chapters/11-the-engineering-workshop.md)
 - [12 · The engineering factory](chapters/12-the-engineering-factory.md)
+- [13 · The discovery factory](chapters/13-the-discovery-factory.md)
+- [14 · The planning factory](chapters/14-the-planning-factory.md)
+- [15 · The execution factory](chapters/15-the-execution-factory.md)
+- [16 · The optimization factory](chapters/16-the-optimization-factory.md)
+- [17 · Beyond the migration](chapters/17-beyond-the-migration.md)
 
 ## Work on the book
 
@@ -36,7 +41,7 @@ Run `python3 scripts/chapter_outline.py 1` from the repository root to read Chap
 
 | Skill | Example request |
 | --- | --- |
-| [Draft a chapter](.github/skills/draft-chapter/SKILL.md) | Develop the Planning Factory section in Chapter 12. |
+| [Draft a chapter](.github/skills/draft-chapter/SKILL.md) | Develop the Planning Factory chapter (Chapter 14). |
 | [Adapt a live session](.github/skills/adapt-live-session/SKILL.md) | Turn the door-latch lesson into a ten-minute comparison activity. |
 | [Design an illustration](.github/skills/design-illustration/SKILL.md) | Brief an illustration of context as desk space. |
 | [Review a publication](.github/skills/review-publication/SKILL.md) | Check whether the learner has the prerequisites for this slide. |

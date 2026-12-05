@@ -64,4 +64,4 @@
 
 **Takeaway:** Aim for minimum effective augmentation.
 
-**Bridge to [Chapter 12](12-the-engineering-factory.md).** How do we coordinate repeatable engineering and keep improving the platform?
+**Bridge to [Chapter 12](12-the-engineering-factory.md).** How do we coordinate repeatable engineering across a shared workshop?
