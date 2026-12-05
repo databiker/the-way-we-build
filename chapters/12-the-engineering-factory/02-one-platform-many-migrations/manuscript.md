@@ -12,4 +12,6 @@ Draw two model features over a shared source and transformation. Identify which 
 
 Migrate models individually without building isolated implementations.
 
+Set up the campaign with a supplied deployed legacy churn model and a second small customer-growth model that share a canonical customer source. Provide read-only upstream definitions, independent reference results and a resettable training target containing some reusable assets from the earlier build. Show a missing or inaccessible dependency explicitly. The baseline is a separate legacy deployment, not the model the learner just created. Chapters 13–15 will carry these same identifiers and evidence through discovery, planning and delivery; supply fixtures and reset instructions before attempting that practical path.
+
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)

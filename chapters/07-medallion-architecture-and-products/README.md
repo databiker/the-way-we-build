@@ -8,7 +8,7 @@ The reader can bring data into the platform. Organize it into source-aligned, sh
 
 **Learner's question:** How do raw records become a churn data product?
 
-**By the end:** Explain the responsibilities of Bronze, Silver and Gold and specify a data product's grain and contract.
+**By the end:** Build shared Silver customer data and a Gold customer-month product; justify the layer boundaries and verify grain, keys, quality, freshness and a corrected record against its contract.
 
 ## Sections
 
@@ -16,7 +16,7 @@ The reader can bring data into the platform. Organize it into source-aligned, sh
 
 **Purpose:** Meet the medallion architecture and its source-aligned Bronze layer.
 
-**Outcome:** Classify raw source-aligned data as Bronze and explain why each layer has a distinct responsibility.
+**Outcome:** Trace source provenance, assign layer responsibilities and state what one customer-month row will mean before implementing it.
 
 **Scope and handoff:** Leave conformed and consumption-ready definitions to the next section.
 
@@ -24,17 +24,17 @@ The reader can bring data into the platform. Organize it into source-aligned, sh
 
 **Purpose:** Follow Silver conformance into reusable Gold data products.
 
-**Outcome:** Trace the customer data through Silver conformance into a reusable Gold product.
+**Outcome:** Implement and reconcile Silver conformance and a Gold customer-month product, testing duplicates, missing keys and a late or corrected record.
 
-**Scope and handoff:** Distinguish layer responsibilities before specifying the product contract.
+**Scope and handoff:** Agree on the proposed grain, keys and period boundaries before building; publish their consumer contract in the next section. Keep the analytical churn measure for Chapter 8.
 
 ### [Define the contract](03-define-the-contract/manuscript.md)
 
 **Purpose:** Specify grain and the expectations consumers can rely on.
 
-**Outcome:** State the intended grain and consumer-facing expectations of the churn data product.
+**Outcome:** Publish and test the product contract, including grain, keys, freshness, correction behavior, ownership and a deliberate contract failure.
 
-**Scope and handoff:** Do not define the analytical calculation in the data contract; the semantic model follows.
+**Scope and handoff:** Retain the tested product as the semantic model's input. Share the business row definitions here; implement and test the analytical calculation in Chapter 8.
 
 ## Next chapter
 

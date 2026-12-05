@@ -40,7 +40,7 @@ Start here, then open the relevant chapter README and choose the authoring skill
 
 Preserve existing lesson IDs and sources. Develop the manuscript in place; refresh research independently. Do not create parallel outlines, section-level READMEs, empty research placeholders or a separate evidence inventory. Use the templates for structure, the guides for editorial and visual standards, and the skills for procedure. Do not copy these rules into chapter READMEs.
 
-- [Editorial guide](docs/editorial-guide.md) — governing intent, writing and teaching standards.
+- [Editorial guide](docs/editorial-guide.md) — guiding intent, [reader and destination](docs/editorial-guide.md#reader-and-destination), practical assumptions, writing and teaching standards.
 - [Visual guide](docs/visual-guide.md) — layout, illustration and publication checks.
 - [Chapter template](docs/templates/chapter-overview.md) and [section template](docs/templates/section.md) — reusable authoring contracts.
 - [Figma design workspace](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH) — reusable visual layouts and design assets.

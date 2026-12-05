@@ -12,6 +12,8 @@ Create a small churn measure with test data. Compare total, region and month res
 
 Define and test the business calculation, not just its syntax.
 
+Use the agreed customer-month definitions to specify lost customers, eligible customers, period and exclusions before writing DAX. Work through one tiny case by hand, then test totals, region/month filters, an empty denominator and a corrected period. State the expected behavior and comparison tolerance in advance. A generated expression that passes syntax checks still has to match those independent answers.
+
 ### 08.05 · What is Direct Lake?
 
 The librarian reads from the shared warehouse instead of maintaining a full separate copy of every ledger. Direct Lake is a semantic model storage mode for Fabric data. Direct Lake accesses supported Delta-backed data in OneLake without the conventional Import-mode duplication step; behavior and limitations depend on model configuration.

@@ -8,7 +8,7 @@ The reader understands that many migrations can share platform assets. Begin wit
 
 **Learner's question:** What does each deployed model actually require, and how can we find out at scale?
 
-**By the end:** Produce a validated discovery artifact and explain how independent model investigations can scale.
+**By the end:** Run read-only discovery on the legacy training model, validate its evidence artifact and compare a bounded batch containing a second model and a failed investigation.
 
 ## Sections
 
@@ -24,7 +24,7 @@ The reader understands that many migrations can share platform assets. Begin wit
 
 **Purpose:** Define a structured, versioned output that the next process can consume.
 
-**Outcome:** Describe a versioned discovery artifact that captures dependencies, evidence and unresolved findings.
+**Outcome:** Produce and validate the versioned artifact; verify a lineage edge against deployed definitions and preserve inaccessible sources as explicit unknowns.
 
 **Scope and handoff:** Standardize the output contract before coordinating multiple investigations.
 
@@ -32,7 +32,7 @@ The reader understands that many migrations can share platform assets. Begin wit
 
 **Purpose:** Run independent investigations in parallel without requiring simultaneous implementation.
 
-**Outcome:** Explain how bounded independent investigations can produce comparable artifacts for multiple models.
+**Outcome:** Run a small bounded batch or labeled simulation, reconcile shared source identities and retain per-run failures without turning unknowns into empty requirements.
 
 **Scope and handoff:** Do not equate parallel discovery with parallel implementation; the Planning Factory reconciles their shared requirements.
 

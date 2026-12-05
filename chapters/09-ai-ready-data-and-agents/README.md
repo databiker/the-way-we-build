@@ -8,7 +8,7 @@ The reader has a governed analytical interface. Introduce natural-language acces
 
 **Learner's question:** Can I trust the answer to a churn question?
 
-**By the end:** Evaluate a Fabric data agent with known, ambiguous and unsupported questions.
+**By the end:** Configure a Fabric data agent over the validated churn model, evaluate known, ambiguous and unsupported questions under intended user access, and recheck a targeted correction.
 
 ## Sections
 
@@ -16,7 +16,7 @@ The reader has a governed analytical interface. Introduce natural-language acces
 
 **Purpose:** Understand what makes data AI-ready and how a Fabric data agent uses it.
 
-**Outcome:** Identify the data, semantics and guidance a Fabric data agent needs for a churn question.
+**Outcome:** Configure the agent's model source and supported guidance, identify the acting user and prerequisites, and trace a known question to the governed measure.
 
 **Scope and handoff:** Introduce the agent's analytical interface before judging answer quality.
 
@@ -24,9 +24,9 @@ The reader has a governed analytical interface. Introduce natural-language acces
 
 **Purpose:** Test known and ambiguous questions against the governed analytical interface.
 
-**Outcome:** Evaluate answers to known, ambiguous and unsupported questions against expected results and access boundaries.
+**Outcome:** Run a fixed question set with independent expected answers and access boundaries, inspect failures, make one correction and rerun regression cases.
 
-**Scope and handoff:** Do not equate a fluent answer with correctness; move on to the business-facing application.
+**Scope and handoff:** Record repeated-run variation and unresolved failures without claiming universal reliability. Keep the model as the common reference for the business-facing application.
 
 ## Next chapter
 

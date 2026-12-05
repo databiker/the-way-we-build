@@ -8,7 +8,7 @@ The reader has followed the four factories and their handoffs. First return to t
 
 **Learner's question:** What can the workshop and factories become after the migration campaign?
 
-**By the end:** Distinguish workshop improvement from codebase optimization and evaluate a possible future generation loop.
+**By the end:** Diagnose one observed workshop failure, test a minimum change on a fresh run with fixed acceptance, and assess a speculative generation loop using explicit promotion and stop criteria.
 
 ## Sections
 
@@ -16,7 +16,7 @@ The reader has followed the four factories and their handoffs. First return to t
 
 **Purpose:** Use evidence from completed work to improve the engineering environment itself.
 
-**Outcome:** Use evidence from completed assignments to identify a specific improvement to the workshop itself.
+**Outcome:** Use a real exercise trace to propose one workshop correction, test it in a fresh run and retain, revise or remove it based on result and overhead.
 
 **Scope and handoff:** Distinguish improving the engineering environment from optimizing implemented platform assets.
 
@@ -24,7 +24,7 @@ The reader has followed the four factories and their handoffs. First return to t
 
 **Purpose:** Explore a possible future where new analytical capabilities are generated and evaluated.
 
-**Outcome:** Describe how candidate analytical capabilities might be generated, evaluated, promoted or pruned.
+**Outcome:** Critique one proposed analytical capability against meaning, known-answer evaluation, access, cost and human promotion gates; identify evidence required before any autonomous use.
 
 **Scope and handoff:** Frame autonomous generation as a hypothesis to test, not an established or promised capability.
 

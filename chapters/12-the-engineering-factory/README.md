@@ -8,7 +8,7 @@ The reader has learned how to equip an engineer or agent with a discoverable wor
 
 **Learner's question:** How do we coordinate repeatable engineering across a shared workshop?
 
-**By the end:** Explain how the workshop and the four complementary factories coordinate shared engineering work.
+**By the end:** Trace one small migration through the four factory handoffs, name each accountable decision and identify a shared asset needed by two models.
 
 ## Sections
 
@@ -16,7 +16,7 @@ The reader has learned how to equip an engineer or agent with a discoverable wor
 
 **Purpose:** Introduce repeatable engineering processes, handoffs and the evidence needed to trust work.
 
-**Outcome:** Distinguish an enabling workshop from a repeatable factory with explicit inputs, outputs and verifiable handoffs.
+**Outcome:** Walk a sample assignment through factory inputs, outputs and human gates, distinguishing what is planned, locally checked and deployed.
 
 **Scope and handoff:** Introduce the four complementary factories without detailing each implementation.
 
@@ -26,7 +26,7 @@ The reader has learned how to equip an engineer or agent with a discoverable wor
 
 **Outcome:** Distinguish model-specific discovery and release from reusable implementation of shared assets.
 
-**Scope and handoff:** Use the migration campaign to frame the next four chapters; begin with actual deployed dependencies in Chapter 13.
+**Scope and handoff:** Introduce a supplied legacy training model, a second model sharing its customer source, resettable target and reference results. Chapters 13–15 perform this migration in small steps; the current churn build is a reuse candidate, not the legacy baseline.
 
 ## Next chapter
 

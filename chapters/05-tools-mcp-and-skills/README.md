@@ -8,7 +8,7 @@ The reader understands the assignment, identity and shared work record. Repeat t
 
 **Learner's question:** How could another engineer repeat the shortcut assignment?
 
-**By the end:** Repeat the shortcut work order and compare the effects of approved tools and reusable guidance.
+**By the end:** Repeat the shortcut work order from equivalent starting state with a fresh agent, approved tools and a discoverable procedure; compare correctness, interventions and effort.
 
 ## Sections
 
@@ -32,9 +32,9 @@ The reader understands the assignment, identity and shared work record. Repeat t
 
 **Purpose:** Compare the original shortcut assignment with a run using approved skills and tools.
 
-**Outcome:** Repeat the shortcut assignment using approved tools and reusable guidance, and compare the observable results.
+**Outcome:** Reset the training target, repeat the assignment in a fresh context, inspect tool evidence and compare against the unchanged acceptance checks.
 
-**Scope and handoff:** Keep the exercise bounded to the existing work order; introduce reusable data engineering building blocks in Chapter 6.
+**Scope and handoff:** Use a bounded check-and-repair cycle with an explicit stop for missing access or exhausted attempts. More elaborate workshop loops wait for Chapter 11; data engineering building blocks come next.
 
 ## Next chapter
 

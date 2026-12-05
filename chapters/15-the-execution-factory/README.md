@@ -8,7 +8,7 @@ The reader has a dependency-aware plan rather than an isolated backlog. Pick up 
 
 **Learner's question:** How can engineers and agents repeatedly deliver eligible work and demonstrate that it is done?
 
-**By the end:** Execute eligible work, verify its deployed behavior and record evidence for the next engineer.
+**By the end:** Deliver an eligible shared change through review and training deployment; recover a failed release, verify parity and intended access, then update evidence and dependent readiness.
 
 ## Sections
 
@@ -16,7 +16,7 @@ The reader has a dependency-aware plan rather than an isolated backlog. Pick up 
 
 **Purpose:** Execute an approved work order using the shared workshop and current prerequisite status.
 
-**Outcome:** Identify an approved, eligible work order, confirm prerequisite status and follow the shared workshop to implement it.
+**Outcome:** Claim an approved ready item, recheck current prerequisites and use a fresh agent in an isolated branch to implement only that outcome.
 
 **Scope and handoff:** Keep implementation scoped to ready work; delivery review and coordination follow.
 
@@ -24,7 +24,7 @@ The reader has a dependency-aware plan rather than an isolated backlog. Pick up 
 
 **Purpose:** Apply proportionate review, quality gates and repeatable orchestration.
 
-**Outcome:** Choose proportionate review and validation gates and explain how multiple work orders can be coordinated.
+**Outcome:** Run change review and appropriate checks; test conflicting claims, blocked work and a failed validation without allowing them to bypass the release gate.
 
 **Scope and handoff:** Do not treat orchestration or a merged change as proof of deployed behavior.
 
@@ -32,9 +32,9 @@ The reader has a dependency-aware plan rather than an isolated backlog. Pick up 
 
 **Purpose:** Verify production behavior and update the work records that inform later planning.
 
-**Outcome:** Verify the intended deployed behavior and record evidence and state for subsequent planning.
+**Outcome:** Verify runtime identity, product contract and model parity after deployment; exercise recovery, record operational ownership and reevaluate downstream work only on current evidence.
 
-**Scope and handoff:** Return the work record to the shared system; systematic codebase improvements follow in Chapter 16.
+**Scope and handoff:** Close the migration with release evidence, freshness and failure signals, an owner and a recovery note. Test the operational handoff; systematic codebase improvement follows in Chapter 16.
 
 ## Next chapter
 

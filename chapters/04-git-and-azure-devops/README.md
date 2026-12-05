@@ -8,7 +8,7 @@ The reader has made and verified a small change. Now another engineer needs to d
 
 **Learner's question:** How can a teammate see what I changed?
 
-**By the end:** Record a change, find a shared work item and distinguish its ownership from sequencing dependencies.
+**By the end:** Submit a small change on a branch for peer review, link its work order and validation evidence, and distinguish ownership from sequencing dependencies.
 
 ## Sections
 
@@ -16,9 +16,9 @@ The reader has made and verified a small change. Now another engineer needs to d
 
 **Purpose:** Use Git, branches and working copies to make changes discoverable and reviewable.
 
-**Outcome:** Explain how a branch, working copy and shared history allow another engineer to inspect a change.
+**Outcome:** Create a branch and commit, inspect its diff and open a training pull request with a linked work order and checks.
 
-**Scope and handoff:** Focus on code history; planned work and its relationships follow.
+**Scope and handoff:** Picture a proposed blueprint and its inspection before naming the pull request; practice review and revision here so later agent work has a shared delivery path.
 
 ### [Make work discoverable](02-make-work-discoverable/manuscript.md)
 
@@ -32,7 +32,7 @@ The reader has made and verified a small change. Now another engineer needs to d
 
 **Purpose:** Distinguish hierarchy, related work and actual prerequisite relationships.
 
-**Outcome:** Distinguish a parent, related item and directional dependency in a shared work record.
+**Outcome:** Link the proposed change and evidence to its work record; distinguish a parent, related item and directional dependency.
 
 **Scope and handoff:** Do not construct a full work graph yet; repeatable execution with tools and skills comes next.
 

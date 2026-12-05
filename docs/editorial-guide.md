@@ -10,6 +10,31 @@ Build the reader's mental model before introducing the technical vocabulary it s
 
 This intent governs the book plan, chapter briefs, writing and review. Planning translates it into specific learner outcomes; the loops evaluate and improve the work against it.
 
+## Reader and destination
+
+The primary reader is an analyst or analytics engineer who understands tables, reports and a business question, but may be new to VS Code, Git, programming, Fabric engineering and coding agents. Leaders can follow the same story and inspect its evidence; the practical path assumes the reader will try the work with supplied examples. Introduce code by reading and changing a small working example before asking the reader to create a larger one.
+
+By the end, the reader should be able to:
+
+- Give a coding agent a bounded outcome, help it discover authoritative project context, inspect its actions and independently check its result. Explain the worker, desk, filing cabinet and workshop pictures and where each stops matching the technology.
+- Build a small customer-churn path from approved source access through reusable ingestion, conformed data, a contracted Gold product and a semantic model. Justify layer boundaries, grain, identity and calculation choices; prove correctness with known records, filters, reruns and denied-access cases.
+- Configure and evaluate a Fabric data agent and deliver a small Fabric App over the governed analytical interface. Compare both with independent expected answers and verify the deployed user's access and experience.
+- Equip a shared workshop so a fresh agent can complete an outcome-only work order from discoverable guidance, tools and examples. Use bounded review-and-repair loops, evidence and human decision gates, then test whether a targeted workshop change helps.
+- Run a small migration through discovery, reconciliation, approved planning and verified delivery. Reuse a shared asset across two models, keep unknowns and blocked work visible, and produce a codebase optimization proposal that enters the same planning process.
+- Distinguish a plausible plan, a passing local check, deployed behavior and operational readiness. Recover from a failed run, compare release parity, identify an accountable owner and retain enough evidence for the next person to continue.
+
+The journey grows from one local assignment (Chapters 1–5), to a working analytical product (6–10), to a workshop another worker can use (11), then repeatable coordinated delivery (12–17). Those are increases in responsibility, not a change from approachable storytelling to a glossary. Revisit the same objects and business question as their relationships grow. A procedure book teaches a skill; the worker's ability to call a tool remains separate. A factory coordinates work through an environment; it is not another name for the repository or a promise of autonomy.
+
+### Continuing example and practical assumptions
+
+Use one small synthetic customer history with an agreed churn definition, source identities, expected customer-month records and independently calculated answers. Introduce the business question in Chapter 2; settle the row meaning and time boundaries before implementing the Gold product in Chapter 7, then express the analytical calculation in Chapter 8. Include duplicates, missing keys, a late or corrected record, an empty period and restricted data. Keep the reference answers independent of the code or agent being checked. Supply reset points so comparisons begin with equivalent state; repeating the shortcut assignment must not accidentally test an already completed change.
+
+Chapters 12–15 return to that question as a migration: supply a deployed training legacy model and a second small model sharing its customer source, with upstream definitions, known answers and a resettable target. The working assets from Chapters 6–10 give the learner something concrete to recognize and reuse. Do not pretend a model built on the new platform is evidence about a legacy deployment. Use a denied or inaccessible dependency to practice recording unknowns without inventing requirements.
+
+**Unverified delivery assumptions:** The synthetic fixtures, starter code, legacy baseline, expected answers, reset procedure, training identities and sandbox backlog are planned teaching assets, not supplied or tested by this book-plan review. Develop each with its first owning exercise and reuse it thereafter. Chapter 1 supplies its local starter and reset; Chapter 2 introduces the customer fixture and read-only Fabric access; Chapter 3 supplies the shortcut target, permission boundary and reset; Chapter 4 supplies the training repository and backlog; Chapters 6–8 add runnable transformations and reference answers; Chapter 12 supplies the legacy migration baseline. Each practical chapter must state the permissions, environment, supported tool versions, expected result, reset/cleanup and stop condition it needs. A reader without access may inspect a clearly labeled worked trace; that does not demonstrate the hands-on outcome.
+
+Fabric capacity, tenant enablement, source-specific identity support, approved MCP tooling, data-agent and Fabric Apps availability must be checked for the teaching environment before its exercises are declared runnable. Verify the actual source and identity path rather than promise a universal setup. Package a book page for independent practice and adapt the same lesson into a live demonstration or discussion; companion sessions do not create a second set of definitions.
+
 ## Carry a question across the chapter break
 
 Give the reader something they can now do and a reason to read on. The opening three chapters show the pattern.

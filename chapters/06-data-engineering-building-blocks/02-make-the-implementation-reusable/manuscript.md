@@ -28,4 +28,6 @@ Run a training transformation against two small sample inputs using different pa
 
 Prefer one well-defined implementation to unnecessary copies.
 
+Make the comparison executable: extract the repeated operation into one small tested utility, feed it two source configurations and verify each result against supplied expected records. Reject a malformed configuration before writing. Decide whether a repeated batch replaces, appends or updates the intended records, explain the choice and retain that rule for pipeline validation. Keep credentials outside the example configuration.
+
 [Chapter overview](../README.md) · [Next section](../03-coordinate-ingestion/manuscript.md)

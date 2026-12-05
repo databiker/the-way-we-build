@@ -20,4 +20,6 @@ Review repository instructions. Identify repeated material, ambiguous authority 
 
 Keep essential instructions concise and make deeper guidance discoverable.
 
+Have the reader equip the training repository rather than merely inspect someone else's. Put the minimum entry guidance at the entrance, keep one reusable procedure on its shelf, link a validated example and expose only the approved tools needed for a bounded change. Start a fresh agent with the outcome-only work order and observe what it finds without supplying missing instructions in the conversation. Record any intervention as evidence for the later comparison.
+
 [Chapter overview](../README.md) · [Next section](../02-make-knowledge-survive-a-session/manuscript.md)

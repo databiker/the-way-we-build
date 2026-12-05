@@ -8,31 +8,31 @@ The business leader needs a usable experience. Follow the same governed churn de
 
 **Learner's question:** How can the business leader explore the result?
 
-**By the end:** Deliver a small application over the governed churn definitions.
+**By the end:** Build and deploy a small Fabric App over the existing churn semantic model; verify known answers, filters, user access and loading, empty and error states.
 
 ## Sections
 
 ### [Bring the result to the business](01-bring-the-result-to-the-business/manuscript.md)
 
-**Purpose:** Introduce Fabric Apps and distinguish frontend and backend responsibilities.
+**Purpose:** Use the storefront picture to introduce Fabric Apps, its supported starter and the division between interface and data access.
 
-**Outcome:** Explain where the application fits and distinguish its user interface from backend responsibilities.
+**Outcome:** Trace a supported sample from the user's region selection through its semantic-model connection to the displayed governed measure.
 
 **Scope and handoff:** Introduce the experience before examining the implementation building blocks.
 
 ### [Build the application pieces](02-build-the-application-pieces/manuscript.md)
 
-**Purpose:** Meet APIs, GraphQL, TypeScript, components and state.
+**Purpose:** Read and modify the supplied app's typed request and response, reusable display and changing filter state, introducing terms as each becomes useful.
 
-**Outcome:** Identify how APIs, GraphQL, TypeScript, components and state contribute to the application example.
+**Outcome:** Modify one filter and result component, inspect its types and data request, and handle a failing request without substituting invented data.
 
-**Scope and handoff:** Keep the individual concepts tied to the work order rather than teaching a general web-development course.
+**Scope and handoff:** Teach the API used by this supported semantic-model path; contrast GraphQL only where relevant, without assuming it executes governed DAX measures. Keep custom service design outside this exercise.
 
 ### [Deliver the experience](03-deliver-the-experience/manuscript.md)
 
 **Purpose:** Use the same governed churn definitions in the application work order.
 
-**Outcome:** Build and check a small experience that uses the governed churn definitions.
+**Outcome:** Deploy the app using the supported template and semantic-model connector; compare results with the model and test intended and restricted users in the deployed environment.
 
 **Scope and handoff:** Do not introduce a second metric definition; the next chapter addresses the reusable workshop.
 
