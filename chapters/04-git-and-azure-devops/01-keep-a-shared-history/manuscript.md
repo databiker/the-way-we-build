@@ -20,4 +20,10 @@ Create a training branch, make a commit and inspect the difference from main. Ex
 
 Give the agent a bounded place to make changes.
 
+### 04.07 · Offer the blueprint for inspection
+
+The engineer puts a proposed change beside the approved blueprint so a teammate can inspect it before adoption. Introduce a pull request through that need. Use the small repository change from this section, link its work order and checks, and ask a peer to inspect the diff and request one correction. Revise the branch, rerun the relevant check and distinguish proposing, approving and merging. Use a training repository where the learner has the necessary permissions.
+
+Carry this review route into subsequent work orders. Chapter 15 will apply it to coordinated delivery with deployment gates; a reviewed change here does not yet prove anything about a Fabric runtime.
+
 [Chapter overview](../README.md) · [Next section](../02-make-work-discoverable/manuscript.md)

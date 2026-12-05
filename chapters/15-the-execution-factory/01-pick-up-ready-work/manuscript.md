@@ -12,4 +12,6 @@ Have two fresh agent sessions inspect a synthetic ADO graph. Assign distinct rea
 
 The factory repeatedly moves ready work through the workshop.
 
+Introduce a contested claim on one shared item and a prerequisite that becomes stale after planning. Have the workers recheck ownership and deployed prerequisite evidence before acting; choose a single owner or report the conflict rather than assume a status label prevents duplicate execution. Keep each change isolated and bounded, and preserve blocked work as an exception. A manual coordinator is sufficient for this training run; do not imply that the backlog itself guarantees safe scheduling.
+
 [Chapter overview](../README.md) · [Next section](../02-review-and-coordinate-delivery/manuscript.md)

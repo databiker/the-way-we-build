@@ -8,7 +8,7 @@ The platform has accumulated working assets as migrations progress. Examine the 
 
 **Learner's question:** How do we systematically improve the existing codebase and architecture over time?
 
-**By the end:** Produce an evidence-backed codebase improvement proposal for the Planning Factory.
+**By the end:** Run a reproducible codebase check, reject a false positive and submit a scoped improvement proposal with affected consumers, a measurable baseline and regression checks to planning.
 
 ## Sections
 
@@ -32,7 +32,7 @@ The platform has accumulated working assets as migrations progress. Examine the 
 
 **Purpose:** Package findings as structured proposals that compete with other engineering demand.
 
-**Outcome:** Package the improvement as an evidence-backed proposal for the Planning Factory.
+**Outcome:** Validate and reconcile the proposal with existing work; specify a baseline, expected benefit and regression checks so approved execution can measure the outcome.
 
 **Scope and handoff:** Let the shared planning process prioritize and approve work; workshop improvement is distinct and follows in Chapter 17.
 

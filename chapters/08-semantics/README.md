@@ -8,7 +8,7 @@ The reader has a data product and needs to expose consistent churn metrics. Buil
 
 **Learner's question:** How should the team calculate churn consistently?
 
-**By the end:** Build and validate a churn semantic model and trace its upstream sources.
+**By the end:** Build the churn semantic model over the contracted product, justify relationships and storage mode, verify known and edge-case answers and security, and trace actual upstream sources.
 
 ## Sections
 
@@ -24,7 +24,7 @@ The reader has a data product and needs to expose consistent churn metrics. Buil
 
 **Purpose:** Use DAX and understand the role of Direct Lake.
 
-**Outcome:** Explain how a DAX measure represents the churn definition and how Direct Lake serves the model.
+**Outcome:** Implement the agreed churn measure, test totals and filtered edge cases against independent expectations, and justify a supported storage mode.
 
 **Scope and handoff:** Leave the complete model work order and dependency verification to the next section.
 
@@ -32,7 +32,7 @@ The reader has a data product and needs to expose consistent churn metrics. Buil
 
 **Purpose:** Complete the semantic model work order and follow actual upstream dependencies.
 
-**Outcome:** Build and validate the churn semantic model, then trace its actual source dependencies.
+**Outcome:** Build and query the model; demonstrate parity, filter behavior and allowed/denied access, then trace a result to source evidence.
 
 **Scope and handoff:** Keep natural-language access and agent evaluation for Chapter 9.
 

@@ -16,8 +16,10 @@ Context engineering applies to data consumption too.
 
 A librarian translates a business question into a search of the relevant ledgers and explains the answer. A data agent lets people ask natural-language questions over supported data sources. The system interprets questions, selects appropriate data access mechanisms and returns a response; configuration, permissions and source quality affect results.
 
-Ask a data agent a known churn question in a sandbox. Verify the data source, metric definition, filters and result independently.
+Create or configure the training data agent over the tested churn semantic model, check tenant/capacity prerequisites and the acting user's source permissions, and add guidance through the controls supported by that source type. Ask a known churn question and independently verify the source, governed measure, filters and result. The data agent is the worker answering analytical questions; distinguish it from the coding agent that helped build the model.
 
 A fluent answer is not proof that the underlying query is correct.
+
+Ground the setup in Microsoft's [creation guide](https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent) and [source-specific configuration](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources). Do not transfer permission or instruction requirements from a different consumption path or source type. The exact training tenant setup and supported configuration remain to be verified during exercise development.
 
 [Chapter overview](../README.md) · [Next section](../02-verify-the-answers/manuscript.md)

@@ -12,4 +12,6 @@ Check whether your churn table has the intended key and grain. Test duplicates a
 
 Define the contract before downstream consumers depend on it.
 
+Publish the agreed contract with its owner, keys, period meaning, freshness expectation and correction behavior. Run checks against the built product and deliberately break one key or freshness expectation. Show which consumer must wait and what evidence permits release. The contract records and tests the design already used to build the product; it must not redefine a failing result as acceptable.
+
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)

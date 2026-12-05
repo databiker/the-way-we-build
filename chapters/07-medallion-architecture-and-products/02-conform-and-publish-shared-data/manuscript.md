@@ -16,8 +16,10 @@ Shared business foundations should not be reimplemented for every report.
 
 A finished product leaves the workshop with a defined purpose, specifications and known quality checks. Prepare data for a defined consumer and purpose. Gold exposes consumption-ready tables or views at an intentional grain, with business logic placed according to architectural boundaries.
 
-Work order 04: design a customer churn product. Document grain, inputs, business definitions, freshness and test cases.
+Work order 04: build the small customer-month Gold product over the shared Silver data. Agree on grain, inputs, row meaning, period boundaries, freshness and expected records before implementation. Make the contract concrete in the next section; keep the analytical churn measure for Chapter 8.
 
 A Gold product is designed for consumption, not just another transformed table.
+
+Use the same fixture to reconcile source, Silver and Gold counts and explain any intentional difference. Introduce a duplicate identity, missing key and corrected record; require the implemented conformance and product logic to produce the agreed result. Contrast shared customer standardization with consumer-specific shaping so a second model can reuse Silver without inheriting an accidental churn-only rule.
 
 [Chapter overview](../README.md) · [Next section](../03-define-the-contract/manuscript.md)

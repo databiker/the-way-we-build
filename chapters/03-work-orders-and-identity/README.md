@@ -8,7 +8,7 @@ The reader can identify a shortcut and its target. The first formal work order m
 
 **Learner's question:** Who can create that shortcut, and how do I prove it works?
 
-**By the end:** Create the training shortcut and verify access through the intended identity.
+**By the end:** Complete a bounded shortcut work order; verify its target, allowed read and denied-access boundary using the identities intended for those operations.
 
 ## Sections
 
@@ -32,9 +32,9 @@ The reader can identify a shortcut and its target. The first formal work order m
 
 **Purpose:** Complete the first formal work order using the intended identity.
 
-**Outcome:** Create the training shortcut and verify its target and access through the intended identity.
+**Outcome:** Complete and inspect the shortcut change, test target and read behavior, and distinguish an expected denial from a broken shortcut.
 
-**Scope and handoff:** Keep the evidence for the work order; Git history and shared work tracking follow in Chapter 4.
+**Scope and handoff:** Use a disposable training target and record separate create/read identity evidence; stop for unsupported or missing access. Git history and shared work tracking follow in Chapter 4.
 
 ## Next chapter
 

@@ -8,7 +8,7 @@ The reader has structured discovery evidence rather than a guessed list of work.
 
 **Learner's question:** Given the discovered requirements and the current platform, what work is actually needed and in what order?
 
-**By the end:** Propose the smallest justified implementation plan and explain its dependencies and approval gate.
+**By the end:** Reconcile the two models' evidence with deployed assets and existing work, propose the smallest shared implementation graph, detect blockers and publish only the approved delta to a training board.
 
 ## Sections
 
@@ -24,7 +24,7 @@ The reader has structured discovery evidence rather than a guessed list of work.
 
 **Purpose:** Look before building, link existing work and expose shared-identity prerequisites.
 
-**Outcome:** Choose reuse, linking or justified new work, and identify shared-identity access prerequisites.
+**Outcome:** Demonstrate deployed reuse, linking existing work and justified creation across known, denied and unknown shared-identity access cases.
 
 **Scope and handoff:** Resolve or expose access and reuse dependencies before constructing the work graph.
 
@@ -32,9 +32,9 @@ The reader has structured discovery evidence rather than a guessed list of work.
 
 **Purpose:** Establish directional dependencies and approve only justified engineering changes.
 
-**Outcome:** Propose a directional dependency-aware work graph and identify the approval gate for publishing work.
+**Outcome:** Build and validate the graph for both models; remove duplicate work, detect a cycle, obtain review and create or link the approved training work.
 
-**Scope and handoff:** Do not implement the plan here; eligible approved work is picked up by the Execution Factory.
+**Scope and handoff:** Recheck deployed and planned state before publishing so a stale proposal cannot create duplicate work. Leave implementation to Chapter 15.
 
 ## Next chapter
 

@@ -12,6 +12,8 @@ Trace a customer dataset through the three layers. Identify which transformation
 
 Layers are responsibilities, not just folder names.
 
+Before choosing a destination for the customer data, ask what one row means. Agree on customer identity, month boundaries and how a late or corrected source record should affect that row. Use a tiny expected customer-month table to make grain visible before naming it formally in the contract lesson. Keep the churn ratio and filter-sensitive measure for Chapter 8.
+
 ### 07.02 · Bronze: preserve the source
 
 The receiving area labels incoming crates and records where and when they arrived. Keep a dependable record of source-oriented information. Bronze is typically the first layer used for ingestion or source-aligned access. Preserve required provenance and avoid premature business-specific transformations.

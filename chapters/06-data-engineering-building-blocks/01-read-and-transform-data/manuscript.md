@@ -20,4 +20,6 @@ Run a read-only sample query in a supported SQL endpoint and inspect equivalent 
 
 Choose an engine for the workload and its constraints.
 
+Supply a tiny working customer-history example with readable inputs, output and expected rows. Have the reader predict a transformation, change one expression with the agent and compare the actual records with the prediction. Inspect a malformed value and distinguish a code error from a source-quality problem. Teach the small amount of code needed here rather than assume a programming background.
+
 [Chapter overview](../README.md) · [Next section](../02-make-the-implementation-reusable/manuscript.md)

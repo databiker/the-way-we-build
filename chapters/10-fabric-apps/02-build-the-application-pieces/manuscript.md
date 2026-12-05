@@ -8,7 +8,7 @@ Meet APIs, GraphQL, TypeScript, components and state.
 
 A service counter has a menu of permitted requests. The customer asks for the exact information needed rather than the entire stockroom. An API defines how software requests or exchanges information. GraphQL defines a typed schema and lets clients request specified fields from it. Authentication, authorization and server behavior still govern access.
 
-Inspect a supported sample GraphQL schema and run a read-only query for customer and churn fields. Verify the response shape and access behavior.
+Trace the actual request used by the supported semantic-model connector and compare its returned measure with the model reference. Contrast that with a small GraphQL schema for app-owned records only if the example uses one: a GraphQL endpoint does not by itself evaluate the churn model's DAX measures. Do not build a parallel churn calculation to fit a convenient API.
 
 An API is a contract, not an unrestricted doorway to the data.
 
@@ -27,5 +27,7 @@ Reusable signs, counters and displays form a storefront. The selected product an
 Build or inspect a simple region selector and churn card. Verify loading, empty, success and error states with test data.
 
 Design what users experience when things go wrong, not just the happy path.
+
+Modify one supplied filter and result component with the coding agent, inspect the changed types and request, and run the starter's checks. Use labeled test responses for local loading/empty/error exercises, then separately verify the real connection; never hide a failed deployed request behind sample values.
 
 [Chapter overview](../README.md) · [Next section](../03-deliver-the-experience/manuscript.md)

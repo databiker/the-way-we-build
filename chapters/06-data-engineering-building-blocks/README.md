@@ -8,7 +8,7 @@ The customer data is accessible. Introduce the basic building blocks used to ing
 
 **Learner's question:** How do I bring in the next table?
 
-**By the end:** Choose appropriate engineering building blocks and ingest a table using a reusable pattern.
+**By the end:** Implement a parameterized ingestion path for two small inputs, verify expected records and safe reruns, then diagnose and recover a failed pipeline activity.
 
 ## Sections
 
@@ -16,7 +16,7 @@ The customer data is accessible. Introduce the basic building blocks used to ing
 
 **Purpose:** Meet notebooks, Spark and SQL as tools for data engineering.
 
-**Outcome:** Identify when to use a notebook, Spark or SQL to read and transform data in the example.
+**Outcome:** Read and change a small supplied notebook or query, explain its inputs and outputs, and choose an engine for the example's constraints.
 
 **Scope and handoff:** Explain building blocks before extracting reusable patterns.
 
@@ -24,7 +24,7 @@ The customer data is accessible. Introduce the basic building blocks used to ing
 
 **Purpose:** Separate utilities, configuration and parameters from repeated logic.
 
-**Outcome:** Distinguish reusable logic from source-specific configuration and parameters in an ingestion pattern.
+**Outcome:** Extract one tested shared operation and run it with two validated configurations, rejecting a malformed setting.
 
 **Scope and handoff:** Do not introduce orchestration until the individual building blocks are clear.
 
@@ -32,9 +32,9 @@ The customer data is accessible. Introduce the basic building blocks used to ing
 
 **Purpose:** Use a pipeline and complete an ingestion work order.
 
-**Outcome:** Coordinate the ingestion steps in a pipeline and inspect the result of the ingestion work order.
+**Outcome:** Run the ingestion pipeline, reconcile output with known input records, repeat a batch without unintended duplication, and recover an injected failure.
 
-**Scope and handoff:** Keep the focus on moving and transforming data; layer responsibilities and data contracts follow.
+**Scope and handoff:** Choose the write and rerun behavior before executing. Carry the same customer records into layer design; production-scale tuning remains outside this small exercise.
 
 ## Next chapter
 

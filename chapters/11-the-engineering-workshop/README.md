@@ -8,7 +8,7 @@ Several assignments have produced shared engineering assets. Organize the enviro
 
 **Learner's question:** What will the next engineer need on day one?
 
-**By the end:** Design a discoverable environment and a reliable handoff for another engineer or agent.
+**By the end:** Equip a small workshop and verify that a fresh agent can deliver one bounded work order from its discoverable guidance; test review, repair, stopping and a durable handoff.
 
 ## Sections
 
@@ -16,7 +16,7 @@ Several assignments have produced shared engineering assets. Organize the enviro
 
 **Purpose:** Make the shared engineering environment and instructions discoverable.
 
-**Outcome:** Locate the guidance, tools and examples a fresh engineer needs to start work.
+**Outcome:** Arrange concise entry guidance, task-specific procedures, approved tools and examples so a fresh agent can locate the authority for its work order.
 
 **Scope and handoff:** Establish discoverability before explaining persistence and handoff contracts.
 
@@ -24,7 +24,7 @@ Several assignments have produced shared engineering assets. Organize the enviro
 
 **Purpose:** Capture durable decisions and define contracts between processes.
 
-**Outcome:** Record a durable decision and describe the information needed for a reliable process handoff.
+**Outcome:** Record a decision and a versioned handoff, validate its shape and evidence, and have a fresh session reconstruct what is verified and what remains unknown.
 
 **Scope and handoff:** Keep the focus on knowledge and contracts; harness design follows.
 
@@ -32,9 +32,9 @@ Several assignments have produced shared engineering assets. Organize the enviro
 
 **Purpose:** Introduce harness engineering as a way to shape reliable agent behavior.
 
-**Outcome:** Explain how harness capabilities, constraints and feedback shape agent execution.
+**Outcome:** Run a bounded implement–check–review–repair loop, preserve human release gates, stop on a blocker and compare one targeted workshop change with the same acceptance criteria.
 
-**Scope and handoff:** Distinguish the workshop that enables work from the factory that coordinates repeated work in Chapter 12.
+**Scope and handoff:** Introduce nested loops through the worker checking a repair, a second worker reviewing it and the team improving the procedure. Apply the same equipped environment to coordinated factory work in Chapter 12.
 
 ## Next chapter
 

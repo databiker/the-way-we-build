@@ -20,4 +20,10 @@ Acceptance: expected schema and row-level checks pass, reruns behave as specifie
 
 A one-time successful run is not yet a dependable process.
 
+### 06.08 · When the delivery stops halfway
+
+The dispatcher sees that a crate arrived but the next machine stopped. Supply a small pipeline with an injected activity failure and a known batch identity. Inspect the run evidence, identify what was already written, repair the cause and retry only as the chosen write contract allows. Compare the recovered result with independently expected rows, then rerun the same batch and check for unintended duplicates or missing records.
+
+Keep the example bounded to recoverable training data. Record source, target, configuration, batch and run identifiers, expected freshness, failure signal and cleanup so another reader can repeat the diagnosis. Later chapters assign architectural responsibilities and release ownership; this exercise first establishes that a green orchestration status alone is insufficient.
+
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)
