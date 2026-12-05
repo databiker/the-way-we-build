@@ -6,7 +6,7 @@ See how tools and the reason–act–observe loop turn a model into an agent.
 
 ### 01.07 · Giving the model tools
 
-Return to the opening question, “Where does our team keep its tests?” Show the agent searching the practice project and reading one existing test. Pause so the reader can open the file and check what the agent found. Then show how an edit tool can add a test and a command can run it. The model requests each action and the software around it invokes the permitted tool. [Tools available in VS Code](https://code.visualstudio.com/docs/agents/reference/tools-reference)
+Recall how the engineer followed the refrigerator drawing index to its current revision in 01.05–01.06. Connect that search-and-read action to the opening question, “Where does our team keep its tests?” Show the agent searching the practice project and reading one existing test. Pause so the reader can open the file and check what the agent found. Then show how an edit tool can add a test and a command can run it. The model requests each action and the software around it invokes the permitted tool. [Tools available in VS Code](https://code.visualstudio.com/docs/agents/reference/tools-reference)
 
 The harness can expose file operations, terminal commands, search and external APIs. Observe which tools are available and which actions need approval. Capability and permission are different things.
 
