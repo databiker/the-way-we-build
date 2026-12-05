@@ -30,7 +30,7 @@ It sounds like a simple question. Yet the drawer contains two refrigerator drawi
 
 At the front of the drawer is a small card:
 
-> For approved appliance dimensions, read the drawing index first. Follow its current-revision reference, and report the source path, revision and dimension.
+> For approved appliance dimensions, read `drawing-index.md` first. Follow its current-revision reference, and report the source path, revision and dimension.
 
 The card does not contain the refrigerator's width. It tells the engineer where to find the authoritative answer.
 
@@ -61,7 +61,7 @@ When you have an agent environment available, try a small comparison. Ask the sa
 
 If you want to compare the information you supplied rather than the agent's search abilities, isolate the files available to each conversation so it cannot independently find a missing drawing. In the first condition, use a copy of the specification identified as the current approved revision. If the environment cannot isolate access, record any additional retrieval and interpret the comparison accordingly.
 
-Look at the answers rather than predicting the winner. Did the agent report the correct width and revision when the evidence was available? Did it name a source? Did it acknowledge missing or conflicting information? A request for the current drawing may be a much better answer than an unsupported number. Repeat the comparison if you can; a single run is not a reliable measure of a model's abilities.
+These three conditions illustrate different evidence situations; they do not isolate the effect of context length alone. Look at the answers rather than predicting the winner. Did the agent report the correct width and revision when the evidence was available? Did it name a source? Did it acknowledge missing or conflicting information? A request for the current drawing may be a much better answer than an unsupported number. Repeat the comparison if you can; a single run is not a reliable measure of a model's abilities.
 
 This is a proposed exercise, not a report of three completed runs. You can already verify the expected answer from the example records yourself.
 
