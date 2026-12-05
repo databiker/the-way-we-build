@@ -5,7 +5,7 @@ description: Brief, create, or revise an instructional illustration for a book p
 
 # Design an instructional illustration
 
-1. Read the target lesson and the [visual guide](../../../docs/visual-guide.md). Name the single relationship, action, or distinction the learner should see. Check that the labels and objects belong at this point in the [story](../../../STORY.md).
+1. Read the target lesson and the [visual guide](../../../docs/visual-guide.md). Name the single relationship, action, or distinction the learner should see. Locate the source chapter using the [chapter index](../../../README.md#read-the-book); check adjacent lessons so the labels and objects belong at this point in the learner's journey.
 2. Choose the composition that teaches that idea. Use the [reasoning comparison](../../../design/references/reasoning-effort-slide.webp) for parallel choices, or the [workshop diagram](../../../design/references/workshop-and-factory.webp) for roles, boundaries, and flow. Reuse the existing art when it carries the meaning.
 3. For a brief, give the illustrator the scene, objects or actors, meaningful connections, exact label copy, and intended placement on the page or slide. Write alt text describing the teaching point. For requested artwork, use that brief to produce the asset. Keep labels, connectors that encode relationships, and lesson text separately editable where the format allows.
 4. Check the result at its intended size. Follow each arrow and read each label against the lesson. For a generation or export, inspect the actual image. If only a brief was requested, return the brief and the source reference.

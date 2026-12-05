@@ -9,7 +9,7 @@ Identify the requested artifact, the target chapter and audience, and the relate
 
 | When reviewing | What to examine |
 | --- | --- |
-| Chapter or lesson | Walk through it from the learner’s starting knowledge in the [story map](../../../STORY.md). Flag the first unexplained dependency, weak transition, or exercise whose result the reader cannot check. Verify material product claims against current primary documentation. |
+| Chapter or lesson | Walk through it from the learner’s starting knowledge in the canonical chapter and its adjacent lessons (see the [chapter index](../../../README.md#read-the-book)). Flag the first unexplained dependency, weak transition, or exercise whose result the reader cannot check. Verify material product claims against current primary documentation. |
 | Session outline | Compare the example and expected outcome to the manuscript, or to the provisional outline if no manuscript exists. Check that the facilitator can run the prompt, demonstration, and discussion in the available time. |
 | Illustration or layout | Inspect it at reading or projection size against the [visual guide](../../../docs/visual-guide.md). Check whether the artwork conveys the intended relationship and labels remain readable. |
 | PDF or PowerPoint | Open or render the actual file. Check page breaks, clipped labels, and readability. For a digital book, confirm the main text can be selected or extracted. For an editable deck, inspect actual text objects. A screenshot can establish appearance only. |

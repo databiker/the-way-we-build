@@ -1,6 +1,6 @@
 # Writing The Way We Build
 
-Use [STORY.md](../STORY.md) for the reader’s journey. The chapter manuscript is the canonical telling of that part of the story. [lessons.tsv](../lessons.tsv) inventories the original 62 lesson ideas and examples. When drafting a chapter, turn those entries into an explanation a newcomer can follow. A separate slide deck can draw on the same example and outcome.
+Use the [chapter index](../README.md#read-the-book) to locate the learner in the story. The chapter file is the single authoritative source: develop its lesson briefs into manuscript prose in place. Do not keep a parallel story map, lesson inventory or competing manuscript. Sessions adapt the same examples and outcomes for live teaching.
 
 ## Carry a question across the chapter break
 
@@ -24,6 +24,21 @@ For a technical claim that can change, cite the relevant product documentation n
 
 ## Brief each lesson once
 
-Before drafting, answer four short questions. What can the learner already do? What new idea do they need now? What example or observable result will make it concrete? Which idea can wait? The [reasoning-effort example](../STORY.md#a-four-field-lesson-brief) shows a completed brief.
+Before drafting, answer four short questions. What can the learner already do? What new idea do they need now? What example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../chapters/01-the-agent.md#0103--giving-the-model-time-to-think).
+
+| Field | Example for lesson 01.03 |
+| --- | --- |
+| What the learner knows | They have chosen a model for a task. |
+| What they learn now | On supported models, reasoning effort changes how much computation the model can spend. |
+| Example they can picture | Keep the model and sticking-door problem fixed, change effort, then compare the answer and elapsed time. |
+| What waits | Context comes next. Tools and the agent loop follow. |
+
+**Editorial check:** Could a first-time learner try this example using only ideas the story has already introduced?
+
+## Develop lessons in place
+
+Use `### NN.NN · Lesson title` for a stable lesson heading. Treat an assigned ID as durable: when inserting a new lesson, choose an unused ID and place it in teaching order rather than renumbering existing lessons. Outline-stage lessons may contain Teaching point, Definition, Story example, Practical check and Takeaway. Replace or integrate those fields as the lesson becomes prose; retain the learning intent and any important evidence or exercise. The chapter opening records the learner's starting point; the ending bridges to the next question.
+
+For a live-session adaptation, link to the source chapter and lesson IDs. Slide numbers may differ from book order; reconcile by stable IDs and titles, not by slide number. Keep format-specific delivery notes in the session, not as a second explanation of the concept.
 
 Let each format spend its time differently. A reader can linger over *Managing the desk* and return to it later. In a live session, use that time for learners to compare their two runs and discuss an unexpected result. Preserve the teaching point and the evidence of learning across both formats.
