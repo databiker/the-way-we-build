@@ -16,25 +16,27 @@ Start with the recommended model. Give two models the same short task and show t
 
 “What does a door latch do?” is easy to answer. “The latch moves freely with the door open. Why might it stick when the door closes?” calls for investigation. On supported models, reasoning effort controls how much computation can go into an answer. Higher effort can take longer, and either answer needs checking. Use that second question twice with the same model, changing only the reasoning effort if the model supports it. Look for an explanation the reader could test at the door. What detail about *this particular door* would help the engineer decide? [Model and reasoning settings](https://code.visualstudio.com/docs/agent-customization/language-models)
 
-## 2. Put the right information on the desk
+## 2. From the file drawer to the desk
 
 ### 01.04 · The size of the desk
 
-Lay a blueprint, the assignment and a note on the engineer’s desk. Use the desk to introduce the *context window*, the amount of material the model can consider at once, measured in tokens. Connect the objects to a real conversation, where instructions, messages, file excerpts and tool results all take up room. Ask what a bigger desk lets the engineer look at together. [How context works](https://code.visualstudio.com/docs/agents/concepts/context)
+Draw the engineer at a desk beside a file drawer. The drawer holds the project records the agent can search. The desk has a limited surface, just as the model’s *context window* has a limit, measured in tokens, on how much it can consider in one request. The question and project instructions already take up room. When the agent searches the drawer, a matching line from the index or an excerpt from a drawing can join them on the desk. Ask the reader where a newly filed drawing is before anyone has looked it up. [How context works](https://code.visualstudio.com/docs/agents/concepts/context)
 
 ### 01.05 · What belongs on the desk?
 
-The assignment is to design a refrigerator. Offer the reader the current refrigerator specification, an old drawing with different dimensions and a set of air-compressor plans. Which would they put on the desk, and why? Ask them to point to the detail that could send the engineer down the wrong path.
+Ask the engineer, “What width was approved for the refrigerator?” Leave the drawings in the drawer. A card at the front reads, “For approved dimensions, start with the drawing index. It lists the current revision for each appliance.” In a Copilot project, a root `AGENTS.md` can serve as that card. It gives standing directions across assignments. The question about width gives the engineer a reason to use them. [Project instruction files](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)
+
+Follow the engineer from the index to the named drawing. An older revision in the drawer shows a different width. Have the reader verify the answer in two places. Which revision does the index mark current? What width does that drawing show? The learner can check the work even though they never supplied a filename.
 
 ### 01.06 · Managing the desk
 
-The refrigerator dimensions have been settled and another assignment arrives. Have the reader write a two-sentence handoff giving the decision and where to find the current drawing. When the refrigerator work resumes, give the engineer the handoff and the current drawing in a fresh conversation. Ask what they can now pick up without reconstructing the earlier discussion. This makes a short illustrated sidebar in the book. The next question is practical. With the right drawing in hand, how does the engineer *do* something?
+Suppose the team approves a revised width during the conversation. Put the revised drawing in the project and update the index to point to it. Show a fresh conversation starting with the same standing directions. Could the engineer now find the new width and show the reader where it came from? This makes a short illustrated sidebar in the book. It also leads into tools. How did the agent actually search the index and open the drawing?
 
 ## 3. Watch the agent work
 
 ### 01.07 · Giving the model tools
 
-Move from the drawing desk to a local project. Show three actions in order. Read a file. Edit a test. Run it. The model can request each action, the software around it invokes the permitted tool, and the learner can inspect what happened. Pause after the first action so the reader can point to the information the file actually supplied. [Tools available in VS Code](https://code.visualstudio.com/docs/agents/reference/tools-reference)
+Return to the opening question, “Where does our team keep its tests?” Show the agent searching the practice project and reading one existing test. Pause so the reader can open the file and check what the agent found. Then show how an edit tool can add a test and a command can run it. The model requests each action and the software around it invokes the permitted tool. [Tools available in VS Code](https://code.visualstudio.com/docs/agents/reference/tools-reference)
 
 ### 01.08 · From model to agent
 

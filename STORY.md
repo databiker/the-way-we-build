@@ -4,7 +4,7 @@
 
 **Editorial draft.** The learner may never have opened VS Code. Their first question is simple. “What can I ask a coding agent to do, and how will I know it worked?”
 
-In Week 1, they choose a model, supply context and tools, and watch it act, observe and try again. They try the loop in GitHub Copilot. Their first assignment is to add a test to an existing function, change one setting and compare the runs.
+In Week 1, they choose a model and give it a local task. They see how project instructions point an agent toward useful files, how it uses tools to find what it needs, and how the result of one action shapes the next. They try the loop in GitHub Copilot. Their first assignment is to add a test to an existing function, change one setting and compare the runs.
 
 When the learner enters Fabric, a business leader wants to understand customer churn. Eight work orders carry the question from source data to a definition of churn the team can defend and a result the leader can use. The final chapters ask how the next engineer can repeat and improve that work.
 
