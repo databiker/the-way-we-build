@@ -59,6 +59,15 @@ Material changes to reviewed content require renewed review. Return materially e
 
 GitHub Actions also runs the existing checker on pushes and pull requests; it checks structure, not editorial or technical correctness.
 
+### Process improvement loop
+
+Evaluate the process at each work-order handoff, separately from judging the deliverable. Reuse the run's evidence and existing PR or work-order handoff; do not create another status or evidence inventory.
+
+1. **Inspect and diagnose.** Identify missing guidance, user interventions, improvisation and unnecessary instruction or repeated work. Cite an observed example and distinguish work-order, repository, tooling and execution causes. Expected external research is not missing repository guidance. Check relevant recent changes to the procedures used for expectations awaiting a fresh run.
+2. **Decide.** Record the finding and its evidence under **Limitations and follow-up**, or record **No change needed**. One failure does not automatically justify another instruction; preserve the deliverable's acceptance and review criteria.
+3. **Improve proportionately.** Propose the smallest justified fix in the existing instruction, procedure, example or check. Use a separate PR for material process changes and the existing contribution and review safeguards. Report out-of-scope work as follow-up; do not delay a ready deliverable for optional improvements.
+4. **Verify through use.** In a process-change PR's **Validation**, name the observable improvement expected from a fresh relevant work order. Mark it untested until that run occurs. In that later run's handoff, link the change and record whether it resolved the problem or added friction; use that evidence to retain, revise or remove it. If no relevant run or sufficient evidence exists, leave the expectation pending rather than claim success.
+
 ## Recurring authoring work
 
 | Skill | Example request |
