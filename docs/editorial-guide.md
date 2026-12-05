@@ -1,6 +1,6 @@
 # Writing The Way We Build
 
-Use the [chapter index](../README.md#read-the-book) to locate the learner in the story. The chapter file is the single authoritative source: develop its lesson briefs into manuscript prose in place. Do not keep a parallel story map, lesson inventory or competing manuscript. Sessions adapt the same examples and outcomes for live teaching.
+Use the [chapter index](../README.md#read-the-book) to locate the learner in the story. The chapter overview owns orientation and section order; linked section files are the single authoritative source for teaching content. Develop narrative outlines into manuscript prose in place. Do not keep a parallel story map, lesson inventory or competing manuscript. Sessions adapt the same examples and outcomes for live teaching.
 
 ## Carry a question across the chapter break
 
@@ -24,7 +24,7 @@ For a technical claim that can change, cite the relevant product documentation n
 
 ## Brief each lesson once
 
-Before drafting, answer four short questions. What can the learner already do? What new idea do they need now? What example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../chapters/01-the-agent.md#0103--giving-the-model-time-to-think).
+Before drafting, answer four short questions. What can the learner already do? What new idea do they need now? What example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../chapters/01-the-agent/01-meet-the-model.md#0103--giving-the-model-time-to-think).
 
 | Field | Example for lesson 01.03 |
 | --- | --- |
@@ -37,8 +37,16 @@ Before drafting, answer four short questions. What can the learner already do? W
 
 ## Develop lessons in place
 
-Use `### NN.NN · Lesson title` for a stable lesson heading. Treat an assigned ID as durable: when inserting a new lesson, choose an unused ID (normally using the current chapter number as its prefix) and place it in teaching order rather than renumbering existing lessons. When splitting or moving a chapter, retain the original IDs of the moved lessons and update affected links. IDs are stable references, not a guarantee of the current chapter number. The lessons moved from Chapter 12 into Chapters 13–17 retain their original 12.xx IDs. Outline-stage lessons may contain Teaching point, Definition, Story example, Practical check and Takeaway. Replace or integrate those fields as the lesson becomes prose; retain the learning intent and any important evidence or exercise. The chapter opening records the learner's starting point; the ending bridges to the next question.
+Use `### NN.NN · Lesson title` for a stable lesson heading. Treat an assigned ID as durable: when inserting a new lesson, choose an unused ID (normally using the current chapter number as its prefix) and place it in teaching order rather than renumbering existing lessons. When splitting or moving a chapter, retain the original IDs of the moved lessons and update affected links. IDs are stable references, not a guarantee of the current chapter number. The lessons moved from Chapter 12 into Chapters 13–17 retain their original 12.xx IDs. Use these questions internally; the reader should see a scene-led narrative, not five repeated labeled fields. In an outline, describe the scene, the concept it introduces, the observable check and the insight to carry forward. Develop that plan into prose in the same section file. Keep the existing learning intent, evidence and exercises.
 
-For a live-session adaptation, link to the source chapter and lesson IDs. Slide numbers may differ from book order; reconcile by stable IDs and titles, not by slide number. Keep format-specific delivery notes in the session, not as a second explanation of the concept.
+For a live-session adaptation, link to the source section and lesson IDs. Slide numbers may differ from book order; reconcile by stable IDs and titles, not by slide number. Keep format-specific delivery notes in the session, not as a second explanation of the concept.
 
 Let each format spend its time differently. A reader can linger over *Managing the desk* and return to it later. In a live session, use that time for learners to compare their two runs and discuss an unexpected result. Preserve the teaching point and the evidence of learning across both formats.
+
+## Chapter and section contracts
+
+Use the [chapter overview template](templates/chapter-overview.md) and [section template](templates/section.md). Each chapter lives in `chapters/NN-slug/`. Its `README.md` contains a short overview, learner question, observable outcome, ordered section links and transition. Numbered section Markdown files hold the lessons. The chapter index is navigation, not a second explanation of the lessons.
+
+Follow the scene-led style in [Chapter 1, section 2](../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk.md). [Chapter 5, section 2](../chapters/05-tools-mcp-and-skills/02-teach-the-agent-a-procedure.md) applies the same voice to a later concept. Begin with the learner's need; introduce terminology only when it helps; give the reader something to inspect; carry the result into the next scene. The templates define structure, not a rigid paragraph count or mandatory phrases.
+
+Use `Draft outline` for a narrative plan and `Draft manuscript` for developed reader-facing prose. Chapter overview status reflects the chapter as a whole; sections may mature at different rates. Do not mark a section complete merely because it conforms to the template.

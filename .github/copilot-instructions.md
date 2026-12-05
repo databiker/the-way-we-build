@@ -4,16 +4,23 @@ This repository is the shared workshop for an illustrated book and companion liv
 
 ## Find the right source
 
-- Start at the [README](../README.md) to locate the chapter.
-- `chapters/` owns the story, lesson IDs, explanations, examples and exercises. Outline and manuscript are successive states of the same file.
-- `sessions/` owns facilitation, pacing and demonstrations; reference chapter lesson IDs rather than maintaining separate teaching content.
-- [Editorial guide](../docs/editorial-guide.md) governs writing and teaching. [Visual guide](../docs/visual-guide.md) governs illustrations and layout; use its linked design references.
-- `design/references/` contains visual reference assets. Figma is linked from the README.
+- Start at the [book index](../README.md#read-the-book), then open the target chapter's `README.md` for the overview, outcome and ordered section links.
+- Follow the relevant section link in that overview. Section files own lesson text, stable IDs, examples and exercises; develop outlines into prose in place.
+- `sessions/` owns facilitation, pacing and demonstrations, not a second manuscript. Reference canonical lesson IDs and section paths.
+- [Editorial guide](../docs/editorial-guide.md) governs teaching and voice. [Visual guide](../docs/visual-guide.md) governs illustration and layout.
+
+## Choose the authoring skill
+
+- [Draft a chapter](skills/draft-chapter/SKILL.md): create or reorganize a chapter, its overview and section plan.
+- [Draft a section](skills/draft-section/SKILL.md): create, develop or revise an individual section's narrative and exercises.
+- [Adapt a live session](skills/adapt-live-session/SKILL.md): teach existing book content in a facilitated format.
+- [Design an illustration](skills/design-illustration/SKILL.md): visualize a specific teaching idea.
+- [Review a publication](skills/review-publication/SKILL.md): check learner readiness, accuracy and fidelity.
 
 ## Work in this repository
 
-- Read the relevant chapter and adjacent lessons before adding content. Reuse or extend what exists; do not create another source of truth.
-- Preserve stable lesson IDs and existing links. Keep learner prerequisites, concrete examples and observable checks intact.
-- Load only the guidance relevant to the assignment. Use the matching skill for [drafting](skills/draft-chapter/SKILL.md), [live sessions](skills/adapt-live-session/SKILL.md), [illustrations](skills/design-illustration/SKILL.md) or [review](skills/review-publication/SKILL.md).
-- Verify changeable product claims using primary documentation. Inspect rendered output for visual changes; report what was actually checked.
-- Keep changes scoped to the requested outcome. Update affected references when moving content, and distinguish proposed ideas from verified behavior.
+- Discover existing content before creating anything. Read the relevant section and nearby passages, not the entire book.
+- Follow the chapter and section templates linked by the authoring skills. Use Chapter 1's scene-led outline as the voice reference. Keep navigation separate from teaching content.
+- Preserve stable lesson IDs, prerequisites and source evidence. Update affected links when moving content. Do not create parallel outlines, inventories or manuscripts.
+- Verify changeable technical claims with primary sources. Distinguish proposed exercises from observed results. Inspect actual rendered visual deliverables.
+- Run `python3 scripts/chapter_outline.py --check` after changing chapter structure or links. Review narrative quality separately. Report what was actually checked.
