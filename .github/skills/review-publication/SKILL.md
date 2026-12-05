@@ -16,4 +16,12 @@ Identify the requested artifact or review scope, audience and related canonical 
 
 Lead with findings that would mislead or stop a learner. For each, point to the exact passage, page, slide, or frame, explain the effect, and give the smallest useful correction. State which artifacts or claims you verified and which remain open. If nothing material surfaced, say that.
 
+## Fresh-context manuscript review
+
+For a section or chapter manuscript handoff, follow the writer's self-check with review by a separate agent or session that has not inherited the authoring conversation. Keep it within the same work order. Give the reviewer the goal and scope, exact candidate commit or file snapshot, and access to the repository. Have it reconstruct the requirements and teaching context from the work order, canonical briefs, guides, evidence and surrounding content. Do not supply the writer's rationale, self-review verdict or conversation history; a reviewer persona in the authoring thread does not meet this requirement.
+
+Return findings with exact passages, learner impact and the smallest useful correction. Distinguish material findings from optional polish and out-of-scope follow-up. Record the candidate version, scope, checks performed, unresolved questions and readiness recommendation in the review handoff.
+
+Resolve material findings through research, drafting or affected canonical artifacts within scope. Return material revisions and their surrounding context to the reviewer for re-evaluation; repeat until no material in-scope findings remain or a blocker requires human judgment. The reviewer may use its earlier findings to check closure, without the writer's private conversation. Record the final reviewed version and disposition in the PR or work-order handoff. Do not create a separate review issue or evidence inventory. If fresh-context review is unavailable, report that limitation and leave readiness unresolved rather than substituting self-review. Fresh-context review does not replace human merge approval.
+
 **Calibration.** A Week 1 exercise asking a beginner to diagnose a Fabric shortcut assumes ideas taught in later chapters. Point to the chapter where that material enters and suggest an example the beginner already understands.
