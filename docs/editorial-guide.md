@@ -2,6 +2,14 @@
 
 Use the [chapter index](../README.md#read-the-book) to locate the learner in the story. The chapter overview and briefs establish editorial intent; linked `manuscript.md` files are the authoritative teaching content. Develop narrative outlines into manuscript prose in place, within the scope set by the brief. Sessions adapt the same examples and outcomes for live teaching.
 
+## Guiding intent
+
+Demystify agentic work and Microsoft Fabric through an approachable, connected story that builds from simple concepts into increasingly advanced understanding and engineering practice. The friendly storybook style and familiar mental models are the teaching method. Picture an agent as a worker, its context window as a desk, a repository as a filing cabinet, an environment as a workshop and an Azure DevOps task as a work order. Each relationship gives the reader a foundation for the next idea.
+
+Build the reader's mental model before introducing the technical vocabulary it supports. Introduce terms when they become useful, connect the picture to the real mechanism and make the analogy's limits clear. Keep that approachability as the depth increases, so the reader can reason about and apply sophisticated ideas with an accurate understanding of the technology.
+
+This intent governs the book plan, chapter briefs, writing and review. Planning translates it into specific learner outcomes; the loops evaluate and improve the work against it.
+
 ## Carry a question across the chapter break
 
 Give the reader something they can now do and a reason to read on. The opening three chapters show the pattern.
