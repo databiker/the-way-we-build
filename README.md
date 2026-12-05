@@ -6,7 +6,7 @@ The reader begins with a small local assignment and follows a business question 
 
 ## Read the book
 
-Each chapter has a landing page with a short overview, learner outcome and links to its sections in reading order. Section files own the teaching content and mature from narrative outlines into manuscript prose. Use stable lesson IDs to find a concept, example or exercise.
+Start at the chapter landing page, read its overview and section briefs in order, and follow the relevant link to the manuscript. Use stable lesson IDs to find a concept, example or exercise.
 
 - [01 · The agent](chapters/01-the-agent/README.md)
 - [02 · The Fabric world](chapters/02-the-fabric-world/README.md)
@@ -28,15 +28,26 @@ Each chapter has a landing page with a short overview, learner outcome and links
 
 ## Work on the book
 
+Start here, then open the relevant chapter README and choose the authoring skill below. Read only the target section, its research if present and the adjacent material needed for the assignment.
+
+| Location | Owns |
+| --- | --- |
+| Root `README.md` | Book navigation, shared authoring route and links to governing guidance. |
+| `chapters/NN-slug/README.md` | Chapter-specific editorial intent: overview, outcome, ordered section briefs and transition. No general authoring rules. |
+| `chapters/NN-slug/NN-section-slug/manuscript.md` | Canonical narrative, stable lesson IDs, examples, exercises and reader-facing citations; outline through publication. |
+| `chapters/NN-slug/NN-section-slug/research.md` | Optional, living evidence for the same section: findings, currency, limitations and open questions; create only when research exists. |
+| `sessions/` | Facilitation, pacing and demonstrations linked to canonical lessons; create when needed. |
+
+Preserve existing lesson IDs and sources. Develop the manuscript in place; refresh research independently. Do not create parallel outlines, section-level READMEs, empty research placeholders or a separate evidence inventory. Use the templates for structure, the guides for editorial and visual standards, and the skills for procedure. Do not copy these rules into chapter READMEs.
+
 - [Editorial guide](docs/editorial-guide.md) — writing and teaching standards.
 - [Visual guide](docs/visual-guide.md) — layout, illustration and publication checks.
 - [Chapter template](docs/templates/chapter-overview.md) and [section template](docs/templates/section.md) — reusable authoring contracts.
 - [Figma design workspace](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH) — reusable visual layouts and design assets.
 - [Design references](design/references/) — visual examples.
 - [Copilot instructions](.github/copilot-instructions.md) — how to find the right source and work in this repository.
-- `sessions/` — companion teaching outlines, created when needed; they reference chapter lesson IDs and own only facilitation, pacing and demonstrations.
 
-Run `python3 scripts/chapter_outline.py 1` from the repository root to read Chapter 1, or `python3 scripts/chapter_outline.py --list` to list chapters. Run `python3 scripts/chapter_outline.py --check` to validate chapter and section navigation, lesson IDs and relative links. The script follows the canonical Markdown indexes; it does not maintain a second lesson inventory.
+Run `python3 scripts/chapter_outline.py 1` from the repository root to read Chapter 1, or `python3 scripts/chapter_outline.py --list` to list chapters. Run `python3 scripts/chapter_outline.py --check` to validate chapter and section contracts, navigation, lesson IDs and relative links. Reading a chapter prints its overview and manuscripts, not research. The script follows the canonical Markdown indexes; it does not maintain a second lesson inventory.
 
 ## Recurring authoring work
 

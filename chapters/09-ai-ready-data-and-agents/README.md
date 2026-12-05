@@ -12,8 +12,21 @@ The reader has a governed analytical interface. Introduce natural-language acces
 
 ## Sections
 
-- [Prepare data for an agent](01-prepare-data-for-an-agent.md) — Understand what makes data AI-ready and how a Fabric data agent uses it.
-- [Verify the answers](02-verify-the-answers.md) — Test known and ambiguous questions against the governed analytical interface.
+### [Prepare data for an agent](01-prepare-data-for-an-agent/manuscript.md)
+
+**Purpose:** Understand what makes data AI-ready and how a Fabric data agent uses it.
+
+**Outcome:** Identify the data, semantics and guidance a Fabric data agent needs for a churn question.
+
+**Scope and handoff:** Introduce the agent's analytical interface before judging answer quality.
+
+### [Verify the answers](02-verify-the-answers/manuscript.md)
+
+**Purpose:** Test known and ambiguous questions against the governed analytical interface.
+
+**Outcome:** Evaluate answers to known, ambiguous and unsupported questions against expected results and access boundaries.
+
+**Scope and handoff:** Do not equate a fluent answer with correctness; move on to the business-facing application.
 
 ## Next chapter
 

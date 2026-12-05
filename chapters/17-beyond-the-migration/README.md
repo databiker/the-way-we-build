@@ -12,8 +12,21 @@ The reader has followed the four factories and their handoffs. First return to t
 
 ## Sections
 
-- [Improve the workshop](01-improve-the-workshop.md) — Use evidence from completed work to improve the engineering environment itself.
-- [From migration to generation](02-from-migration-to-generation.md) — Explore a possible future where new analytical capabilities are generated and evaluated.
+### [Improve the workshop](01-improve-the-workshop/manuscript.md)
+
+**Purpose:** Use evidence from completed work to improve the engineering environment itself.
+
+**Outcome:** Use evidence from completed assignments to identify a specific improvement to the workshop itself.
+
+**Scope and handoff:** Distinguish improving the engineering environment from optimizing implemented platform assets.
+
+### [From migration to generation](02-from-migration-to-generation/manuscript.md)
+
+**Purpose:** Explore a possible future where new analytical capabilities are generated and evaluated.
+
+**Outcome:** Describe how candidate analytical capabilities might be generated, evaluated, promoted or pruned.
+
+**Scope and handoff:** Frame autonomous generation as a hypothesis to test, not an established or promised capability.
 
 ## Next chapter
 

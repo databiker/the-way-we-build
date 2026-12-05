@@ -9,7 +9,7 @@ The story is a mental model for the reader, not evidence that a technical claim 
 
 ## Inputs
 
-A chapter or section, its intended learner outcome, the existing narrative outline and any supplied sources or questions. Start with the [book index](../../../README.md#read-the-book), the chapter overview and the relevant section. Read the [editorial guide](../../../docs/editorial-guide.md) and nearby lessons only as needed. For a chapter-wide request, research its sections in reading order or as independent investigations, keeping each finding with its canonical section.
+A chapter or section, its intended learner outcome, the existing narrative outline and any supplied sources or questions. Start with the [book index](../../../README.md#read-the-book), the chapter overview, target section brief and its `manuscript.md`. Inspect the sibling `research.md` if it exists. Read the [editorial guide](../../../docs/editorial-guide.md) and nearby lessons only as needed. For a chapter-wide request, research its sections in reading order or as independent investigations, keeping each finding in the relevant section's `research.md`.
 
 ## Process
 
@@ -26,17 +26,17 @@ A chapter or section, its intended learner outcome, the existing narrative outli
 
 ## Output and handoff
 
-Return a concise set of findings grouped by the stable lesson IDs. Record useful evidence in an optional `## Research notes` block within the existing section file, immediately before its navigation footer. Use one entry per source-backed claim or closely related group, for example:
+Return a concise set of findings grouped by the stable lesson IDs. Create or update the sibling `research.md` within the section folder, headed `# Research · Section title`. Do not create an empty research file. Record the verification date and keep the findings grouped by the manuscript's stable lesson IDs. Use one entry per source-backed claim or closely related group, for example:
 
 - **Lesson NN.NN — claim or question.** Finding: the supported mechanism or result. Evidence: source title, author/organization, date/version, link and precise locator; verification date and applicable versions for changeable claims. Limit: relevant scope, uncertainty or conflicting evidence.
 - **Open question — NN.NN.** What remains unverified, why it matters and the next source or experiment needed.
 
-Use exact citations for what the source actually establishes; never fabricate a citation, page, timestamp or result. A link to a source already used by the section is enough when the existing citation clearly supports the same claim. Reuse or update existing notes rather than create another inventory. Keep the notes short, with paraphrases and precise links rather than copied source material.
+Use exact citations for what the source actually establishes; never fabricate a citation, page, timestamp or result. A link to a source already used by the manuscript is enough when the citation clearly supports the same claim. Reuse or update existing findings in `research.md` rather than create another inventory. Keep the notes short, with paraphrases and precise links rather than copied source material.
 
-Research alone does not rewrite the manuscript or mark it reviewed. The [draft-section skill](../draft-section/SKILL.md) uses these findings to develop the narrative and place readable citations near its factual claims. Preserve evidence and open questions; when notes have been fully incorporated, remove redundant entries. Research notes are authoring material, not reader-facing manuscript or slide copy.
+Research alone does not rewrite the manuscript or mark it reviewed. The [draft-section skill](../draft-section/SKILL.md) uses these findings to develop the narrative and place readable citations near its factual claims. Preserve useful evidence and open questions even after they are incorporated into the manuscript; update superseded findings and remove redundant entries. Research is a living authoring record, not reader-facing manuscript or slide copy.
 
 Stop when the intended explanation has sufficient evidence or the remaining uncertainties have been explicitly identified. If source access is unavailable, say so and leave the affected claims unresolved. Do not create a central research directory, duplicated narrative, speculative bibliography or mandatory research report.
 
 ## Example
 
-For [From the file drawer to the desk](../../../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk.md), investigate what a model's context contains, how the agent can retrieve project records and how working context changes over a conversation. Find current product documentation and relevant original research where it adds explanatory value. The desk represents limited active context, not model training or the entire repository; the drawer represents discoverable information, not automatic model knowledge. If a source contradicts a part of the story, recommend fixing the story.
+For [From the file drawer to the desk](../../../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk/manuscript.md), investigate what a model's context contains, how the agent can retrieve project records and how working context changes over a conversation. Find current product documentation and relevant original research where it adds explanatory value. The desk represents limited active context, not model training or the entire repository; the drawer represents discoverable information, not automatic model knowledge. If a source contradicts a part of the story, recommend fixing the story.

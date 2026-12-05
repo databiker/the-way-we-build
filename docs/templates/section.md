@@ -12,6 +12,4 @@ Give the learner an action, comparison or observation they can perform. Explain 
 
 Close with the insight the learner should carry forward. Add more stable lesson headings if this section needs them; do not introduce unrelated concepts simply to fill the template.
 
-If research is needed, record concise evidence and unresolved questions in an optional `## Research notes` block before the navigation footer; omit the block if unnecessary. It is editorial material, not published prose.
-
-[Chapter overview](README.md) · [Next section](02-section-slug.md)
+[Chapter overview](../README.md) · [Next section](../02-section-slug/manuscript.md)

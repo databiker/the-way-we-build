@@ -12,9 +12,29 @@ The reader has structured discovery evidence rather than a guessed list of work.
 
 ## Sections
 
-- [Reconcile requirements with reality](01-reconcile-requirements-with-reality.md) — Compare discovery evidence with the repository, deployed environment and planned work.
-- [Reuse work and resolve access](02-reuse-work-and-resolve-access.md) — Look before building, link existing work and expose shared-identity prerequisites.
-- [Build and approve the work graph](03-build-and-approve-the-work-graph.md) — Establish directional dependencies and approve only justified engineering changes.
+### [Reconcile requirements with reality](01-reconcile-requirements-with-reality/manuscript.md)
+
+**Purpose:** Compare discovery evidence with the repository, deployed environment and planned work.
+
+**Outcome:** Compare a discovered dependency with deployed assets, repository definitions and existing planned work.
+
+**Scope and handoff:** Establish current state before deciding what to reuse or create.
+
+### [Reuse work and resolve access](02-reuse-work-and-resolve-access/manuscript.md)
+
+**Purpose:** Look before building, link existing work and expose shared-identity prerequisites.
+
+**Outcome:** Choose reuse, linking or justified new work, and identify shared-identity access prerequisites.
+
+**Scope and handoff:** Resolve or expose access and reuse dependencies before constructing the work graph.
+
+### [Build and approve the work graph](03-build-and-approve-the-work-graph/manuscript.md)
+
+**Purpose:** Establish directional dependencies and approve only justified engineering changes.
+
+**Outcome:** Propose a directional dependency-aware work graph and identify the approval gate for publishing work.
+
+**Scope and handoff:** Do not implement the plan here; eligible approved work is picked up by the Execution Factory.
 
 ## Next chapter
 

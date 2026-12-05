@@ -1,6 +1,6 @@
 # Writing The Way We Build
 
-Use the [chapter index](../README.md#read-the-book) to locate the learner in the story. The chapter overview owns orientation and section order; linked section files are the single authoritative source for teaching content. Develop narrative outlines into manuscript prose in place. Do not keep a parallel story map, lesson inventory or competing manuscript. Sessions adapt the same examples and outcomes for live teaching.
+Use the [chapter index](../README.md#read-the-book) to locate the learner in the story. The chapter overview and briefs establish editorial intent; linked `manuscript.md` files are the authoritative teaching content. Develop narrative outlines into manuscript prose in place, within the scope set by the brief. Sessions adapt the same examples and outcomes for live teaching.
 
 ## Carry a question across the chapter break
 
@@ -26,11 +26,11 @@ The worker, desk, file cabinet, workshop and factory form a connected mental mod
 
 Use the [research-section skill](../.github/skills/research-section/SKILL.md) to discover original papers, technical reports, official documentation, specifications, original engineering posts and talks that support the intended explanation. Match the source to the claim: a product specification can establish supported behavior, a study can establish a result under its conditions, and an engineering case study can illustrate a practice. Neither analogy nor a confident explanation proves effectiveness.
 
-Keep citations close to the claims they support. Record unresolved questions and useful evidence in optional Research notes within the same section, not in a second content hierarchy. Distinguish published evidence, local observations, proposed exercises and our own engineering recommendations. Do not report a proposed experiment as observed. Omit editorial research notes from the published book and companion slides. Reuse sufficient existing research; do not make source collection a ceremony.
+Keep citations close to the claims they support. Record unresolved questions and useful evidence in the section's optional sibling `research.md`. Maintain evidence independently of the manuscript, without creating a second content hierarchy. Distinguish published evidence, local observations, proposed exercises and our own engineering recommendations. Do not report a proposed experiment as observed. Exclude `research.md` from the published book and companion slides. Reuse sufficient existing research; do not make source collection a ceremony.
 
 ## Brief each lesson once
 
-Before drafting, answer four short questions. What can the learner already do? What new idea do they need now? What example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../chapters/01-the-agent/01-meet-the-model.md#0103--giving-the-model-time-to-think).
+Before drafting, answer four short questions. What can the learner already do? What new idea do they need now? What example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../chapters/01-the-agent/01-meet-the-model/manuscript.md#0103--giving-the-model-time-to-think).
 
 | Field | Example for lesson 01.03 |
 | --- | --- |
@@ -51,8 +51,8 @@ Let each format spend its time differently. A reader can linger over *Managing t
 
 ## Chapter and section contracts
 
-Use the [chapter overview template](templates/chapter-overview.md) and [section template](templates/section.md). Each chapter lives in `chapters/NN-slug/`. Its `README.md` contains a short overview, learner question, observable outcome, ordered section links and transition. Numbered section Markdown files hold the lessons. The chapter index is navigation, not a second explanation of the lessons.
+Use the [chapter overview template](templates/chapter-overview.md) and [section template](templates/section.md). The [root README](../README.md#work-on-the-book) defines file ownership and the shared authoring route. Use the chapter template consistently: each chapter README contains the overview, learner question, observable chapter outcome, ordered section briefs and transition. Each brief links directly to its manuscript and describes purpose, observable outcome, and scope and handoff. Keep the brief concise and specific to the learning progression; do not reproduce global instructions or lesson prose. The manuscript may carry a reader-facing orientation, but the chapter brief owns the intended scope.
 
-Follow the scene-led style in [Chapter 1, section 2](../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk.md). [Chapter 5, section 2](../chapters/05-tools-mcp-and-skills/02-teach-the-agent-a-procedure.md) applies the same voice to a later concept. Begin with the learner's need; introduce terminology only when it helps; give the reader something to inspect; carry the result into the next scene. The templates define structure, not a rigid paragraph count or mandatory phrases.
+Follow the scene-led style in [Chapter 1, section 2](../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk/manuscript.md). [Chapter 5, section 2](../chapters/05-tools-mcp-and-skills/02-teach-the-agent-a-procedure/manuscript.md) applies the same voice to a later concept. Begin with the learner's need; introduce terminology only when it helps; give the reader something to inspect; carry the result into the next scene. The templates define structure, not a rigid paragraph count or mandatory phrases.
 
 Use `Draft outline` for a narrative plan and `Draft manuscript` for developed reader-facing prose. Chapter overview status reflects the chapter as a whole; sections may mature at different rates. Do not mark a section complete merely because it conforms to the template.

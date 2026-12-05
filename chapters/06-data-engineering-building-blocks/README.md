@@ -12,9 +12,29 @@ The customer data is accessible. Introduce the basic building blocks used to ing
 
 ## Sections
 
-- [Read and transform data](01-read-and-transform-data.md) — Meet notebooks, Spark and SQL as tools for data engineering.
-- [Make the implementation reusable](02-make-the-implementation-reusable.md) — Separate utilities, configuration and parameters from repeated logic.
-- [Coordinate ingestion](03-coordinate-ingestion.md) — Use a pipeline and complete an ingestion work order.
+### [Read and transform data](01-read-and-transform-data/manuscript.md)
+
+**Purpose:** Meet notebooks, Spark and SQL as tools for data engineering.
+
+**Outcome:** Identify when to use a notebook, Spark or SQL to read and transform data in the example.
+
+**Scope and handoff:** Explain building blocks before extracting reusable patterns.
+
+### [Make the implementation reusable](02-make-the-implementation-reusable/manuscript.md)
+
+**Purpose:** Separate utilities, configuration and parameters from repeated logic.
+
+**Outcome:** Distinguish reusable logic from source-specific configuration and parameters in an ingestion pattern.
+
+**Scope and handoff:** Do not introduce orchestration until the individual building blocks are clear.
+
+### [Coordinate ingestion](03-coordinate-ingestion/manuscript.md)
+
+**Purpose:** Use a pipeline and complete an ingestion work order.
+
+**Outcome:** Coordinate the ingestion steps in a pipeline and inspect the result of the ingestion work order.
+
+**Scope and handoff:** Keep the focus on moving and transforming data; layer responsibilities and data contracts follow.
 
 ## Next chapter
 

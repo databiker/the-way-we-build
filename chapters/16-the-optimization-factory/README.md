@@ -12,9 +12,29 @@ The platform has accumulated working assets as migrations progress. Examine the 
 
 ## Sections
 
-- [Find opportunities in the codebase](01-find-opportunities-in-the-codebase.md) — Inspect implemented assets and data architecture for useful improvements.
-- [Combine rules and judgment](02-combine-rules-and-judgment.md) — Use deterministic checks and agent-assisted interpretation with reviewable evidence.
-- [Return improvements to planning](03-return-improvements-to-planning.md) — Package findings as structured proposals that compete with other engineering demand.
+### [Find opportunities in the codebase](01-find-opportunities-in-the-codebase/manuscript.md)
+
+**Purpose:** Inspect implemented assets and data architecture for useful improvements.
+
+**Outcome:** Identify a potential consolidation, simplification or architectural improvement in existing implemented assets.
+
+**Scope and handoff:** Keep the subject the codebase and architecture, not the factory's operating procedure.
+
+### [Combine rules and judgment](02-combine-rules-and-judgment/manuscript.md)
+
+**Purpose:** Use deterministic checks and agent-assisted interpretation with reviewable evidence.
+
+**Outcome:** Combine deterministic check results and agent interpretation into evidence another engineer can review.
+
+**Scope and handoff:** Distinguish measured violations from judgment; do not make unreviewed production changes.
+
+### [Return improvements to planning](03-return-improvements-to-planning/manuscript.md)
+
+**Purpose:** Package findings as structured proposals that compete with other engineering demand.
+
+**Outcome:** Package the improvement as an evidence-backed proposal for the Planning Factory.
+
+**Scope and handoff:** Let the shared planning process prioritize and approve work; workshop improvement is distinct and follows in Chapter 17.
 
 ## Next chapter
 

@@ -12,9 +12,29 @@ The business leader needs a usable experience. Follow the same governed churn de
 
 ## Sections
 
-- [Bring the result to the business](01-bring-the-result-to-the-business.md) — Introduce Fabric Apps and distinguish frontend and backend responsibilities.
-- [Build the application pieces](02-build-the-application-pieces.md) — Meet APIs, GraphQL, TypeScript, components and state.
-- [Deliver the experience](03-deliver-the-experience.md) — Use the same governed churn definitions in the application work order.
+### [Bring the result to the business](01-bring-the-result-to-the-business/manuscript.md)
+
+**Purpose:** Introduce Fabric Apps and distinguish frontend and backend responsibilities.
+
+**Outcome:** Explain where the application fits and distinguish its user interface from backend responsibilities.
+
+**Scope and handoff:** Introduce the experience before examining the implementation building blocks.
+
+### [Build the application pieces](02-build-the-application-pieces/manuscript.md)
+
+**Purpose:** Meet APIs, GraphQL, TypeScript, components and state.
+
+**Outcome:** Identify how APIs, GraphQL, TypeScript, components and state contribute to the application example.
+
+**Scope and handoff:** Keep the individual concepts tied to the work order rather than teaching a general web-development course.
+
+### [Deliver the experience](03-deliver-the-experience/manuscript.md)
+
+**Purpose:** Use the same governed churn definitions in the application work order.
+
+**Outcome:** Build and check a small experience that uses the governed churn definitions.
+
+**Scope and handoff:** Do not introduce a second metric definition; the next chapter addresses the reusable workshop.
 
 ## Next chapter
 

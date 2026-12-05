@@ -12,8 +12,21 @@ The reader has completed a small local assignment with Copilot. Now a business l
 
 ## Sections
 
-- [Enter the Fabric world](01-enter-the-fabric-world.md) — Locate data and understand the relationship between Fabric, workspaces and OneLake.
-- [Find the customer data](02-find-the-customer-data.md) — Explore lakehouses, tables and shortcuts without copying the source unnecessarily.
+### [Enter the Fabric world](01-enter-the-fabric-world/manuscript.md)
+
+**Purpose:** Locate data and understand the relationship between Fabric, workspaces and OneLake.
+
+**Outcome:** Locate a workspace and explain how Fabric and OneLake relate to the customer data.
+
+**Scope and handoff:** Introduce the environment before examining individual lakehouse tables and shortcuts.
+
+### [Find the customer data](02-find-the-customer-data/manuscript.md)
+
+**Purpose:** Explore lakehouses, tables and shortcuts without copying the source unnecessarily.
+
+**Outcome:** Trace a customer table and its shortcut to the source it references.
+
+**Scope and handoff:** Recognize the shortcut without creating it or resolving access; the next chapter handles identity and verification.
 
 ## Next chapter
 

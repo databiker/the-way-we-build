@@ -12,9 +12,29 @@ The reader understands that many migrations can share platform assets. Begin wit
 
 ## Sections
 
-- [Discover what the model requires](01-discover-what-the-model-requires.md) — Trace deployed dependencies to their terminal sources and retain verifiable evidence.
-- [Standardize the discovery output](02-standardize-the-discovery-output.md) — Define a structured, versioned output that the next process can consume.
-- [Run discovery at scale](03-run-discovery-at-scale.md) — Run independent investigations in parallel without requiring simultaneous implementation.
+### [Discover what the model requires](01-discover-what-the-model-requires/manuscript.md)
+
+**Purpose:** Trace deployed dependencies to their terminal sources and retain verifiable evidence.
+
+**Outcome:** Trace a deployed semantic model's actual upstream dependencies to terminal sources and retain evidence for the trace.
+
+**Scope and handoff:** Keep investigation read-only; defer target-state reconciliation and implementation planning to Chapter 14.
+
+### [Standardize the discovery output](02-standardize-the-discovery-output/manuscript.md)
+
+**Purpose:** Define a structured, versioned output that the next process can consume.
+
+**Outcome:** Describe a versioned discovery artifact that captures dependencies, evidence and unresolved findings.
+
+**Scope and handoff:** Standardize the output contract before coordinating multiple investigations.
+
+### [Run discovery at scale](03-run-discovery-at-scale/manuscript.md)
+
+**Purpose:** Run independent investigations in parallel without requiring simultaneous implementation.
+
+**Outcome:** Explain how bounded independent investigations can produce comparable artifacts for multiple models.
+
+**Scope and handoff:** Do not equate parallel discovery with parallel implementation; the Planning Factory reconciles their shared requirements.
 
 ## Next chapter
 
