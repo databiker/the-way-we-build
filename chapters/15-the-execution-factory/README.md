@@ -1,6 +1,6 @@
 # Chapter 15 · The execution factory
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader has a dependency-aware plan rather than an isolated backlog. Pick up 
 **Bridge to [Chapter 16](../16-the-optimization-factory/README.md).** How do we systematically improve the existing codebase and architecture over time?
 
 [Book index](../../README.md#read-the-book)
+

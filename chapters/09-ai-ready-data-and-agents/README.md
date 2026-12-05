@@ -1,6 +1,6 @@
 # Chapter 9 · AI-ready data and agents
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -33,3 +33,4 @@ The reader has a governed analytical interface. Introduce natural-language acces
 **Bridge to [Chapter 10](../10-fabric-apps/README.md).** How can the business leader explore the result?
 
 [Book index](../../README.md#read-the-book)
+

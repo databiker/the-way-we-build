@@ -1,17 +1,20 @@
 # Pick up ready work
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Execute an approved work order using the shared workshop and current prerequisite status.
+Two workers reach for the same shared card. A board assignment field alone is not a lock.
 
 ### 12.12 · The execution factory
 
-After access is verified, the shortcut task becomes eligible. Two independent tasks can run in separate contexts while a dependent transformation waits. An engineer or agent can execute an approved work order through the shared workshop. Select eligible work using current dependency status, claim ownership, discover repository guidance and skills, use the appropriate branch, implement the bounded change and collect acceptance evidence. Recheck prerequisites and escalate ambiguous or blocked work rather than bypassing them.
+Use Chapter 14's approved graph and exact target IDs. The coordinator rechecks the prerequisite's current deployed version, evidence and owner before assigning work. If the shared source drifted or its access test is stale, hold dependent tasks even if the item says Done.
 
-Have two fresh agent sessions inspect a synthetic ADO graph. Assign distinct ready tasks, confirm that neither attempts a blocked task, and inspect their changes and evidence.
+For the local exercise, campaign.py's claim function accepts worker-a for WO-SILVER-VERIFY and rejects worker-b's second claim. Its single-process dictionary illustrates a coordinator decision; it is not a distributed lock or a safe multi-machine scheduler.
 
-The factory repeatedly moves ready work through the workshop.
+In live practice, have two fresh agent sessions request that same ready item. A human coordinator records one active owner and tells the other to wait or take another independent item. Do not let both edit the shared asset and hope merge resolves it. Record a newly stale prerequisite and verify the owner stops before implementation.
 
-Introduce a contested claim on one shared item and a prerequisite that becomes stale after planning. Have the workers recheck ownership and deployed prerequisite evidence before acting; choose a single owner or report the conflict rather than assume a status label prevents duplicate execution. Keep each change isolated and bounded, and preserve blocked work as an exception. A manual coordinator is sufficient for this training run; do not imply that the backlog itself guarantees safe scheduling.
+The selected worker opens the training repository, follows its entry guidance and uses an isolated Chapter 4 branch. Give it the bounded approved outcome and linked evidence. For CHURN-CONNECT, this means connecting a disposable target model to the verified shared product while preserving the Chapter 8 calculation/security contract; it does not authorize rewriting the source, fixture or expected answers.
+
+Inspect its proposed scope, actions and checks. Missing tools, access or ambiguous equivalence stops the item with a durable handoff. Independent work may continue. A fresh agent should not need the planning conversation to discover why this item is ready.
 
 [Chapter overview](../README.md) · [Next section](../02-review-and-coordinate-delivery/manuscript.md)
+

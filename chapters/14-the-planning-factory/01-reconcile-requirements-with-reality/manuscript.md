@@ -1,15 +1,27 @@
 # Reconcile requirements with reality
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Compare discovery evidence with the repository, deployed environment and planned work.
+The investigator found customer history. The planner still does not know whether anything needs building.
 
 ### 12.07 · The planning factory
 
-The churn model requires a customer source. The repository contains a shortcut definition, but the production lakehouse and backlog reveal whether it is deployed or still being introduced. Planning determines the smallest justified engineering change from evidence and current state. Reconcile discovery artifacts against deployed production assets, repository definitions, architecture rules, shared-identity access and existing ADO work. Distinguish what is required, what is deployed, what is defined in code and what is planned.
+Lay four records side by side: discovered requirement, deployed platform state, repository definition and existing work. Each answers a different question. A file in Git is not proof of deployment; a similarly named table is not proof of an equivalent contract.
 
-Compare a sample discovery artifact with a repository snapshot, deployed inventory and backlog. Classify requirements as reuse, link to planned work, extend, refactor or create; record evidence and unresolved decisions.
+For each of the two model discoveries, compare the source identity, row meaning, correction rules, security and freshness with Chapter 7's candidate shared data. The legacy fixture is already corrected. Trace which new-platform inputs recreate those corrected records and retain the independent known-answer comparison. If only a source name matches, equivalence remains unresolved.
 
-The implementation backlog emerges from discovery and rationalization.
+Use these local training cases:
+
+| Requirement | Current evidence | Proposed disposition |
+| --- | --- | --- |
+| Customer history for both models | Shared Silver candidate; existing WO-SILVER-VERIFY | Link verification work once; reuse only after proof. |
+| Churn analytical measures | Chapter 8 candidate and known answers | Verify/extend the bounded model connection. |
+| Growth Active Seats | Legacy definition, no verified target measure | Propose model-specific connection/measure work. |
+| Denied discovery attempt | Upstream definition unknown | Investigate; do not approve guessed implementation. |
+
+In the live path inspect deployed IDs/versions and the sandbox backlog, not only the JSON's illustrative platform entry. Record each reuse, link, extend, refactor or create decision with its evidence and owner. A no-change decision is useful output when evidence supports it.
+
+Planning is the smallest justified delta. It should not automatically open Bronze, Silver and Gold tasks for every model. Next we will settle reuse and access before drawing execution arrows.
 
 [Chapter overview](../README.md) · [Next section](../02-reuse-work-and-resolve-access/manuscript.md)
+

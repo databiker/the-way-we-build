@@ -1,15 +1,18 @@
 # Give the agent a way to act
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Explore what an MCP server exposes and verify a read-only tool result.
+The worker knows what to inspect. They still need a route to the assignment board or Fabric item.
 
 ### 05.01 · What is an MCP server?
 
-Return to the shortcut assignment. Our engineer needs to inspect a source or work item in another facility. Instead of sending them there manually, show a controlled service counter: a compatible AI client can request capabilities exposed by a Model Context Protocol (MCP) server. These can include tools, resources or prompts. Which capabilities are available, and which actions are permitted, depends on the client and its configuration.
+Picture a service counter with a menu of requests. A **Model Context Protocol server** exposes capabilities to a compatible client. A tool has a name and input schema; a call returns a result. Servers can also supply resources and prompts. Permissions and approvals remain with the actual client and service. [MCP tools specification, 2025-06-18](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
 
-Open an approved ADO or Fabric MCP connection in the training environment. Ask for one read-only discovery operation and pause at the returned result. Have the reader inspect the evidence and distinguish the information returned by the tool from the agent's interpretation. What would happen if the connection lacked permission?
+Use the organization's approved connection, configured by the organizer. Inspect its available tools and choose a read-only retrieval of the known training work item or lakehouse metadata. Record client/server versions, tool name, caller and object identifier. Never record tokens. If that operation is unavailable, stop the live step.
 
-MCP makes capabilities accessible; it does not make them automatically authorized or correct.
+Ask the coding agent to retrieve the training work item's acceptance and source identifier. Expand its call; compare the inputs and returned record with the board. The agent's interpretation is separate from that evidence.
+
+On paper, suppose the tool returns “source Customers; state New,” and the agent says “source access verified.” What is missing? A work record naming data is not a runtime read. A tool supplies a capability, not automatically correct judgment. The procedure book comes next.
 
 [Chapter overview](../README.md) · [Next section](../02-teach-the-agent-a-procedure/manuscript.md)
+

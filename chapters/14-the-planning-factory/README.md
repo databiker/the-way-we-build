@@ -1,6 +1,6 @@
 # Chapter 14 · The planning factory
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader has structured discovery evidence rather than a guessed list of work.
 **Bridge to [Chapter 15](../15-the-execution-factory/README.md).** How can engineers and agents repeatedly deliver eligible work and demonstrate that it is done?
 
 [Book index](../../README.md#read-the-book)
+

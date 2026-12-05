@@ -1,15 +1,20 @@
 # Find opportunities in the codebase
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Inspect implemented assets and data architecture for useful improvements.
+The platform works, but similar normalization code now appears in two notebooks. Should there be one shared operation?
 
 ### 12.16 · The optimization factory
 
-Several migrated models introduced similar notebooks; an estate-wide scan suggests extracting one shared parameterized implementation. Continuously improve the existing codebase and data architecture independently of new migration demand. Inspect repository code, deployed assets, lineage, telemetry, architecture rules and check results for duplicate logic, unnecessary complexity, performance bottlenecks, unused assets and drift. The process identifies and evaluates improvement opportunities rather than optimizing the factory's own workflow.
+Inspect implemented assets and their contracts before proposing a consolidation. Optimization here concerns the codebase and architecture. Chapter 17 separately asks whether our workshop procedures need improvement.
 
-Inspect a small set of synthetic notebooks and usage evidence. Identify a potential consolidation and explain which consumers and contracts might be affected.
+Use Chapter 6's clean_region extraction as the real small candidate. Open the original two normalization cells and the utility. Record the two call sites, consumers, inputs and expected outputs. A repeated expression is evidence of repetition, not proof that moving it will improve performance or preserve every contract.
 
-Incremental delivery need not mean permanent accumulation of technical debt.
+For a synthetic counterexample, add a scratch notebook-c containing a case-preserving label formatter. It may resemble the other string handling while promising a different result. Do not consolidate it merely because the agent finds similar text.
+
+The local campaign's optimization.json illustrates a proposal with two duplicate call sites, a target of one shared operation, affected consumers and a case-preserving exclusion. It is a constructed finding; use actual file/line/commit evidence for your real proposal.
+
+The possible benefit in this tiny case is one place to maintain the rule. We have no measured speed gain to claim. Performance, unused-asset and drift proposals require their own telemetry and consumer evidence.
 
 [Chapter overview](../README.md) · [Next section](../02-combine-rules-and-judgment/manuscript.md)
+

@@ -1,17 +1,22 @@
 # Deliver the experience
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Use the same governed churn definitions in the application work order.
+The storefront opens locally. The leader will use a deployed address with their own badge.
 
 ### 10.06 · Work order 07: Build an experience
 
-Open a storefront where a leader can explore churn by region and period without needing to understand every upstream ledger. Create a small, secure customer churn experience using approved sources. Use the supported data app template and semantic-model connector, a clear data interface and reusable UI. Keep business definitions aligned with governed data products and semantics.
+The work order is to expose the Chapter 8 model's existing measures in the small training app, with month/region selections, checked states and intended user access. Keep the generated authentication and semantic connector. Use one data-access path and preserve model formatting; inspect the actual changed files and network/result evidence rather than only the coding agent's summary.
 
-Acceptance: known results match the semantic reference, filters work, loading and errors are handled, access is tested, and deployment is validated.
+After build and browser checks, have the responsible human approve deployment to the disposable training workspace. Use the current template's deployment command, record the app/connector version and deployed URL, and open it from Fabric. Its browser validation and deployed access are separate checks. [Microsoft: deploy and verify](https://learn.microsoft.com/en-us/fabric/apps/data-apps-template#deploy-and-verify-the-app)
 
-The finished experience must be usable, correct and secure.
+As the unrestricted intended user, compare February total, West, East, January and March with answers.csv and the directly queried model. Exercise rapid filter changes, a slow response and an unavailable connection. The failure must remain visible without fabricated values. As the WestOnly viewer with the connector's required permissions, verify West 2/1/50% and no East exposure. As the denied user, verify no model values. Record user, model version, selected filters, raw/display results and error evidence separately.
 
-Follow the verified [semantic-model app path](https://learn.microsoft.com/en-us/fabric/apps/data-apps-template), inspect generated changes and keep the existing measure authoritative. Check the actual browser at usable reading size, then test the deployed connection with intended and restricted users. Compare known results and filter changes with the model; capture empty, loading and error behavior. Record deployment, cleanup and recovery instructions. Tenant availability and the complete exercise remain untested here.
+If local checks pass but deployed sign-in or queries fail, stop release. Confirm actual IDs, tenant settings, supported connector version and effective model grants with the organizer; do not insert a service secret or bypass the connector. Allow two evidenced repairs or 45 minutes, then retain the blocked deployment record.
+
+For recovery, keep the previous reviewed app version and connector configuration, restore them through the supported deployment route, and repeat the fixed answer/access checks before reopening. Cleanup removes only the recorded training app and its connector resources after consumers stop. Preserve Chapter 8's shared model until all exercises finish.
+
+No deployed browser, connector or identity checks ran in this manuscript session. The procedure and expected evidence are supplied; the live outcome remains pending. The next worker needs those distinctions and the relevant files, not our whole conversation. We will organize their workshop next.
 
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)
+

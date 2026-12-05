@@ -1,6 +1,6 @@
 # Chapter 1 · The agent
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -49,3 +49,4 @@ A reader who has never opened VS Code meets our illustrated engineer. The engine
 **Bridge to [Chapter 2](../02-the-fabric-world/README.md).** Here the reader could open a local folder and see exactly what the agent worked on. Next, a business leader asks about customer churn. Where does the data needed to answer that question live?
 
 [Book index](../../README.md#read-the-book)
+

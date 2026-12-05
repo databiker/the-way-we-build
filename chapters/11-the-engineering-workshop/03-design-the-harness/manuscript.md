@@ -1,23 +1,28 @@
 # Design the harness
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Introduce harness engineering as a way to shape reliable agent behavior.
+The worker checks a repair. A second worker checks whether the whole assignment was actually met.
 
 ### 11.05 · What is harness engineering?
 
-A capable engineer receives the right tools, an organized desk, rules for safe work and feedback from the environment. Harness engineering shapes how a model can reason, act and operate reliably. The harness encompasses runtime, tools, context assembly, constraints, execution loops and feedback. Repository guidance and skills can help shape behavior within it.
+The **harness** is the software arranging context, tool calls, execution and feedback around the model. Repository instructions shape behavior inside that system; editing them cannot create a runtime capability. [VS Code: agent loop](https://code.visualstudio.com/docs/agents/concepts/agents#agent-loop)
 
-Run the same task with one targeted change to instructions, tools or validation. Compare outcomes rather than assuming more structure is better.
+For our workshop exercise, choose one observed gap. Suppose the baseline worker compares only row count. Six incorrect rows can still satisfy that check. The targeted improvement is a discoverable link to the existing full-record comparison, not a larger prompt or another agent role.
 
-Aim for minimum effective augmentation.
+Keep a recorded baseline commit, equivalent inputs and a fresh output directory. Preserve acceptance: exact rows, immutable expected answers and an honest local-versus-tenant statement. A change that relaxes any of those is not an improvement test.
 
 ### 11.06 · Check the repair, then improve the workshop
 
-Return to the worker checking a repair in Chapter 5. Now a second worker inspects the whole result against the original work order; a passing individual check may still leave an incomplete assignment. Show an inner implement-and-check cycle, an outer independent review-and-repair cycle and a separate improvement cycle that asks whether the workshop caused avoidable difficulty. Use a trace with a local test that passes while a requirement remains unmet so the difference is visible.
+Run three distinguishable loops. The worker implements and checks, inspecting failed evidence before repair. A separate fresh-context reviewer reconstructs the assignment and judges the whole result. After handoff, the team asks whether an observed difficulty came from the workshop.
 
-Equip the training workshop with a bounded procedure: keep the acceptance criteria fixed, inspect evidence before repair, return material revisions for fresh review, and stop for missing access, unsafe scope expansion or an exhausted attempt/time budget. Preserve human merge and release decisions. Carry findings and unresolved work in the durable handoff rather than depending on the worker remembering a long conversation.
+Here is a constructed trace: row count is six, so the local summary says pass; the reviewer finds C101's seats still 12 while the supplied corrected record requires 11. The author repairs the transformation, reruns exact-row and affected answer checks, and returns the changed version and surrounding context to review. Neither a green count nor the author's reassurance closes the finding.
 
-Have a fresh agent attempt the same bounded change from a recorded baseline, then compare one targeted guidance or validation improvement against that baseline. Distinguish changes the author can make in repository guidance from capabilities controlled by the runtime. A loop describes how work is revisited; it does not make a model infallible. Chapter 17 will evaluate this improvement practice using accumulated campaign evidence.
+For live practice use the training repository from the preceding sections. Allow two repair/review cycles or 45 minutes. Stop for missing permissions, unclear source authority, scope expansion or an exhausted budget. Record the candidate commit, reviewer findings, checks, dispositions and unknowns in the work item. Humans retain merge/release decisions.
+
+Now test the one added discovery link in a fresh session from equivalent state. Compare correctness first, then interventions and time to a checked result. If no fresh run occurs, the improvement remains a hypothesis. If independent review is unavailable, label readiness unresolved.
+
+The loop describes how to revisit work; it does not make the worker infallible. Next we will coordinate several such assignments without treating one long conversation as the factory.
 
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)
+

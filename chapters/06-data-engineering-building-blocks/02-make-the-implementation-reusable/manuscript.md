@@ -47,7 +47,7 @@ The two months are two small inputs to the same path. They share a source shape;
 
 Read `load_config` in the module. It permits only the named practice configurations, exact field names, supplied filenames, matching month/target pairs and the chosen write mode. A malformed setting raises a `ValueError`, an error describing a bad value, before the write callback is called. These constraints make the exercise inspectable; the allowlist does not grant permission or establish that you selected the correct lakehouse.
 
-Try `bad_config` locally with the supplied check, or set the notebook parameter `config_name` to `"bad_config"` and run it after the setup check. It selects [bad_config.json](practice/bad_config.json), which asks for `append`. Expect `mode must be replace_snapshot`. Inspect both existing tables and confirm their records are unchanged. Restore `config_name` afterward. We reject append because it conflicts with this delivery's contract, not because append is universally wrong.
+After both valid runs in lesson 06.05 have created the two tables, try `bad_config` locally with the supplied check, or set the notebook parameter `config_name` to `"bad_config"` and run it after the setup check. It selects [bad_config.json](practice/bad_config.json), which asks for `append`. Expect `mode must be replace_snapshot`. Inspect both existing tables and confirm their records are unchanged. Restore `config_name` afterward. We reject append because it conflicts with this delivery's contract, not because append is universally wrong.
 
 There are no passwords, tokens or connection strings in these settings. Fabric authentication remains with the approved environment and activity connection. A configuration file names an intention; it is not a place to grant access.
 
@@ -78,3 +78,4 @@ Repeat January and February unchanged. You should still have three and four reco
 The shared operation, settings sheets and explicit parameters now have separate jobs. Next, we will give a dispatcher responsibility for calling them in order and reporting a stopped delivery.
 
 [Chapter overview](../README.md) · [Next section](../03-coordinate-ingestion/manuscript.md)
+

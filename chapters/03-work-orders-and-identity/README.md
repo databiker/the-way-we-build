@@ -1,6 +1,6 @@
 # Chapter 3 · The first work order and identity
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader can identify a shortcut and its target. The first formal work order m
 **Bridge to [Chapter 4](../04-git-and-azure-devops/README.md).** How can a teammate see what I changed?
 
 [Book index](../../README.md#read-the-book)
+

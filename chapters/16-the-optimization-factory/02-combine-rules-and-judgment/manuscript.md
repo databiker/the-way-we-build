@@ -1,15 +1,20 @@
 # Combine rules and judgment
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Use deterministic checks and agent-assisted interpretation with reviewable evidence.
+The inspector can count repeated marks. An engineer still needs to ask what those marks mean.
 
 ### 12.17 · Rules, checks and agent judgment
 
-A script finds two similar transformations; an agent compares their grain, business rules and consumers before suggesting shared logic. Use deterministic checks for repeatable facts and agent reasoning for interpretation where useful. Version the rules and scripts used for static analysis, configuration validation, duplication candidates and operational thresholds. Record which check fired, its inputs and result. Agents can investigate context and propose changes, but a flag is not proof that a refactor is safe.
+In VS Code search Chapter 6's notebook and module for the literal .strip().upper(). Save the search scope, commit, exact matches and a rule name such as normalization-candidate-v1. A reproducible literal search establishes where that expression appears in the inspected version. It does not establish equivalent business meaning.
 
-Run a simple duplicate-pattern or naming check against training code. Inspect a false positive and record why the flagged assets should remain distinct.
+Ask the agent to compare each matched use's inputs, outputs, contract and consumers. Inspect its references. Reject notebook-c's case-preserving operation as a false consolidation candidate: uppercasing changes its promised label. Record the reason next to the actual evidence rather than quietly dropping the result.
 
-Make the facts reproducible and the judgment reviewable.
+For the real extraction, run the existing Chapter 6 exact-record checks and Chapter 7 product/answer rehearsal before and after the change. Compare whole outputs, not just count or test status. If the same output still appears, that supports behavior preservation for these fixtures, not every possible source.
+
+Keep deterministic observations separate from judgment. “Two matches” is a check result. “One shared utility reduces maintenance” is an engineering proposal. “This saves 30% runtime” needs a controlled measurement we do not have.
+
+The next section packages that proposal so it can compete with other work under the same planning gates.
 
 [Chapter overview](../README.md) · [Next section](../03-return-improvements-to-planning/manuscript.md)
+

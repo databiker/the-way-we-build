@@ -1,6 +1,6 @@
 # Chapter 13 · The discovery factory
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader understands that many migrations can share platform assets. Begin wit
 **Bridge to [Chapter 14](../14-the-planning-factory/README.md).** Given the discovered requirements and the current platform, what work is actually needed and in what order?
 
 [Book index](../../README.md#read-the-book)
+

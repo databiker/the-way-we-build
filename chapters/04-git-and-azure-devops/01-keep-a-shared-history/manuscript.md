@@ -1,29 +1,48 @@
 # Keep a shared history
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Use Git, branches and working copies to make changes discoverable and reviewable.
+The shortcut record sits on one desk. Give the next worker both the blueprint and its history.
 
 ### 04.01 · Meet Git
 
-We retain the earlier refrigerator blueprint as we improve the cooling design, rather than overwrite every prior version. Git records the evolution of tracked project files. A repository contains files and history. A commit records a snapshot of staged changes; a diff shows changes between versions or working files.
+**Git** records versions of tracked files. A **commit** records a snapshot; a **diff** shows differences. Saving a file does not automatically commit it, and a local commit does not automatically share it. [Git tutorial](https://git-scm.com/docs/gittutorial)
 
-In a sandbox repository, inspect git status, make a small change, inspect git diff and create a commit with a meaningful message.
+Install Git if needed and check `git --version`. Create a disposable shared-practice folder, open it in VS Code and copy Chapter 1's original names.py and one-test test_names.py into it. Run that chapter's Python test command; expect one pass. Create a .gitignore file containing `__pycache__/` so generated Python bytecode is excluded from the recorded source. In this folder:
 
-The desk is temporary. The recorded work is durable.
+```sh
+git init -b main
+git config user.name "Training Learner"
+git config user.email "training@example.invalid"
+git add names.py test_names.py .gitignore
+git commit -m "Record the one-test baseline"
+git status
+```
+
+Use approved personal attribution for actual collaboration. These settings apply to this repository. Add stages named files; commit records them; status should now report a clean working tree.
 
 ### 04.02 · Branches and working copies
 
-Two engineers explore different cooling designs without immediately changing the approved blueprint. A branch lets work evolve separately from the shared baseline. Clone a repository to a working copy, branch from the correct baseline, commit changes and push them to the remote. Pull and merge integrate work.
+Make a proposal branch with `git switch -c practice/baseline-record`. Create verification.md containing “Baseline: one passing test.” Save it, then run:
 
-Create a training branch, make a commit and inspect the difference from main. Explain why a branch does not prevent all conflicts.
+```sh
+git status
+git diff
+git add verification.md
+git diff --cached
+git commit -m "Add the baseline verification record"
+git log --oneline
+```
 
-Give the agent a bounded place to make changes.
+An untracked file appears in status but not ordinary diff. The staged diff should show the exact added line. A branch is a movable reference to a commit, not a separate physical folder. A clone creates another local repository/working copy from a remote one. Branches do not prevent conflicts.
 
 ### 04.07 · Offer the blueprint for inspection
 
-The engineer puts a proposed change beside the approved blueprint so a teammate can inspect it before adoption. Introduce a pull request through that need. Use the small repository change from this section, link its work order and checks, and ask a peer to inspect the diff and request one correction. Revise the branch, rerun the relevant check and distinguish proposing, approving and merging. Use a training repository where the learner has the necessary permissions.
+For shared practice, the organizer supplies an empty private Azure Repos repository, approved authentication, push permission and a peer. Follow its Clone/push-existing-repository instructions to publish this baseline and branch. Stop if it already contains work; this setup assumes an empty target.
 
-Carry this review route into subsequent work orders. Chapter 15 will apply it to coordinated delivery with deployment gates; a reviewed change here does not yet prove anything about a Fabric runtime.
+Open a PR from practice/baseline-record to main, link the next section's work item and include the observed command/result. The peer inspects the diff and requests the Python version and date in verification.md. Edit that file on the same branch, rerun the test, commit and push. Inspect the updated PR. The author proposes, the peer reviews and an authorized human decides merging under the repository's policies. [Microsoft: PRs](https://learn.microsoft.com/en-us/azure/devops/repos/git/pull-requests?view=azure-devops)
+
+Without a host, inspect `git diff main...HEAD` locally and mark PR execution pending. For reset, preserve the evidence and use a new disposable folder/repository. Never erase shared history to restart an exercise. A reviewed file still proves nothing about deployed Fabric behavior.
 
 [Chapter overview](../README.md) · [Next section](../02-make-work-discoverable/manuscript.md)
+

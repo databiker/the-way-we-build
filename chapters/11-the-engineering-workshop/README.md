@@ -1,6 +1,6 @@
 # Chapter 11 · The engineering workshop
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ Several assignments have produced shared engineering assets. Organize the enviro
 **Bridge to [Chapter 12](../12-the-engineering-factory/README.md).** How do we coordinate repeatable engineering across a shared workshop?
 
 [Book index](../../README.md#read-the-book)
+

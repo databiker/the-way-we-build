@@ -1,31 +1,28 @@
 # Make work discoverable
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Use Azure DevOps and consistent work item conventions to record and find planned work.
+The blueprint has a history. The assignment board explains why it changed and who owns the next step.
 
 ### 04.03 · Meet Azure DevOps
 
-A shared assignment board tracks the refrigerator project while the archive records how its design changes. Azure DevOps connects work tracking, code review and delivery. Azure Boards tracks work items and status; Azure Repos hosts source control and reviews; Azure Pipelines automates build, test and delivery tasks.
+Open the organizer's sandbox project with permission to create training work items and link the PR. Record its project/process. Azure Boards tracks work; Azure Repos holds code; Azure Pipelines coordinates automated delivery tasks. Opening the board does not run a pipeline. [Microsoft: services](https://learn.microsoft.com/en-us/azure/devops/user-guide/services?view=azure-devops)
 
-Find a training work item and its repository. Identify the expected status, owner, acceptance criteria and related changes.
-
-Git records changes. Azure DevOps helps coordinate and deliver work.
+Create or find “Record the local name-test baseline.” Include the outcome, exact training repository, owner, one-test acceptance and observed result; link the Chapter 4 PR. Use the project's review state. Do not claim deployment for this file-only change.
 
 ### 04.04 · From epic to task
 
-A churn migration is a feature; validating its legacy dependencies is a story; requesting access to a particular source is a task when needed. A shared vocabulary makes the size and purpose of an assignment clear. For this team's proposed hierarchy, an epic describes a larger outcome, a feature a cohesive deliverable, a user story a verifiable outcome and a task a bounded executable work order. The hierarchy expresses decomposition, not execution order.
+Our proposed convention is Epic, Feature, User Story and Task. Other process templates use other names. [Microsoft: work item types](https://learn.microsoft.com/en-us/azure/devops/boards/work-items/about-work-items?view=azure-devops)
 
-Given a sample migration, sort four example work items into their intended levels and explain why each belongs there. Do not generate implementation tasks before the requirements are understood.
-
-Agree on what each work item means before filling the board.
+Sort these cards: modernize the estate; migrate churn; validate legacy churn dependencies; request access to one source. They fit those four levels in this convention. The bounded task is a work order. A parent expresses scope ownership, not execution order. If the sandbox lacks User Story, have the organizer identify its equivalent once.
 
 ### 04.05 · Make the work findable
 
-Two engineers call the same customer source by different names, but both work orders record the same ADLS location. The next engineer or agent should be able to discover planned work without knowing who wrote it. Use consistent templates, searchable titles, canonical source or asset identifiers, explicit scope, ownership and acceptance criteria. Names alone do not establish that two assets are equivalent.
+Compare “Fix customers” with “Expose CustomerSource/SharedCustomerData/Tables/dbo/Customers in CustomerData.” The latter supplies a search clue. Record stable IDs as well as readable names.
 
-Compare a vague shortcut task with a templated one. Search a training backlog using the source identifier, then verify the intended target and scope.
+For Work Order 01, record outcome, canonical source/destination, approved identity path, acceptance, owner, evidence and blockers. Search by source identifier before creating a duplicate; inspect the target and scope of each match. Mentioning the same source does not make two tasks equivalent.
 
-Write a work item for the next person who needs to find it.
+Have a peer find the record without your chat and explain what is planned versus verified. If they cannot, improve the record. Cleanup applies only to your disposable training items after retaining evidence.
 
 [Chapter overview](../README.md) · [Next section](../03-connect-the-work/manuscript.md)
+

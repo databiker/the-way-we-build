@@ -1,6 +1,6 @@
 # Chapter 16 · The optimization factory
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The platform has accumulated working assets as migrations progress. Examine the 
 **Bridge to [Chapter 17](../17-beyond-the-migration/README.md).** What can the workshop and factories become after the migration campaign?
 
 [Book index](../../README.md#read-the-book)
+

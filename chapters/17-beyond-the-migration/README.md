@@ -1,6 +1,6 @@
 # Chapter 17 · Beyond the migration
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -33,3 +33,4 @@ The reader has followed the four factories and their handoffs. First return to t
 **Closing question.** Now that we have a way to discover, plan, execute and improve work, what other analytical capabilities could the same workshop and factories support? Treat future autonomous generation as a hypothesis to evaluate, not as a promised capability.
 
 [Book index](../../README.md#read-the-book)
+

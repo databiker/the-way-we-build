@@ -1,6 +1,6 @@
 # Chapter 10 · Fabric Apps
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The business leader needs a usable experience. Follow the same governed churn de
 **Bridge to [Chapter 11](../11-the-engineering-workshop/README.md).** What will the next engineer need on day one?
 
 [Book index](../../README.md#read-the-book)
+

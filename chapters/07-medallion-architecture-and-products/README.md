@@ -1,6 +1,6 @@
 # Chapter 7 · Medallion architecture and products
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader can bring data into the platform. Organize it into source-aligned, sh
 **Bridge to [Chapter 8](../08-semantics/README.md).** How should the team calculate churn consistently?
 
 [Book index](../../README.md#read-the-book)
+

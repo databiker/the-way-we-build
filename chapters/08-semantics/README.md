@@ -1,6 +1,6 @@
 # Chapter 8 · Semantics
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader has a data product and needs to expose consistent churn metrics. Buil
 **Bridge to [Chapter 9](../09-ai-ready-data-and-agents/README.md).** Can I trust the answer to a churn question?
 
 [Book index](../../README.md#read-the-book)
+

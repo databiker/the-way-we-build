@@ -1,6 +1,6 @@
 # Chapter 5 · Tools, MCP and skills
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader understands the assignment, identity and shared work record. Repeat t
 **Bridge to [Chapter 6](../06-data-engineering-building-blocks/README.md).** How do I bring in the next table?
 
 [Book index](../../README.md#read-the-book)
+

@@ -1,6 +1,6 @@
 # Chapter 4 · Git and Azure DevOps
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -41,3 +41,4 @@ The reader has made and verified a small change. Now another engineer needs to d
 **Bridge to [Chapter 5](../05-tools-mcp-and-skills/README.md).** How could another engineer repeat the shortcut assignment?
 
 [Book index](../../README.md#read-the-book)
+

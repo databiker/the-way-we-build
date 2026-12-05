@@ -1,25 +1,46 @@
 # Calculate and serve the result
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Use DAX and understand the role of Direct Lake.
+The dictionary's meaning stays fixed while the leader changes the month and region.
 
 ### 08.04 · Measures and DAX
 
-Our dictionary defines how to calculate churn for the selected region and month, rather than storing one static answer for every question. Measures express calculations that respond to analytical context. DAX is the formula language used for explicit measures and other expressions in Power BI semantic models. Measures are evaluated in the current filter context.
+A **measure** calculates in the current filter context. Add these explicit measures to CustomerMonth using New measure:
 
-Create a small churn measure with test data. Compare total, region and month results to independently calculated expectations.
+```dax
+Eligible Customers = COALESCE(SUM(CustomerMonth[eligible]), 0)
+Lost Customers = COALESCE(SUM(CustomerMonth[lost]), 0)
+Churn Rate = DIVIDE([Lost Customers], [Eligible Customers])
+```
 
-Define and test the business calculation, not just its syntax.
+SUM adds the selected flags. COALESCE makes a missing sum display as zero. DIVIDE without an alternate returns blank for a zero denominator. [Microsoft: DIVIDE](https://learn.microsoft.com/en-us/dax/divide-function-dax) · [COALESCE](https://learn.microsoft.com/en-us/dax/coalesce-function-dax)
 
-Use the agreed customer-month definitions to specify lost customers, eligible customers, period and exclusions before writing DAX. Work through one tiny case by hand, then test totals, region/month filters, an empty denominator and a corrected period. State the expected behavior and comparison tolerance in advance. A generated expression that passes syntax checks still has to match those independent answers.
+Format Churn Rate as a percentage with two decimals; keep the numeric measure intact. Add a matrix with Month[month] and Customer[region], plus all three measures. Compare February total 3/2/66.67%, West 2/1/50%, East 1/1/100%. Compare the unrounded result to the independent answers.csv with absolute tolerance 1e-9. January and March have zero eligible/lost and blank rate. Ensure the empty March dimension is shown; an omitted row is different from a verified blank result.
+
+Use DAX query view for an independent explicit slice:
+
+```dax
+EVALUATE
+CALCULATETABLE(
+    ROW("Eligible", [Eligible Customers],
+        "Lost", [Lost Customers], "Rate", [Churn Rate]),
+    Month[month] = "2026-02",
+    Customer[region] = "WEST"
+)
+```
+
+Expect 2, 1, 0.5. Remove the region filter for the total, change it to EAST for 1,1,1, and change month to 2026-03 for 0,0,blank. Record exact queries and results. A card that looks plausible cannot substitute for this comparison.
+
+To test a correction, import the uncorrected build(False) Gold records into a separate disposable copy with identical schema and relationships; February total becomes 2/1/0.5. Restore corrected exports, refresh and expect 3/2/two-thirds again. Preserve both captures and the unchanged measure definitions.
 
 ### 08.05 · What is Direct Lake?
 
-The librarian reads from the shared warehouse instead of maintaining a full separate copy of every ledger. Direct Lake is a semantic model storage mode for Fabric data. Direct Lake accesses supported Delta-backed data in OneLake without the conventional Import-mode duplication step; behavior and limitations depend on model configuration.
+The librarian has another way to reach a supported ledger. **Direct Lake** loads Delta-backed OneLake data for semantic analysis without a conventional Import copy. Its actual framing, access and limitations depend on the configured Direct Lake path. It still uses memory and is not a guarantee of instant visibility. [Microsoft: Direct Lake](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview)
 
-Identify the storage mode and source tables in a training model. Test the supported access path and required refresh or framing behavior.
+Our default exercise chooses Import because six rows make inspection and reset simple. If your organizer supplies a supported Direct Lake model over Chapter 7's Delta tables, inspect its actual source binding, identity and refresh/framing behavior and repeat the identical answer/security checks. Record the choice and its constraints. Do not silently switch storage modes during a comparison.
 
-Choose a storage mode that fits the data and consumption needs.
+The ratio belongs to the analytical interface. Neither a frontend nor an AI answer should create another definition.
 
 [Chapter overview](../README.md) · [Next section](../03-build-and-trace-the-model/manuscript.md)
+

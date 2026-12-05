@@ -1,15 +1,22 @@
 # From migration to generation
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Explore a possible future where new analytical capabilities are generated and evaluated.
+The old churn model has a new home. The leader asks whether the same foundation could support a useful retention analysis.
 
 ### 12.20 · From migration to generation
 
-After the old churn model is migrated, the team explores a candidate retention analysis over shared customer data. Some experiments become governed products and others are discarded. The same engineering system could eventually explore new analytical capabilities rather than only migrate existing ones. A possible future direction is to generate candidate analytical models from governed source data, business context and reusable data products in isolated environments. Evaluate correctness, security, usefulness, overlap, cost and dependencies before approved promotion, consolidation or retirement. This is a proposed evolution, not an existing production capability.
+This is a proposed future, not an existing production capability. A team could generate candidate analytical products in isolated environments, evaluate them, promote useful ones and retire redundant ones. A capable worker is only one ingredient; meaning, demand, evidence, cost and accountable decisions still matter.
 
-Sketch a candidate generation and evaluation loop for a training dataset. Define a promotion gate, an overlap check and a retirement safeguard for downstream consumers.
+Consider “customers likely to leave next week.” Our small history has no labeled future outcomes, so it cannot validate that predictive claim. Reject promotion. A more modest candidate could compare active seats by region using the existing governed data, but the team must first check whether LegacyGrowth already supplies it. Duplication is a reason to reuse, not produce another attractive model.
 
-The migration is finite; the repeatable engineering capability can outlive it.
+Sketch a candidate loop with explicit gates: stated user need and meaning; approved sources/access; independent known-answer and unsupported-question checks; consumer overlap; measured cost/time budget; review and human promotion. Failure at a material gate stops or revises the candidate. Do not quietly change the question so a generated artifact appears successful.
+
+Before retiring an older capability, identify actual consumers, compare behavior and arrange an approved transition/recovery window. An unused-looking repo file is not evidence that a deployed consumer is safe to remove.
+
+You began with one worker, a small desk and a test exposing an unwanted space. You can now trace how context, tools, shared records, contracts and independent checks support larger work. The same habit remains useful at every scale: point to what was requested, what changed, what the evidence establishes and what remains unknown.
+
+The migration is finite. A workshop that can learn from its own results can support the next question without abandoning those responsibilities.
 
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)
+

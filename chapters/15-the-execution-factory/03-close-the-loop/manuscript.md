@@ -1,23 +1,28 @@
 # Close the loop
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Verify production behavior and update the work records that inform later planning.
+The blueprint is approved. The machine still needs an inspection in the room where it will run.
 
 ### 12.15 · Close the loop with production evidence
 
-A merged shortcut definition is not enough to unblock a transformation if the shortcut is not yet deployed and readable through the intended identity. Completed code and deployed behavior are different kinds of evidence. After implementation and review, verify the deployed asset, identity, data contract and model parity as applicable. Link the work item to code and validation evidence; update the asset inventory and backlog state. Subsequent planning reconciles this updated state.
+For this book use a **training release**, never a shared production target. Record the approved commit, deployed model/asset IDs, configuration, refresh and actual caller. Query the migrated churn model against the independent Chapter 7 answers and the separately captured legacy baseline. Verify exact eligible/lost values, blank behavior, 1e-9 raw-rate tolerance and the Chapter 8 allowed/restricted cases.
 
-Trace a training change from commit to deployment and runtime verification. Update its work record only to the state supported by evidence, then re-evaluate downstream readiness.
+Connect the second target model to the same verified customer foundation, preserving Active Seats. Compare January 23 and corrected February 11, West 11 and East zero. Do not build a second customer pipeline to make that consumer pass.
 
-Every completed change becomes trustworthy context for the next one.
+Only then update the item to the state supported by evidence and re-evaluate dependent readiness. Retain failed captures and the prior version; a later success does not erase the failure.
 
 ### 15.01 · Hand over a working service
 
-The inspection record travels with the delivered machine so its next operator can recognize a stopped or failing run. Supply a deliberately failed training deployment or validation and the last known good state. Stop dependent work, inspect the release and runtime evidence, then restore or roll forward using the exercise's supported recovery procedure. Recheck identity, data contract and model parity before changing readiness.
+Before release, record a last-known-good target model/configuration and the organizer-approved restore route. In an isolated target copy, inject a wrong connection or deliberately failing validation. Stop downstream release, inspect the actual error and restore the recorded version or roll forward with a reviewed fix. Re-run the complete parity and access set before changing readiness. Never test recovery by deleting shared sources.
 
-Complete the small legacy churn migration from Chapters 12–14, including its agreed analytical consumer check. Verify that the shared change still serves the second model; do not rebuild shared data separately to make each model pass. Compare independent reference answers and access behavior before and after release.
+The local campaign simulates v1, a candidate failing validation, and restoration to v1. It proves only the small state-transition logic and independently checked fixture answers. It does not restore a Fabric deployment, execute DAX or establish security.
 
-Hand the result to another reader with the deployed version, configuration and run evidence, expected freshness, failure signals, owner and recovery steps. Ask them to diagnose one stale-data or failed-run case and identify the decision needed. Keep this a training release with operational evidence, not a claim that the example establishes production-scale reliability.
+Hand the operator the deployed version/capture, source revisions, expected freshness, failure signals, owner/contact and recovery steps. For this fixed dataset, freshness means the approved delivery versions were processed in the recorded run. Do not label January/February records “current” because today's pipeline succeeded.
+
+Ask another reader to diagnose a constructed case: model refresh is green, but its source version predates corrections.csv. They should withhold release, identify the stale provenance and request the owner to rerun the supported update/check route. A green activity alone cannot establish freshness.
+
+Keep the source legacy models and shared platform stable while resetting target copies. Remove only your recorded training consumers when done. The live migration remains pending until actually deployed and checked; its operational handoff must state that limit. Next we inspect improvement opportunities in the codebase we have built.
 
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)
+

@@ -1,15 +1,20 @@
 # Connect the work
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Distinguish hierarchy, related work and actual prerequisite relationships.
+Two cards can mention the same table without requiring one another. Label the relationship you actually mean.
 
 ### 04.06 · Connect the work
 
-One permission request must finish before a shortcut is created; two migration stories need that same shortcut. Hierarchy, related work and execution dependencies express different relationships. Use parent and child to organize scope, Related to connect relevant context, and directional predecessor and successor links when one outcome must precede another. A shared task has one owning parent but may be linked to several consumers.
+Draw Grant source read, Create customer shortcut and Build shared customer transform. Verified source access precedes creation; a verified shortcut precedes reading it. These are prerequisite arrows. A parent groups scope; Related supplies context.
 
-Sketch the work items and label ownership separately from prerequisite arrows. Add links in a sandbox backlog and check that the direction agrees with what must finish first.
+In the sandbox, make Grant source read the **predecessor** of Create customer shortcut, then make that shortcut the predecessor of Build shared customer transform. Open both sides. The successor waits. Azure Boards distinguishes these links from parent/child and Related. [Microsoft: link types](https://learn.microsoft.com/en-us/azure/devops/boards/queries/link-type-reference?view=azure-devops)
 
-A shared assignment board becomes useful when it tells us how the work connects.
+Add a second feature, customer growth, needing the same transform. Give shared work one owning parent and several dependent consumers. Do not duplicate it under every feature.
+
+Suppose source access says Done, but its evidence describes a personal login while the workload needs another identity. Can the next task proceed? No: the actual prerequisite remains unverified. Board state is useful coordination, not independent proof.
+
+Link the local PR and checks to its item. Have a peer travel from item to diff to test result and back. The full graph waits for Chapter 14; we already have a shared review route. Next, a better-equipped worker repeats the shortcut assignment.
 
 [Chapter overview](../README.md) · [Next chapter](../README.md#next-chapter)
+

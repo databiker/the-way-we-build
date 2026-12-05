@@ -1,32 +1,29 @@
 # From a workshop to a factory
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
-Introduce repeatable engineering processes, handoffs and the evidence needed to trust work.
-
-The workshop equips the engineer to perform the work. A factory coordinates a repeatable kind of work through that environment. In the migration example, there are four complementary processes:
-
-- [Discovery](../../13-the-discovery-factory/README.md) produces structured evidence of what the deployed models require.
-- [Planning](../../14-the-planning-factory/README.md) reconciles requirements and current state into approved, dependency-aware work.
-- [Execution](../../15-the-execution-factory/README.md) delivers eligible work and produces implementation and validation evidence.
-- [Optimization](../../16-the-optimization-factory/README.md) examines the evolving codebase and produces evidence-backed improvement opportunities for planning.
-
-Discovery and optimization are independent producers of engineering demand. Planning coordinates both. Execution updates the platform and work records, which inform later planning and optimization. The implementation can use agents, deterministic tools or human procedures as appropriate; the repeatable process and its contracts matter more than the particular implementation.
+The room is equipped. Several workers now need to share it without building the same customer foundation twice.
 
 ### 12.01 · Validation and evidence
 
-Inspect the refrigerator's actual temperature and electrical safety rather than accept a polished blueprint as proof it works. A result needs observable evidence, not just a confident completion statement. Choose checks proportionate to risk: inspect diffs, test data, run code and verify runtime behavior, permissions or parity where relevant.
+A blueprint, a passing local test and a working deployed machine are three different observations. Apply that distinction to our churn path: a plan names the intended product; product.py checks six local records; a deployed viewer query checks a particular model/version/access path. One cannot stand in for the others.
 
-For a sample work order, list required checks and distinguish local validation from deployed Fabric runtime evidence.
-
-Done means the acceptance criteria have been demonstrated.
+For the migration exercise, write the acceptance before routing work: preserve the agreed churn answers and access, reuse the shared customer source where equivalent, verify deployed behavior and hand over ownership/recovery evidence. A migration that merely recreates the table names is incomplete.
 
 ### 12.02 · The engineering factory
 
-Several engineers share facilities and tools. A dispatcher prioritizes assignments and routes completed work to the right reviewers. The factory coordinates the flow of work through the workshop. Work selection, assignment, dependencies, execution, review, approval and delivery require shared state and clear human accountability.
+A **factory** coordinates a repeatable kind of work through the equipped workshop. It may use people, deterministic scripts and agents. It is not another name for the repository or a promise that workers act without supervision.
 
-Trace a real or synthetic work item from backlog through implementation and review. Identify handoffs, decision owners and bottlenecks.
+| Process | Input | Output and accountable decision |
+| --- | --- | --- |
+| Discovery | Deployed model and upstream evidence | Requirements and unknowns; investigator owns accuracy. |
+| Planning | Requirements, current platform and backlog | Proposed delta and prerequisites; responsible lead approves. |
+| Execution | Approved eligible work | Reviewed change and runtime evidence; release owner decides release. |
+| Optimization | Implemented estate and checks | Improvement proposal; planning decides priority/approval. |
 
-The work order carries the work; the workshop enables it; the factory moves it.
+Read one item through those handoffs. The investigator cannot declare an asset absent from production merely because a repo search failed. The planner cannot authorize a permission bypass because the schedule is tight. The executor cannot release on a merged commit alone. These are design responsibilities for our example, not built-in guarantees of a board.
+
+For local practice, the next section supplies a small constructed campaign. Its script can check graph/record logic; it has no tenant or backlog credentials. Live deployment is a separate path with explicit setup and human decisions. Keep those evidence levels intact as the process grows.
 
 [Chapter overview](../README.md) · [Next section](../02-one-platform-many-migrations/manuscript.md)
+

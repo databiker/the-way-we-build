@@ -1,6 +1,6 @@
 # Chapter 12 · The engineering factory
 
-**Status:** Draft outline
+**Status:** Draft manuscript
 
 ## Overview
 
@@ -33,3 +33,4 @@ The reader has learned how to equip an engineer or agent with a discoverable wor
 **Bridge to [Chapter 13](../13-the-discovery-factory/README.md).** What does each deployed model actually require, and how can we find out at scale?
 
 [Book index](../../README.md#read-the-book)
+
