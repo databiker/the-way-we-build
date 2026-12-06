@@ -36,6 +36,8 @@ The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) p
 | [Scripts](scripts/) | Deterministic checks and guide lookup. |
 | [GitHub issues](https://github.com/databiker/the-way-we-build/issues) | Work orders and their desired outcomes. |
 
+Within `book/NN-part/NN-topic/`, each guide has one `NN.NN-slug.md` file. The topic README links guides in reading order; keep related assets, research and practice in the topic. Put live-session adaptations in `sessions/` when needed, not in a second guide hierarchy.
+
 ### Find and validate
 
 - `python3 scripts/book.py --list` — list the collection in reading order.
