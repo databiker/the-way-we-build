@@ -30,4 +30,3 @@ The [workshop and factory diagram](../design/references/workshop-and-factory.web
 | Live slide | A figure or question everyone can read while the facilitator speaks. Put the discussion cue and demonstration steps in presenter notes. | Three illustrated cards let the room compare naming the latch’s purpose, explaining its movement and diagnosing why it sticks. [Widescreen pilot](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=40-1759) |
 
 Render the actual PowerPoint or PDF beside its reference. Read the slide at presentation size and the page at print size. Check the last line of each card, the gap between words and illustrations, and both rolled ends of the takeaway scroll. A clean Figma frame alone cannot show how a PowerPoint font will wrap.
-
