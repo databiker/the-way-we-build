@@ -61,7 +61,7 @@ We can now give our teammate a better answer: “The `CustomerData` lakehouse in
 
 **Cloud object storage for storing and retrieving large amounts of data.**
 
-![Blob storage guide candidate: a woodland storehouse represents the storage account, with containers and named files as blobs.](02.07-blob-storage.png)
+![Blob storage guide: a woodland storehouse represents the storage account; the sales and media containers visibly hold their named file blobs.](02.07-blob-storage.png)
 
 Picture a storehouse. In Azure Blob Storage, the storage account provides the namespace, containers organize blobs, and a blob is a named object, such as `customers.csv`, `events.json` or `photo.jpg`.
 

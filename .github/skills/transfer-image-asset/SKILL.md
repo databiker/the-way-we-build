@@ -5,7 +5,7 @@ description: Transfer an original generated or uploaded image from ChatGPT into 
 
 # Transfer an original image
 
-GitHub owns the durable asset. Google Drive is only a temporary, private byte bridge when ChatGPT's original file is not accessible to the Git workspace. Do not build a new API, server or transfer framework. If the original is already accessible in the working Git checkout, commit it directly and perform the same verification.
+GitHub owns the durable asset. Google Drive is only a temporary, private byte bridge when ChatGPT's original file is not accessible to the Git workspace. Do not build a new API, server or transfer framework. If the binary connector rejects a large payload, preserve the original and report the boundary. Never silently resize or re-encode it; a deliberately approved publication export is a distinct source with its own checkpoint and hash, not a successful original-byte transfer. If the original is already accessible in the working Git checkout, commit it directly and perform the same verification.
 
 1. **Identify the original and destination.** Locate the actual generated or uploaded file (not a screenshot, preview or reconstructed image). Confirm its extension, byte length, exact repository path and current work-order branch. Preserve the original bytes; do not convert or re-encode the image. Record its expected Git blob SHA with `git hash-object --no-filters <original-file>` or, in Python:
 
