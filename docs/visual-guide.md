@@ -4,6 +4,8 @@ Draw the part of the lesson a learner needs to see. In the reasoning-effort less
 
 In *How work moves through the system*, a clipboard carries the work order, a bench holds the workshop’s tools, and an overhead conveyor shows the factory coordinating work. The positions and arrows explain the relationship. Use this composition when several things interact. Use a scene for a concrete analogy, a row for a comparison, or a sequence for actions that unfold over time. [Workshop and factory reference](../design/references/workshop-and-factory.webp)
 
+The [Data Lake oracle](../chapters/02-the-fabric-world/01-enter-the-fabric-world/02.08-data-lake-oracle.webp) is the author's accepted visual reference for the “What is X?” guide pattern. It uses a dominant concept-teaching scene, a question and concise answer, supporting panels only where useful, and a takeaway scroll. Match the storybook quality, clarity, and density rather than copying every panel. Compare actual rendered candidates against it; an attractive image with an incorrect or ambiguous teaching relationship is not a pass.
+
 ## The shared visual language
 
 - Use warm parchment, dark serif titles and ink-blue explanatory text. Keep ivy, the owl and the distant landscape at the edges so the teaching illustration gets the center.

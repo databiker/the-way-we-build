@@ -59,19 +59,39 @@ We can now give our teammate a better answer: “The `CustomerData` lakehouse in
 
 ### 02.07 · What is blob storage?
 
-Imagine a storehouse that can hold a customer file, an invoice, a photograph or a recording. Each object has a name so we can find it again, without the storehouse needing to understand what is inside.
+**Cloud object storage for storing and retrieving large amounts of data.**
 
-**Object storage** is a way to store named digital objects at scale. Microsoft's cloud object storage service is called **Azure Blob Storage**. Our `customers.csv` file could live in a storage container alongside a document or an image. The service can store and retrieve those objects without turning them into database tables. [Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
+![Blob storage guide candidate: a woodland storehouse represents the storage account, with containers and named files as blobs.](02.07-blob-storage.png)
 
-Picture the storehouse and its labeled objects. Which job does the storage perform: keeping the customer file available, or deciding which customers have left? It performs the first. The second still needs data and analytical work.
+Picture a storehouse. In Azure Blob Storage, the storage account provides the namespace, containers organize blobs, and a blob is a named object, such as `customers.csv`, `events.json` or `photo.jpg`.
+
+- **Flexible:** Stores many kinds of files.
+- **Scalable:** Handles large volumes of data.
+- **Addressable:** Each blob has a name within a container.
+
+Azure Data Lake Storage builds on Blob Storage, adding capabilities designed for analytics.
+
+**Key takeaway:** Blob storage holds the data. Other tools give it structure and meaning.
+
+[Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview) · [Storage account, container and blob](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-object-model) · [Azure Data Lake Storage](https://learn.microsoft.com/en-us/azure/storage/data-lake-storage/)
 
 ### 02.08 · What is a data lake?
 
-Streams from different sources feed a lake. Picture customer exports, transaction records and application logs arriving in one shared place.
+**A centralized, scalable repository for diverse data, ready for processing and analysis.**
 
-A **data lake** is a repository designed to collect and retain diverse data at scale for later processing and analysis. It can preserve raw files and also hold prepared data. Object storage is a common foundation. Azure Data Lake Storage Gen2 builds on Azure Blob Storage, adding capabilities such as a hierarchical namespace so data can be organized in directories. [Data lakes](https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake) · [Azure Data Lake Storage](https://learn.microsoft.com/en-us/azure/storage/data-lake-storage/)
+![Original data lake visual oracle: different kinds of data flow into a mountain lake, with key traits, a warehouse comparison and a takeaway.](02.08-data-lake-oracle.webp)
 
-The lake is a way of picturing many sources coming together, not a different file format or a promise that the data is already clean. Having all our customer records in the lake does not tell us whether two records refer to the same customer.
+A data lake brings different kinds of data together without requiring everything to conform to a fixed structure first. It can retain original files and prepared data. Object storage is a common foundation.
+
+- **Flexible:** Stores structured, semi-structured and unstructured data.
+- **Scalable:** Accommodates large volumes of data.
+- **Preserves source data:** Can retain data in its original format.
+
+A data warehouse is designed for analytical use of organized data. The two concepts have different roles; they are not mutually exclusive.
+
+**Key takeaway:** A data lake brings diverse data together for later refinement and use.
+
+[Azure Data Lake Storage overview](https://learn.microsoft.com/en-us/azure/storage/data-lake-storage/)
 
 ### 02.09 · What is a data warehouse?
 
