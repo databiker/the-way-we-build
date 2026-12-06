@@ -14,7 +14,7 @@ The reader has a governed analytical interface. Introduce natural-language acces
 
 ### [Prepare data for an agent](01-prepare-data-for-an-agent/manuscript.md)
 
-**Purpose:** Understand what makes data AI-ready and how a Fabric data agent uses it.
+**Purpose:** Understand AI-ready data through metadata, descriptions, business context, synonyms, ambiguity, verified answers and supported Prep for AI capabilities. Distinguish coding agents from data agents; explain natural language to queries, source selection, grounding, instructions and security. Introduce ontology concepts (entities, relationships, domain knowledge and connections to data), verifying current product support separately.
 
 **Outcome:** Configure the agent's model source and supported guidance, identify the acting user and prerequisites, and trace a known question to the governed measure.
 

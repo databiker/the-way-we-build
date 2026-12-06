@@ -8,21 +8,21 @@ The reader can bring data into the platform. Organize it into source-aligned, sh
 
 **Learner's question:** How do raw records become a churn data product?
 
-**By the end:** Build shared Silver customer data and a Gold customer-month product; justify the layer boundaries and verify grain, keys, quality, freshness and a corrected record against its contract.
+**By the end:** Explain layer boundaries, source preservation, shared conformance and consumption-ready products; the practical path builds Silver and Gold and tests grain, keys, quality, freshness and corrections.
 
 ## Sections
 
 ### [Give each layer a purpose](01-give-each-layer-a-purpose/manuscript.md)
 
-**Purpose:** Meet the medallion architecture and its source-aligned Bronze layer.
+**Purpose:** Introduce medallion architecture as a separation of responsibilities. Give Bronze its own sequence of guides: source systems, shortcuts versus copies, ingestion, full and incremental loads, CDC, append versus overwrite, schema drift, provenance, freshness, replay and recovery.
 
-**Outcome:** Trace source provenance, assign layer responsibilities and state what one customer-month row will mean before implementing it.
+**Outcome:** Assign layer responsibilities and trace source provenance.
 
-**Scope and handoff:** Leave conformed and consumption-ready definitions to the next section.
+**Scope and handoff:** Give Bronze, Silver and Gold one clear purpose each before examining Bronze. Leave Silver conformance, Gold shaping and customer-month row design to the next section.
 
 ### [Conform and publish shared data](02-conform-and-publish-shared-data/manuscript.md)
 
-**Purpose:** Follow Silver conformance into reusable Gold data products.
+**Purpose:** Develop Silver and Gold as distinct concept collections. Silver: cleaning, standardization, deduplication, keys, grain, conformed entities, identity resolution, historical changes, reconciliation and reuse. Gold: data products, consumer requirements, fact and dimension tables, star schemas, grain, snapshots, aggregation, business logic, and tables versus views.
 
 **Outcome:** Implement and reconcile Silver conformance and a Gold customer-month product, testing duplicates, missing keys and a late or corrected record.
 
@@ -30,7 +30,7 @@ The reader can bring data into the platform. Organize it into source-aligned, sh
 
 ### [Define the contract](03-define-the-contract/manuscript.md)
 
-**Purpose:** Specify grain and the expectations consumers can rely on.
+**Purpose:** Explain data quality and contracts: completeness, uniqueness, consistency, freshness, schema, ownership and tests. Introduce operating concerns: lineage, observability, idempotency, recovery, performance and cost.
 
 **Outcome:** Publish and test the product contract, including grain, keys, freshness, correction behavior, ownership and a deliberate contract failure.
 

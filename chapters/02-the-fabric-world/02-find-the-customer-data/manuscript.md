@@ -6,7 +6,7 @@ We have an address for `CustomerData`. Now we need to distinguish the data we ca
 
 ### 02.04 · What is a lakehouse?
 
-Our engineer opens the lakehouse. There are two areas: **Files** and **Tables**. Which one should we open for customer records?
+We know why a lakehouse combines flexible storage with analytical tables. Now our engineer opens the Fabric Lakehouse item. There are two areas: **Files** and **Tables**. Which one should we open for customer records?
 
 Picture a storehouse with incoming crates and organized ledgers. The picture helps us distinguish data as it arrived from data arranged for analysis. In Fabric, a **lakehouse** is an item where we can store and work with files and analytical tables, backed by OneLake. Apache Spark is an engine for processing that data with code; we will use it in Chapter 6. Here we will inspect the lakehouse and read a small table. [Fabric lakehouse overview](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview)
 

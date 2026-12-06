@@ -1,23 +1,35 @@
 # The Way We Build
 
-An illustrated book and companion live workshops about engineering with coding agents and Microsoft Fabric.
+An illustrated guide collection about modern data and analytics engineering in an agentic world, told through three connected acts.
 
-The reader begins with a small local assignment and follows a business question about customer churn from its source data to a trustworthy analytical experience. The later chapters turn that individual journey into a shared engineering workshop and repeatable factories for discovery, planning, execution and codebase optimization.
+**The worker.** A new engineer arrives at a small workshop. What does this worker know? What fits on their desk, what can they find in the filing cabinet, and which tools can they use? As we get to know the worker, we discover what makes a language model an agent and how to work with one.
+
+**The work.** A business leader asks which customers are leaving. To answer, we follow the materials from their source through storage, processing, data architecture and business meaning to an experience the leader can trust. We discover what good engineering looks like, one concept at a time.
+
+**The factory.** One successful job is not enough. How could other workers repeat it, share their work and improve the results? We equip a shared workshop, then organize repeatable processes for discovery, planning, execution and optimization. The human engineers remain responsible for what is built and whether it is good enough.
+
+Each illustrated guide makes one part of this world understandable. Together they tell the story of how we move from working with a single agent to building a reliable system of engineering. Read them in sequence or return to an individual concept when you need it. The collection can support a book, presentations and independent reference.
 
 ## Read the book
 
-Start at the chapter landing page, read its overview and section briefs in order, and follow the relevant link to the manuscript. Use stable lesson IDs to find a concept, example or exercise.
+Start at a chapter landing page to find its guide concepts, or read the collection in sequence. Stable guide IDs let you return to a concept, example or exercise. The chapter briefs own the planned scope; these existing chapter groups can be split as the guide collection grows.
+
+### The worker and the first assignment
 
 - [01 · The agent](chapters/01-the-agent/README.md)
 - [02 · The Fabric world](chapters/02-the-fabric-world/README.md)
 - [03 · The first work order and identity](chapters/03-work-orders-and-identity/README.md)
 - [04 · Git and Azure DevOps](chapters/04-git-and-azure-devops/README.md)
 - [05 · Tools, MCP and skills](chapters/05-tools-mcp-and-skills/README.md)
+### The work
+
 - [06 · Data engineering building blocks](chapters/06-data-engineering-building-blocks/README.md)
 - [07 · Medallion architecture and products](chapters/07-medallion-architecture-and-products/README.md)
 - [08 · Semantics](chapters/08-semantics/README.md)
 - [09 · AI-ready data and agents](chapters/09-ai-ready-data-and-agents/README.md)
 - [10 · Fabric Apps](chapters/10-fabric-apps/README.md)
+### The factory
+
 - [11 · The engineering workshop](chapters/11-the-engineering-workshop/README.md)
 - [12 · The engineering factory](chapters/12-the-engineering-factory/README.md)
 - [13 · The discovery factory](chapters/13-the-discovery-factory/README.md)
@@ -28,17 +40,17 @@ Start at the chapter landing page, read its overview and section briefs in order
 
 ## Work on the book
 
-Start here, then open the relevant chapter README and choose the authoring skill below. For whole-book manuscript development, use the [book manuscript loop](#book-manuscript-loop); for planning or structural review, use the [book planning and review loop](#book-planning-and-review-loop). For bounded chapter or section work, read only the target material, its research if present and the adjacent material needed for the assignment.
+Start with the [guiding intent](docs/editorial-guide.md#guiding-intent) and the relevant chapter brief. The unit of production is one illustrated concept guide, developed with the [draft-section skill](.github/skills/draft-section/SKILL.md). Research, compose the picture and words together, render, review and refine. Establish an accepted guide before scaling the approach to a chapter or the collection. Use the existing planning and collection loops only when the assignment requires them.
 
 | Location | Owns |
 | --- | --- |
 | Root `README.md` | Book navigation, shared authoring route and links to governing guidance. |
 | `chapters/NN-slug/README.md` | Chapter-specific editorial intent: overview, outcome, ordered section briefs and transition. No general authoring rules. |
-| `chapters/NN-slug/NN-section-slug/manuscript.md` | Canonical narrative, stable lesson IDs, examples, exercises and reader-facing citations; outline through publication. |
+| `chapters/NN-slug/NN-section-slug/manuscript.md` | Canonical illustrated guides, stable IDs, supporting copy, visual assets or composition briefs, and purposeful examples and citations. |
 | `chapters/NN-slug/NN-section-slug/research.md` | Optional, living evidence for the same section: findings, currency, limitations and open questions; create only when research exists. |
 | `sessions/` | Facilitation, pacing and demonstrations linked to canonical lessons; create when needed. |
 
-Preserve existing lesson IDs and sources. Develop the manuscript in place; refresh research independently. Do not create parallel outlines, section-level READMEs, empty research placeholders or a separate evidence inventory. Use the templates for structure, the guides for editorial and visual standards, and the skills for procedure. Do not copy these rules into chapter READMEs.
+Preserve stable guide IDs and evidence. Compose the guide in place; refresh research independently. Do not create parallel outlines, section-level READMEs, empty research placeholders or a separate evidence inventory. Use the templates for structure, the guides for editorial and visual standards, and the skills for procedure. Do not copy these rules into chapter READMEs.
 
 - [Editorial guide](docs/editorial-guide.md) — guiding intent, [reader and destination](docs/editorial-guide.md#reader-and-destination), practical assumptions, writing and teaching standards.
 - [Visual guide](docs/visual-guide.md) — layout, illustration and publication checks.
@@ -72,10 +84,10 @@ Hand off through the existing contribution and PR process, including the process
 
 ### Book manuscript loop
 
-Use this loop to develop the whole book into a reviewed manuscript from one outcome-only work order. Keep chapter work within that assignment and defer chapter PR handoffs to one book PR.
+Use this existing loop only when a collection-level assignment calls for expansion after the individual guide experience has been accepted. Keep the work in one reviewable PR.
 
 1. **Assess.** Read the [guiding intent and learner destination](docs/editorial-guide.md#guiding-intent), then follow the book index through chapter briefs, manuscripts, evidence and applicable reviews. Identify what still needs development or renewed review. Reuse sufficient work; route gaps in scope, depth or sequencing through the [book planning loop](#book-planning-and-review-loop).
-2. **Develop.** Work through the [chapter manuscript loop](.github/skills/draft-chapter/SKILL.md#chapter-manuscript-loop) in reading order, resolving prerequisites and shared examples or practice assets at their owning chapters before dependent work. Continue through every required chapter; a representative chapter does not complete this assignment.
+2. **Develop and review in order.** Complete one illustrated guide at a time; do not batch unfinished guides. Use the [chapter manuscript loop](.github/skills/draft-chapter/SKILL.md#chapter-manuscript-loop) to finish and review each required chapter before moving to the next, resolving prerequisites at their source. Continue only within the assigned scope.
 3. **Integrate, review and repeat.** Read the assembled manuscript as the learner, then obtain [fresh-context review](.github/skills/review-publication/SKILL.md#fresh-context-review) of the whole book, reusing applicable chapter reviews. Check progression from familiar mental models to advanced practice, cross-chapter prerequisites, transitions, terminology, continuing examples and whether the exercises support the learner destination. Route material findings back through chapter development or book planning, apply the [alignment rule](#maintain-alignment), and return affected material and its surrounding context for re-evaluation. Do not lower the intended outcome to fit the draft.
 4. **Finish or report blockers.** Finish when every required chapter is developed and reviewed, the assembled book supports its guiding intent and learner outcomes, and no material in-scope findings remain. If blocked, continue independent work and report the blocker with readiness unresolved. Distinguish reviewed manuscripts, executed exercises and publication readiness; retain unverified assumptions and verification limits in the handoff.
 
@@ -89,7 +101,7 @@ Evaluate the process at each work-order handoff, separately from judging the del
 
 1. **Inspect and diagnose.** Identify missing guidance, user interventions, improvisation and unnecessary instruction or repeated work. Cite an observed example and distinguish work-order, repository, tooling and execution causes. Expected external research is not missing repository guidance. Check relevant recent changes to the procedures used for expectations awaiting a fresh run.
 2. **Decide.** Record the finding and its evidence under **Limitations and follow-up**, or record **No change needed**. One failure does not automatically justify another instruction; preserve the deliverable's acceptance and review criteria.
-3. **Improve proportionately.** Propose the smallest justified fix in the existing instruction, procedure, example or check. Use a separate PR for material process changes and the existing contribution and review safeguards. Report out-of-scope work as follow-up; do not delay a ready deliverable for optional improvements.
+3. **Improve proportionately.** Propose the smallest justified fix in the existing instruction, procedure, example or check. Keep related improvements together in the existing work order and PR when practical; use the existing contribution and review safeguards. Report out-of-scope work as follow-up; do not delay a ready deliverable for optional improvements.
 4. **Verify through use.** In a process-change PR's **Validation**, name the observable improvement expected from a fresh relevant work order. Mark it untested until that run occurs. In that later run's handoff, link the change and record whether it resolved the problem or added friction; use that evidence to retain, revise or remove it. If no relevant run or sufficient evidence exists, leave the expectation pending rather than claim success.
 
 ## Recurring authoring work
@@ -98,7 +110,7 @@ Evaluate the process at each work-order handoff, separately from judging the del
 | --- | --- |
 | [Draft a chapter](.github/skills/draft-chapter/SKILL.md) | Create or reorganize the Planning Factory chapter overview and section plan. |
 | [Research a section](.github/skills/research-section/SKILL.md) | Ground the desk and file drawer analogy in authoritative sources; identify its limits. |
-| [Draft a section](.github/skills/draft-section/SKILL.md) | Develop the section on dependency-aware planning into narrative prose. |
+| [Draft a section](.github/skills/draft-section/SKILL.md) | Compose and review the illustrated guide about a dependency graph. |
 | [Adapt a live session](.github/skills/adapt-live-session/SKILL.md) | Turn the door-latch lesson into a ten-minute comparison activity. |
 | [Design an illustration](.github/skills/design-illustration/SKILL.md) | Brief an illustration of context as desk space. |
 | [Review a publication](.github/skills/review-publication/SKILL.md) | Check whether the learner has the prerequisites for this slide. |

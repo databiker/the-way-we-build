@@ -1,20 +1,26 @@
 # Writing The Way We Build
 
-Use the [chapter index](../README.md#read-the-book) to locate the learner in the story. The chapter overview and briefs establish editorial intent; linked `manuscript.md` files are the authoritative teaching content. Develop narrative outlines into manuscript prose in place, within the scope set by the brief. Sessions adapt the same examples and outcomes for live teaching.
+Use the [chapter index](../README.md#read-the-book) to locate a concept in the story. Chapter overviews and briefs establish scope and progression; linked `manuscript.md` files currently hold the authoritative concept content. Develop that content in place while making the individual illustrated guide the primary product. Book pages and live sessions are ways to present the same guides.
 
 ## Guiding intent
 
-Demystify agentic work and Microsoft Fabric through an approachable, connected story that builds from simple concepts into increasingly advanced understanding and engineering practice. The friendly storybook style and familiar mental models are the teaching method. Picture an agent as a worker, its context window as a desk, a repository as a filing cabinet, an environment as a workshop and an Azure DevOps task as a work order. Each relationship gives the reader a foundation for the next idea.
+Demystify modern data and analytics engineering in an agentic world through an approachable, connected story: **the worker, the work, and the factory**. The [opening story](../README.md) is the narrative spine of the collection.
 
-Build the reader's mental model before introducing the technical vocabulary it supports. Introduce terms when they become useful, connect the picture to the real mechanism and make the analogy's limits clear. Keep that approachability as the depth increases, so the reader can reason about and apply sophisticated ideas with an accurate understanding of the technology.
+- **The worker** discovers how to operate: models, reasoning, context, memory, tools, identity, instructions and the engineering environment. Picture an agent as a worker, the context window as a desk, the repository as a filing cabinet and an Azure DevOps item as a work order.
+- **The work** is worth understanding in its own right: follow a business need through data storage, processing, architecture, semantics, models and consumption. The worker is a recurring thread, not a required character in every picture.
+- **The factory** grows out of work that we already understand. Equip the shared workshop with discoverable knowledge, tools and safeguards; coordinate repeatable discovery, planning, execution and optimization with evidence, feedback and human accountability. The workshop is the environment; the factory is the repeatable process operating through it.
 
-This intent governs the book plan, chapter briefs, writing and review. Planning translates it into specific learner outcomes; the loops evaluate and improve the work against it.
+The individual illustrated guide is the fundamental unit of value. Each answers a recognizable question and uses the illustration to make a concept intuitive, not as decoration for a manuscript. Chapters collect related guides; their sequence builds increasingly sophisticated understanding. Readers can follow the whole story or consult one guide with the prerequisites they already know.
+
+Build the mental model before introducing technical vocabulary. Ground the explanation in authoritative evidence and make the analogy's limits clear. Approachability does not mean shallowness: give consequential concepts their own guides rather than compressing entire disciplines into a few lessons. Use a character, comparison, diagram, narrative, exercise or work order only when it helps explain the concept. The continuing customer example connects the story and the practical path without forcing every guide to become an assignment.
+
+This intent governs the collection's scope, concept progression, writing, illustration and review. Judge a guide by what it makes understandable and how it contributes to the story; retain practical exercises and verification where they serve that purpose.
 
 ## Reader and destination
 
-The primary reader is an analyst or analytics engineer who understands tables, reports and a business question, but may be new to VS Code, Git, programming, Fabric engineering and coding agents. Leaders can follow the same story and inspect its evidence; the practical path assumes the reader will try the work with supplied examples. Introduce code by reading and changing a small working example before asking the reader to create a larger one.
+The primary reader is an analyst or analytics engineer who understands tables, reports and a business question, but may be new to VS Code, Git, programming, Fabric engineering and coding agents. Leaders and other readers can follow the illustrated concepts without performing every exercise; the optional practical path uses supplied examples to apply and verify the ideas. Introduce code by reading and changing a small working example before asking the reader to create a larger one.
 
-By the end, the reader should be able to:
+Across the collection, the reader should understand the following capabilities. The practical path demonstrates them through concrete work:
 
 - Give a coding agent a bounded outcome, help it discover authoritative project context, inspect its actions and independently check its result. Explain the worker, desk, filing cabinet and workshop pictures and where each stops matching the technology.
 - Build a small customer-churn path from approved source access through reusable ingestion, conformed data, a contracted Gold product and a semantic model. Justify layer boundaries, grain, identity and calculation choices; prove correctness with known records, filters, reruns and denied-access cases.
@@ -23,7 +29,7 @@ By the end, the reader should be able to:
 - Run a small migration through discovery, reconciliation, approved planning and verified delivery. Reuse a shared asset across two models, keep unknowns and blocked work visible, and produce a codebase optimization proposal that enters the same planning process.
 - Distinguish a plausible plan, a passing local check, deployed behavior and operational readiness. Recover from a failed run, compare release parity, identify an accountable owner and retain enough evidence for the next person to continue.
 
-The journey grows from one local assignment (Chapters 1–5), to a working analytical product (6–10), to a workshop another worker can use (11), then repeatable coordinated delivery (12–17). Those are increases in responsibility, not a change from approachable storytelling to a glossary. Revisit the same objects and business question as their relationships grow. A procedure book teaches a skill; the worker's ability to call a tool remains separate. A factory coordinates work through an environment; it is not another name for the repository or a promise of autonomy.
+The journey grows from understanding one worker, to understanding the work, to equipping a workshop another worker can use, then coordinating repeatable delivery in a factory. Those are increases in understanding and responsibility, not a change from approachable storytelling to a glossary. Revisit the same objects and business question as their relationships grow. A procedure book teaches a skill; the worker's ability to call a tool remains separate. A factory coordinates work through an environment; it is not another name for the repository or a promise of autonomy.
 
 ### Continuing example and practical assumptions
 
@@ -63,20 +69,20 @@ Keep citations close to the claims they support. Record unresolved questions and
 
 ## Brief each lesson once
 
-Before drafting, answer four short questions. What can the learner already do? What new idea do they need now? What example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../chapters/01-the-agent/01-meet-the-model/manuscript.md#0103--giving-the-model-time-to-think).
+Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What illustration, example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../chapters/01-the-agent/01-meet-the-model/manuscript.md#0103--giving-the-model-time-to-think).
 
 | Field | Example for lesson 01.03 |
 | --- | --- |
 | What the learner knows | They have chosen a model for a task. |
 | What they learn now | On supported models, reasoning effort changes how much computation the model can spend. |
-| Example they can picture | Keep the model and sticking-door problem fixed, change effort, then compare the answer and elapsed time. |
+| Picture and supporting words | Show the same model spending different amounts of effort on a difficult question; distinguish more deliberation from better information. No controlled experiment is required to explain this concept. |
 | What waits | Context comes next. Tools and the agent loop follow. |
 
-**Editorial check:** Could a first-time learner try this example using only ideas the story has already introduced?
+**Editorial check:** Could a first-time reader understand this guide using only ideas the story has already introduced, and try the example if it includes one?
 
 ## Develop lessons in place
 
-Use `### NN.NN · Lesson title` for a stable lesson heading. Treat an assigned ID as durable: when inserting a new lesson, choose an unused ID (normally using the current chapter number as its prefix) and place it in teaching order rather than renumbering existing lessons. When splitting or moving a chapter, retain the original IDs of the moved lessons and update affected links. IDs are stable references, not a guarantee of the current chapter number. The lessons moved from Chapter 12 into Chapters 13–17 retain their original 12.xx IDs. Use these questions internally; the reader should see a scene-led narrative, not five repeated labeled fields. In an outline, describe the scene, the concept it introduces, the observable check and the insight to carry forward. Develop that plan into prose in the same section file. Keep the existing learning intent, evidence and exercises.
+Use `### NN.NN · Lesson title` for a stable lesson heading. Treat an assigned ID as durable: when inserting a new lesson, choose an unused ID (normally using the current chapter number as its prefix) and place it in teaching order rather than renumbering existing lessons. When splitting or moving a chapter, retain the original IDs of the moved lessons and update affected links. IDs are stable references, not a guarantee of the current chapter number. The lessons moved from Chapter 12 into Chapters 13–17 retain their original 12.xx IDs. Use these questions internally; the reader should see an illustrated explanation, not repeated lesson-plan fields. In an outline, describe the concept, the illustration or scene that makes it understandable and the insight to carry forward; include an observable check when useful. Compose the visual explanation, labels, concise supporting words and takeaway together in the existing section file. Preserve useful evidence and exercises without treating an exercise as mandatory for each guide.
 
 For a live-session adaptation, link to the source section and lesson IDs. Slide numbers may differ from book order; reconcile by stable IDs and titles, not by slide number. Keep format-specific delivery notes in the session, not as a second explanation of the concept.
 
@@ -86,6 +92,6 @@ Let each format spend its time differently. A reader can linger over *Managing t
 
 Use the [chapter overview template](templates/chapter-overview.md) and [section template](templates/section.md). The [root README](../README.md#work-on-the-book) defines file ownership and the shared authoring route. Use the chapter template consistently: each chapter README contains the overview, learner question, observable chapter outcome, ordered section briefs and transition. Each brief links directly to its manuscript and describes purpose, observable outcome, and scope and handoff. Keep the brief concise and specific to the learning progression; do not reproduce global instructions or lesson prose. The manuscript may carry a reader-facing orientation, but the chapter brief owns the intended scope.
 
-Follow the scene-led style in [Chapter 1, section 2](../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk/manuscript.md). [Chapter 5, section 2](../chapters/05-tools-mcp-and-skills/02-teach-the-agent-a-procedure/manuscript.md) applies the same voice to a later concept. Begin with the learner's need; introduce terminology only when it helps; give the reader something to inspect; carry the result into the next scene. The templates define structure, not a rigid paragraph count or mandatory phrases.
+Calibrate against the actual reference artwork linked from the [visual guide](visual-guide.md) or the chapter overview. Existing prose and vector prototypes are drafts, not automatic style standards. Begin with the reader's question; introduce terminology only when it helps; make the answer visible; carry the insight into the next concept. The templates define structure, not a rigid paragraph count or mandatory phrases.
 
-Use `Draft outline` for a narrative plan and `Draft manuscript` for developed reader-facing prose. Chapter overview status reflects the chapter as a whole; sections may mature at different rates. Do not mark a section complete merely because it conforms to the template.
+Use `Draft outline` for a planned guide scope and `Draft manuscript` for developed reader-facing guide content. Chapter overview status reflects the chapter as a whole; sections may mature at different rates. Do not mark a section complete merely because it conforms to the template.

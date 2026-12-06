@@ -10,9 +10,7 @@ Raw materials arrive, are cleaned and sorted, then become useful finished goods.
 
 Trace a customer dataset through the three layers. Identify which transformations belong at each boundary and why.
 
-Layers are responsibilities, not just folder names.
-
-Before choosing a destination for the customer data, ask what one row means. Agree on customer identity, month boundaries and how a late or corrected source record should affect that row. Use a tiny expected customer-month table to make grain visible before naming it formally in the contract lesson. Keep the churn ratio and filter-sensitive measure for Chapter 8.
+Layers are responsibilities, not just folder names. A lakehouse provides storage and analytical capabilities; medallion architecture describes how we choose to organize and refine the data. Keep this first picture focused on the three purposes, with the details of each layer following in its own lesson.
 
 ### 07.02 · Bronze: preserve the source
 
