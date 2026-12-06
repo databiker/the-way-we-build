@@ -10,6 +10,7 @@ Build the storage mental model from object storage to lakes, warehouses, lakehou
 - [02.10 · Why combine a lake and a warehouse?](02.10-why-combine-a-lake-and-a-warehouse.md)
 - [02.03 · What is OneLake?](02.03-what-is-onelake.md)
 - [02.04 · What is a lakehouse?](02.04-what-is-a-lakehouse.md)
+- [02.19 · What is a SQL analytics endpoint?](02.19-what-is-a-sql-analytics-endpoint.md)
 
 ## Scope notes
 

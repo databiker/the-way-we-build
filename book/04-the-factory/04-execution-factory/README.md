@@ -5,8 +5,13 @@ Pick up ready work, apply proportionate review and orchestration, and close the 
 ## Guides
 
 - [12.12 · The execution factory](12.12-the-execution-factory.md)
+- [12.34 · How does a worker claim ready work?](12.34-how-does-a-worker-claim-ready-work.md)
+- [12.35 · Why isolate a worker’s execution context?](12.35-why-isolate-a-worker-s-execution-context.md)
 - [12.13 · Pull requests and quality gates](12.13-pull-requests-and-quality-gates.md)
+- [12.36 · How do we match review and validation to risk?](12.36-how-do-we-match-review-and-validation-to-risk.md)
 - [12.14 · Automation and orchestration](12.14-automation-and-orchestration.md)
+- [12.37 · What happens when an execution attempt fails?](12.37-what-happens-when-an-execution-attempt-fails.md)
+- [12.38 · What is the difference between merged and delivered?](12.38-what-is-the-difference-between-merged-and-delivered.md)
 - [12.15 · Close the loop with production evidence](12.15-close-the-loop-with-production-evidence.md)
 - [15.01 · Hand over a working service](15.01-hand-over-a-working-service.md)
 
