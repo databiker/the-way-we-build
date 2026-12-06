@@ -41,7 +41,7 @@ Give the reader something they can now do and a reason to read on. The opening t
 
 | Chapter | Where the learner starts | What they can do by the end |
 | --- | --- | --- |
-| 1 · The agent | They may be opening VS Code for the first time. | Given a small function, compare two agent runs that add a test. Check the result and explain what changed when they varied one setting. |
+| 1 · The agent | They may be opening VS Code for the first time. | Explain the worker, desk, filing cabinet and tools; give Copilot one small local change and check the result. Model or effort comparison is optional. |
 | 2 · The Fabric world | They have seen an agent work locally. A business leader now has a question about customer churn. | Trace where the customer table lives and explain what a lakehouse shortcut points to. This raises a practical question. Who can create the shortcut and read the data? |
 | 3 · The first work order and identity | They can already explain the shortcut and its target. | Complete Work Order 01 in the training lakehouse. Check the target, query it as the intended identity and record the result. |
 
@@ -69,7 +69,7 @@ Before drafting, answer four short questions. What can the learner already do? W
 | --- | --- |
 | What the learner knows | They have chosen a model for a task. |
 | What they learn now | On supported models, reasoning effort changes how much computation the model can spend. |
-| Example they can picture | Keep the model and sticking-door problem fixed, change effort, then compare the answer and elapsed time. |
+| Example they can picture | Compare the simple latch question with a sticking door: more thought can explore possible causes, while an observation supplies missing information. |
 | What waits | Context comes next. Tools and the agent loop follow. |
 
 **Editorial check:** Could a first-time learner try this example using only ideas the story has already introduced?
@@ -80,7 +80,7 @@ Use `### NN.NN · Lesson title` for a stable lesson heading. Treat an assigned I
 
 For a live-session adaptation, link to the source section and lesson IDs. Slide numbers may differ from book order; reconcile by stable IDs and titles, not by slide number. Keep format-specific delivery notes in the session, not as a second explanation of the concept.
 
-Let each format spend its time differently. A reader can linger over *Managing the desk* and return to it later. In a live session, use that time for learners to compare their two runs and discuss an unexpected result. Preserve the teaching point and the evidence of learning across both formats.
+Let each format spend its time differently. A reader can linger over *Managing the desk* and return to it later. In a live session, pause at the two refrigerator drawings and ask which record establishes the current approval before revealing the index. Preserve the teaching point and the evidence of learning across both formats.
 
 ## Chapter and section contracts
 
@@ -89,3 +89,4 @@ Use the [chapter overview template](templates/chapter-overview.md) and [section 
 Follow the scene-led style in [Chapter 1, section 2](../chapters/01-the-agent/02-from-the-file-drawer-to-the-desk/manuscript.md). [Chapter 5, section 2](../chapters/05-tools-mcp-and-skills/02-teach-the-agent-a-procedure/manuscript.md) applies the same voice to a later concept. Begin with the learner's need; introduce terminology only when it helps; give the reader something to inspect; carry the result into the next scene. The templates define structure, not a rigid paragraph count or mandatory phrases.
 
 Use `Draft outline` for a narrative plan and `Draft manuscript` for developed reader-facing prose. Chapter overview status reflects the chapter as a whole; sections may mature at different rates. Do not mark a section complete merely because it conforms to the template.
+
