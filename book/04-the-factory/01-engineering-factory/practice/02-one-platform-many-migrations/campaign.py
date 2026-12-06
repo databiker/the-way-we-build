@@ -103,7 +103,7 @@ def check():
         rows = list(csv.DictReader(handle))
     # Compare the newly built product to separately authored legacy records.
     # This checks Python fixture parity, never a deployed DAX query or security.
-    product_path = HERE.parents[2] / '07-medallion-architecture-and-products/02-conform-and-publish-shared-data/practice/product.py'
+    product_path = HERE.parents[3] / '02-the-work/07-medallion-and-data-products/practice/02-conform-and-publish-shared-data/product.py'
     gold = runpy.run_path(str(product_path))['build']()[3]
     mapping = {'Cust': 'customer_id', 'Period': 'month', 'Region': 'region',
                'State': 'status', 'Seats': 'seats', 'Eligible': 'eligible', 'Lost': 'lost'}
@@ -122,7 +122,7 @@ def check():
     assert sum(int(r['Seats']) for r in feb if r['State'] == 'active') == 11
     proposal = dict(version=1, kind='optimization', rule='normalization-candidate-v1',
                     assets=['scratch:january_region', 'scratch:february_region', 'scratch:received_region'],
-                    evidence='three uppercase rules plus one case-preserving broad-search false positive in Chapter 16 rehearsal',
+                    evidence='three uppercase rules plus one case-preserving broad-search false positive in the optimization factory rehearsal',
                     baseline=dict(duplicate_rule_definitions=3),
                     target=dict(shared_operations=1, caller_locations=3),
                     exclusions=['display_label preserves case by contract'],
