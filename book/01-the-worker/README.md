@@ -1,0 +1,14 @@
+# The Worker
+
+Understand the capabilities and limits of an agent before asking it to do engineering work.
+
+The [original illustrated slides](../../design/references/chapter-01-original-slides.png) provide the starting story; the [fixed visual oracles](../../docs/visual-guide.md#canonical-oracle-set) govern new artwork. Existing vector compositions are draft prototypes.
+
+## Topics
+
+- [Models and reasoning](01-models-and-reasoning/README.md) — Meet the model, choose a model for the job, and understand the role of reasoning effort.
+- [Context and memory](02-context-and-memory/README.md) — Understand the desk, the context budget, retrieval and durable knowledge before introducing tools.
+- [Tools and the agent loop](03-tools-and-agent-loop/README.md) — Distinguish a model from a tool-using agent; follow the think–act–observe–adapt loop.
+- [Working with an agent](04-working-with-an-agent/README.md) — Try a small local assignment in GitHub Copilot and inspect the result.
+
+[Book index](../../README.md#read-the-book)

@@ -1,0 +1,167 @@
+"""Read and validate The Way We Build from its canonical Markdown indexes."""
+import argparse
+import re
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+BOOK = ROOT / "book"
+LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
+GUIDE = re.compile(r"^# (\d{2}\.\d{2}) · (.+)$", re.M)
+GUIDE_FILE = re.compile(r"(\d{2}\.\d{2})-[a-z0-9-]+\.md")
+NUMBERED = re.compile(r"\d{2}-[a-z0-9-]+")
+PARTS = ["01-the-worker", "02-the-work", "03-the-workshop", "04-the-factory"]
+STATUS = {"Draft outline", "Draft manuscript", "Reviewed"}
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def heading_body(index, heading):
+    match = re.search(rf"^## {re.escape(heading)}[ \t]*$", read(index), re.M)
+    if not match:
+        raise ValueError(f"{index.relative_to(ROOT)}: missing {heading}")
+    return re.split(r"^## ", read(index)[match.end():], maxsplit=1, flags=re.M)[0].strip()
+
+
+def linked(index, heading):
+    return [(index.parent / unquote(urlsplit(m[1]).path)).resolve()
+            for line in heading_body(index, heading).splitlines() if line.startswith("- [")
+            for m in LINK.finditer(line)
+            if not urlsplit(m[1]).scheme]
+
+
+def inventory():
+    return [(part, [(topic, linked(topic, "Guides"))
+                    for topic in linked(part, "Topics")])
+            for part in linked(ROOT / "README.md", "Read the book")]
+
+
+def anchors(text):
+    seen = {}
+    result = set()
+    for line in text.splitlines():
+        m = re.match(r"^#{1,6} (.+)$", line)
+        if not m:
+            continue
+        heading = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", m[1])
+        slug = re.sub(r"[^\w\-\s]", "", heading.lower()).replace(" ", "-")
+        n = seen.get(slug, 0)
+        seen[slug] = n + 1
+        result.add(f"{slug}-{n}" if n else slug)
+    result.update(re.findall(r'<a\s+(?:id|name)=["\']([^"\']+)["\']', text))
+    return result
+
+
+def check():
+    errors = []
+    ids = {}
+    topics = 0
+    try:
+        parts = inventory()
+        expected_parts = [BOOK / name / "README.md" for name in PARTS]
+        if [p for p, _ in parts] != expected_parts:
+            errors.append("Book index must link the four parts once, in story order")
+        if {p.name for p in BOOK.iterdir() if p.is_dir()} != set(PARTS):
+            errors.append("Unexpected or missing part directories")
+        if (ROOT / "chapters").exists():
+            errors.append("Legacy chapter/section hierarchy remains")
+        for part, entries in parts:
+            listed_topics = [t for t, _ in entries]
+            expected_topics = {p / "README.md" for p in part.parent.iterdir()
+                               if p.is_dir() and NUMBERED.fullmatch(p.name)}
+            if (not listed_topics or set(listed_topics) != expected_topics
+                    or len(listed_topics) != len(expected_topics)):
+                errors.append(f"{part.relative_to(ROOT)}: missing, duplicate or unexpected topic links")
+            for topic, guides in entries:
+                topics += 1
+                expected_guides = {p for p in topic.parent.glob("*.md")
+                                   if GUIDE_FILE.fullmatch(p.name)}
+                if (not guides or set(guides) != expected_guides
+                        or len(guides) != len(expected_guides)):
+                    errors.append(f"{topic.relative_to(ROOT)}: missing, duplicate or unexpected guide links")
+                extras = {p for p in topic.parent.glob("*.md")} - expected_guides - {topic}
+                if extras:
+                    errors.append(f"{topic.relative_to(ROOT)}: unexpected Markdown files: {extras}")
+                bad_dirs = {p.name for p in topic.parent.iterdir() if p.is_dir()} - {"assets", "research", "practice"}
+                if bad_dirs:
+                    errors.append(f"{topic.relative_to(ROOT)}: unexpected directories {bad_dirs}")
+                for guide in guides:
+                    body = read(guide)
+                    label = guide.relative_to(ROOT)
+                    headings = GUIDE.findall(body)
+                    if (len(headings) != 1 or not body.startswith("# ")
+                            or not GUIDE_FILE.fullmatch(guide.name)
+                            or guide.name.split("-")[0] != headings[0][0]):
+                        errors.append(f"{label}: expected one guide with matching stable ID in heading and filename")
+                        continue
+                    gid, title = headings[0]
+                    if gid in ids:
+                        errors.append(f"Duplicate guide {gid}: {ids[gid]}, {label}")
+                    ids[gid] = label
+                    if f"[{gid} · {title}]({guide.name})" not in read(topic):
+                        errors.append(f"{label}: topic link must match guide ID and title")
+                    status = re.search(r"^\*\*Status:\*\* (.+)$", body, re.M)
+                    if not status or status[1] not in STATUS:
+                        errors.append(f"{label}: missing or invalid status")
+                    if "[Topic overview](README.md)" not in body:
+                        errors.append(f"{label}: missing topic return link")
+                    if re.search(r"^### \d{2}\.\d{2} · ", body, re.M):
+                        errors.append(f"{label}: multiple concept headings; split into individual guides")
+    except (OSError, ValueError) as exc:
+        errors.append(str(exc))
+    for source in ROOT.rglob("*.md"):
+        if ".git" in source.parts or "templates" in source.relative_to(ROOT).parts:
+            continue
+        body = read(source)
+        prose = re.sub(r"^\s*[\x60]{3}.*?^\s*[\x60]{3}[^\n]*", "", body, flags=re.M | re.S)
+        for m in LINK.finditer(prose):
+            url = urlsplit(m[1])
+            if url.scheme or url.netloc:
+                continue
+            target = (source.parent / unquote(url.path)).resolve() if url.path else source
+            if not target.exists():
+                errors.append(f"{source.relative_to(ROOT)}: broken link {m[1]}")
+            elif url.fragment and target.is_file() and target.suffix == ".md" and unquote(url.fragment) not in anchors(read(target)):
+                errors.append(f"{source.relative_to(ROOT)}: missing anchor {m[1]}")
+    for error in errors:
+        print(error)
+    if errors:
+        return 1
+    research = len(list(BOOK.glob("*/*/research/*.md")))
+    print(f"OK: {len(parts)} parts, {topics} topics, {len(ids)} unique guides, "
+          f"{research} research files; guide contracts and relative links checked.")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_mutually_exclusive_group(required=True)
+    actions.add_argument("--list", action="store_true")
+    actions.add_argument("--check", action="store_true")
+    actions.add_argument("--guide", help="Stable guide ID, e.g. 02.09")
+    args = parser.parse_args()
+    if args.check:
+        return check()
+    matches = []
+    for part, topics in inventory():
+        if args.list:
+            print(read(part).splitlines()[0])
+        for topic, guides in topics:
+            if args.list:
+                print("  " + read(topic).splitlines()[0].removeprefix("# "))
+            for guide in guides:
+                if args.list:
+                    print("    " + read(guide).splitlines()[0].removeprefix("# "))
+                if args.guide and guide.name.startswith(args.guide + "-"):
+                    matches.append(guide)
+    if args.guide:
+        if len(matches) != 1:
+            parser.error(f"expected one guide for {args.guide}; found {len(matches)}")
+        print(read(matches[0]), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
