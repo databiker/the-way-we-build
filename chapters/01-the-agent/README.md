@@ -6,6 +6,8 @@
 
 A reader who has never opened VS Code meets our illustrated engineer. The engineer can explain a great many things. Can they help with one small change in *our* project? By the last page, the reader has asked GitHub Copilot to add a test and checked the result themselves.
 
+Visual reference: [the original nine illustrated guides](../../design/references/chapter-01-original-slides.webp).
+
 **Learner's question:** How can a model become an agent I can work with?
 
 **By the end:** Use GitHub Copilot to add a test, inspect the change and compare two runs.
@@ -16,7 +18,7 @@ A reader who has never opened VS Code meets our illustrated engineer. The engine
 
 **Purpose:** Compare language models, model choice and reasoning effort.
 
-**Outcome:** Explain the difference between trained knowledge and project evidence, and compare model and effort choices on a fixed task.
+**Outcome:** Explain the difference between trained knowledge and current project evidence; choose a model and reasoning effort for the work.
 
 **Scope and handoff:** Keep tools, context assembly and agent execution for the following sections.
 
