@@ -6,7 +6,7 @@
 
 Meet a capable worker. Give them a desk, useful project records and tools. Watch those pieces become an agent, then try one small assignment with GitHub Copilot.
 
-This chapter follows the connected progression in the [original nine illustrated guides](../../design/references/chapter-01-original-slides.png). Model choice and time to think lead into context, tools, the agent loop, Copilot and a first assignment. The technical example supports that journey.
+The first section retains a rough vector composition pilot (not accepted final artwork). Use the original visual reference for the intended storybook quality. This chapter follows the connected progression in the [original nine illustrated guides](../../design/references/chapter-01-original-slides.png). Model choice and time to think lead into context, tools, the agent loop, Copilot and a first assignment. The technical example supports that journey.
 
 ![Original Chapter 1 illustrated guides](../../design/references/chapter-01-original-slides.png)
 
@@ -22,7 +22,7 @@ This chapter follows the connected progression in the [original nine illustrated
 
 **Outcome:** Explain why a capable model still needs project information and why the job matters when choosing a model or reasoning effort.
 
-**Scope and handoff:** Establish the worker before finding their desk.
+**Scope and handoff:** Establish the worker through training, inference, tokens, model capabilities, task-appropriate choice and reasoning effort before finding their desk.
 
 ### [From the file drawer to the desk](02-from-the-file-drawer-to-the-desk/manuscript.md)
 
@@ -30,7 +30,7 @@ This chapter follows the connected progression in the [original nine illustrated
 
 **Outcome:** Distinguish what is in the cabinet from what is on the desk; follow the current refrigerator approval and explain why useful context matters.
 
-**Scope and handoff:** Keep managing the desk as a short continuation of the context guide; tools come next.
+**Scope and handoff:** Distinguish the context window, token budget, context engineering, discoverable project knowledge and persistent memory; tools come next.
 
 ### [Watch the agent work](03-watch-the-agent-work/manuscript.md)
 
@@ -38,7 +38,7 @@ This chapter follows the connected progression in the [original nine illustrated
 
 **Outcome:** Explain the think–act–observe–adapt loop through one small repair.
 
-**Scope and handoff:** Follow the job on the page before trying it in Copilot.
+**Scope and handoff:** Explain tool calls, observation, the agent loop, bounded autonomy and stopping conditions before trying it in Copilot.
 
 ### [Take your first turn with GitHub Copilot](04-take-your-first-turn-with-github-copilot/manuscript.md)
 

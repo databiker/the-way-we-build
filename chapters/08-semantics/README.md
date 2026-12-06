@@ -14,7 +14,7 @@ The reader has a data product and needs to expose consistent churn metrics. Buil
 
 ### [Give data business meaning](01-give-data-business-meaning/manuscript.md)
 
-**Purpose:** Distinguish semantics and semantic models, then connect facts and dimensions.
+**Purpose:** Start with semantics: entities, attributes, relationships, terminology, business definitions, metrics, time and ambiguity. Then explain the semantic model, model tables, facts and dimensions, relationships, cardinality, filter propagation, hierarchies and metadata.
 
 **Outcome:** Explain the role of a semantic model and identify facts, dimensions and relationships for the churn example.
 
@@ -22,7 +22,7 @@ The reader has a data product and needs to expose consistent churn metrics. Buil
 
 ### [Calculate and serve the result](02-calculate-and-serve-the-result/manuscript.md)
 
-**Purpose:** Use DAX and understand the role of Direct Lake.
+**Purpose:** Build understanding of DAX: measures versus calculated columns, aggregations, row context, filter context, CALCULATE, ratios, totals, time intelligence and measure composition. Compare Import, DirectQuery, Direct Lake and composite storage modes.
 
 **Outcome:** Implement the agreed churn measure, test totals and filtered edge cases against independent expectations, and justify a supported storage mode.
 
@@ -30,7 +30,7 @@ The reader has a data product and needs to expose consistent churn metrics. Buil
 
 ### [Build and trace the model](03-build-and-trace-the-model/manuscript.md)
 
-**Purpose:** Complete the semantic model work order and follow actual upstream dependencies.
+**Purpose:** Explain model engineering: definitions and partitions, TMDL, PBIP, XMLA, row/object-level security, identity, query execution, memory and refresh, source control, deployment, parity, regression testing and lineage. Apply these in the model work order.
 
 **Outcome:** Build and query the model; demonstrate parity, filter behavior and allowed/denied access, then trace a result to source evidence.
 

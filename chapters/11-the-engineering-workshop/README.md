@@ -14,7 +14,7 @@ Several assignments have produced shared engineering assets. Organize the enviro
 
 ### [Organize the workshop](01-organize-the-workshop/manuscript.md)
 
-**Purpose:** Make the shared engineering environment and instructions discoverable.
+**Purpose:** Explain the workshop as the environment: shared repositories, tools, standards, instructions, discoverability, and reusable skills.
 
 **Outcome:** Arrange concise entry guidance, task-specific procedures, approved tools and examples so a fresh agent can locate the authority for its work order.
 
@@ -22,7 +22,7 @@ Several assignments have produced shared engineering assets. Organize the enviro
 
 ### [Make knowledge survive a session](02-make-knowledge-survive-a-session/manuscript.md)
 
-**Purpose:** Capture durable decisions and define contracts between processes.
+**Purpose:** Explain organizational memory: durable decisions, documentation, examples, context management and contracts between processes.
 
 **Outcome:** Record a decision and a versioned handoff, validate its shape and evidence, and have a fresh session reconstruct what is verified and what remains unknown.
 
@@ -30,7 +30,7 @@ Several assignments have produced shared engineering assets. Organize the enviro
 
 ### [Design the harness](03-design-the-harness/manuscript.md)
 
-**Purpose:** Introduce harness engineering as a way to shape reliable agent behavior.
+**Purpose:** Explain harness engineering: guardrails, deterministic checks, validation, human approval, bounded execution, review and repair loops, nested loops and stopping conditions. Examine traces, evaluations, repeatability and minimum effective instructions.
 
 **Outcome:** Run a bounded implement–check–review–repair loop, preserve human release gates, stop on a blocker and compare one targeted workshop change with the same acceptance criteria.
 

@@ -14,7 +14,7 @@ The business leader needs a usable experience. Follow the same governed churn de
 
 ### [Bring the result to the business](01-bring-the-result-to-the-business/manuscript.md)
 
-**Purpose:** Use the storefront picture to introduce Fabric Apps, its supported starter and the division between interface and data access.
+**Purpose:** Distinguish consumption experiences: reports, dashboards, visualization, filters, exploration, data agents and applications. Use the storefront picture to introduce Fabric Apps and the division between interface and data access.
 
 **Outcome:** Trace a supported sample from the user's region selection through its semantic-model connection to the displayed governed measure.
 
@@ -22,7 +22,7 @@ The business leader needs a usable experience. Follow the same governed churn de
 
 ### [Build the application pieces](02-build-the-application-pieces/manuscript.md)
 
-**Purpose:** Read and modify the supplied app's typed request and response, reusable display and changing filter state, introducing terms as each becomes useful.
+**Purpose:** Build the application mental model: frontend, backend, APIs, JSON, GraphQL where applicable, JavaScript, TypeScript, components, state, requests and responses.
 
 **Outcome:** Modify one filter and result component, inspect its types and data request, and handle a failing request without substituting invented data.
 
