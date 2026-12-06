@@ -13,7 +13,7 @@ NUMBERED = re.compile(r"\d{2}-[a-z0-9-]+")
 PARTS = ["01-the-worker", "02-the-work", "03-the-workshop", "04-the-factory"]
 STAGES = ("Draft outline", "Draft manuscript", "Illustrated draft", "Reviewed")
 STATUS = set(STAGES)
-STATUS_LINE = re.compile(r"^\*\*Status:\*\* (.+)$", re.M)
+STATUS_LINE = re.compile(r"^\*\*Status:\*\*[ \t]*(.*)$", re.M)
 ARTWORK_STATUS = {"Illustrated draft", "Reviewed"}
 IMAGE = re.compile(r"""(?<!\\)!\[[^\]\n]*\]\(([^)\s]+)(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*\)""")
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif"}
@@ -43,8 +43,8 @@ def inventory():
             for part in linked(ROOT / "README.md", "Read the book")]
 
 
-def guide_status(guide):
-    states = STATUS_LINE.findall(read(guide))
+def guide_status(guide, body=None):
+    states = STATUS_LINE.findall(read(guide) if body is None else body)
     if len(states) != 1 or states[0] not in STATUS:
         raise ValueError(f"{guide.relative_to(ROOT)}: expected one valid status")
     return states[0]
@@ -178,11 +178,13 @@ def check():
                     ids[gid] = label
                     if f"[{gid} · {title}]({guide.name})" not in read(topic):
                         errors.append(f"{label}: topic link must match guide ID and title")
-                    status = re.search(r"^\*\*Status:\*\* (.+)$", body, re.M)
-                    if not status or status[1] not in STATUS:
-                        errors.append(f"{label}: missing or invalid status")
-                    elif status[1] in ARTWORK_STATUS and not has_local_artwork(guide, body):
-                        errors.append(f"{label}: illustrated or reviewed guide must link actual local artwork inline")
+                    try:
+                        status = guide_status(guide, body)
+                    except ValueError as exc:
+                        errors.append(str(exc))
+                    else:
+                        if status in ARTWORK_STATUS and not has_local_artwork(guide, body):
+                            errors.append(f"{label}: illustrated or reviewed guide must link actual local artwork inline")
                     if "[Topic overview](README.md)" not in body:
                         errors.append(f"{label}: missing topic return link")
                     if re.search(r"^### \d{2}\.\d{2} · ", body, re.M):
