@@ -11,7 +11,10 @@ GUIDE = re.compile(r"^# (\d{2}\.\d{2}) · (.+)$", re.M)
 GUIDE_FILE = re.compile(r"(\d{2}\.\d{2})-[a-z0-9-]+\.md")
 NUMBERED = re.compile(r"\d{2}-[a-z0-9-]+")
 PARTS = ["01-the-worker", "02-the-work", "03-the-workshop", "04-the-factory"]
-STATUS = {"Draft outline", "Draft manuscript", "Reviewed"}
+STATUS = {"Draft outline", "Draft manuscript", "Illustrated draft", "Reviewed"}
+ARTWORK_STATUS = {"Illustrated draft", "Reviewed"}
+IMAGE = re.compile(r"""(?<!\\)!\[[^\]\n]*\]\(([^)\s]+)(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*\)""")
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif"}
 
 
 def read(path):
@@ -52,6 +55,41 @@ def anchors(text):
         result.add(f"{slug}-{n}" if n else slug)
     result.update(re.findall(r'<a\s+(?:id|name)=["\']([^"\']+)["\']', text))
     return result
+
+
+def rendered_prose(body):
+    """Exclude common non-rendered Markdown contexts before checking inline images."""
+    body = re.sub(r"<!--.*?(?:-->|$)", "", body, flags=re.S)
+    lines = []
+    fence = None
+    for line in body.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*", line):
+                fence = None
+            continue
+        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            fence = opening[1]
+            continue
+        if line.startswith(("    ", "\t")):
+            continue
+        lines.append(line)
+    prose = "\n".join(lines)
+    return re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", prose, flags=re.S)
+
+
+def has_local_artwork(guide, body):
+    # Presence only: visual, technical and independent review still require people/agents.
+    prose = rendered_prose(body)
+    for match in IMAGE.finditer(prose):
+        url = urlsplit(match[1])
+        if url.scheme or url.netloc or not url.path:
+            continue
+        target = (guide.parent / unquote(url.path)).resolve()
+        if (target.is_relative_to(ROOT) and target.suffix.lower() in IMAGE_SUFFIXES
+                and target.is_file() and target.stat().st_size > 0):
+            return True
+    return False
 
 
 def check():
@@ -105,6 +143,8 @@ def check():
                     status = re.search(r"^\*\*Status:\*\* (.+)$", body, re.M)
                     if not status or status[1] not in STATUS:
                         errors.append(f"{label}: missing or invalid status")
+                    elif status[1] in ARTWORK_STATUS and not has_local_artwork(guide, body):
+                        errors.append(f"{label}: illustrated or reviewed guide must link actual local artwork inline")
                     if "[Topic overview](README.md)" not in body:
                         errors.append(f"{label}: missing topic return link")
                     if re.search(r"^### \d{2}\.\d{2} · ", body, re.M):

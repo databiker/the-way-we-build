@@ -19,12 +19,12 @@ The [workshop and factory diagram](../design/references/workshop-and-factory.web
 ## The shared visual language
 
 - Use warm parchment, dark serif titles and ink-blue explanatory text. Keep ivy, the owl and the distant landscape at the edges so the teaching illustration gets the center. Avoid expanding decorative scenery into the teaching area unless the scene itself explains the concept.
-- Reuse the engineer and familiar objects when they help the learner recognize an idea. Keep headings, questions, labels and takeaways editable. Place artwork separately so an editor can replace a pose or move a label. [Reusable Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726)
-- Choose the arrangement that best answers the learner’s question. The six layout guides include a model comparison, a pipeline process and a shortcut work order. Their dashed boxes mark where lesson-specific illustrations go. [Figma layout guides](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749)
+- Reuse the engineer and familiar objects when they help the learner recognize an idea. Keep the canonical guide copy editable in Markdown. An original flattened illustration is acceptable for the illustrated-guide collection when its actual appearance and content meet these standards; do not claim it has editable layers. Preserve original bytes. If the requested deliverable is an editable composition or slide, keep text, artwork and meaningful connectors separately editable and verify the actual format. [Reusable Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726)
+- Choose the arrangement that best answers the learner’s question. The six layout guides include a model comparison, a pipeline process and a shortcut work order. Their dashed boxes mark where guide-specific illustrations go. [Figma layout guides](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749)
 
-## One lesson on paper and on screen
+## One guide on paper and on screen
 
-| Format | What the learner needs | Example from lesson 01.03 |
+| Format | What the learner needs | Example from guide 01.03 |
 | --- | --- | --- |
 | Book page | Enough explanation to understand the idea and try it independently. Reflow the story for a portrait page. | A straightforward latch question leads into a sticking-door problem. The scene explains the value and limits of more thought, then asks what observation could supply the missing information. [Portrait pilot](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=40-1791) |
 | Live slide | A figure or question everyone can read while the facilitator speaks. Put the discussion cue and demonstration steps in presenter notes. | Three illustrated cards let the room compare naming the latch’s purpose, explaining its movement and diagnosing why it sticks. [Widescreen pilot](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=40-1759) |
