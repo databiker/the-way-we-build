@@ -79,7 +79,7 @@ Azure Data Lake Storage builds on Blob Storage, adding capabilities designed for
 
 **A centralized, scalable repository for diverse data, ready for processing and analysis.**
 
-![Original data lake visual oracle: different kinds of data flow into a mountain lake, with key traits, a warehouse comparison and a takeaway.](02.08-data-lake-oracle.webp)
+![Original data lake visual oracle: different kinds of data flow into a mountain lake, with key traits, a warehouse comparison and a takeaway.](../../../design/references/data-lake-slide.webp)
 
 A data lake brings different kinds of data together without requiring everything to conform to a fixed structure first. It can retain original files and prepared data. Object storage is a common foundation.
 
