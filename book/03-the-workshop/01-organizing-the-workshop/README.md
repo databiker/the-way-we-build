@@ -5,7 +5,11 @@ Distinguish the shared environment from the agent and the factory; make the repo
 ## Guides
 
 - [11.01 · The engineering workshop](11.01-the-engineering-workshop.md)
+- [11.10 · What belongs in a shared repository?](11.10-what-belongs-in-a-shared-repository.md)
 - [11.02 · Instructions and discoverability](11.02-instructions-and-discoverability.md)
+- [11.11 · What belongs in agent instructions?](11.11-what-belongs-in-agent-instructions.md)
+- [11.12 · How does an agent discover project guidance?](11.12-how-does-an-agent-discover-project-guidance.md)
+- [11.13 · How do we make a workshop repeatable?](11.13-how-do-we-make-a-workshop-repeatable.md)
 
 ## Scope notes
 

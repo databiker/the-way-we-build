@@ -5,7 +5,10 @@ Orient the reader to Fabric, its tenant, capacities, workspaces and items.
 ## Guides
 
 - [02.01 · What is Microsoft Fabric?](02.01-what-is-microsoft-fabric.md)
+- [02.16 · What is a Fabric tenant?](02.16-what-is-a-fabric-tenant.md)
+- [02.17 · What is a Fabric capacity?](02.17-what-is-a-fabric-capacity.md)
 - [02.02 · What is a workspace?](02.02-what-is-a-workspace.md)
+- [02.18 · What is a Fabric item?](02.18-what-is-a-fabric-item.md)
 
 ## Scope notes
 

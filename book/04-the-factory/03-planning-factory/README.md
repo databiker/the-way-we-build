@@ -5,9 +5,14 @@ Reconcile evidence with existing and planned assets, resolve permissions, and ap
 ## Guides
 
 - [12.07 · The planning factory](12.07-the-planning-factory.md)
+- [12.29 · How do we reconcile required and existing assets?](12.29-how-do-we-reconcile-required-and-existing-assets.md)
+- [12.30 · What is the engineering delta?](12.30-what-is-the-engineering-delta.md)
 - [12.08 · Before you build, look and link](12.08-before-you-build-look-and-link.md)
 - [12.09 · Plan the permission dependency](12.09-plan-the-permission-dependency.md)
 - [12.10 · Build a dependency-aware work graph](12.10-build-a-dependency-aware-work-graph.md)
+- [12.31 · How do we detect invalid dependencies?](12.31-how-do-we-detect-invalid-dependencies.md)
+- [12.32 · How do we prioritize and size the work?](12.32-how-do-we-prioritize-and-size-the-work.md)
+- [12.33 · How do we publish a plan without duplicating work?](12.33-how-do-we-publish-a-plan-without-duplicating-work.md)
 - [12.11 · Approve the engineering delta](12.11-approve-the-engineering-delta.md)
 
 ## Scope notes

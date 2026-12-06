@@ -5,8 +5,16 @@ Meet the model, choose a model for the job, and understand the role of reasoning
 ## Guides
 
 - [01.01 · Meet the language model](01.01-meet-the-language-model.md)
+- [01.12 · How does a model learn?](01.12-how-does-a-model-learn.md)
+- [01.13 · What happens when a model answers?](01.13-what-happens-when-a-model-answers.md)
+- [01.14 · What is a token?](01.14-what-is-a-token.md)
+- [01.15 · Why can the same question get different answers?](01.15-why-can-the-same-question-get-different-answers.md)
+- [01.16 · Why can a model sound right and still be wrong?](01.16-why-can-a-model-sound-right-and-still-be-wrong.md)
+- [01.19 · What can a model see and produce?](01.19-what-can-a-model-see-and-produce.md)
 - [01.02 · Choose the right model](01.02-choose-the-right-model.md)
 - [01.03 · Giving the model time to think](01.03-giving-the-model-time-to-think.md)
+- [01.17 · How can a worker break down a hard problem?](01.17-how-can-a-worker-break-down-a-hard-problem.md)
+- [01.18 · When should a worker ask instead of guess?](01.18-when-should-a-worker-ask-instead-of-guess.md)
 
 ## Scope notes
 

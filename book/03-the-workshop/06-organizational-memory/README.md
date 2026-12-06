@@ -5,7 +5,11 @@ Make decisions, templates, examples, evidence and handoffs survive an individual
 ## Guides
 
 - [11.03 · Durable knowledge and templates](11.03-durable-knowledge-and-templates.md)
+- [11.14 · What is a durable engineering decision?](11.14-what-is-a-durable-engineering-decision.md)
+- [11.15 · What makes a template useful?](11.15-what-makes-a-template-useful.md)
 - [11.04 · A contract between two processes](11.04-a-contract-between-two-processes.md)
+- [11.16 · What is a structured handoff?](11.16-what-is-a-structured-handoff.md)
+- [11.17 · How do we evolve an output contract?](11.17-how-do-we-evolve-an-output-contract.md)
 
 ## Scope notes
 
