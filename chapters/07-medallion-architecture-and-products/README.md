@@ -14,11 +14,11 @@ The reader can bring data into the platform. Organize it into source-aligned, sh
 
 ### [Give each layer a purpose](01-give-each-layer-a-purpose/manuscript.md)
 
-**Purpose:** Meet the medallion architecture and its source-aligned Bronze layer.
+**Purpose:** Meet the medallion architecture as an overview of layer responsibilities, then examine its source-aligned Bronze layer.
 
-**Outcome:** Trace source provenance, assign layer responsibilities and state what one customer-month row will mean before implementing it.
+**Outcome:** Assign layer responsibilities and trace source provenance.
 
-**Scope and handoff:** Leave conformed and consumption-ready definitions to the next section.
+**Scope and handoff:** Give Bronze, Silver and Gold one clear purpose each before examining Bronze. Leave Silver conformance, Gold shaping and customer-month row design to the next section.
 
 ### [Conform and publish shared data](02-conform-and-publish-shared-data/manuscript.md)
 

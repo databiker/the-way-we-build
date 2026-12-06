@@ -16,6 +16,8 @@ Shared business foundations should not be reimplemented for every report.
 
 A finished product leaves the workshop with a defined purpose, specifications and known quality checks. Prepare data for a defined consumer and purpose. Gold exposes consumption-ready tables or views at an intentional grain, with business logic placed according to architectural boundaries.
 
+Before choosing a Gold destination, ask what one row means. Use a tiny expected customer-month table to make grain visible. Agree on customer identity, month boundaries and how a late or corrected record should affect that row.
+
 Work order 04: build the small customer-month Gold product over the shared Silver data. Agree on grain, inputs, row meaning, period boundaries, freshness and expected records before implementation. Make the contract concrete in the next section; keep the analytical churn measure for Chapter 8.
 
 A Gold product is designed for consumption, not just another transformed table.

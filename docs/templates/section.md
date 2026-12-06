@@ -2,14 +2,14 @@
 
 **Status:** Draft outline
 
-One brief orientation sentence introducing the scene or question that drives the section.
+One brief orientation sentence if it helps the reader enter the section.
 
-### NN.NN · Stable lesson title
+### NN.NN · Stable guide title
 
-Begin with a concrete question, familiar object, observation or moment in the continuing story. Introduce the technical idea when the learner needs it. Explain what actually happens in the environment; keep the example and language appropriate to the learner's current knowledge.
+Compose an illustrated explanation of one central idea: the picture or diagram, its necessary labels, concise supporting words and the insight to carry forward. Choose the visual arrangement that makes the idea easiest to understand; a scene, comparison or process can work. Use the chapter's visual reference and the editorial and visual guides, not a fixed paragraph or card count.
 
-Give the learner an action, comparison or observation they can perform. Explain what evidence they should inspect and what that evidence can and cannot establish. Ground material technical claims in appropriate authoritative sources and cite them near the claims. Use the research-section skill for gaps or uncertain mechanisms.
+Include the illustration inline, or an explicit composition brief beside its copy until the artwork is available. Keep meaningful labels and text editable; make the picture explain something rather than merely decorate prose. Ground material claims with unobtrusive source links. Add an example, observation or practice when needed for understanding or application; keep unnecessary setup and authoring notes off the main reading path.
 
-Close with the insight the learner should carry forward. Add more stable lesson headings if this section needs them; do not introduce unrelated concepts simply to fill the template.
+Add more stable guide headings as needed. Develop the existing section in place.
 
 [Chapter overview](../README.md) · [Next section](../02-section-slug/manuscript.md)

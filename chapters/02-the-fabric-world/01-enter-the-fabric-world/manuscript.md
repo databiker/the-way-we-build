@@ -10,7 +10,7 @@ The local test gave us something we could inspect. A business question will need
 
 The business leader's question fits in a sentence. Answering it will take more than a sentence from our engineer. We need customer records, a way to work with them and a result someone can use. Before we ask an agent to help, we need to find where that work happens.
 
-Picture a town with places for receiving supplies, processing them and serving customers. The activities are connected, but each place has a different job. Microsoft Fabric brings related data activities into a shared platform: bringing data in, preparing it, analyzing it and presenting results. It is a service we use online. Its shared data lake is called **OneLake**. [Microsoft Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)
+Picture a town with places for receiving supplies, processing them and serving customers. The activities are connected, but each place has a different job. Microsoft Fabric brings related data activities into a shared platform: bringing data in, preparing it, analyzing it and presenting results. It is a service we use online. First we will locate our work, then discover the storage it relies on. [Microsoft Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)
 
 The town helps us picture connected activities. In the actual software, we work with **items**: named things such as a lakehouse, a notebook, a pipeline or a report. We will learn their details when we need them. For now, notice the different jobs in this fictional practice workspace:
 
@@ -57,11 +57,43 @@ In a live sandbox, record the workspace name from its header and two item names 
 
 We can now give our teammate a better answer: “The `CustomerData` lakehouse in the `CustomerPractice` workspace.” That tells them where we looked. It still leaves a question about the storage behind that address.
 
+### 02.07 · What is blob storage?
+
+Imagine a storehouse that can hold a customer file, an invoice, a photograph or a recording. Each object has a name so we can find it again, without the storehouse needing to understand what is inside.
+
+**Object storage** is a way to store named digital objects at scale. Microsoft's cloud object storage service is called **Azure Blob Storage**. Our `customers.csv` file could live in a storage container alongside a document or an image. The service can store and retrieve those objects without turning them into database tables. [Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
+
+Picture the storehouse and its labeled objects. Which job does the storage perform: keeping the customer file available, or deciding which customers have left? It performs the first. The second still needs data and analytical work.
+
+### 02.08 · What is a data lake?
+
+Streams from different sources feed a lake. Picture customer exports, transaction records and application logs arriving in one shared place.
+
+A **data lake** is a repository designed to collect and retain diverse data at scale for later processing and analysis. It can preserve raw files and also hold prepared data. Object storage is a common foundation. Azure Data Lake Storage Gen2 builds on Azure Blob Storage, adding capabilities such as a hierarchical namespace so data can be organized in directories. [Data lakes](https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake) · [Azure Data Lake Storage](https://learn.microsoft.com/en-us/azure/storage/data-lake-storage/)
+
+The lake is a way of picturing many sources coming together, not a different file format or a promise that the data is already clean. Having all our customer records in the lake does not tell us whether two records refer to the same customer.
+
+### 02.09 · What is a data warehouse?
+
+A business reader needs to find how many customers left in a month. Rather than sift through a pile of source files, they would like to work with organized, related ledgers.
+
+A **data warehouse** is designed for analytical queries over structured data. Tables and relationships make it possible to ask consistent business questions, often using SQL, a language for querying data. A warehouse can receive data from a lake, but it is not simply a more expensive place to store files. Its purpose is analysis. [Data storage options in Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/store-data)
+
+Compare the incoming customer export with a prepared ledger of customer activity by month. Which is closer to what the business reader needs to analyze? The prepared ledger is a better starting point, provided its definitions and data are correct.
+
+### 02.10 · Why combine a lake and a warehouse?
+
+Picture a lakeside storehouse where we can keep incoming materials and work with organized ledgers without needing a separate storage system for each activity.
+
+A **lakehouse** combines the flexible storage of a data lake with capabilities for working reliably with analytical tables. Data can remain in files while table formats and query engines provide structure, managed changes and ways to analyze it. It supports both data preparation and analysis. [Lakehouse overview](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview)
+
+The picture does not mean we must deploy a separate lake and warehouse and connect them together. Nor does a lakehouse prescribe how we refine our data. We will decide how to organize the layers in Chapter 7. For now, keep the distinction between the place data lives and the capabilities we use to work with it.
+
 ### 02.03 · What is OneLake?
 
 Do we need a separate data lake for every building in our town?
 
-Fabric provides **OneLake**, a shared organizational data lake. Each Fabric tenant has one OneLake. Within that shared organization, workspaces and data items provide structure and distribute responsibility. OneLake is not a second workspace we need to create for this exercise. [OneLake — unified data storage](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview#unified-data-storage)
+Fabric provides **OneLake**, a shared organizational data lake. Each Fabric tenant has one OneLake. Within that shared organization, workspaces and data items provide structure and distribute responsibility. OneLake is built on Azure Data Lake Storage Gen2, so the storage foundation we just met sits beneath Fabric's shared lake. We do not need to provision our own Azure storage account to use OneLake. OneLake is not a second workspace we need to create for this exercise. [OneLake — unified data storage](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview#unified-data-storage) · [Fabric overview — OneLake](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)
 
 Let's extend our practice address just far enough to recognize it:
 

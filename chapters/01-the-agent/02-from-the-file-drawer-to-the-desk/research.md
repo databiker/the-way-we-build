@@ -24,3 +24,11 @@ Research verified and refreshed: 2026-12-05 (work order #1). Authoring evidence 
 - **01.06:** Existing lesson and chapter outcome remain supported. Clarify that a fresh conversation is not a fork, and durable records are accessible only through applicable retrieval and permissions. No practice run or context trace has yet verified this scenario.
 
 No chapter brief, lesson IDs, adjacent lesson sequencing or publication status needs changing. No manuscript rewrite in this research-only assignment. Carry the 01.04–01.06 qualifications into the next draft-section pass and validate the proposed exercises before claiming observed outcomes.
+
+
+
+## Current narrative alignment · 2026-12-06
+
+The restored context guide uses the desk/cabinet, current R2 approval (920 mm) and saved R3 approval (940 mm) as short on-page explanations. Lessons 01.05–01.06 form one connected context guide. Multi-condition model experiments, instruction-file installation and repeated fresh-session trials are outside its required reading; their evidence above remains authoring background. No empirical effectiveness figure or universal context-ordering rule is taught.
+
+Reopened Microsoft's [context documentation](https://code.visualstudio.com/docs/agents/concepts/context), “How VS Code assembles context” and “Context window and compaction,” on 2026-12-06. It supports assembled per-request context, limits, and possible detail loss in summaries. The linked [workspace context reference](https://code.visualstudio.com/docs/agents/reference/workspace-context) supports discovering files with available tools; live retrieval remains untested. The current manuscript avoids treating a saved record as automatically included or reliably used.
