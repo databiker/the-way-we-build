@@ -95,11 +95,23 @@ A data warehouse is designed for analytical use of organized data. The two conce
 
 ### 02.09 · What is a data warehouse?
 
-A business reader needs to find how many customers left in a month. Rather than sift through a pile of source files, they would like to work with organized, related ledgers.
+**Structured data organized for analytical questions.**
 
-A **data warehouse** is designed for analytical queries over structured data. Tables and relationships make it possible to ask consistent business questions, often using SQL, a language for querying data. A warehouse can receive data from a lake, but it is not simply a more expensive place to store files. Its purpose is analysis. [Data storage options in Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/store-data)
+![Customer records are prepared into a warehouse table. A SQL query counts the two May customers marked Left, Ava and Mia, and returns two customers.](02.09-data-warehouse.png)
 
-Compare the incoming customer export with a prepared ledger of customer activity by month. Which is closer to what the business reader needs to analyze? The prepared ledger is a better starting point, provided its definitions and data are correct.
+Imagine a collection of organized, related ledgers. Instead of searching through individual customer records, we can ask questions of the tables using SQL, a language for querying data.
+
+- **Structured:** Organizes data into related tables.
+- **Analytical:** Supports filtering, grouping and comparing business data.
+- **Prepared:** Brings together data suited to analytical use.
+
+In our fictional ledger, each customer appears once for May. Ava and Mia are marked Left; Ben is Active. A query counting the May customers marked Left returns two. This illustrates the idea, not a validated business definition of churn.
+
+A lake can hold diverse source and prepared data; a warehouse specializes in structured analytics. In Fabric, the Warehouse item uses SQL and stores its data in OneLake. A warehouse does not automatically make its data or business definitions correct.
+
+**Key takeaway:** A warehouse organizes data so we can answer business questions.
+
+[Data storage options in Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/store-data) · [Warehouse and Lakehouse decision guide](https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-lakehouse-warehouse)
 
 ### 02.10 · Why combine a lake and a warehouse?
 
