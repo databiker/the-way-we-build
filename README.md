@@ -1,8 +1,14 @@
 # The Way We Build
 
-An illustrated book and companion live workshops about engineering with coding agents and Microsoft Fabric.
+An illustrated guide collection about modern data and analytics engineering in an agentic world, told through three connected acts.
 
-The reader begins with a small local assignment and follows a business question about customer churn from its source data to a trustworthy analytical experience. The later chapters turn that individual journey into a shared engineering workshop and repeatable factories for discovery, planning, execution and codebase optimization.
+**The worker.** A new engineer arrives at a small workshop. What does this worker know? What fits on their desk, what can they find in the filing cabinet, and which tools can they use? As we get to know the worker, we discover what makes a language model an agent and how to work with one.
+
+**The work.** A business leader asks which customers are leaving. To answer, we follow the materials from their source through storage, processing, data architecture and business meaning to an experience the leader can trust. We discover what good engineering looks like, one concept at a time.
+
+**The factory.** One successful job is not enough. How could other workers repeat it, share their work and improve the results? We equip a shared workshop, then organize repeatable processes for discovery, planning, execution and optimization. The human engineers remain responsible for what is built and whether it is good enough.
+
+Each illustrated guide makes one part of this world understandable. Together they tell the story of how we move from working with a single agent to building a reliable system of engineering. Read them in sequence or return to an individual concept when you need it. The collection can support a book, presentations and independent reference.
 
 ## Read the book
 
