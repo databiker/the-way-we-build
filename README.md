@@ -113,4 +113,5 @@ Evaluate the process at each work-order handoff, separately from judging the del
 | [Draft a section](.github/skills/draft-section/SKILL.md) | Compose and review the illustrated guide about a dependency graph. |
 | [Adapt a live session](.github/skills/adapt-live-session/SKILL.md) | Turn the door-latch lesson into a ten-minute comparison activity. |
 | [Design an illustration](.github/skills/design-illustration/SKILL.md) | Brief an illustration of context as desk space. |
+| [Transfer an image asset](.github/skills/transfer-image-asset/SKILL.md) | Commit an original ChatGPT-generated illustration without changing its bytes. |
 | [Review a publication](.github/skills/review-publication/SKILL.md) | Check whether the learner has the prerequisites for this slide. |

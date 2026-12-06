@@ -6,6 +6,8 @@ The doorway to the customer data works. Now two small deliveries arrive beside i
 
 ### 06.01 · What is a notebook?
 
+![Illustrated Fabric notebook guide: a Markdown cell explains the work, a code cell cleans the customer region, and the output displays WEST; the compute engine runs the code.](06.01-fabric-notebook.png)
+
 The worker opens an instruction book. One page explains the job; the next contains a step they can run. Underneath, a small grid shows what happened. In Fabric, that book is a **notebook**: text cells explain the work, code cells execute it, and outputs let us inspect the result. The text does not execute, and an old output is not proof that today's input has been processed. [Microsoft: notebook cells and execution](https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook)
 
 We will use a supplied notebook rather than ask you to write a program from a blank page. Open [customer_delivery.ipynb](../02-make-the-implementation-reusable/practice/customer_delivery.ipynb) as text in VS Code, or import it into the Fabric workspace prepared below. Its first code cell names the delivery. Later cells load a shared procedure, write a practice table and check the records. The notebook is the instruction book; the running environment supplies the tools that carry out its code.

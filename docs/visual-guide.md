@@ -1,12 +1,24 @@
 # Illustrating The Way We Build
 
-Draw the part of the lesson a learner needs to see. In the reasoning-effort lesson, the engineer sits at a laptop, pauses over a question, then studies a diagram. The three poses give the learner a way to remember the difference between a quick answer and an investigation. [Reasoning-effort reference](../design/references/reasoning-effort-slide.webp)
+## Canonical oracle set
 
-In *How work moves through the system*, a clipboard carries the work order, a bench holds the workshop’s tools, and an overhead conveyor shows the factory coordinating work. The positions and arrows explain the relationship. Use this composition when several things interact. Use a scene for a concrete analogy, a row for a comparison, or a sequence for actions that unfold over time. [Workshop and factory reference](../design/references/workshop-and-factory.webp)
+Use the author's three approved original images as the fixed visual references for the collection. Open and inspect the actual images before composing a new guide.
+
+| Oracle | What it governs |
+| --- | --- |
+| [Giving the Model Time to Think](../design/references/reasoning-effort-slide.webp) | **Master visual identity.** The original storybook aesthetic, restrained warm parchment, dark serif titles, ink-blue copy, character treatment, open space, panel framing, edge decoration and takeaway scroll. |
+| [What Is a Parquet File?](../design/references/parquet-slide.png) | **Technical explanation and comparison.** A clean central teaching diagram, compact supporting explanation, readable labels and restrained information density. |
+| [What Is a Data Lake?](../design/references/data-lake-slide.webp) | **Scenic metaphor.** A dominant scene that makes an abstract concept intuitive, with supporting panels and a memorable takeaway. |
+
+Always use the reasoning-effort oracle for visual identity; choose the Parquet or Data Lake reference for the teaching composition as appropriate. Keep characters optional and scenery subordinate to the explanation. Match the visual language and clarity, not a rigid layout. Review the actual rendered guide against these originals, never against a chain of recent generated drafts. Change the oracle set only with the author's explicit approval.
+
+These are visual acceptance references, not independent technical evidence. Check each guide's claims against authoritative sources and ensure the illustration conveys the correct relationships. An attractive image that misrepresents a concept is not a pass.
+
+The [workshop and factory diagram](../design/references/workshop-and-factory.webp) remains a useful supplementary example for roles, boundaries and flows; it is not an additional oracle.
 
 ## The shared visual language
 
-- Use warm parchment, dark serif titles and ink-blue explanatory text. Keep ivy, the owl and the distant landscape at the edges so the teaching illustration gets the center.
+- Use warm parchment, dark serif titles and ink-blue explanatory text. Keep ivy, the owl and the distant landscape at the edges so the teaching illustration gets the center. Avoid expanding decorative scenery into the teaching area unless the scene itself explains the concept.
 - Reuse the engineer and familiar objects when they help the learner recognize an idea. Keep headings, questions, labels and takeaways editable. Place artwork separately so an editor can replace a pose or move a label. [Reusable Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726)
 - Choose the arrangement that best answers the learner’s question. The six layout guides include a model comparison, a pipeline process and a shortcut work order. Their dashed boxes mark where lesson-specific illustrations go. [Figma layout guides](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749)
 
