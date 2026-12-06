@@ -11,7 +11,9 @@ GUIDE = re.compile(r"^# (\d{2}\.\d{2}) · (.+)$", re.M)
 GUIDE_FILE = re.compile(r"(\d{2}\.\d{2})-[a-z0-9-]+\.md")
 NUMBERED = re.compile(r"\d{2}-[a-z0-9-]+")
 PARTS = ["01-the-worker", "02-the-work", "03-the-workshop", "04-the-factory"]
-STATUS = {"Draft outline", "Draft manuscript", "Illustrated draft", "Reviewed"}
+STAGES = ("Draft outline", "Draft manuscript", "Illustrated draft", "Reviewed")
+STATUS = set(STAGES)
+STATUS_LINE = re.compile(r"^\*\*Status:\*\* (.+)$", re.M)
 ARTWORK_STATUS = {"Illustrated draft", "Reviewed"}
 IMAGE = re.compile(r"""(?<!\\)!\[[^\]\n]*\]\(([^)\s]+)(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*\)""")
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif"}
@@ -39,6 +41,42 @@ def inventory():
     return [(part, [(topic, linked(topic, "Guides"))
                     for topic in linked(part, "Topics")])
             for part in linked(ROOT / "README.md", "Read the book")]
+
+
+def guide_status(guide):
+    states = STATUS_LINE.findall(read(guide))
+    if len(states) != 1 or states[0] not in STATUS:
+        raise ValueError(f"{guide.relative_to(ROOT)}: expected one valid status")
+    return states[0]
+
+
+def next_unfinished(parts):
+    """Reading-order candidate only; live work ownership is checked separately."""
+    for _, topics in parts:
+        for _, guides in topics:
+            for guide in guides:
+                stage = guide_status(guide)
+                if stage != "Reviewed":
+                    return guide, stage
+    return None
+
+
+def print_status(parts):
+    totals = dict.fromkeys(STAGES, 0)
+    print("Part | " + " | ".join(STAGES) + " | Total")
+    for part, topics in parts:
+        counts = dict.fromkeys(STAGES, 0)
+        for _, guides in topics:
+            for guide in guides:
+                counts[guide_status(guide)] += 1
+        for stage in STAGES:
+            totals[stage] += counts[stage]
+        title = read(part).splitlines()[0].removeprefix("# ")
+        print(title + " | " + " | ".join(str(counts[s]) for s in STAGES)
+              + " | " + str(sum(counts.values())))
+    total = sum(totals.values())
+    print("Total | " + " | ".join(str(totals[s]) for s in STAGES) + " | " + str(total))
+    print(f"{totals['Reviewed']} of {total} reviewed; {total - totals['Reviewed']} unfinished.")
 
 
 def anchors(text):
@@ -180,12 +218,42 @@ def main():
     actions = parser.add_mutually_exclusive_group(required=True)
     actions.add_argument("--list", action="store_true")
     actions.add_argument("--check", action="store_true")
+    actions.add_argument("--status", action="store_true", help="Guide progress by part")
+    actions.add_argument("--next", action="store_true", help="First unfinished guide in reading order")
     actions.add_argument("--guide", help="Stable guide ID, e.g. 02.09")
     args = parser.parse_args()
     if args.check:
         return check()
+    try:
+        parts = inventory()
+        if args.status:
+            print_status(parts)
+            return 0
+        if args.next:
+            # Validate status records first; do not silently select from a corrupt queue.
+            for _, topics in parts:
+                for _, guides in topics:
+                    for guide in guides:
+                        guide_status(guide)
+            candidate = next_unfinished(parts)
+            if candidate is None:
+                print("All indexed guides are Reviewed.")
+            else:
+                guide, stage = candidate
+                print(read(guide).splitlines()[0].removeprefix("# "))
+                print(f"Status: {stage}")
+                print(f"Path: {guide.relative_to(ROOT)}")
+                print("Reading-order candidate; check active issues and PRs before starting.")
+            return 0
+        if args.list:
+            for _, topics in parts:
+                for _, guides in topics:
+                    for guide in guides:
+                        guide_status(guide)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     matches = []
-    for part, topics in inventory():
+    for part, topics in parts:
         if args.list:
             print(read(part).splitlines()[0])
         for topic, guides in topics:
@@ -193,7 +261,8 @@ def main():
                 print("  " + read(topic).splitlines()[0].removeprefix("# "))
             for guide in guides:
                 if args.list:
-                    print("    " + read(guide).splitlines()[0].removeprefix("# "))
+                    print("    " + read(guide).splitlines()[0].removeprefix("# ")
+                          + " [" + guide_status(guide) + "]")
                 if args.guide and guide.name.startswith(args.guide + "-"):
                     matches.append(guide)
     if args.guide:

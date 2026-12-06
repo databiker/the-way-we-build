@@ -40,7 +40,9 @@ Within `book/NN-part/NN-topic/`, each guide has one `NN.NN-slug.md` file. The to
 
 ### Find and validate
 
-- `python3 scripts/book.py --list` — list the collection in reading order.
+- `python3 scripts/book.py --list` — list the collection and guide statuses in reading order.
+- `python3 scripts/book.py --status` — summarize production progress by part.
+- `python3 scripts/book.py --next` — find the first unfinished guide in reading order; apply the [work selection rule](.github/skills/draft-guide/SKILL.md#select-the-next-guide) before starting.
 - `python3 scripts/book.py --guide 02.09` — read one canonical guide.
 - `python3 scripts/book.py --check` — validate structure, guide IDs, links and required artwork for illustrated or reviewed guides. CI runs the same check; it does not establish visual, editorial or technical correctness.
 
