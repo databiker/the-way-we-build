@@ -6,4 +6,4 @@
 
 ## Limitations and follow-up
 
-<!-- Include the process review from README.md#process-improvement-loop. -->
+<!-- Include the process review from copilot-instructions.md#process-improvement-loop. -->

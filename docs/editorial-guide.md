@@ -11,9 +11,9 @@ Demystify modern data and analytics engineering in an agentic world through an a
 - **The workshop** equips the shared engineering environment with repositories, work orders, identities, instructions, tools, skills, organizational memory, harnesses and safeguards.
 - **The factory** grows out of work we understand, coordinating repeatable discovery, planning, execution and optimization with evidence, feedback and human accountability. The workshop is the environment; the factory is the repeatable process operating through it.
 
-The individual illustrated guide is the fundamental unit of value. Each answers a recognizable question and uses the illustration to make a concept intuitive, not as decoration for a manuscript. Topics collect related guides; their sequence builds increasingly sophisticated understanding. Readers can follow the whole story or consult one guide with the prerequisites they already know.
+The individual illustrated guide is the fundamental unit of value. Each answers a recognizable question and uses the illustration to make a concept intuitive, not as decoration for the prose. Topics collect related guides; their sequence builds increasingly sophisticated understanding. Readers can follow the whole story or consult one guide with the prerequisites they already know.
 
-Build the mental model before introducing technical vocabulary. Ground the explanation in authoritative evidence and make the analogy's limits clear. Approachability does not mean shallowness: give consequential concepts their own guides rather than compressing entire disciplines into a few lessons. Use a character, comparison, diagram, narrative, exercise or work order only when it helps explain the concept. The continuing customer example connects the story and the practical path without forcing every guide to become an assignment.
+Build the mental model before introducing technical vocabulary. Ground the explanation in authoritative evidence and make the analogy's limits clear. Approachability does not mean shallowness: give consequential concepts their own guides rather than compressing entire disciplines into a few guides. Use a character, comparison, diagram, narrative, exercise or work order only when it helps explain the concept. The continuing customer example connects the story and the practical path without forcing every guide to become an assignment.
 
 This intent governs the collection's scope, concept progression, writing, illustration and review. Judge a guide by what it makes understandable and how it contributes to the story; retain practical exercises and verification where they serve that purpose.
 
@@ -58,15 +58,15 @@ Use an analogy for one relationship at a time. A larger desk illustrates how muc
 
 The worker, desk, file cabinet, workshop and factory form a connected mental model that helps the reader carry ideas across topics. They are teaching devices, not a theory of how a model or runtime behaves. Establish the real mechanism and evidence first; change the analogy when it conflicts with that evidence.
 
-Use the [research-guide skill](../.github/skills/research-guide/SKILL.md) to discover original papers, technical reports, official documentation, specifications, original engineering posts and talks that support the intended explanation. Match the source to the claim: a product specification can establish supported behavior, a study can establish a result under its conditions, and an engineering case study can illustrate a practice. Neither analogy nor a confident explanation proves effectiveness.
+Match evidence to the claim: a product specification establishes supported behavior, a study establishes results under its conditions, and an engineering case study illustrates a practice. Neither analogy nor confident prose proves effectiveness. Use the [research procedure](../.github/skills/research-guide/SKILL.md) when evidence is missing or uncertain.
 
-Keep citations close to the claims they support. Record unresolved questions and useful evidence in an optional linked note in the topic's `research/` folder. Maintain evidence independently of the manuscript, without creating a second content hierarchy. Distinguish published evidence, local observations, proposed exercises and our own engineering recommendations. Do not report a proposed experiment as observed. Exclude evidence notes from the published book and companion slides. Reuse sufficient existing research; do not make source collection a ceremony.
+Keep citations close to the claims they support. Record unresolved questions and useful evidence in an optional linked note in the topic's `research/` folder. Maintain evidence independently of the guide, without creating a second content hierarchy. Distinguish published evidence, local observations, proposed exercises and our own engineering recommendations. Do not report a proposed experiment as observed. Exclude evidence notes from the published book and companion slides. Reuse sufficient existing research; do not make source collection a ceremony.
 
 ## Brief each guide once
 
-Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What illustration, example or observable result will make it concrete? Which idea can wait? For a worked brief, see [lesson 01.03](../book/01-the-worker/01-models-and-reasoning/01.03-giving-the-model-time-to-think.md).
+Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What illustration, example or observable result will make it concrete? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/01.03-giving-the-model-time-to-think.md).
 
-| Field | Example for lesson 01.03 |
+| Field | Example for guide 01.03 |
 | --- | --- |
 | What the learner knows | They have chosen a model for a task. |
 | What they learn now | On supported models, reasoning effort changes how much computation the model can spend. |
@@ -89,4 +89,17 @@ Use the [topic template](templates/topic.md) and [guide template](templates/guid
 
 Calibrate against the actual reference artwork linked from the [visual guide](visual-guide.md). Existing prose and vector prototypes are drafts, not automatic style standards. Begin with the reader's question; introduce terminology when it helps; make the answer visible; carry the insight into the next concept. Templates define structure, not rigid paragraph counts.
 
-Use `Draft outline` for planned scope, `Draft manuscript` for developed content and `Reviewed` only when the applicable review has actually completed. A guide's status does not imply its artwork or a live exercise is complete. Do not mark a guide ready merely because it conforms to the template.
+## Guide completion
+
+The status records demonstrated progress, not aspiration. Use one of these stages:
+
+| Status | Evidence |
+| --- | --- |
+| `Draft outline` | Planned concept and scope. |
+| `Draft manuscript` | Developed supporting copy; artwork may be missing, provisional or unverified. This existing label is retained for compatibility. |
+| `Illustrated draft` | Actual artwork is committed and linked inline, the author has inspected the integrated result against the visual standard, and technical claims have supporting evidence. Independent acceptance is still pending. |
+| `Reviewed` | The illustrated draft has passed independent fresh-context review of the actual candidate artwork and explanation; material visual, technical and editorial findings have been resolved and re-reviewed. Record that candidate and disposition in the PR/work-order handoff. |
+
+Do not infer a higher status from an image's presence, a composition brief, a passing structural check, or an earlier review of different content. Existing drafts retain their status until evaluated. A standalone outline or copy review is not acceptance of a completed illustrated guide.
+
+Material revisions invalidate affected acceptance: return to the appropriate draft status and review again. Mark `Reviewed` only after the completion criteria are met; report any blocked review or rendering honestly. A reviewed guide does not imply that optional live exercises or a deployment have been executed, or that the book is publication-ready. Human merge approval remains separate.

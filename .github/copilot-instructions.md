@@ -1,11 +1,19 @@
 # The Way We Build
 
-This repository is the shared workshop for an illustrated book and companion live sessions about coding agents and Microsoft Fabric.
+This repository is the shared workshop for an illustrated guide collection about agentic data and analytics engineering.
 
-- Start at the [root README](../README.md): follow the book index to the relevant part, topic and guide and use the linked guides, templates and authoring skill for the assignment. Topic READMEs provide local editorial intent; they do not repeat repository-wide rules.
-- Discover existing content before creating or moving files. Keep the work scoped to the requested artifact and preserve stable guide IDs, prerequisites and source evidence. Update affected links when moving content.
-- Use the research skill for new substantive explanations or uncertain claims; reuse sufficient verified evidence. Distinguish proposed exercises from observed results. Inspect actual rendered visual deliverables.
-- Run `python3 scripts/book.py --check` after changing book structure or links. Review narrative quality separately. Report what was actually checked.
-- At work-order handoff, run the [process improvement loop](../README.md#process-improvement-loop); record the result in the existing handoff.
+- Start at the [README](../README.md): find the existing part, topic and guide, then read only the relevant standards and skill. Use the [editorial](../docs/editorial-guide.md) and [visual](../docs/visual-guide.md) standards for acceptance; use skills for procedure.
+- A request to develop an illustrated guide routes to [draft-guide](skills/draft-guide/SKILL.md), including actual artwork unless the assignment explicitly requests only a plan or brief. Do not treat developed prose or a composition brief as a finished illustration.
+- Keep the work scoped to the requested outcome. Use the [alignment rule](#maintain-alignment). For repository changes, use a working branch (`work-order-<issue>-<slug>` for issue-backed work), run applicable checks, and open a PR using the [template](pull_request_template.md). Link the issue; use `Closes #N` only when resolved. Do not commit directly to main or merge without explicit human approval. Read-only work needs neither a branch nor a PR.
 
-- For repository changes, use a working branch (`work-order-<issue>-<slug>` for issue-backed work) and open a pull request into the default branch using the PR template. Link the work order; use `Closes #N` only if the change resolves it. Do not commit directly to the default branch or merge without explicit human approval. Read-only work needs neither a branch nor a PR.
+## Maintain alignment
+
+Preserve stable guide IDs and source evidence. Discover existing content before adding or moving files. Update directly affected links, scope, prerequisites and dependent artifacts; report out-of-scope follow-up rather than silently expanding work. Reset materially changed reviewed guides to the appropriate draft stage under the [completion standard](../docs/editorial-guide.md#guide-completion); invalidate affected review evidence. Use Git for history, not a second inventory.
+
+Run `python3 scripts/book.py --check` after structural, navigation or guide-status changes. Run affected executable practice checks when moving files or modifying implementation. Report what actually ran; structural checks do not prove editorial or runtime correctness.
+
+## Process improvement loop
+
+At work-order handoff, separately assess the production process: identify observed missing guidance, unnecessary instruction, repeated work or human intervention; distinguish the work order, repository, tooling and execution causes. Record evidence and the smallest justified fix in the existing PR or work-order handoff, or record **No change needed**. Reuse existing artifacts; do not add instruction for every isolated failure or weaken acceptance checks.
+
+For a process change, state the observable improvement expected from a fresh relevant work order. Keep it untested until that run; record whether it helped, added friction or needs revision. Retain, revise or remove guidance based on that evidence. Do not delay a ready deliverable for optional improvements.
