@@ -1,0 +1,44 @@
+"""Check the fixed-asset and repeatability promises of the storybook assembly."""
+
+import base64
+import json
+from pathlib import Path
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+from assemble_guide import assemble, ROOT, SVG
+
+COMPOSITION = ROOT / "book/01-the-worker/01-models-and-reasoning/assets/01.13-composition.json"
+
+
+class StorybookAssemblyTest(unittest.TestCase):
+    def test_repeatable_and_embeds_exact_source_assets(self):
+        first = assemble(COMPOSITION)
+        self.assertEqual(first, assemble(COMPOSITION))
+        root = ET.fromstring(first)
+        surroundings = root.find(f"{{{SVG}}}g[@id='fixed-surroundings']")
+        images = list(surroundings.iter(f"{{{SVG}}}image"))
+        self.assertEqual(3, len(images))
+        for image, filename in zip(images, ["background.png", "owl-shelf.png", "takeaway-scroll.png"]):
+            embedded = base64.b64decode(image.attrib["href"].split(",", 1)[1])
+            self.assertEqual((ROOT / "design/storybook" / filename).read_bytes(), embedded)
+        self.assertNotIn(b"{{", first)
+        self.assertNotIn(b"data-asset", first)
+
+    def test_changing_guide_copy_leaves_surroundings_identical(self):
+        first = ET.fromstring(assemble(COMPOSITION))
+        data = json.loads(COMPOSITION.read_text())
+        data["title"] = "A different teaching question"
+        data["takeaway"] = "A different takeaway with <literal> & editable text."
+        with tempfile.TemporaryDirectory() as tmp:
+            recipe = Path(tmp) / "recipe.json"
+            recipe.write_text(json.dumps(data))
+            second = ET.fromstring(assemble(recipe))
+        selector = f"{{{SVG}}}g[@id='fixed-surroundings']"
+        self.assertEqual(ET.tostring(first.find(selector)), ET.tostring(second.find(selector)))
+        self.assertNotEqual(ET.tostring(first), ET.tostring(second))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -19,3 +19,5 @@ Now change the supplied sentence to “The cat sat on the chair.” The same tra
 **Training changes the weights. Inference uses them to generate a response conditioned on the input.**
 
 [Topic overview](README.md) · [Supporting research](research/01.13-what-happens-when-a-model-answers.md) · [Next: What is a token?](04-what-is-a-token.md)
+
+[Editable illustration source](assets/01.13-composition.json) · [Shared storybook kit](../../../design/storybook/README.md)

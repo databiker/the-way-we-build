@@ -21,3 +21,5 @@ jobs:
         run: python3 scripts/chapter_outline.py --check
       - name: Check visual review packet export
         run: python3 -m unittest discover -s scripts -p test_visual_review.py -v
+      - name: Check reusable storybook assembly
+        run: python3 -m unittest discover -s scripts -p test_assemble_guide.py -v
