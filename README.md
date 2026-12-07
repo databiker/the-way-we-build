@@ -2,13 +2,13 @@
 
 An illustrated guide collection about modern data and analytics engineering in an agentic world, told through four connected parts.
 
-**The worker.** Meet a new engineer. What do they know, what fits on their desk, what can they find in the filing cabinet, and how do tools make them an agent?
+**The worker.** Understand models, reasoning, context, memory, tools and agents.
 
-**The work.** A business leader asks which customers are leaving. Follow the materials from their source through storage, processing, architecture and business meaning to an experience the leader can trust.
+**The work.** Follow a business question about customer churn through data storage, processing, architecture, semantics and consumption.
 
-**The workshop.** Equip the shared engineering environment with discoverable knowledge, work orders, instructions, tools, skills, permissions and safeguards so another worker can reliably do the same work.
+**The workshop.** Equip the engineering environment with repositories, work orders, instructions, tools, skills, permissions and safeguards.
 
-**The factory.** Coordinate repeatable discovery, planning, execution and optimization through the workshop. Use evidence and feedback to improve the system; people remain accountable for the work and its outcomes.
+**The factory.** Coordinate repeatable discovery, planning, execution and optimization. Improve the process with evidence and feedback; people remain accountable for outcomes.
 
 Each illustrated guide makes one concept intuitive. Read the story in order or return to an individual guide when you need it. The same collection supports a book, presentations and reference.
 

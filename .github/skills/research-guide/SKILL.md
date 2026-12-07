@@ -5,7 +5,7 @@ description: Discover and verify the technical foundations of a guide or topic o
 
 # Research a guide
 
-The story is a mental model for the reader, not evidence that a technical claim is true. Research discovers how the real system works, what evidence supports an engineering practice and where the analogy stops working. It may change the proposed explanation.
+Research discovers how the real system works and what evidence supports an engineering practice. It may change the proposed explanation.
 
 ## Inputs
 
@@ -13,7 +13,7 @@ A guide or topic, its intended learner outcome, existing content and any supplie
 
 ## Process
 
-1. Identify the technical questions and substantive claims that the reader must be able to trust. Separate the scene or analogy from the mechanism it represents. For the desk, for example, investigate context windows, context assembly, retrieval and the treatment of long conversations; do not infer how an agent works from the furniture.
+1. Identify the technical questions and substantive claims that the reader must be able to trust. Start with the actual mechanism, not a proposed metaphor.
 2. Find the best original evidence for each question. Prefer original research papers and technical reports for empirical or foundational claims; official documentation, specifications and versioned implementation sources for current product behavior; original engineering write-ups, conference talks and demonstrations for practices and design decisions. A credible secondary source can orient the search, but use the original source where possible. Do not require an arbitrary source count or use a paper merely because it is academic.
 3. Establish currency. Match the freshness of evidence to the rate at which the claim can change; do not confuse historical authority with current validity or recency with quality.
    - **Foundational:** retain older research where the underlying principle still holds. Check for material changes to the mechanism or assumptions.
@@ -22,7 +22,7 @@ A guide or topic, its intended learner outcome, existing content and any supplie
    - Record the verification date and relevant versions for changeable claims. If contemporary evidence is unavailable, narrow the claim to its supported scope or leave it unresolved. Do not impose a fixed age cutoff or repeat research unnecessarily.
 4. Open the actual source. Read the relevant passage, methods or results; for a talk, inspect the transcript or relevant segment. Record the title, author or organization, publication date or version when available, stable URL and relevant section, page or timestamp. Search snippets, generated summaries and inaccessible sources are not verified evidence. Respect supplied source boundaries and label additional research.
 5. Synthesize the findings, including contrary evidence and important limitations. Distinguish documented behavior, measured findings, an author's experience, local observations and our proposed engineering design. Check that current product claims still apply to the relevant version, configuration and permissions. An empirical finding does not establish universal behavior. A proposed exercise is not a completed experiment.
-6. Map the verified findings back to the learner's question. State what the analogy explains, where it breaks down and what must be explained literally. Recommend changes to the outline, examples or exercises when the evidence requires them. Do not expand the scope just because a source raises an interesting adjacent topic.
+6. Map the verified findings back to the learner's question. State the mechanism and its limits. If a comparison is useful, identify where it stops applying. Recommend changes to the outline, examples or exercises when the evidence requires them. Do not expand the scope just because a source raises an interesting adjacent topic.
 
 ## Output and handoff
 
@@ -36,7 +36,3 @@ Use exact citations for what the source actually establishes; never fabricate a 
 Apply the [alignment rule](../../copilot-instructions.md#maintain-alignment) when evidence changes. Record materially affected guide claims or guide scope by guide ID in the linked evidence note, distinguish superseded claims from evidence that has merely aged, and report any required drafting or review follow-up. If the new evidence does not change what we teach, say so. Research alone does not rewrite the guide or mark it reviewed. The [draft-guide skill](../draft-guide/SKILL.md) uses these findings to develop the narrative and place readable citations near its factual claims. Preserve useful evidence and open questions even after they are incorporated into the guide; update superseded findings and remove redundant entries. Research is a living authoring record, not reader-facing guide or slide copy.
 
 Stop when the intended explanation has sufficient evidence or the remaining uncertainties have been explicitly identified. If source access is unavailable, say so and leave the affected claims unresolved. Do not create a global research directory, duplicated narrative, speculative bibliography or mandatory research report.
-
-## Example
-
-For [The size of the desk](../../../book/01-the-worker/02-context-and-memory/01.04-the-size-of-the-desk.md), investigate what a model's context contains, how the agent can retrieve project records and how working context changes over a conversation. Find current product documentation and relevant original research where it adds explanatory value. The desk represents limited active context, not model training or the entire repository; the drawer represents discoverable information, not automatic model knowledge. If a source contradicts a part of the story, recommend fixing the story.

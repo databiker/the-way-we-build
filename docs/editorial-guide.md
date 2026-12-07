@@ -4,18 +4,11 @@ Use the [book index](../README.md#read-the-book) to locate a part, topic and ind
 
 ## Guiding intent
 
-Demystify modern data and analytics engineering in an agentic world through an approachable, connected story: **the worker, the work, the workshop, and the factory**. The [opening story](../README.md) is the narrative spine of the collection.
+Demystify modern data and analytics engineering in an agentic world. The four connected parts follow the capabilities of the worker, the craft of the work, the engineering environment (the workshop), and repeatable delivery (the factory).
 
-- **The worker** discovers how to operate: models, reasoning, context, memory, tools and the agent loop. Picture an agent as a worker, the context window as a desk and available project knowledge as a filing cabinet.
-- **The work** is worth understanding in its own right: follow a business need through data storage, processing, architecture, semantics, models and consumption. The worker is a recurring thread, not a required character in every picture.
-- **The workshop** equips the shared engineering environment with repositories, work orders, identities, instructions, tools, skills, organizational memory, harnesses and safeguards.
-- **The factory** grows out of work we understand, coordinating repeatable discovery, planning, execution and optimization with evidence, feedback and human accountability. The workshop is the environment; the factory is the repeatable process operating through it.
+**Teach the real concept first.** Ground the explanation in authoritative evidence, name the technology in plain language, and make its actual behavior visible through a concrete example or illustration. Use a metaphor only when it improves understanding; it must never substitute for the mechanism or dictate the content. Characters and scenery are optional. The four-part story connects the concepts, not a fictional setting that every guide must inhabit.
 
-The individual illustrated guide is the fundamental unit of value. Each answers a recognizable question and uses the illustration to make a concept intuitive, not as decoration for the prose. Topics collect related guides; their sequence builds increasingly sophisticated understanding. An overview guide may introduce related ideas briefly; give consequential mechanisms their own subsequent guides rather than expanding the overview into a miniature textbook. Treat planned outline slots as coverage commitments to research and develop, not as completed explanations. Readers can follow the whole story or consult one guide with the prerequisites they already know.
-
-Build the mental model before introducing technical vocabulary. Ground the explanation in authoritative evidence and make the analogy's limits clear. Approachability does not mean shallowness: give consequential concepts their own guides rather than compressing entire disciplines into a few guides. Use a character, comparison, diagram, narrative, exercise or work order only when it helps explain the concept. The continuing customer example connects the story and the practical path without forcing every guide to become an assignment.
-
-This intent governs the collection's scope, concept progression, writing, illustration and review. Judge a guide by what it makes understandable and how it contributes to the story; retain practical exercises and verification where they serve that purpose.
+Each illustrated guide answers one recognizable question. Topics build increasingly sophisticated understanding. An overview introduces adjacent ideas; consequential mechanisms receive their own guides. A reader can follow the collection in order or consult a guide using its stated or established prerequisites. Approachability does not mean shallowness. Preserve the continuing customer example and practical verification wherever they teach the concept.
 
 ## Reader and destination
 
@@ -23,14 +16,14 @@ The primary reader is an analyst or analytics engineer who understands tables, r
 
 Across the collection, the reader should understand the following capabilities. The practical path demonstrates them through concrete work:
 
-- Give a coding agent a bounded outcome, help it discover authoritative project context, inspect its actions and independently check its result. Explain the worker, desk, filing cabinet and workshop pictures and where each stops matching the technology.
+- Give a coding agent a bounded outcome, help it discover authoritative project context, inspect its actions and independently check its result. Explain the actual model, runtime, context assembly, tools and engineering environment, including the limits of any comparison used.
 - Build a small customer-churn path from approved source access through reusable ingestion, conformed data, a contracted Gold product and a semantic model. Justify layer boundaries, grain, identity and calculation choices; prove correctness with known records, filters, reruns and denied-access cases.
 - Configure and evaluate a Fabric data agent and deliver a small Fabric App over the governed analytical interface. Compare both with independent expected answers and verify the deployed user's access and experience. Understand the application stack: frontend, Rayfin services, app-owned data and APIs, Fabric connectors, server-side logic and storage, identity and authorization, and deployment/operation. Where a workflow needs to persist decisions or take action, keep its application state separate from governed analytical definitions. The first app remains a bounded read-only vertical slice; later examples add only justified capabilities.
 - Equip a shared workshop so a fresh agent can complete an outcome-only work order from discoverable guidance, tools and examples. Use bounded review-and-repair loops, evidence and human decision gates, then test whether a targeted workshop change helps.
 - Run a small migration through discovery, reconciliation, approved planning and verified delivery. Reuse a shared asset across two models, keep unknowns and blocked work visible, and produce a codebase optimization proposal that enters the same planning process.
 - Distinguish a plausible plan, a passing local check, deployed behavior and operational readiness. Recover from a failed run, compare release parity, identify an accountable owner and retain enough evidence for the next person to continue.
 
-The journey grows from understanding one worker, to understanding the work, to equipping a workshop another worker can use, then coordinating repeatable delivery in a factory. Those are increases in understanding and responsibility, not a change from approachable storytelling to a glossary. Revisit the same objects and business question as their relationships grow. A procedure book teaches a skill; the worker's ability to call a tool remains separate. A factory coordinates work through an environment; it is not another name for the repository or a promise of autonomy.
+The journey grows from understanding one worker, to understanding the work, to equipping a workshop another worker can use, then coordinating repeatable delivery in a factory. Those are increases in understanding and responsibility, not a change from approachable storytelling to a glossary. Revisit the same technical concepts and business question as their relationships grow. A skill supplies reusable guidance; a tool exposes a callable capability. A factory coordinates work through an environment; it is not another name for the repository or a promise of autonomy.
 
 ### Continuing example and practical assumptions
 
@@ -50,13 +43,11 @@ Give the reader something they can now understand and a reason to read on. The W
 
 ## Make the actors visible
 
-The learner chooses a goal and judges the result. The illustrated engineer makes the software easier to picture. When the character acts, say what happened in the actual environment. The model proposes running a test, the agent runtime invokes the available tool, and the learner can inspect its output.
-
-Use an analogy for one relationship at a time. A larger desk illustrates how much context fits. The model’s training stays the same when the desk gets bigger. A doorway illustrates a shortcut’s reference to data elsewhere. Permission to read the target still needs its own explanation.
+Distinguish the learner, model, agent runtime, tools and services. Describe what actually happens: the model proposes a call, the runtime invokes an available tool, and the learner can inspect its result. If an analogy helps, make its mapping and limits clear without repeating it throughout the guide.
 
 ## Research before writing
 
-The worker, desk, file cabinet, workshop and factory form a connected mental model that helps the reader carry ideas across topics. They are teaching devices, not a theory of how a model or runtime behaves. Establish the real mechanism and evidence first; change the analogy when it conflicts with that evidence.
+Establish the actual mechanism and evidence before choosing an explanation or artwork.
 
 Match evidence to the claim: a product specification establishes supported behavior, a study establishes results under its conditions, and an engineering case study illustrates a practice. Neither analogy nor confident prose proves effectiveness. Use the [research procedure](../.github/skills/research-guide/SKILL.md) when evidence is missing or uncertain.
 
@@ -64,13 +55,13 @@ Keep citations close to the claims they support. Record unresolved questions and
 
 ## Brief each guide once
 
-Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What illustration, example or observable result will make it concrete? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/01.03-giving-the-model-time-to-think.md).
+Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/01.03-giving-the-model-time-to-think.md).
 
 | Field | Example for guide 01.03 |
 | --- | --- |
 | What the learner knows | They have chosen a model for a task. |
 | What they learn now | On supported models, reasoning effort changes how much computation the model can spend. |
-| Picture and supporting words | Show the same model spending different amounts of effort on a difficult question; distinguish more deliberation from better information. No controlled experiment is required to explain this concept. |
+| Picture and supporting words | Compare reasoning effort on the same model and task; distinguish more computation from more information. No controlled experiment is required to explain this concept. |
 | What waits | Context comes next. Tools and the agent loop follow. |
 
 **Editorial check:** Could a first-time reader understand this guide using only ideas the story has already introduced, and try the example if it includes one?
@@ -87,7 +78,7 @@ For a live-session adaptation, link directly to the canonical guide file and sta
 
 Use the [topic template](templates/topic.md) and [guide template](templates/guide.md). The [root README](../README.md#work-on-the-book) defines file ownership. Topic indexes contain a concise scope and an ordered list of guide links; they do not repeat the guide content. Keep artwork, research and shared practice close to their owning topic and link to them from the guides that use them.
 
-Calibrate against the actual reference artwork linked from the [visual guide](visual-guide.md). Existing prose and vector prototypes are drafts, not automatic style standards. Begin with the reader's question; introduce terminology when it helps; make the answer visible; carry the insight into the next concept. Templates define structure, not rigid paragraph counts.
+Calibrate against the actual reference artwork linked from the [visual guide](visual-guide.md). Existing prose and vector prototypes are drafts, not automatic style standards. Begin with the reader's question and explain the real concept in plain language; make the answer visible and carry the insight into the next concept. Templates define structure, not rigid paragraph counts.
 
 ## Guide completion
 

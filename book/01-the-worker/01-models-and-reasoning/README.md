@@ -4,7 +4,7 @@ Meet the model, choose a model for the job, and understand the role of reasoning
 
 ## Guides
 
-- [01.01 · Meet the language model](01.01-meet-the-language-model.md)
+- [01.01 · What is a large language model?](01.01-meet-the-language-model.md)
 - [01.12 · How does a model learn?](01.12-how-does-a-model-learn.md)
 - [01.13 · What happens when a model answers?](01.13-what-happens-when-a-model-answers.md)
 - [01.14 · What is a token?](01.14-what-is-a-token.md)
@@ -20,6 +20,6 @@ Meet the model, choose a model for the job, and understand the role of reasoning
 
 Existing scope and practical outcomes to preserve as these guides develop (IDs remain stable across topics).
 
-- **01.01, 01.02, 01.03:** Meet the worker's capabilities, model choices and time to think. Explain why a capable model still needs project information and why the job matters when choosing a model or reasoning effort. Establish the worker through training, inference, tokens, model capabilities, task-appropriate choice and reasoning effort before finding their desk.
+- **01.01, 01.02, 01.03:** Introduce language models, model choice and reasoning effort. Explain why a capable model still needs project information and why the job matters when choosing a model or reasoning effort. Explain models through training, inference, tokens, model capabilities, task-appropriate choice and reasoning effort before finding their desk.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)
