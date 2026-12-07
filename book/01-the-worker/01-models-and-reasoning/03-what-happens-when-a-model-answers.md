@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.13
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![Three stages of text inference. A supplied passage, “The cat sat on the mat,” and question, “What did the cat sit on?”, enter a trained model. It estimates possible next tokens; A is selected. The reply grows from A to A mat to A mat. A return arrow includes the generated token in the next step. Weights stay unchanged; token boundaries are illustrative.](assets/01.13-what-happens-when-a-model-answers.png)
 
