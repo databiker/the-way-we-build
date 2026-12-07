@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <defs>
+    <radialGradient id="report-paper" cx="48%" cy="47%" r="76%">
+      <stop stop-color="#fff9e9"/><stop offset=".82" stop-color="#fff0d4"/>
+      <stop offset="1" stop-color="#e2be82"/>
+    </radialGradient>
+    <linearGradient id="used-ink" x2="0" y2="1">
+      <stop stop-color="#547da1"/><stop offset="1" stop-color="#345b80"/>
+    </linearGradient>
+    <linearGradient id="room-gold" x2="0" y2="1">
+      <stop stop-color="#f5dfa1"/><stop offset="1" stop-color="#e7c47c"/>
+    </linearGradient>
+    <filter id="paper-edge" x="-3%" y="-6%" width="106%" height="114%">
+      <feTurbulence type="fractalNoise" seed="22" baseFrequency=".058" numOctaves="3" result="fibres"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      <feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#735324" flood-opacity=".24"/>
+    </filter>
+    <path id="page-shape" d="M4 4 Q27 1 60 3 L77 3 91 18 90 84 Q52 87 5 84 L3 62 4 40 Z"/>
+    <g id="june-page" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#page-shape" fill="#fff5de" stroke="#906f46" stroke-width="2.2"/>
+      <path d="M77 4 76 18 89 18" fill="#eddbb4" stroke="#906f46" stroke-width="1.5"/>
+      <path d="M14 22 Q36 20 64 21" fill="none" stroke="#657b8a" stroke-width="2.5"/>
+      <path d="M12 31 Q39 29 77 31 L77 45 12 46 Z" fill="#f0cf87"/>
+      <path d="M16 37 66 37 M15 54 74 54 M15 62 67 62 M15 71 48 71" fill="none" stroke="#816f55" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <g id="cat-intro">
+    <image href="01.14-sleeping-cat.png" x="104" y="186" width="151" height="101"/>
+    <text x="277" y="246" font-size="35" class="heading">“The cat naps.”</text>
+    <text x="525" y="246" font-size="31">Three words, five tokens in this example.</text>
+  </g>
+
+  <path d="M119 309 Q161 302 244 306 L541 304 848 306 1158 303 1508 307 Q1556 304 1560 325 L1558 505 1561 691 Q1562 741 1535 745 L1231 744 949 746 632 744 298 746 130 743 Q106 745 104 721 L106 566 104 379 Q103 324 119 309 Z" fill="url(#report-paper)" stroke="#b18a54" stroke-width="2" filter="url(#paper-edge)"/>
+
+  <g id="report-question" text-anchor="middle">
+    <text x="836" y="369" font-size="46" class="heading">“Why were June deliveries late?”</text>
+    <text x="836" y="414" font-size="30">Imagine 1,000 tokens to share between what you send and the answer.</text>
+  </g>
+
+  <g id="whole-report" transform="translate(0 462)">
+    <g transform="translate(150 0) rotate(-4 47 42)" stroke-linejoin="round">
+      <use href="#page-shape" transform="translate(-10 10) rotate(-6 45 42)" fill="#e8d0a6" stroke="#95734a" stroke-width="2"/>
+      <use href="#page-shape" transform="translate(-6 6) rotate(-2 45 42)" fill="#f1dfb9" stroke="#95734a" stroke-width="2"/>
+      <use href="#june-page"/>
+    </g>
+    <text x="278" y="41" font-size="37" class="heading">Paste the whole report</text>
+    <text x="278" y="79" font-size="28">All twelve months</text>
+    <text x="746" y="28" font-size="31">900 tokens used</text>
+    <text x="1486" y="28" text-anchor="end" style="fill:#714b1f" font-size="31" font-weight="bold">100 left for the answer</text>
+    <g transform="translate(746 48)">
+      <rect id="whole-room" width="740" height="36" rx="3" fill="url(#room-gold)"/>
+      <rect id="whole-used" width="666" height="36" rx="2" fill="url(#used-ink)"/>
+      <rect width="740" height="36" rx="3" fill="none" stroke="#755f44" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <path d="M151 588 Q479 585 800 588 T1504 587" fill="none" stroke="#ccae7d" stroke-width="1.4"/>
+
+  <g id="june-section" transform="translate(0 622)">
+    <use href="#june-page" transform="translate(150 -4) rotate(3 47 42)"/>
+    <text x="278" y="36" font-size="37" class="heading">Paste the June section</text>
+    <text x="278" y="74" font-size="28">Dates and the bridge closure</text>
+    <text x="746" y="23" font-size="31">300 tokens used</text>
+    <text x="1486" y="23" text-anchor="end" style="fill:#714b1f" font-size="31" font-weight="bold">700 left for the answer</text>
+    <g transform="translate(746 43)">
+      <rect id="section-room" width="740" height="36" rx="3" fill="url(#room-gold)"/>
+      <rect id="section-used" width="222" height="36" rx="2" fill="url(#used-ink)"/>
+      <rect width="740" height="36" rx="3" fill="none" stroke="#755f44" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>
