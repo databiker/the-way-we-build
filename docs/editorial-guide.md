@@ -55,7 +55,7 @@ Keep citations close to the claims they support. Record unresolved questions and
 
 ## Brief each guide once
 
-Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/01.03-giving-the-model-time-to-think.md).
+Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/09-giving-the-model-time-to-think.md).
 
 | Field | Example for guide 01.03 |
 | --- | --- |
@@ -68,7 +68,7 @@ Before drafting, answer four short questions. What does the reader already under
 
 ## Develop guides in place
 
-Use one file per concept with `# NN.NN · Guide title` and its stable ID in the filename. When inserting a new guide, choose an unused ID; place it in teaching order through the topic index rather than renumbering existing guides. IDs need not match a part or topic number. Move a guide rather than duplicate it, and update affected links.
+Use one file per concept: `NN-slug.md`, with a plain `# Guide title` and a separate `**Guide ID:** NN.NN` metadata line. The filename prefix is the consecutive reading position within its topic, and the numbered topic index must match it. When inserting or moving a guide, renumber the affected filenames and index entries, preserving each existing guide ID; choose an unused ID for a new concept. Move rather than duplicate files, update affected links, and reconcile any in-flight guide work. Use `python3 scripts/book.py --guide NN.NN` to resolve an existing work order by stable ID when its historical file link has moved. Assets and research may retain their stable IDs.
 
 Compose the explanation and artwork together. Preserve useful evidence and exercises without requiring an exercise for every guide. A guide should answer one central question; split consequential ideas when the explanation otherwise becomes too broad. Use the brief questions internally, not as repeated lesson-plan fields.
 

@@ -4,13 +4,13 @@ Find and record the deployed models’ requirements; standardize outputs and run
 
 ## Guides
 
-- [12.04 · The discovery factory](12.04-the-discovery-factory.md)
-- [12.25 · How do we follow a model dependency?](12.25-how-do-we-follow-a-model-dependency.md)
-- [12.26 · How do we identify the same source twice?](12.26-how-do-we-identify-the-same-source-twice.md)
-- [12.27 · What should discovery do when evidence is missing?](12.27-what-should-discovery-do-when-evidence-is-missing.md)
-- [12.05 · The discovery output contract](12.05-the-discovery-output-contract.md)
-- [12.28 · How do we verify a discovery artifact?](12.28-how-do-we-verify-a-discovery-artifact.md)
-- [12.06 · Discover broadly, deliver incrementally](12.06-discover-broadly-deliver-incrementally.md)
+1. [The discovery factory](01-the-discovery-factory.md)
+2. [How do we follow a model dependency?](02-how-do-we-follow-a-model-dependency.md)
+3. [How do we identify the same source twice?](03-how-do-we-identify-the-same-source-twice.md)
+4. [What should discovery do when evidence is missing?](04-what-should-discovery-do-when-evidence-is-missing.md)
+5. [The discovery output contract](05-the-discovery-output-contract.md)
+6. [How do we verify a discovery artifact?](06-how-do-we-verify-a-discovery-artifact.md)
+7. [Discover broadly, deliver incrementally](07-discover-broadly-deliver-incrementally.md)
 
 ## Scope notes
 

@@ -4,15 +4,15 @@ Specify outcomes, make planned work findable, and distinguish hierarchy, links a
 
 ## Guides
 
-- [03.01 · Meet the work order](03.01-meet-the-work-order.md)
-- [03.06 · What are acceptance criteria?](03.06-what-are-acceptance-criteria.md)
-- [03.07 · How big should a work order be?](03.07-how-big-should-a-work-order-be.md)
-- [04.03 · Meet Azure DevOps](04.03-meet-azure-devops.md)
-- [04.04 · From epic to task](04.04-from-epic-to-task.md)
-- [04.05 · Make the work findable](04.05-make-the-work-findable.md)
-- [04.13 · What does work-item status tell us?](04.13-what-does-work-item-status-tell-us.md)
-- [04.14 · Who owns a work order?](04.14-who-owns-a-work-order.md)
-- [04.06 · Connect the work](04.06-connect-the-work.md)
+1. [Meet the work order](01-meet-the-work-order.md)
+2. [What are acceptance criteria?](02-what-are-acceptance-criteria.md)
+3. [How big should a work order be?](03-how-big-should-a-work-order-be.md)
+4. [Meet Azure DevOps](04-meet-azure-devops.md)
+5. [From epic to task](05-from-epic-to-task.md)
+6. [Make the work findable](06-make-the-work-findable.md)
+7. [What does work-item status tell us?](07-what-does-work-item-status-tell-us.md)
+8. [Who owns a work order?](08-who-owns-a-work-order.md)
+9. [Connect the work](09-connect-the-work.md)
 
 ## Scope notes
 

@@ -8,7 +8,7 @@ This repository is the shared workshop for an illustrated guide collection about
 
 ## Maintain alignment
 
-Preserve stable guide IDs and source evidence. Discover existing content before adding or moving files. Update directly affected links, scope, prerequisites and dependent artifacts; report out-of-scope follow-up rather than silently expanding work. Reset materially changed reviewed guides to the appropriate draft stage under the [completion standard](../docs/editorial-guide.md#guide-completion); invalidate affected review evidence. Use Git for history, not a second inventory.
+Preserve stable guide IDs (separate from reading positions) and source evidence. Keep numbered topic and guide paths aligned with their indexes; resolve historical work-order references with `python3 scripts/book.py --guide NN.NN`. Discover existing content before adding or moving files. Update directly affected links, scope, prerequisites and dependent artifacts; report out-of-scope follow-up rather than silently expanding work. Reset materially changed reviewed guides to the appropriate draft stage under the [completion standard](../docs/editorial-guide.md#guide-completion); invalidate affected review evidence. Use Git for history, not a second inventory.
 
 Run `python3 scripts/book.py --check` after structural, navigation or guide-status changes. Run affected executable practice checks when moving files or modifying implementation. Report what actually ran; structural checks do not prove editorial or runtime correctness.
 

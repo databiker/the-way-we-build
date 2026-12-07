@@ -1,4 +1,6 @@
-# NN.NN · Guide title
+# Guide title
+
+**Guide ID:** NN.NN
 
 **Status:** Draft outline
 

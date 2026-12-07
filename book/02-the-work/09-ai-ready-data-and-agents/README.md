@@ -4,19 +4,19 @@ Prepare governed analytical interfaces for agents and verify answers against ind
 
 ## Guides
 
-- [09.01 · What makes data AI-ready?](09.01-what-makes-data-ai-ready.md)
-- [09.04 · What is business metadata?](09.04-what-is-business-metadata.md)
-- [09.05 · How do we handle synonyms and ambiguity?](09.05-how-do-we-handle-synonyms-and-ambiguity.md)
-- [09.06 · What is an ontology?](09.06-what-is-an-ontology.md)
-- [09.02 · What is a Fabric data agent?](09.02-what-is-a-fabric-data-agent.md)
-- [09.07 · How does a data agent choose a source?](09.07-how-does-a-data-agent-choose-a-source.md)
-- [09.08 · How does a question become a query?](09.08-how-does-a-question-become-a-query.md)
-- [09.09 · What is grounding in a data agent?](09.09-what-is-grounding-in-a-data-agent.md)
-- [09.10 · What guidance belongs with analytical data?](09.10-what-guidance-belongs-with-analytical-data.md)
-- [09.11 · Whose permissions govern a data agent?](09.11-whose-permissions-govern-a-data-agent.md)
-- [09.12 · What makes a good data-agent evaluation set?](09.12-what-makes-a-good-data-agent-evaluation-set.md)
-- [09.13 · How do we diagnose a wrong AI answer?](09.13-how-do-we-diagnose-a-wrong-ai-answer.md)
-- [09.03 · Work order 06: Verify AI answers](09.03-work-order-06-verify-ai-answers.md)
+1. [What makes data AI-ready?](01-what-makes-data-ai-ready.md)
+2. [What is business metadata?](02-what-is-business-metadata.md)
+3. [How do we handle synonyms and ambiguity?](03-how-do-we-handle-synonyms-and-ambiguity.md)
+4. [What is an ontology?](04-what-is-an-ontology.md)
+5. [What is a Fabric data agent?](05-what-is-a-fabric-data-agent.md)
+6. [How does a data agent choose a source?](06-how-does-a-data-agent-choose-a-source.md)
+7. [How does a question become a query?](07-how-does-a-question-become-a-query.md)
+8. [What is grounding in a data agent?](08-what-is-grounding-in-a-data-agent.md)
+9. [What guidance belongs with analytical data?](09-what-guidance-belongs-with-analytical-data.md)
+10. [Whose permissions govern a data agent?](10-whose-permissions-govern-a-data-agent.md)
+11. [What makes a good data-agent evaluation set?](11-what-makes-a-good-data-agent-evaluation-set.md)
+12. [How do we diagnose a wrong AI answer?](12-how-do-we-diagnose-a-wrong-ai-answer.md)
+13. [Work order 06: Verify AI answers](13-work-order-06-verify-ai-answers.md)
 
 ## Scope notes
 

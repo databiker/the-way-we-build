@@ -1,14 +1,16 @@
 """Read and validate The Way We Build from its canonical Markdown indexes."""
 import argparse
 import re
+import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
 LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
-GUIDE = re.compile(r"^# (\d{2}\.\d{2}) · (.+)$", re.M)
-GUIDE_FILE = re.compile(r"(\d{2}\.\d{2})-[a-z0-9-]+\.md")
+GUIDE = re.compile(r"^# (.+)$", re.M)
+GUIDE_ID = re.compile(r"^\*\*Guide ID:\*\* (\d{2}\.\d{2})$", re.M)
+GUIDE_FILE = re.compile(r"(\d{2})-[a-z0-9-]+\.md")
 NUMBERED = re.compile(r"\d{2}-[a-z0-9-]+")
 PARTS = ["01-the-worker", "02-the-work", "03-the-workshop", "04-the-factory"]
 STAGES = ("Draft outline", "Draft manuscript", "Illustrated draft", "Reviewed")
@@ -32,7 +34,7 @@ def heading_body(index, heading):
 
 def linked(index, heading):
     return [(index.parent / unquote(urlsplit(m[1]).path)).resolve()
-            for line in heading_body(index, heading).splitlines() if line.startswith("- [")
+            for line in heading_body(index, heading).splitlines() if re.match(r"^(?:- |\d+\. )\[", line)
             for m in LINK.finditer(line)
             if not urlsplit(m[1]).scheme]
 
@@ -150,6 +152,8 @@ def check():
             if (not listed_topics or set(listed_topics) != expected_topics
                     or len(listed_topics) != len(expected_topics)):
                 errors.append(f"{part.relative_to(ROOT)}: missing, duplicate or unexpected topic links")
+            if [t.parent.name.split("-", 1)[0] for t in listed_topics] != [f"{n:02d}" for n in range(1, len(listed_topics)+1)]:
+                errors.append(f"{part.relative_to(ROOT)}: topic directories must be numbered consecutively in index order")
             for topic, guides in entries:
                 topics += 1
                 expected_guides = {p for p in topic.parent.glob("*.md")
@@ -163,21 +167,26 @@ def check():
                 bad_dirs = {p.name for p in topic.parent.iterdir() if p.is_dir()} - {"assets", "research", "practice"}
                 if bad_dirs:
                     errors.append(f"{topic.relative_to(ROOT)}: unexpected directories {bad_dirs}")
-                for guide in guides:
+                guide_lines = [line for line in heading_body(topic, "Guides").splitlines()
+                               if re.match(r"^(?:- |\d+\. )\[", line)]
+                expected_lines = []
+                for position, guide in enumerate(guides, 1):
                     body = read(guide)
                     label = guide.relative_to(ROOT)
                     headings = GUIDE.findall(body)
+                    guide_ids = GUIDE_ID.findall(body)
                     if (len(headings) != 1 or not body.startswith("# ")
-                            or not GUIDE_FILE.fullmatch(guide.name)
-                            or guide.name.split("-")[0] != headings[0][0]):
-                        errors.append(f"{label}: expected one guide with matching stable ID in heading and filename")
+                            or len(guide_ids) != 1 or not GUIDE_FILE.fullmatch(guide.name)
+                            or re.match(r"\d{2}\.\d{2} · ", headings[0])):
+                        errors.append(f"{label}: expected one plain title and separate stable guide ID")
                         continue
-                    gid, title = headings[0]
+                    gid, title = guide_ids[0], headings[0]
+                    if guide.name.split("-", 1)[0] != f"{position:02d}":
+                        errors.append(f"{label}: filename must match reading position {position:02d}")
+                    expected_lines.append(f"{position}. [{title}]({guide.name})")
                     if gid in ids:
                         errors.append(f"Duplicate guide {gid}: {ids[gid]}, {label}")
                     ids[gid] = label
-                    if f"[{gid} · {title}]({guide.name})" not in read(topic):
-                        errors.append(f"{label}: topic link must match guide ID and title")
                     try:
                         status = guide_status(guide, body)
                     except ValueError as exc:
@@ -189,6 +198,8 @@ def check():
                         errors.append(f"{label}: missing topic return link")
                     if re.search(r"^### \d{2}\.\d{2} · ", body, re.M):
                         errors.append(f"{label}: multiple concept headings; split into individual guides")
+                if guide_lines != expected_lines:
+                    errors.append(f"{topic.relative_to(ROOT)}: numbered guide links must match titles and filename order")
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
     for source in ROOT.rglob("*.md"):
@@ -211,7 +222,7 @@ def check():
         return 1
     research = len(list(BOOK.glob("*/*/research/*.md")))
     print(f"OK: {len(parts)} parts, {topics} topics, {len(ids)} unique guides, "
-          f"{research} research files; guide contracts and relative links checked.")
+          f"{research} research files; reading order, guide contracts and relative links checked.")
     return 0
 
 
@@ -243,6 +254,7 @@ def main():
             else:
                 guide, stage = candidate
                 print(read(guide).splitlines()[0].removeprefix("# "))
+                print(f"Guide ID: {GUIDE_ID.search(read(guide))[1]}")
                 print(f"Status: {stage}")
                 print(f"Path: {guide.relative_to(ROOT)}")
                 print("Reading-order candidate; check active issues and PRs before starting.")
@@ -263,13 +275,14 @@ def main():
                 print("  " + read(topic).splitlines()[0].removeprefix("# "))
             for guide in guides:
                 if args.list:
-                    print("    " + read(guide).splitlines()[0].removeprefix("# ")
-                          + " [" + guide_status(guide) + "]")
-                if args.guide and guide.name.startswith(args.guide + "-"):
+                    print("    " + guide.name.split("-", 1)[0] + " · " + read(guide).splitlines()[0].removeprefix("# ")
+                          + " (ID " + GUIDE_ID.search(read(guide))[1] + ") [" + guide_status(guide) + "]")
+                if args.guide and args.guide in GUIDE_ID.findall(read(guide)):
                     matches.append(guide)
     if args.guide:
         if len(matches) != 1:
             parser.error(f"expected one guide for {args.guide}; found {len(matches)}")
+        print(f"Path: {matches[0].relative_to(ROOT)}", file=sys.stderr)
         print(read(matches[0]), end="")
     return 0
 
