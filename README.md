@@ -1,6 +1,8 @@
 # The Way We Build
 
-An illustrated guide collection about modern data and analytics engineering in an agentic world, told through four connected parts.
+We’re building an illustrated field guide to data and analytics engineering with AI agents.
+
+This repository is also where we test the way of working the guides teach. We give an agent a work order, review what a reader can learn from the finished guide, and use that feedback to improve the instructions and examples for the next one.
 
 **The worker.** Understand models, reasoning, context, memory, tools and agents.
 
