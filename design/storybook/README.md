@@ -36,6 +36,8 @@ The screenshot command needs Playwright's Chromium installed (`npx --yes playwri
 
 Use the template for shared placement and typography; change the guide's composition and diagram for its concept. Figma can edit or consume the source assets but is not required. Do not regenerate the shared surroundings per guide. If a new layout or owl pose is needed, make it a reviewed shared variant rather than an incidental change hidden inside one guide.
 
+A teaching diagram can include an illustrated PNG with an SVG `<image href="filename.png">`. Use a path relative to the diagram. Assembly embeds the original bytes so the exported SVG can travel on its own.
+
 ## Check consistency
 
 ```sh

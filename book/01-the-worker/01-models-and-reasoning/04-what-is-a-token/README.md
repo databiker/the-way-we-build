@@ -4,13 +4,22 @@
 
 **Status:** Reviewed
 
-![A sentence and a line of code are each split into tokens. “The cat naps.” becomes five tokens: “The”, “ cat”, “ n”, “aps” and “.”. The code cat.sleep() becomes three: “cat”, “.sleep” and “()”. A raised dot makes a space visible on the strips.](01.14-what-is-a-token.png)
+![A sleeping cat introduces “The cat naps.” Three words take five tokens in this example. Below, two equal bars show a 1,000-token limit for the question “Why were June deliveries late?” With the whole report, 900 tokens are used and 100 remain for the answer. With just the June deliveries section, 300 are used and 700 remain.](01.14-what-is-a-token.png)
 
-Read “The cat naps.” You see three words. A language model can receive that same sentence as five **tokens**. A token is one unit in the sequence the model reads or generates. A **tokenizer** turns the text into those units, each with its own number in the tokenizer’s vocabulary. [How text becomes tokens](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens)
+A **token** is a piece of text a model reads or writes. “The cat naps.” has three words. Here *naps* splits into **n** and **aps**, and the period gets a piece of its own. That brings the count to five tokens. [How text becomes tokens](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens)
 
-Look at *naps* in the picture. The space before it travels with the **n** on one slip. The remaining **aps** fills the next. Now look at the code. Its two parentheses share a slip. Read the slips back together, including the spaces, and you recover exactly what was typed. These splits come from one tokenizer. A different model can use a different vocabulary and split the same text another way. [Worked examples with different tokenizers](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken)
+**How much of a report should you paste?** Suppose you want to know why June deliveries were late. The June deliveries section gives the dates and explains that a bridge closure delayed the north route. The rest of the report covers other months.
 
-**Why count the pieces?** A model’s *context window* is the maximum number of tokens it can work with in one request. The text you supply and the tokens it generates must fit together. A longer passage can leave less room for the reply, which also has its own output limit. The model’s tokenizer can count the text you type. Leave room for instructions and message formatting the application adds, as well as for the answer. [Token counts and model limits](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens)
+Imagine the model has room for **1,000 tokens**. Your question and the app’s instructions stay the same in both cases.
+
+| What you paste | Tokens used before the answer | Room left for the answer |
+| --- | ---: | ---: |
+| The whole report | 900 | Up to 100 tokens |
+| Just the June deliveries section | 300 | Up to 700 tokens |
+
+Both versions give the model the evidence it needs. Sending the relevant section frees **600 tokens** for the explanation. The model may use fewer, and its own reply limit still applies. [How model limits work](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens)
+
+The tool that divides text into numbered pieces is called a **tokenizer**. It handles code too. With the same tokenizer, `cat.sleep()` becomes `cat`, `.sleep` and `()`. Different models can split the same text in different places. [Examples of how text splits](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken)
 
 [Topic overview](../README.md) · [Supporting research](research.md) · [Next guide](../05-why-can-the-same-question-get-different-answers/README.md)
 

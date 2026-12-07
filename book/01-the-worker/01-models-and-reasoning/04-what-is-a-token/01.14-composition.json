@@ -1,9 +1,9 @@
 {
   "guide": "book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md",
-  "eyebrow": "— Models and reasoning —",
+  "eyebrow": "— The Worker — 01.14",
   "title": "What is a token?",
-  "subtitle": "A tokenizer turns text into pieces. Each piece has a number the model can use.",
-  "description": "One paper slip represents one token. The cat naps. takes five slips, including a space plus n followed by aps. The code cat.sleep() takes three slips, with the two parentheses together. A raised dot stands for a space. Both examples use the cl100k_base encoding.",
-  "takeaway": "Tokens measure how much room your text and the model’s reply need.",
+  "subtitle": "A token is a piece of text a model reads or writes.",
+  "description": "Three words about a sleeping cat take five tokens in one example. Two equal bars show room for an answer about June deliveries. Out of 1,000 total tokens, pasting the full report uses 900 and leaves 100. Pasting just the June deliveries section uses 300 and leaves 700.",
+  "takeaway": "Paste the section that answers your question to leave more room for the reply.",
   "diagram": "book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/01.14-diagram.svg"
 }
