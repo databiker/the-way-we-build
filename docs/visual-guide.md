@@ -22,6 +22,25 @@ The [workshop and factory diagram](../design/references/workshop-and-factory.web
 - Use characters and familiar objects only when they clarify the actual concept. Keep the canonical guide copy editable in Markdown. An original flattened illustration is acceptable for the illustrated-guide collection when its actual appearance and content meet these standards; do not claim it has editable layers. Preserve original bytes. If the requested deliverable is an editable composition or slide, keep text, artwork and meaningful connectors separately editable and verify the actual format. [Reusable Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726)
 - Choose the arrangement that best answers the learner’s question. The six layout guides include a model comparison, a pipeline process and a shortcut work order. Their dashed boxes mark where guide-specific illustrations go. [Figma layout guides](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749)
 
+## Production and visual acceptance
+
+The approved repository images remain the visual authority. Figma is the reusable production surface, not a second set of oracles. Start with the [composition components](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=25-1718) and [storybook elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726). Choose the composition that teaches the concept. Reuse the existing parchment, edge artwork, type, panels and scroll where appropriate; generate or compose the guide-specific teaching artwork rather than regenerating the entire visual shell. Keep text and connectors editable when the deliverable calls for it. A complete generated raster is still valid when it meets the original visual standard; record that route rather than claiming component reuse. Do not replace approved originals or create new shared styles merely to match a candidate.
+
+Before independent visual acceptance, make the candidate and the original oracles available together at exact Git revisions. The comparison helper creates a self-contained local HTML board from the committed image bytes; it does not change the artwork or give a verdict.
+
+```sh
+# Set candidate_commit, artwork_path and approved_main_commit for this review.
+review_dir=$(mktemp -d)
+python3 scripts/visual_review.py --candidate "$candidate_commit" \
+  --asset "$artwork_path" --oracles "$approved_main_commit" \
+  --out "$review_dir/review.html"
+# If a browser capture is needed, with Playwright and Chromium installed:
+npx --yes playwright@1.63.0 screenshot --viewport-size="1920,1080" \
+  --full-page "file://$review_dir/review.html" "$review_dir/review.png"
+```
+
+Open the board in an image-capable session and inspect the originals and candidate at reading size. The board identifies commit and blob SHAs. For animated artwork, inspect the motion in the browser; a static capture is not sufficient. Use Playwright to capture the comparison or inspect actual rendered pages, not to score similarity between different concepts. Use pixel regression only against an approved baseline for the same stable layout. Keep temporary boards and captures out of Git; share them privately with the reviewer when needed. If the reviewer cannot see the images, visual acceptance remains unresolved. The reviewer must judge visual identity, teaching clarity and readability against the original oracles; structural checks and successful screenshots are evidence, not acceptance.
+
 ## One guide on paper and on screen
 
 | Format | What the learner needs | Example from guide 01.03 |
