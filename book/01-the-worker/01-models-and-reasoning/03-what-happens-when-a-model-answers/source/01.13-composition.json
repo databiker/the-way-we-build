@@ -5,5 +5,5 @@
   "subtitle": "Inference uses a trained model to build a response from the supplied input.",
   "description": "A supplied cat sentence and question enter a trained model. It estimates possible next tokens, a generation procedure selects one, and the reply grows from A to A mat to A mat. A feedback arrow returns the growing reply to prediction. Ordinary inference leaves the trained weights unchanged. The example and token boundaries are illustrative.",
   "takeaway": "Training changes the weights. Inference uses them to generate a response.",
-  "diagram": "book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-diagram.svg"
+  "diagram": "book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-diagram.svg"
 }

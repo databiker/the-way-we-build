@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 from assemble_guide import assemble, ROOT, SVG
 
-COMPOSITION = ROOT / "book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-composition.json"
+COMPOSITION = ROOT / "book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-composition.json"
 
 
 class StorybookAssemblyTest(unittest.TestCase):
@@ -29,17 +29,21 @@ class StorybookAssemblyTest(unittest.TestCase):
         self.assertEqual(art.read_bytes(), base64.b64decode(image.attrib["href"].split(",", 1)[1]))
 
     def test_repeatable_and_embeds_exact_source_assets(self):
-        first = assemble(COMPOSITION)
-        self.assertEqual(first, assemble(COMPOSITION))
-        root = ET.fromstring(first)
-        surroundings = root.find(f"{{{SVG}}}g[@id='fixed-surroundings']")
-        images = list(surroundings.iter(f"{{{SVG}}}image"))
-        self.assertEqual(3, len(images))
-        for image, filename in zip(images, ["background.png", "owl-shelf.png", "takeaway-scroll.png"]):
-            embedded = base64.b64decode(image.attrib["href"].split(",", 1)[1])
-            self.assertEqual((ROOT / "design/storybook" / filename).read_bytes(), embedded)
-        self.assertNotIn(b"{{", first)
-        self.assertNotIn(b"data-asset", first)
+        recipes = sorted((ROOT / "book").glob("*/*/*/source/*-composition.json"))
+        self.assertIn(COMPOSITION, recipes)
+        for recipe in recipes:
+            with self.subTest(recipe=recipe.relative_to(ROOT)):
+                first = assemble(recipe)
+                self.assertEqual(first, assemble(recipe))
+                root = ET.fromstring(first)
+                surroundings = root.find(f"{{{SVG}}}g[@id='fixed-surroundings']")
+                images = list(surroundings.iter(f"{{{SVG}}}image"))
+                self.assertEqual(3, len(images))
+                for image, filename in zip(images, ["background.png", "owl-shelf.png", "takeaway-scroll.png"]):
+                    embedded = base64.b64decode(image.attrib["href"].split(",", 1)[1])
+                    self.assertEqual((ROOT / "design/storybook" / filename).read_bytes(), embedded)
+                self.assertNotIn(b"{{", first)
+                self.assertNotIn(b"data-asset", first)
 
     def test_changing_guide_copy_leaves_surroundings_identical(self):
         first = ET.fromstring(assemble(COMPOSITION))

@@ -36,7 +36,7 @@ The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) p
 | [Scripts](scripts/) | Deterministic checks and guide lookup. |
 | [GitHub issues](https://github.com/databiker/the-way-we-build/issues) | Work orders and their desired outcomes. |
 
-Open a numbered guide folder to read its `README.md` on GitHub. Its `research.md`, illustration and editable artwork sources live beside it. For an example, open [What is a token?](book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/). Topic indexes list these guides in reading order. Shared practice stays with the topic, and the collection’s reusable visual components live in the [storybook kit](design/storybook/).
+Open a numbered guide folder to read its `README.md` on GitHub. The guide, `research.md` and the image shown to readers sit at the top level. Put any guide-specific files needed to rebuild the image in `source/`. Create that folder only when there are separate inputs. For an example, open [What is a token?](book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/). Topic indexes list these guides in reading order. Shared practice stays with the topic, and the collection’s reusable visual components live in the [storybook kit](design/storybook/).
 
 ### Find and validate
 

@@ -117,18 +117,33 @@ def rendered_prose(body):
     return re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", prose, flags=re.S)
 
 
-def has_local_artwork(guide, body):
-    # Presence only: visual, technical and independent review still require people/agents.
-    prose = rendered_prose(body)
-    for match in IMAGE.finditer(prose):
+def guide_artwork_errors(guide, body, status):
+    """Check what the guide displays and where its rebuild files live."""
+    folder = guide.parent
+    errors = []
+    published = set()
+    for match in IMAGE.finditer(rendered_prose(body)):
         url = urlsplit(match[1])
         if url.scheme or url.netloc or not url.path:
             continue
-        target = (guide.parent / unquote(url.path)).resolve()
-        if (target.is_relative_to(ROOT) and target.suffix.lower() in IMAGE_SUFFIXES
-                and target.is_file() and target.stat().st_size > 0):
-            return True
-    return False
+        image = (folder / unquote(url.path)).resolve()
+        if image.parent != folder:
+            errors.append(f"{guide.relative_to(ROOT)}: embed the finished image from beside README.md: {url.path}")
+        elif image.suffix.lower() in IMAGE_SUFFIXES and image.is_file() and image.stat().st_size:
+            published.add(image)
+        else:
+            errors.append(f"{guide.relative_to(ROOT)}: missing, empty or unsupported image: {url.path}")
+
+    if status in ARTWORK_STATUS and not published:
+        errors.append(f"{guide.relative_to(ROOT)}: illustrated or reviewed guide must embed its finished image")
+
+    allowed = published | {guide, folder / "research.md"}
+    for entry in folder.iterdir():
+        if entry.name == "source" and entry.is_dir():
+            continue
+        if entry not in allowed:
+            errors.append(f"{entry.relative_to(ROOT)}: keep rebuild files in source/ and embed finished images in README.md")
+    return errors
 
 
 def check():
@@ -191,8 +206,7 @@ def check():
                     except ValueError as exc:
                         errors.append(str(exc))
                     else:
-                        if status in ARTWORK_STATUS and not has_local_artwork(guide, body):
-                            errors.append(f"{label}: illustrated or reviewed guide must link actual local artwork inline")
+                        errors.extend(guide_artwork_errors(guide, body, status))
                     note = guide.with_name("research.md")
                     if not note.is_file() or not read(note).strip():
                         errors.append(f"{label}: missing or empty research.md")
