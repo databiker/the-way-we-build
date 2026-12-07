@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="guide-title guide-description">
+  <title id="guide-title">{{title}}</title>
+  <desc id="guide-description">{{description}}</desc>
+  <defs>
+    <style>
+      text { font-family: Storybook, serif; fill: #163e80; }
+      .heading { font-weight: 700; fill: #17140f; }
+      .body { font-size: 28px; }
+      .small { font-size: 24px; }
+    </style>
+    <symbol id="panel" viewBox="0 0 470 420">
+      <path d="M19 3 Q6 4 5 19 L3 397 Q4 415 23 416 L446 418 Q465 415 466 398 L468 23 Q467 5 449 4 Z" fill="#fff5df" fill-opacity=".65" stroke="#b68c52" stroke-width="2"/>
+      <path d="M23 9 L442 10 M10 26 L9 390 M26 410 L440 412" fill="none" stroke="#dcc194" stroke-width="1" stroke-dasharray="7 5"/>
+    </symbol>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L10 5 L1 9" fill="none" stroke="#245d95" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g id="fixed-surroundings">
+    <image data-asset="background.png" width="1672" height="941"/>
+    <svg x="1312" y="9" width="342" height="229" viewBox="300 0 1370 900">
+      <image data-asset="owl-shelf.png" width="1774" height="887"/>
+    </svg>
+    <svg x="215" y="787" width="1240" height="137" viewBox="40 155 2090 370" preserveAspectRatio="none">
+      <image data-asset="takeaway-scroll.png" width="2172" height="724"/>
+    </svg>
+  </g>
+  <text id="eyebrow" x="85" y="48" font-size="25" font-style="italic">{{eyebrow}}</text>
+  <text id="title" x="85" y="114" font-size="57" class="heading">{{title}}</text>
+  <text id="subtitle" x="85" y="173" font-size="29">{{subtitle}}</text>
+  <g id="teaching-content"/>
+  <text x="300" y="835" font-size="29" class="heading">Key takeaway</text>
+  <text id="takeaway" x="300" y="879" font-size="28">{{takeaway}}</text>
+</svg>
