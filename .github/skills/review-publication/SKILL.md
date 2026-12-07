@@ -28,6 +28,18 @@ For a book-plan or a guide, topic or whole-book development handoff, follow the 
 
 Return findings with exact passages, learner impact and the smallest useful correction. Distinguish material findings from optional polish and out-of-scope follow-up. Record the candidate version, scope, visual reference inspected, checks performed, unresolved questions and readiness recommendation in the review handoff. Distinguish findings about the illustrated-guide experience from technical correctness.
 
+For an illustrated guide, use the existing comparison helper to prepare the handoff outside the checkout. Set `candidate_commit`, `artwork_path`, `approved_main_commit`, `guide_path` and `work_order_url` to the exact review targets:
+
+```sh
+review_dir=$(mktemp -d)
+python3 scripts/visual_review.py --candidate "$candidate_commit" \
+  --asset "$artwork_path" --oracles "$approved_main_commit" \
+  --out "$review_dir/review.html" --handoff \
+  --guide "$guide_path" --work-order "$work_order_url"
+```
+
+Send the generated `review.md`, access to the repository and its sibling `review-images/` directory to a separate agent with no inherited conversation (`fork_turns="none"` when using the collaboration tool), or a new image-capable session. The exported files preserve the committed bytes; the request contains the exact revisions and neutral review scope. Have the reviewer open the actual images first and confirm what it saw before judging them. A text-only Copilot review does not complete this handoff. If images are unavailable, route the same packet to an image-capable reviewer or record the named capability blocker in the guide's PR; leave acceptance pending. Keep temporary packets out of Git. Use the returned candidate-specific disposition, not the review request or tool success, as acceptance evidence.
+
 Resolve material findings through research, drafting or affected canonical artifacts within scope. Return material revisions and their surrounding context to the reviewer for re-evaluation; repeat until no material in-scope findings remain or a blocker requires human judgment. The reviewer may use its earlier findings to check closure, without the writer's private conversation. Record the final reviewed version and disposition in the PR or work-order handoff. Do not create a separate review issue or evidence inventory. If fresh-context review is unavailable, report that limitation and leave readiness unresolved rather than substituting self-review. Fresh-context review does not replace human merge approval.
 
 **Calibration.** A Week 1 exercise asking a beginner to diagnose a Fabric shortcut assumes ideas taught in later topics. Point to the topic where that material enters and suggest an example the beginner already understands.
