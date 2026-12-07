@@ -2,7 +2,7 @@
 
 **Guide ID:** 07.03
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 How many customers were in the West in January? How many seats did they have? Both questions depend on what counts as “West.”
 
