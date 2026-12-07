@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.14
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![A sleeping cat sits above the sentence “The cat naps.” The five tokens are “The”, “ cat”, “ n”, “aps” and “.”. Two highlighted pieces join to spell “naps”. A raised dot marks a space.](assets/01.14-what-is-a-token.png)
 
