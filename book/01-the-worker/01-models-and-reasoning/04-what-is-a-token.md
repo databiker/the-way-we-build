@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.14
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![A sentence and a line of code are each split into tokens. “The cat naps.” becomes five tokens: “The”, “ cat”, “ n”, “aps” and “.”. The code cat.sleep() becomes three: “cat”, “.sleep” and “()”. A raised dot makes a space visible on the strips.](assets/01.14-what-is-a-token.png)
 
