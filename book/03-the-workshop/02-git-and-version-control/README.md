@@ -10,13 +10,13 @@ Understand shared history, branches, working copies and pull requests.
 - [04.09 · What is a remote repository?](04.09-what-is-a-remote-repository.md)
 - [04.10 · What happens when branches conflict?](04.10-what-happens-when-branches-conflict.md)
 - [04.11 · What should not be committed?](04.11-what-should-not-be-committed.md)
-- [04.07 · Offer the blueprint for inspection](04.07-offer-the-blueprint-for-inspection.md)
+- [04.07 · What is a pull request?](04.07-offer-the-blueprint-for-inspection.md)
 - [04.12 · How do branch policies protect shared work?](04.12-how-do-branch-policies-protect-shared-work.md)
 
 ## Scope notes
 
 Existing scope and practical outcomes to preserve as these guides develop (IDs remain stable across topics).
 
-- **04.01, 04.02, 04.07:** Use Git, branches and working copies to make changes discoverable and reviewable. Create a branch and commit, inspect its diff and open a training pull request with a linked work order and checks. Picture a proposed blueprint and its inspection before naming the pull request; practice review and revision here so later agent work has a shared delivery path.
+- **04.01, 04.02, 04.07:** Use Git, branches and working copies to make changes discoverable and reviewable. Create a branch and commit, inspect its diff and open a training pull request with a linked work order and checks.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)
