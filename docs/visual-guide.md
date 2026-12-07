@@ -39,7 +39,7 @@ npx --yes playwright@1.63.0 screenshot --viewport-size="1920,1080" \
   --full-page "file://$review_dir/review.html" "$review_dir/review.png"
 ```
 
-Open the board in an image-capable session and inspect the originals and candidate at reading size. The board identifies commit and blob SHAs. Use Playwright to capture the comparison or inspect actual rendered pages, not to score similarity between different concepts. Use pixel regression only against an approved baseline for the same stable layout. Keep temporary boards and captures out of Git; share them privately with the reviewer when needed. If the reviewer cannot see the images, visual acceptance remains unresolved. The reviewer must judge visual identity, teaching clarity and readability against the original oracles; structural checks and successful screenshots are evidence, not acceptance.
+Open the board in an image-capable session and inspect the originals and candidate at reading size. The board identifies commit and blob SHAs. For animated artwork, inspect the motion in the browser; a static capture is not sufficient. Use Playwright to capture the comparison or inspect actual rendered pages, not to score similarity between different concepts. Use pixel regression only against an approved baseline for the same stable layout. Keep temporary boards and captures out of Git; share them privately with the reviewer when needed. If the reviewer cannot see the images, visual acceptance remains unresolved. The reviewer must judge visual identity, teaching clarity and readability against the original oracles; structural checks and successful screenshots are evidence, not acceptance.
 
 ## One guide on paper and on screen
 

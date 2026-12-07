@@ -8,6 +8,10 @@ import subprocess
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
+IMAGE_MIME = {
+    ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+    ".webp": "image/webp", ".svg": "image/svg+xml", ".gif": "image/gif",
+}
 ORACLES = (
     ("Master visual identity", "design/references/reasoning-effort-slide.webp"),
     ("Technical composition", "design/references/parquet-slide.png"),
@@ -25,9 +29,8 @@ def commit(ref):
 
 def card(label, ref, path):
     spec = f"{ref}:{path}"
-    mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-            ".webp": "image/webp"}.get(PurePosixPath(path).suffix.lower())
-    if mime not in {"image/png", "image/jpeg", "image/webp"}:
+    mime = IMAGE_MIME.get(PurePosixPath(path).suffix.lower())
+    if mime is None:
         raise ValueError(f"Unsupported image format: {path}")
     blob = git("rev-parse", "--verify", spec).decode().strip()
     data = base64.b64encode(git("show", spec)).decode("ascii")
