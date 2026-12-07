@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <use href="#panel" x="75" y="275" width="395" height="360"/>
+  <use href="#panel" x="565" y="275" width="490" height="360"/>
+  <g fill="none" stroke="#245d95" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M475 459 H554"/>
+    <path d="M1020 458 H1100 Q1115 458 1115 443 V373 H1170"/>
+    <path d="M1100 458 Q1115 458 1115 473 V552 H1170"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="273" y="350" class="heading" font-size="35">January source rows</text>
+    <text x="273" y="429" font-size="31" xml:space="preserve">C101   “ west ”   10 seats</text>
+    <text x="273" y="507" font-size="31">C102   “West”   8 seats</text>
+    <text x="810" y="350" class="heading" font-size="35">Shared Silver rows</text>
+    <text x="810" y="429" font-size="31">C101   WEST   10 seats</text>
+    <text x="810" y="507" font-size="31">C102   WEST   8 seats</text>
+    <text x="810" y="577" font-size="25" font-style="italic">Trim spaces. Use uppercase.</text>
+    <rect x="1185" y="305" width="395" height="135" rx="16" fill="#f6ebd6" stroke="#a97c40"/>
+    <rect x="1185" y="485" width="395" height="135" rx="16" fill="#f6ebd6" stroke="#a97c40"/>
+    <text x="1382" y="355" class="heading" font-size="32">Customers in WEST</text>
+    <text x="1382" y="408" font-size="34">2 customers</text>
+    <text x="1382" y="535" class="heading" font-size="32">Seats in WEST</text>
+    <text x="1382" y="588" font-size="34">10 + 8 = 18 seats</text>
+  </g>
+</svg>
