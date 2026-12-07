@@ -27,7 +27,7 @@ python3 scripts/assemble_guide.py \
   book/01-the-worker/01-models-and-reasoning/assets/01.13-composition.json \
   --out /tmp/01.13.svg
 # Open the SVG directly, or export its publication PNG using the existing browser route:
-npx --yes playwright@1.63.0 screenshot --viewport-size="1672,941" --full-page \
+npx --yes playwright@1.63.0 screenshot --viewport-size="1672,941" \
   file:///tmp/01.13.svg \
   book/01-the-worker/01-models-and-reasoning/assets/01.13-what-happens-when-a-model-answers.png
 ```
