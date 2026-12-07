@@ -4,19 +4,19 @@ Prepare governed analytical interfaces for agents and verify answers against ind
 
 ## Guides
 
-1. [What makes data AI-ready?](01-what-makes-data-ai-ready.md)
-2. [What is business metadata?](02-what-is-business-metadata.md)
-3. [How do we handle synonyms and ambiguity?](03-how-do-we-handle-synonyms-and-ambiguity.md)
-4. [What is an ontology?](04-what-is-an-ontology.md)
-5. [What is a Fabric data agent?](05-what-is-a-fabric-data-agent.md)
-6. [How does a data agent choose a source?](06-how-does-a-data-agent-choose-a-source.md)
-7. [How does a question become a query?](07-how-does-a-question-become-a-query.md)
-8. [What is grounding in a data agent?](08-what-is-grounding-in-a-data-agent.md)
-9. [What guidance belongs with analytical data?](09-what-guidance-belongs-with-analytical-data.md)
-10. [Whose permissions govern a data agent?](10-whose-permissions-govern-a-data-agent.md)
-11. [What makes a good data-agent evaluation set?](11-what-makes-a-good-data-agent-evaluation-set.md)
-12. [How do we diagnose a wrong AI answer?](12-how-do-we-diagnose-a-wrong-ai-answer.md)
-13. [Work order 06: Verify AI answers](13-work-order-06-verify-ai-answers.md)
+1. [What makes data AI-ready?](01-what-makes-data-ai-ready/)
+2. [What is business metadata?](02-what-is-business-metadata/)
+3. [How do we handle synonyms and ambiguity?](03-how-do-we-handle-synonyms-and-ambiguity/)
+4. [What is an ontology?](04-what-is-an-ontology/)
+5. [What is a Fabric data agent?](05-what-is-a-fabric-data-agent/)
+6. [How does a data agent choose a source?](06-how-does-a-data-agent-choose-a-source/)
+7. [How does a question become a query?](07-how-does-a-question-become-a-query/)
+8. [What is grounding in a data agent?](08-what-is-grounding-in-a-data-agent/)
+9. [What guidance belongs with analytical data?](09-what-guidance-belongs-with-analytical-data/)
+10. [Whose permissions govern a data agent?](10-whose-permissions-govern-a-data-agent/)
+11. [What makes a good data-agent evaluation set?](11-what-makes-a-good-data-agent-evaluation-set/)
+12. [How do we diagnose a wrong AI answer?](12-how-do-we-diagnose-a-wrong-ai-answer/)
+13. [Work order 06: Verify AI answers](13-work-order-06-verify-ai-answers/)
 
 ## Scope notes
 

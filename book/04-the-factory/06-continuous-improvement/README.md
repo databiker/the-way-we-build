@@ -4,10 +4,10 @@ Improve the workshop using accumulated evidence and explore moving from migratio
 
 ## Guides
 
-1. [What does process improvement learn from a run?](01-what-does-process-improvement-learn-from-a-run.md)
-2. [How do we test a factory improvement?](02-how-do-we-test-a-factory-improvement.md)
-3. [Work order 08: Improve the system](03-work-order-08-improve-the-system.md)
-4. [From migration to generation](04-from-migration-to-generation.md)
+1. [What does process improvement learn from a run?](01-what-does-process-improvement-learn-from-a-run/)
+2. [How do we test a factory improvement?](02-how-do-we-test-a-factory-improvement/)
+3. [Work order 08: Improve the system](03-work-order-08-improve-the-system/)
+4. [From migration to generation](04-from-migration-to-generation/)
 
 ## Scope notes
 

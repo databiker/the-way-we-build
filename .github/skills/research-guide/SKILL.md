@@ -26,7 +26,7 @@ A guide or topic, its intended learner outcome, existing content and any supplie
 
 ## Output and handoff
 
-Return concise findings grouped by stable guide ID. Reuse the linked evidence note where sufficient; otherwise create a note in the owning topic's `research/` folder and link it from the relevant guide(s). Do not duplicate shared evidence or create an empty research file. Record verification date, source, precise locator and limitations.
+Return concise findings grouped by stable guide ID. Update the guide’s `research.md` using the [research note template](../../../docs/templates/research.md). Begin an outline’s note with its open question. As evidence arrives, capture the finding, source, locator, verification date and limits. Link to a shared finding once when several guides use it.
 
 - **Guide NN.NN — claim or question.** Finding: the supported mechanism or result. Evidence: source title, author/organization, date/version, link and precise locator; verification date and applicable versions for changeable claims. Limit: relevant scope, uncertainty or conflicting evidence.
 - **Open question — NN.NN.** What remains unverified, why it matters and the next source or experiment needed.
@@ -35,4 +35,4 @@ Use exact citations for what the source actually establishes; never fabricate a 
 
 Apply the [alignment rule](../../copilot-instructions.md#maintain-alignment) when evidence changes. Record materially affected guide claims or guide scope by guide ID in the linked evidence note, distinguish superseded claims from evidence that has merely aged, and report any required drafting or review follow-up. If the new evidence does not change what we teach, say so. Research alone does not rewrite the guide or mark it reviewed. The [draft-guide skill](../draft-guide/SKILL.md) uses these findings to develop the narrative and place readable citations near its factual claims. Preserve useful evidence and open questions even after they are incorporated into the guide; update superseded findings and remove redundant entries. Research is a living authoring record, not reader-facing guide or slide copy.
 
-Stop when the intended explanation has sufficient evidence or the remaining uncertainties have been explicitly identified. If source access is unavailable, say so and leave the affected claims unresolved. Do not create a global research directory, duplicated narrative, speculative bibliography or mandatory research report.
+Stop when the intended explanation has sufficient evidence or the remaining uncertainties have been explicitly identified. If source access is unavailable, say so and leave the affected claims unresolved. Do not create a global research directory, duplicated narrative, speculative bibliography or lengthy report.

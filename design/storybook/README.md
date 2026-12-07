@@ -18,18 +18,18 @@ The three PNGs were created with built-in image generation from the actual appro
 
 ## Assemble one guide
 
-Guide [01.13](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers.md) proves the route. Its [composition JSON](../../book/01-the-worker/01-models-and-reasoning/assets/01.13-composition.json) supplies editable copy and points to a [teaching-only SVG](../../book/01-the-worker/01-models-and-reasoning/assets/01.13-diagram.svg). That layer uses the template's panel and arrow definitions.
+Guide [01.13](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/README.md) proves the route. Its [composition JSON](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-composition.json) supplies editable copy and points to a [teaching-only SVG](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-diagram.svg). That layer uses the template's panel and arrow definitions.
 
 From the repository root:
 
 ```sh
 python3 scripts/assemble_guide.py \
-  book/01-the-worker/01-models-and-reasoning/assets/01.13-composition.json \
+  book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-composition.json \
   --out /tmp/01.13.svg
 # Open the SVG directly, or export its publication PNG using the existing browser route:
 npx --yes playwright@1.63.0 screenshot --viewport-size="1672,941" \
   file:///tmp/01.13.svg \
-  book/01-the-worker/01-models-and-reasoning/assets/01.13-what-happens-when-a-model-answers.png
+  book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-what-happens-when-a-model-answers.png
 ```
 
 The screenshot command needs Playwright's Chromium installed (`npx --yes playwright@1.63.0 install chromium`). SVG assembly uses only Python's standard library and works offline. The assembled SVG embeds the original asset bytes and bundled fonts; keep temporary SVG/HTML comparison files outside Git. The committed PNG is a browser-rendered publication export, not an original generated image.

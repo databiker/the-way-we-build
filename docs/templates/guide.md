@@ -4,8 +4,8 @@
 
 **Status:** Draft outline
 
-Explain one real concept in plain language with an instructional illustration, concise supporting text and a takeaway. Ground material claims with source links. Use a comparison or practice only when useful.
+<!-- Start with the reader's question. Explain one real concept through a concrete example. -->
+<!-- When the illustration exists, embed it here with a relative path and descriptive alt text. -->
+<!-- Point out what the reader can see, cite material claims close to the text and end with the takeaway. -->
 
-Compose picture and words together; link the actual artwork inline from the owning topic's assets or an approved reference. A composition brief may describe planned artwork, but does not count as a rendered guide. Apply the editorial completion standard before advancing status.
-
-[Topic overview](README.md)
+[Topic overview](../README.md) · [Supporting research](research.md)

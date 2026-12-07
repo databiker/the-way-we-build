@@ -4,7 +4,7 @@ State what the reader already knows, the question that drives this topic and wha
 
 ## Guides
 
-1. [Guide title](01-guide-title.md)
+1. [Guide title](01-guide-title/)
 
 ## Scope notes
 

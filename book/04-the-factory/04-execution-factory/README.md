@@ -4,16 +4,16 @@ Pick up ready work, apply proportionate review and orchestration, and close the 
 
 ## Guides
 
-1. [The execution factory](01-the-execution-factory.md)
-2. [How does a worker claim ready work?](02-how-does-a-worker-claim-ready-work.md)
-3. [Why isolate a worker’s execution context?](03-why-isolate-a-worker-s-execution-context.md)
-4. [Pull requests and quality gates](04-pull-requests-and-quality-gates.md)
-5. [How do we match review and validation to risk?](05-how-do-we-match-review-and-validation-to-risk.md)
-6. [Automation and orchestration](06-automation-and-orchestration.md)
-7. [What happens when an execution attempt fails?](07-what-happens-when-an-execution-attempt-fails.md)
-8. [What is the difference between merged and delivered?](08-what-is-the-difference-between-merged-and-delivered.md)
-9. [Close the loop with production evidence](09-close-the-loop-with-production-evidence.md)
-10. [Hand over a working service](10-hand-over-a-working-service.md)
+1. [The execution factory](01-the-execution-factory/)
+2. [How does a worker claim ready work?](02-how-does-a-worker-claim-ready-work/)
+3. [Why isolate a worker’s execution context?](03-why-isolate-a-worker-s-execution-context/)
+4. [Pull requests and quality gates](04-pull-requests-and-quality-gates/)
+5. [How do we match review and validation to risk?](05-how-do-we-match-review-and-validation-to-risk/)
+6. [Automation and orchestration](06-automation-and-orchestration/)
+7. [What happens when an execution attempt fails?](07-what-happens-when-an-execution-attempt-fails/)
+8. [What is the difference between merged and delivered?](08-what-is-the-difference-between-merged-and-delivered/)
+9. [Close the loop with production evidence](09-close-the-loop-with-production-evidence/)
+10. [Hand over a working service](10-hand-over-a-working-service/)
 
 ## Scope notes
 

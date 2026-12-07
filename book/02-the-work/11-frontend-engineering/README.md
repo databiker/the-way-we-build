@@ -4,16 +4,16 @@ Build the mental model for a usable, maintainable browser experience before conn
 
 ## Guides
 
-1. [What are HTML and CSS?](01-what-are-html-and-css.md)
-2. [What is JavaScript?](02-what-is-javascript.md)
-3. [What is TypeScript?](03-what-is-typescript.md)
-4. [What is React?](04-what-is-react.md)
-5. [Components and application state](05-components-and-application-state.md)
-6. [How does navigation work?](06-how-does-navigation-work.md)
-7. [What happens while data is loading?](07-what-happens-while-data-is-loading.md)
-8. [What is a design system?](08-what-is-a-design-system.md)
-9. [How do we make an app accessible?](09-how-do-we-make-an-app-accessible.md)
-10. [How do we turn data into an experience?](10-how-do-we-turn-data-into-an-experience.md)
+1. [What are HTML and CSS?](01-what-are-html-and-css/)
+2. [What is JavaScript?](02-what-is-javascript/)
+3. [What is TypeScript?](03-what-is-typescript/)
+4. [What is React?](04-what-is-react/)
+5. [Components and application state](05-components-and-application-state/)
+6. [How does navigation work?](06-how-does-navigation-work/)
+7. [What happens while data is loading?](07-what-happens-while-data-is-loading/)
+8. [What is a design system?](08-what-is-a-design-system/)
+9. [How do we make an app accessible?](09-how-do-we-make-an-app-accessible/)
+10. [How do we turn data into an experience?](10-how-do-we-turn-data-into-an-experience/)
 
 ## Scope notes
 

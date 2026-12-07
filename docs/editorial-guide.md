@@ -51,11 +51,11 @@ Establish the actual mechanism and evidence before choosing an explanation or ar
 
 Match evidence to the claim: a product specification establishes supported behavior, a study establishes results under its conditions, and an engineering case study illustrates a practice. Neither analogy nor confident prose proves effectiveness. Use the [research procedure](../.github/skills/research-guide/SKILL.md) when evidence is missing or uncertain.
 
-Keep citations close to the claims they support. Record unresolved questions and useful evidence in an optional linked note in the topic's `research/` folder. Maintain evidence independently of the guide, without creating a second content hierarchy. Distinguish published evidence, local observations, proposed exercises and our own engineering recommendations. Do not report a proposed experiment as observed. Exclude evidence notes from the published book and companion slides. Reuse sufficient existing research; do not make source collection a ceremony.
+Keep citations close to the claims they support. Record findings and open questions in the guide’s sibling `research.md`. Link directly to evidence another guide already owns. Research used throughout a topic can live in that topic’s `research.md`. Maintain evidence independently of the guide, without creating a second content hierarchy. Distinguish published evidence, local observations, proposed exercises and our own engineering recommendations. Do not report a proposed experiment as observed. Exclude evidence notes from the published book and companion slides. Reuse sufficient existing research; do not make source collection a ceremony.
 
 ## Brief each guide once
 
-Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/09-giving-the-model-time-to-think.md).
+Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/09-giving-the-model-time-to-think/README.md).
 
 | Field | Example for guide 01.03 |
 | --- | --- |
@@ -70,7 +70,7 @@ In guide 01.14, the sleeping cat introduces tokens. The reader then needs to dec
 
 ## Develop guides in place
 
-Use one file per concept: `NN-slug.md`, with a plain `# Guide title` and a separate `**Guide ID:** NN.NN` metadata line. The filename prefix is the consecutive reading position within its topic, and the numbered topic index must match it. When inserting or moving a guide, renumber the affected filenames and index entries, preserving each existing guide ID; choose an unused ID for a new concept. Move rather than duplicate files, update affected links, and reconcile any in-flight guide work. Use `python3 scripts/book.py --guide NN.NN` to resolve an existing work order by stable ID when its historical file link has moved. Assets and research may retain their stable IDs.
+Give each concept a numbered folder, `NN-slug/`. Its `README.md` opens with a plain title, stable guide ID and status. The folder prefix gives the reading position within its topic. When inserting or moving a guide, renumber the affected folders and index entries. Preserve existing guide IDs and choose an unused ID for a new concept. Move rather than duplicate files, update affected links, and reconcile any in-flight guide work. Use `python3 scripts/book.py --guide NN.NN` to resolve an existing work order by stable ID when its historical file link has moved. Keep the guide’s illustration and its editable sources beside the README. An outline can start with just the README and a research question.
 
 Compose the explanation and artwork together. Preserve useful evidence and exercises without requiring an exercise for every guide. A guide should answer one central question; split consequential ideas when the explanation otherwise becomes too broad. Use the brief questions internally, not as repeated lesson-plan fields.
 
@@ -78,7 +78,7 @@ For a live-session adaptation, link directly to the canonical guide file and sta
 
 ## Topic and guide contracts
 
-Use the [topic template](templates/topic.md) and [guide template](templates/guide.md). The [root README](../README.md#work-on-the-book) defines file ownership. Topic indexes contain a concise scope and an ordered list of guide links; they do not repeat the guide content. Keep artwork, research and shared practice close to their owning topic and link to them from the guides that use them.
+Use the [topic index](templates/topic.md), [guide](templates/guide.md) and [research note](templates/research.md) templates. The [root README](../README.md#work-on-the-book) defines file ownership. Topic indexes contain a concise scope and an ordered list of guide links; they do not repeat the guide content. Link shared practice from each guide that uses it.
 
 Calibrate against the actual reference artwork linked from the [visual guide](visual-guide.md). Existing prose and vector prototypes are drafts, not automatic style standards. Begin with the reader's question and explain the real concept in plain language; make the answer visible and carry the insight into the next concept. Templates define structure, not rigid paragraph counts.
 

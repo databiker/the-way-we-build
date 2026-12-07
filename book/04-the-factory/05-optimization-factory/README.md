@@ -4,11 +4,11 @@ Find useful improvements, combine deterministic checks and judgment, and return 
 
 ## Guides
 
-1. [The optimization factory](01-the-optimization-factory.md)
-2. [How do we find repeated implementation patterns?](02-how-do-we-find-repeated-implementation-patterns.md)
-3. [Rules, checks and agent judgment](03-rules-checks-and-agent-judgment.md)
-4. [How do we justify an optimization?](04-how-do-we-justify-an-optimization.md)
-5. [Feed improvement opportunities into planning](05-feed-improvement-opportunities-into-planning.md)
+1. [The optimization factory](01-the-optimization-factory/)
+2. [How do we find repeated implementation patterns?](02-how-do-we-find-repeated-implementation-patterns/)
+3. [Rules, checks and agent judgment](03-rules-checks-and-agent-judgment/)
+4. [How do we justify an optimization?](04-how-do-we-justify-an-optimization/)
+5. [Feed improvement opportunities into planning](05-feed-improvement-opportunities-into-planning/)
 
 ## Scope notes
 

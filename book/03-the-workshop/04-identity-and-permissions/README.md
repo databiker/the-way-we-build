@@ -4,14 +4,14 @@ Distinguish authentication and authorization; compare identities and create or v
 
 ## Guides
 
-1. [What are identity, authentication and authorization?](01-who-has-the-keys.md)
-2. [User accounts and service principals](02-user-accounts-and-service-principals.md)
-3. [Managed and workspace identities](03-managed-and-workspace-identities.md)
-4. [What is least privilege?](04-what-is-least-privilege.md)
-5. [What is delegated versus application access?](05-what-is-delegated-versus-application-access.md)
-6. [How do credentials and secrets stay safe?](06-how-do-credentials-and-secrets-stay-safe.md)
-7. [How do we prove access is correct?](07-how-do-we-prove-access-is-correct.md)
-8. [Work order 01: Create a shortcut](08-work-order-01-create-a-shortcut.md)
+1. [What are identity, authentication and authorization?](01-who-has-the-keys/)
+2. [User accounts and service principals](02-user-accounts-and-service-principals/)
+3. [Managed and workspace identities](03-managed-and-workspace-identities/)
+4. [What is least privilege?](04-what-is-least-privilege/)
+5. [What is delegated versus application access?](05-what-is-delegated-versus-application-access/)
+6. [How do credentials and secrets stay safe?](06-how-do-credentials-and-secrets-stay-safe/)
+7. [How do we prove access is correct?](07-how-do-we-prove-access-is-correct/)
+8. [Work order 01: Create a shortcut](08-work-order-01-create-a-shortcut/)
 
 ## Scope notes
 

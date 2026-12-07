@@ -7,7 +7,7 @@ description: Plan, reorganize or develop a topic or the whole collection; use dr
 
 1. Start at the [book index](../../../README.md#read-the-book). Inspect the target part, topic, existing guides and neighbors. Establish the reader's starting point, question and intended outcome from the [editorial standard](../../../docs/editorial-guide.md).
 2. Decide which concepts belong together and in what order. Use [research-guide](../research-guide/SKILL.md) for uncertain foundations. Give consequential concepts separate guides; do not recreate intermediate sections.
-3. Update the topic README using the [topic template](../../../docs/templates/topic.md). Number the guide links and filenames consecutively in the same reading order. Preserve existing guide IDs, choose unused IDs for new concepts and update the part index when needed.
+3. Update the topic README using the [topic template](../../../docs/templates/topic.md). Number the guide links and folders consecutively in the same reading order. Preserve existing guide IDs, choose unused IDs for new concepts and update the part index when needed.
 4. Apply the [alignment rule](../../copilot-instructions.md#maintain-alignment), run `python3 scripts/book.py --check` and inspect prerequisites and transitions. Report gaps beyond the assignment.
 
 ## Topic development loop
