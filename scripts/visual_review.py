@@ -49,8 +49,8 @@ def main():
     parser.add_argument("--out", required=True, type=Path, help="HTML output outside the repository")
     args = parser.parse_args()
     asset = PurePosixPath(args.asset)
-    if asset.is_absolute() or ".." in asset.parts or asset.parts[:1] != ("book",) or "assets" not in asset.parts:
-        parser.error("--asset must be an artwork path under book/.../assets/")
+    if asset.is_absolute() or ".." in asset.parts or not asset.parts:
+        parser.error("--asset must be a repository-relative artwork path without traversal")
     if args.out.resolve().is_relative_to(ROOT):
         parser.error("--out must be outside the checkout")
     try:
