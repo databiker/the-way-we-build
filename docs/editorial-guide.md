@@ -66,6 +66,8 @@ Before drafting, answer four short questions. What does the reader already under
 
 Before drawing, name a situation where the reader would use this idea. Give the main picture to the example that answers their question. A familiar image can introduce a term in one line. Use words the reader already knows, or explain them where they first appear. If the guide invites the reader to try something, check that they have what they need to do it.
 
+Use the words below the illustration to answer a question the picture leaves open. Start with a detail the reader can see and explain why it matters. Trim any sentence that only repeats a label or takeaway.
+
 In guide 01.14, the sleeping cat introduces tokens. The reader then needs to decide how much of a report to paste. The whole report and the June section contain the evidence for the same question. The picture shows 100 tokens left for the answer in one case and 700 in the other. That gives the reader a reason to choose the June section. [See the worked illustration](https://github.com/databiker/the-way-we-build/blob/938687576d2fdda4288a326095b3b8e7665a5362/book/01-the-worker/01-models-and-reasoning/assets/01.14-what-is-a-token.png).
 
 ## Develop guides in place
