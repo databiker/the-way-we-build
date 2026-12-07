@@ -27,6 +27,10 @@ def commit(ref):
     return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
 
 
+def image_name(blob, path):
+    return f"{blob}-{PurePosixPath(path).name}"
+
+
 def card(label, ref, path, image_dir=None):
     spec = f"{ref}:{path}"
     mime = IMAGE_MIME.get(PurePosixPath(path).suffix.lower())
@@ -37,7 +41,7 @@ def card(label, ref, path, image_dir=None):
     data = base64.b64encode(raw).decode("ascii")
     if image_dir is not None:
         # Export original bytes for reviewers whose image tools cannot open HTML.
-        (image_dir / PurePosixPath(path).name).write_bytes(raw)
+        (image_dir / image_name(blob, path)).write_bytes(raw)
     return (
         f'<figure><figcaption><strong>{html.escape(label)}</strong>'
         f'<small>{html.escape(path)}<br>Commit {ref}<br>Blob {blob}</small></figcaption>'
@@ -51,7 +55,7 @@ def handoff(candidate, oracles, asset, guide, work_order, board, image_dir):
         (label, oracles, path) for label, path in ORACLES
     )]:
         blob = git("rev-parse", "--verify", f"{ref}:{path}").decode().strip()
-        image = image_dir / PurePosixPath(path).name
+        image = image_dir / image_name(blob, path)
         rows.append(f"| {label} | `{ref}` | `{path}` | `{blob}` | [{image.name}]({image_dir.name}/{image.name}) |")
     return (
         "# Independent illustrated-guide review\n\n"
