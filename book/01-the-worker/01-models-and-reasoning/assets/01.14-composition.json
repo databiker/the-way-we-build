@@ -3,7 +3,7 @@
   "eyebrow": "— The Worker — 01.14",
   "title": "What is a token?",
   "subtitle": "A token is a piece of text a model reads or writes.",
-  "description": "A sleeping cat illustrates the sentence The cat naps. The three words become five tokens. Two highlighted pieces, a space plus n and then aps, spell naps. A raised dot marks a space.",
-  "takeaway": "Your message and the model’s reply are both counted in tokens.",
+  "description": "Three words about a sleeping cat take five tokens in one example. Two equal bars show room for an answer about June deliveries. Out of 1,000 total tokens, pasting the full report uses 900 and leaves 100. Pasting just the June deliveries section uses 300 and leaves 700.",
+  "takeaway": "Paste the section that answers your question to leave more room for the reply.",
   "diagram": "book/01-the-worker/01-models-and-reasoning/assets/01.14-diagram.svg"
 }
