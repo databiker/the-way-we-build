@@ -4,13 +4,13 @@ Build the storage mental model from object storage to lakes, warehouses, lakehou
 
 ## Guides
 
-- [02.07 · What is blob storage?](02.07-what-is-blob-storage.md)
-- [02.08 · What is a data lake?](02.08-what-is-a-data-lake.md)
-- [02.09 · What is a data warehouse?](02.09-what-is-a-data-warehouse.md)
-- [02.10 · Why combine a lake and a warehouse?](02.10-why-combine-a-lake-and-a-warehouse.md)
-- [02.03 · What is OneLake?](02.03-what-is-onelake.md)
-- [02.04 · What is a lakehouse?](02.04-what-is-a-lakehouse.md)
-- [02.19 · What is a SQL analytics endpoint?](02.19-what-is-a-sql-analytics-endpoint.md)
+1. [What is blob storage?](01-what-is-blob-storage.md)
+2. [What is a data lake?](02-what-is-a-data-lake.md)
+3. [What is a data warehouse?](03-what-is-a-data-warehouse.md)
+4. [Why combine a lake and a warehouse?](04-why-combine-a-lake-and-a-warehouse.md)
+5. [What is OneLake?](05-what-is-onelake.md)
+6. [What is a lakehouse?](06-what-is-a-lakehouse.md)
+7. [What is a SQL analytics endpoint?](07-what-is-a-sql-analytics-endpoint.md)
 
 ## Scope notes
 

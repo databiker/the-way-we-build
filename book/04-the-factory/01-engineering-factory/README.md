@@ -4,12 +4,12 @@ Distinguish the environment from the repeatable flow of work; establish the migr
 
 ## Guides
 
-- [12.02 · The engineering factory](12.02-the-engineering-factory.md)
-- [12.21 · What is a repeatable process?](12.21-what-is-a-repeatable-process.md)
-- [12.22 · What is the unit of work?](12.22-what-is-the-unit-of-work.md)
-- [12.23 · What is a production queue?](12.23-what-is-a-production-queue.md)
-- [12.24 · How do capacity and bottlenecks affect flow?](12.24-how-do-capacity-and-bottlenecks-affect-flow.md)
-- [12.03 · One platform, many migrations](12.03-one-platform-many-migrations.md)
+1. [The engineering factory](01-the-engineering-factory.md)
+2. [What is a repeatable process?](02-what-is-a-repeatable-process.md)
+3. [What is the unit of work?](03-what-is-the-unit-of-work.md)
+4. [What is a production queue?](04-what-is-a-production-queue.md)
+5. [How do capacity and bottlenecks affect flow?](05-how-do-capacity-and-bottlenecks-affect-flow.md)
+6. [One platform, many migrations](06-one-platform-many-migrations.md)
 
 ## Scope notes
 

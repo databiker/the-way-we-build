@@ -4,12 +4,12 @@ Distinguish app-owned operational records from governed analytical data; underst
 
 ## Guides
 
-- [10.03 · APIs and GraphQL](10.03-apis-and-graphql.md)
-- [10.19 · Where does application data live?](10.19-where-does-application-data-live.md)
-- [10.20 · What is an entity model?](10.20-what-is-an-entity-model.md)
-- [10.21 · How does code become a database and API?](10.21-how-does-code-become-a-database-and-api.md)
-- [10.22 · What are queries and mutations?](10.22-what-are-queries-and-mutations.md)
-- [10.23 · How do application schemas evolve?](10.23-how-do-application-schemas-evolve.md)
+1. [APIs and GraphQL](01-apis-and-graphql.md)
+2. [Where does application data live?](02-where-does-application-data-live.md)
+3. [What is an entity model?](03-what-is-an-entity-model.md)
+4. [How does code become a database and API?](04-how-does-code-become-a-database-and-api.md)
+5. [What are queries and mutations?](05-what-are-queries-and-mutations.md)
+6. [How do application schemas evolve?](06-how-do-application-schemas-evolve.md)
 
 ## Scope notes
 

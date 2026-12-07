@@ -4,13 +4,13 @@ Reuse authoritative Fabric sources and choose the correct connector, operations 
 
 ## Guides
 
-- [10.24 · What is a Fabric data connector?](10.24-what-is-a-fabric-data-connector.md)
-- [10.25 · How does an app use a semantic model?](10.25-how-does-an-app-use-a-semantic-model.md)
-- [10.26 · How does a DAX result reach the screen?](10.26-how-does-a-dax-result-reach-the-screen.md)
-- [10.27 · How does an app read a lakehouse?](10.27-how-does-an-app-read-a-lakehouse.md)
-- [10.28 · How does an app use warehouses and SQL databases?](10.28-how-does-an-app-use-warehouses-and-sql-databases.md)
-- [10.29 · When should an app write back?](10.29-when-should-an-app-write-back.md)
-- [10.49 · How can an app offer a conversational data experience?](10.49-how-can-an-app-offer-a-conversational-data-experience.md)
+1. [What is a Fabric data connector?](01-what-is-a-fabric-data-connector.md)
+2. [How does an app use a semantic model?](02-how-does-an-app-use-a-semantic-model.md)
+3. [How does a DAX result reach the screen?](03-how-does-a-dax-result-reach-the-screen.md)
+4. [How does an app read a lakehouse?](04-how-does-an-app-read-a-lakehouse.md)
+5. [How does an app use warehouses and SQL databases?](05-how-does-an-app-use-warehouses-and-sql-databases.md)
+6. [When should an app write back?](06-when-should-an-app-write-back.md)
+7. [How can an app offer a conversational data experience?](07-how-can-an-app-offer-a-conversational-data-experience.md)
 
 ## Scope notes
 

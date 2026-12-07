@@ -4,14 +4,14 @@ Choose an experience for the business question; understand the managed runtime, 
 
 ## Guides
 
-- [10.01 · What is a Fabric App?](10.01-what-is-a-fabric-app.md)
-- [10.07 · When should we build an app?](10.07-when-should-we-build-an-app.md)
-- [10.02 · Frontend and backend](10.02-frontend-and-backend.md)
-- [10.08 · What is Rayfin?](10.08-what-is-rayfin.md)
-- [10.09 · How is a Rayfin project organized?](10.09-how-is-a-rayfin-project-organized.md)
-- [10.41 · How do we scaffold an app?](10.41-how-do-we-scaffold-an-app.md)
-- [10.10 · What happens during development?](10.10-what-happens-during-development.md)
-- [10.48 · How can an agent help build an app?](10.48-how-can-an-agent-help-build-an-app.md)
+1. [What is a Fabric App?](01-what-is-a-fabric-app.md)
+2. [When should we build an app?](02-when-should-we-build-an-app.md)
+3. [Frontend and backend](03-frontend-and-backend.md)
+4. [What is Rayfin?](04-what-is-rayfin.md)
+5. [How is a Rayfin project organized?](05-how-is-a-rayfin-project-organized.md)
+6. [How do we scaffold an app?](06-how-do-we-scaffold-an-app.md)
+7. [What happens during development?](07-what-happens-during-development.md)
+8. [How can an agent help build an app?](08-how-can-an-agent-help-build-an-app.md)
 
 ## Scope notes
 

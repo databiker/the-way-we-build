@@ -4,14 +4,14 @@ Expose capabilities through approved tools and teach reusable procedures; replay
 
 ## Guides
 
-- [05.01 · What is an MCP server?](05.01-what-is-an-mcp-server.md)
-- [05.04 · How do MCP clients and servers work together?](05.04-how-do-mcp-clients-and-servers-work-together.md)
-- [05.05 · How do we design a useful tool contract?](05.05-how-do-we-design-a-useful-tool-contract.md)
-- [05.06 · How do we control what tools can do?](05.06-how-do-we-control-what-tools-can-do.md)
-- [05.02 · What is a skill?](05.02-what-is-a-skill.md)
-- [05.07 · How is a skill organized?](05.07-how-is-a-skill-organized.md)
-- [05.08 · When do we need a skill, tool or another agent?](05.08-when-do-we-need-a-skill-tool-or-another-agent.md)
-- [05.03 · Work order 01: Repeat the mission](05.03-work-order-01-repeat-the-mission.md)
+1. [What is an MCP server?](01-what-is-an-mcp-server.md)
+2. [How do MCP clients and servers work together?](02-how-do-mcp-clients-and-servers-work-together.md)
+3. [How do we design a useful tool contract?](03-how-do-we-design-a-useful-tool-contract.md)
+4. [How do we control what tools can do?](04-how-do-we-control-what-tools-can-do.md)
+5. [What is a skill?](05-what-is-a-skill.md)
+6. [How is a skill organized?](06-how-is-a-skill-organized.md)
+7. [When do we need a skill, tool or another agent?](07-when-do-we-need-a-skill-tool-or-another-agent.md)
+8. [Work order 01: Repeat the mission](08-work-order-01-repeat-the-mission.md)
 
 ## Scope notes
 

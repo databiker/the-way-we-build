@@ -19,7 +19,7 @@ Each illustrated guide makes one concept intuitive. Read the story in order or r
 - [III · The Workshop](book/03-the-workshop/README.md) — How do we equip the worker to succeed?
 - [IV · The Factory](book/04-the-factory/README.md) — How do we make good work repeatable at scale?
 
-Follow a part to its ordered topics, then directly to the individual illustrated guides. Guide IDs are stable identifiers, not reading-order numbers. An outline is planned coverage, not a completed illustrated guide.
+Follow a part to its ordered topics, then directly to the individual illustrated guides. Directory order, the numbered topic indexes and production order agree. Each guide retains a stable work-tracking ID separately from its reading-order filename. An outline is planned coverage, not a completed illustrated guide.
 
 ## Work on the book
 
@@ -36,15 +36,15 @@ The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) p
 | [Scripts](scripts/) | Deterministic checks and guide lookup. |
 | [GitHub issues](https://github.com/databiker/the-way-we-build/issues) | Work orders and their desired outcomes. |
 
-Within `book/NN-part/NN-topic/`, each guide has one `NN.NN-slug.md` file. The topic README links guides in reading order; keep related assets, research and practice in the topic. Put live-session adaptations in `sessions/` when needed, not in a second guide hierarchy.
+Within `book/NN-part/NN-topic/`, each guide has one `NN-slug.md` file, numbered consecutively within its topic. The topic README lists guides in the same order; keep related assets, research and practice in the topic. Put live-session adaptations in `sessions/` when needed, not in a second guide hierarchy.
 
 ### Find and validate
 
 - `python3 scripts/book.py --list` — list the collection and guide statuses in reading order.
 - `python3 scripts/book.py --status` — summarize production progress by part.
 - `python3 scripts/book.py --next` — find the first unfinished guide in reading order; apply the [work selection rule](.github/skills/draft-guide/SKILL.md#select-the-next-guide) before starting.
-- `python3 scripts/book.py --guide 02.09` — read one canonical guide.
-- `python3 scripts/book.py --check` — validate structure, guide IDs, links and required artwork for illustrated or reviewed guides. CI runs the same check; it does not establish visual, editorial or technical correctness.
+- `python3 scripts/book.py --guide 02.09` — read one canonical guide by its stable work-tracking ID (even after it moves).
+- `python3 scripts/book.py --check` — validate structure, reading order, guide IDs, links and required artwork for illustrated or reviewed guides. CI runs the same check; it does not establish visual, editorial or technical correctness.
 
 ### Choose the procedure
 

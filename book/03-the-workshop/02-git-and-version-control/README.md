@@ -4,14 +4,14 @@ Understand shared history, branches, working copies and pull requests.
 
 ## Guides
 
-- [04.01 · Meet Git](04.01-meet-git.md)
-- [04.08 · What are staging, commits and diffs?](04.08-what-are-staging-commits-and-diffs.md)
-- [04.02 · Branches and working copies](04.02-branches-and-working-copies.md)
-- [04.09 · What is a remote repository?](04.09-what-is-a-remote-repository.md)
-- [04.10 · What happens when branches conflict?](04.10-what-happens-when-branches-conflict.md)
-- [04.11 · What should not be committed?](04.11-what-should-not-be-committed.md)
-- [04.07 · What is a pull request?](04.07-offer-the-blueprint-for-inspection.md)
-- [04.12 · How do branch policies protect shared work?](04.12-how-do-branch-policies-protect-shared-work.md)
+1. [Meet Git](01-meet-git.md)
+2. [What are staging, commits and diffs?](02-what-are-staging-commits-and-diffs.md)
+3. [Branches and working copies](03-branches-and-working-copies.md)
+4. [What is a remote repository?](04-what-is-a-remote-repository.md)
+5. [What happens when branches conflict?](05-what-happens-when-branches-conflict.md)
+6. [What should not be committed?](06-what-should-not-be-committed.md)
+7. [What is a pull request?](07-offer-the-blueprint-for-inspection.md)
+8. [How do branch policies protect shared work?](08-how-do-branch-policies-protect-shared-work.md)
 
 ## Scope notes
 

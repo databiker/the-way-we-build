@@ -4,21 +4,21 @@ Shape reliable agent behavior with bounded execution, checks, review and repair;
 
 ## Guides
 
-- [11.05 · What is harness engineering?](11.05-what-is-harness-engineering.md)
-- [11.18 · What is a guardrail?](11.18-what-is-a-guardrail.md)
-- [12.01 · Validation and evidence](12.01-validation-and-evidence.md)
-- [11.19 · What should be checked deterministically?](11.19-what-should-be-checked-deterministically.md)
-- [11.20 · What is an independent test oracle?](11.20-what-is-an-independent-test-oracle.md)
-- [11.21 · What is independent review?](11.21-what-is-independent-review.md)
-- [11.06 · Check the repair, then improve the workshop](11.06-check-the-repair-then-improve-the-workshop.md)
-- [11.22 · How do nested loops work?](11.22-how-do-nested-loops-work.md)
-- [11.23 · When should a harness stop or escalate?](11.23-when-should-a-harness-stop-or-escalate.md)
-- [11.07 · What is a trace?](11.07-what-is-a-trace.md)
-- [11.08 · What is an evaluation?](11.08-what-is-an-evaluation.md)
-- [11.24 · How do we build an evaluation dataset?](11.24-how-do-we-build-an-evaluation-dataset.md)
-- [11.25 · How do we detect regressions in the workshop?](11.25-how-do-we-detect-regressions-in-the-workshop.md)
-- [11.26 · How can untrusted context mislead an agent?](11.26-how-can-untrusted-context-mislead-an-agent.md)
-- [11.09 · What are minimum effective instructions?](11.09-what-are-minimum-effective-instructions.md)
+1. [What is harness engineering?](01-what-is-harness-engineering.md)
+2. [What is a guardrail?](02-what-is-a-guardrail.md)
+3. [Validation and evidence](03-validation-and-evidence.md)
+4. [What should be checked deterministically?](04-what-should-be-checked-deterministically.md)
+5. [What is an independent test oracle?](05-what-is-an-independent-test-oracle.md)
+6. [What is independent review?](06-what-is-independent-review.md)
+7. [Check the repair, then improve the workshop](07-check-the-repair-then-improve-the-workshop.md)
+8. [How do nested loops work?](08-how-do-nested-loops-work.md)
+9. [When should a harness stop or escalate?](09-when-should-a-harness-stop-or-escalate.md)
+10. [What is a trace?](10-what-is-a-trace.md)
+11. [What is an evaluation?](11-what-is-an-evaluation.md)
+12. [How do we build an evaluation dataset?](12-how-do-we-build-an-evaluation-dataset.md)
+13. [How do we detect regressions in the workshop?](13-how-do-we-detect-regressions-in-the-workshop.md)
+14. [How can untrusted context mislead an agent?](14-how-can-untrusted-context-mislead-an-agent.md)
+15. [What are minimum effective instructions?](15-what-are-minimum-effective-instructions.md)
 
 ## Scope notes
 
