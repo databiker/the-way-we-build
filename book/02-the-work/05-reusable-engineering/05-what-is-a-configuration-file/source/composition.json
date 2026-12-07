@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/05-reusable-engineering/05-what-is-a-configuration-file/README.md",
+  "diagram": "book/02-the-work/05-reusable-engineering/05-what-is-a-configuration-file/source/diagram.svg",
+  "eyebrow": "The Work · Reusable engineering",
+  "title": "What is a configuration file?",
+  "subtitle": "Two monthly deliveries use the same program. Where does each one go?",
+  "description": "Each settings file names a source CSV and target table.",
+  "takeaway": "The file supplies the settings. The program supplies the steps."
+}
