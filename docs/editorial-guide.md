@@ -60,11 +60,13 @@ Before drafting, answer four short questions. What does the reader already under
 | Field | Example for guide 01.03 |
 | --- | --- |
 | What the learner knows | They have chosen a model for a task. |
-| What they learn now | On supported models, reasoning effort changes how much computation the model can spend. |
+| What the reader can explain, predict or decide | When a model lacks a project detail, the reader can explain why giving it more time to think will still leave that detail missing. |
 | Picture and supporting words | Compare reasoning effort on the same model and task; distinguish more computation from more information. No controlled experiment is required to explain this concept. |
 | What waits | Context comes next. Tools and the agent loop follow. |
 
-**Editorial check:** Could a first-time reader understand this guide using only ideas the story has already introduced, and try the example if it includes one?
+Before drawing, name a situation where the reader would use this idea. Give the main picture to the example that answers their question. A familiar image can introduce a term in one line. Use words the reader already knows, or explain them where they first appear. If the guide invites the reader to try something, check that they have what they need to do it.
+
+In guide 01.14, the sleeping cat introduces tokens. The reader then needs to decide how much of a report to paste. The whole report and the June section contain the evidence for the same question. The picture shows 100 tokens left for the answer in one case and 700 in the other. That gives the reader a reason to choose the June section. [See the worked illustration](https://github.com/databiker/the-way-we-build/blob/938687576d2fdda4288a326095b3b8e7665a5362/book/01-the-worker/01-models-and-reasoning/assets/01.14-what-is-a-token.png).
 
 ## Develop guides in place
 
