@@ -20,6 +20,6 @@ Meet the model, choose a model for the job, and understand the role of reasoning
 
 Existing scope and practical outcomes to preserve as these guides develop (IDs remain stable across topics).
 
-- **01.01, 01.02, 01.03:** Introduce language models, model choice and reasoning effort. Explain why a capable model still needs project information and why the job matters when choosing a model or reasoning effort. Explain models through training, inference, tokens, model capabilities, task-appropriate choice and reasoning effort before finding their desk.
+- **01.01, 01.02, 01.03:** Introduce language models, model choice and reasoning effort. Explain why a capable model still needs project information and why the job matters when choosing a model or reasoning effort. Explain models through training, inference, tokens, model capabilities, task-appropriate choice and reasoning effort before introducing context and memory.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)
