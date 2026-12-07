@@ -1,15 +1,58 @@
-# Reusable storybook assets
+# Reusable storybook kit
 
-Proposal for human review. The three approved originals in `design/references/` remain the acceptance references.
+Proposed shared assets for human review in PR #163. The [approved originals](../references/) remain the visual acceptance references.
 
-Use one fixed background, the default owl/shelf, a blank scroll and the reusable panel/layout. Change the teaching illustration and editable copy for each guide. GitHub owns the source assets; Figma is an optional editor.
+![Fixed background](background.png)
 
-Source checkpoint before upload (built-in image generation, adapted from the approved originals; these are new derived artwork, not extracted original pixels):
+The kit separates fixed surroundings from the guide's teaching content. Every composition uses the same parchment/desk/village background, default upper-right owl/shelf, blank takeaway scroll, panel definition and bundled serif fonts. The owl is recurring visual identity; characters within a teaching diagram remain optional.
 
-| Asset | Generated source | Bytes | Git blob |
-| --- | --- | --- | --- |
-| background.png | exec-3dfa13cb-b90d-44d7-84b0-614f19612997.png | 1986459 | fd94f20255cc6571a5812ddcd38be859ada61201 |
-| owl-shelf.png | exec-13e6cb4f-eea8-4854-9906-2096949dc7d4.png | 1783182 | ce145c6bc5a71554fcac10a8e72b4c584917dc21 |
-| takeaway-scroll.png | exec-9e54da53-2936-46ef-9a72-72c6f024a82e.png | 1070674 | a93457b2da5cecef44a29c88c04cc907f3c2301d |
+| Source | Purpose |
+| --- | --- |
+| [background.png](background.png) | 1672×941 parchment, edge ivy, lower-left desk and lower-right village. |
+| [owl-shelf.png](owl-shelf.png) | Original transparent default owl, shelf, lantern and books. |
+| [takeaway-scroll.png](takeaway-scroll.png) | Original transparent blank scroll, including both rolled ends. |
+| [template.svg](template.svg) | Fixed placements, title/subtitle/takeaway, reusable panel and arrow definitions. |
+| [fonts/](fonts/) | Bundled Liberation Serif regular/bold and its license; embedded in assembled SVG. |
 
-Assembly proof: guide 01.13, What happens when a model answers? Source layouts, rendering command, repeatability evidence and the completed candidate will be included in this PR before handoff.
+The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. These assets become the default kit only after human acceptance of this PR. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
+
+## Assemble one guide
+
+Guide [01.13](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers.md) proves the route. Its [composition JSON](../../book/01-the-worker/01-models-and-reasoning/assets/01.13-composition.json) supplies editable copy and points to a [teaching-only SVG](../../book/01-the-worker/01-models-and-reasoning/assets/01.13-diagram.svg). That layer uses the template's panel and arrow definitions.
+
+From the repository root:
+
+```sh
+python3 scripts/assemble_guide.py \
+  book/01-the-worker/01-models-and-reasoning/assets/01.13-composition.json \
+  --out /tmp/01.13.svg
+# Open the SVG directly, or export its publication PNG using the existing browser route:
+npx --yes playwright@1.63.0 screenshot --viewport-size="1672,941" --full-page \
+  file:///tmp/01.13.svg \
+  book/01-the-worker/01-models-and-reasoning/assets/01.13-what-happens-when-a-model-answers.png
+```
+
+The screenshot command needs Playwright's Chromium installed (`npx --yes playwright@1.63.0 install chromium`). SVG assembly uses only Python's standard library and works offline. The assembled SVG embeds the original asset bytes and bundled fonts; keep temporary SVG/HTML comparison files outside Git. The committed PNG is a browser-rendered publication export, not an original generated image.
+
+Use the template for shared placement and typography; change the guide's composition and diagram for its concept. Figma can edit or consume the source assets but is not required. Do not regenerate the shared surroundings per guide. If a new layout or owl pose is needed, make it a reviewed shared variant rather than an incidental change hidden inside one guide.
+
+## Check consistency
+
+```sh
+python3 -m unittest discover -s scripts -p test_assemble_guide.py -v
+python3 scripts/book.py --check
+```
+
+The tests verify deterministic SVG output, exact embedded PNG bytes and unchanged surroundings when guide copy changes. Two browser renders of the proof are also compared during PR validation. These checks establish reuse; independent image-capable review still judges teaching accuracy, readability and fidelity to the approved originals.
+
+## Source provenance
+
+Built-in generation used the approved reasoning-effort, Parquet and Data Lake originals at `93ae54e046ea62da436457fa918de10f61d50c6f`. The first two establish the desk/shelf identity; the Data Lake image is a supplementary composition reference.
+
+| Asset | Original bytes | Original Git blob |
+| --- | --- | --- |
+| background.png | 1,986,459 | `fd94f20255cc6571a5812ddcd38be859ada61201` |
+| owl-shelf.png | 1,783,182 | `ce145c6bc5a71554fcac10a8e72b4c584917dc21` |
+| takeaway-scroll.png | 1,070,674 | `a93457b2da5cecef44a29c88c04cc907f3c2301d` |
+
+Generation briefs: create a blank 16:9 parchment background retaining the master reference's ivy, desk and village while removing all content, owl/shelf and scroll; isolate the master owl/shelf/books/lantern as a single transparent default component; create a blank transparent scroll with both rolled ends and no labels or icons. Reuse these stored outputs unchanged. Transparency is preserved in both components. Template viewports exclude empty margins without rewriting the source PNGs.

@@ -48,7 +48,8 @@
     <text x="1350" y="637" text-anchor="middle" class="small">Stop at an end token or length limit.</text>
     <text x="1350" y="662" text-anchor="middle" font-size="21">Illustrative words; token boundaries vary.</text>
   </g>
-  <path d="M565 456 H589 M1080 456 H1104" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M565 456 H589" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1080 456 H1104" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
   <path d="M1350 684 V712 H835 V684" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
   <text x="1090" y="752" text-anchor="middle" font-size="28">Repeat using the original input and the growing reply.</text>
 </svg>
