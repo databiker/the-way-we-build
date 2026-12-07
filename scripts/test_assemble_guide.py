@@ -13,6 +13,21 @@ COMPOSITION = ROOT / "book/01-the-worker/01-models-and-reasoning/assets/01.13-co
 
 
 class StorybookAssemblyTest(unittest.TestCase):
+    def test_diagram_embeds_its_local_png(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            directory = Path(tmp)
+            art = ROOT / "design/storybook/takeaway-scroll.png"
+            (directory / "art.png").write_bytes(art.read_bytes())
+            diagram = directory / "diagram.svg"
+            diagram.write_text(f'<svg xmlns="{SVG}"><image href="art.png"/></svg>')
+            data = json.loads(COMPOSITION.read_text())
+            data["diagram"] = str(diagram.relative_to(ROOT))
+            recipe = directory / "recipe.json"
+            recipe.write_text(json.dumps(data))
+            root = ET.fromstring(assemble(recipe))
+        image = root.find(f".//{{{SVG}}}g[@id='teaching-content']/{{{SVG}}}image")
+        self.assertEqual(art.read_bytes(), base64.b64decode(image.attrib["href"].split(",", 1)[1]))
+
     def test_repeatable_and_embeds_exact_source_assets(self):
         first = assemble(COMPOSITION)
         self.assertEqual(first, assemble(COMPOSITION))
