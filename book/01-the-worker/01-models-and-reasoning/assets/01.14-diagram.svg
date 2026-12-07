@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <defs>
+    <linearGradient id="paper-slip" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff9e9"/><stop offset="1" stop-color="#f3dfb7"/>
+    </linearGradient>
+    <linearGradient id="marked-slip" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#eef4e6"/><stop offset="1" stop-color="#d5e4d2"/>
+    </linearGradient>
+    <style>
+      .slip { fill: url(#paper-slip); stroke: #a88a5c; stroke-width: 2; }
+      .marked { fill: url(#marked-slip); stroke: #7c9682; stroke-width: 2; }
+      .token { font-size: 40px; text-anchor: middle; }
+      .count { font-size: 30px; font-weight: bold; }
+    </style>
+  </defs>
+  <g id="sentence">
+    <svg x="107" y="243" width="695" height="428" viewBox="0 0 470 420" preserveAspectRatio="none">
+      <use href="#panel" width="470" height="420"/>
+    </svg>
+    <text x="454" y="302" class="heading" text-anchor="middle" font-size="36">A sentence</text>
+    <text x="454" y="378" class="heading" text-anchor="middle" font-size="57">The cat naps.</text>
+    <path d="M454 397 v34" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
+    <g id="sentence-tokens" class="token">
+      <rect x="192" y="451" width="103" height="74" rx="5" class="slip"/>
+      <text x="243" y="501">The</text>
+      <rect x="303" y="451" width="112" height="74" rx="5" class="slip"/>
+      <text x="359" y="501">·cat</text>
+      <rect x="423" y="451" width="79" height="74" rx="5" class="marked"/>
+      <text x="462" y="501">·n</text>
+      <rect x="510" y="451" width="102" height="74" rx="5" class="marked"/>
+      <text x="561" y="501">aps</text>
+      <rect x="620" y="451" width="63" height="74" rx="5" class="slip"/>
+      <text x="651" y="501">.</text>
+    </g>
+    <text x="454" y="574" text-anchor="middle" class="count">5 tokens</text>
+    <text x="454" y="624" text-anchor="middle" class="body">One word, <tspan font-style="italic">naps</tspan>, spans two slips.</text>
+  </g>
+  <g id="code">
+    <svg x="870" y="243" width="695" height="428" viewBox="0 0 470 420" preserveAspectRatio="none">
+      <use href="#panel" width="470" height="420"/>
+    </svg>
+    <text x="1217" y="302" class="heading" text-anchor="middle" font-size="36">A line of code</text>
+    <text x="1217" y="378" class="heading" text-anchor="middle" font-size="57">cat.sleep()</text>
+    <path d="M1217 397 v34" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
+    <g id="code-tokens" class="token">
+      <rect x="1039" y="451" width="95" height="74" rx="5" class="slip"/>
+      <text x="1086" y="501">cat</text>
+      <rect x="1142" y="451" width="141" height="74" rx="5" class="slip"/>
+      <text x="1212" y="501">.sleep</text>
+      <rect x="1291" y="451" width="104" height="74" rx="5" class="marked"/>
+      <text x="1343" y="501">()</text>
+    </g>
+    <text x="1217" y="574" text-anchor="middle" class="count">3 tokens</text>
+    <text x="1217" y="624" text-anchor="middle" class="body">Both parentheses share one slip.</text>
+  </g>
+  <text x="836" y="734" font-size="28" text-anchor="middle">Each slip is one token. A raised dot (·) shows a space.</text>
+  <text x="836" y="769" font-size="23" font-style="italic" text-anchor="middle">Both examples use the cl100k_base encoding.</text>
+</svg>
