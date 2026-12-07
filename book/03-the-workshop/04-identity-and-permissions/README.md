@@ -4,7 +4,7 @@ Distinguish authentication and authorization; compare identities and create or v
 
 ## Guides
 
-- [03.02 · Who has the keys?](03.02-who-has-the-keys.md)
+- [03.02 · What are identity, authentication and authorization?](03.02-who-has-the-keys.md)
 - [03.03 · User accounts and service principals](03.03-user-accounts-and-service-principals.md)
 - [03.04 · Managed and workspace identities](03.04-managed-and-workspace-identities.md)
 - [03.08 · What is least privilege?](03.08-what-is-least-privilege.md)
