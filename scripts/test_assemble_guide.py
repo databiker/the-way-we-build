@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 from assemble_guide import assemble, ROOT, SVG
 
-COMPOSITION = ROOT / "book/01-the-worker/01-models-and-reasoning/assets/01.13-composition.json"
+COMPOSITION = ROOT / "book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-composition.json"
 
 
 class StorybookAssemblyTest(unittest.TestCase):

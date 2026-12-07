@@ -1,9 +1,0 @@
-{
-  "guide": "book/01-the-worker/01-models-and-reasoning/04-what-is-a-token.md",
-  "eyebrow": "— Models and reasoning —",
-  "title": "What is a token?",
-  "subtitle": "A tokenizer turns text into pieces. Each piece has a number the model can use.",
-  "description": "One paper slip represents one token. The cat naps. takes five slips, including a space plus n followed by aps. The code cat.sleep() takes three slips, with the two parentheses together. A raised dot stands for a space. Both examples use the cl100k_base encoding.",
-  "takeaway": "Tokens measure how much room your text and the model’s reply need.",
-  "diagram": "book/01-the-worker/01-models-and-reasoning/assets/01.14-diagram.svg"
-}

@@ -4,21 +4,21 @@ Shape reliable agent behavior with bounded execution, checks, review and repair;
 
 ## Guides
 
-1. [What is harness engineering?](01-what-is-harness-engineering.md)
-2. [What is a guardrail?](02-what-is-a-guardrail.md)
-3. [Validation and evidence](03-validation-and-evidence.md)
-4. [What should be checked deterministically?](04-what-should-be-checked-deterministically.md)
-5. [What is an independent test oracle?](05-what-is-an-independent-test-oracle.md)
-6. [What is independent review?](06-what-is-independent-review.md)
-7. [Check the repair, then improve the workshop](07-check-the-repair-then-improve-the-workshop.md)
-8. [How do nested loops work?](08-how-do-nested-loops-work.md)
-9. [When should a harness stop or escalate?](09-when-should-a-harness-stop-or-escalate.md)
-10. [What is a trace?](10-what-is-a-trace.md)
-11. [What is an evaluation?](11-what-is-an-evaluation.md)
-12. [How do we build an evaluation dataset?](12-how-do-we-build-an-evaluation-dataset.md)
-13. [How do we detect regressions in the workshop?](13-how-do-we-detect-regressions-in-the-workshop.md)
-14. [How can untrusted context mislead an agent?](14-how-can-untrusted-context-mislead-an-agent.md)
-15. [What are minimum effective instructions?](15-what-are-minimum-effective-instructions.md)
+1. [What is harness engineering?](01-what-is-harness-engineering/)
+2. [What is a guardrail?](02-what-is-a-guardrail/)
+3. [Validation and evidence](03-validation-and-evidence/)
+4. [What should be checked deterministically?](04-what-should-be-checked-deterministically/)
+5. [What is an independent test oracle?](05-what-is-an-independent-test-oracle/)
+6. [What is independent review?](06-what-is-independent-review/)
+7. [Check the repair, then improve the workshop](07-check-the-repair-then-improve-the-workshop/)
+8. [How do nested loops work?](08-how-do-nested-loops-work/)
+9. [When should a harness stop or escalate?](09-when-should-a-harness-stop-or-escalate/)
+10. [What is a trace?](10-what-is-a-trace/)
+11. [What is an evaluation?](11-what-is-an-evaluation/)
+12. [How do we build an evaluation dataset?](12-how-do-we-build-an-evaluation-dataset/)
+13. [How do we detect regressions in the workshop?](13-how-do-we-detect-regressions-in-the-workshop/)
+14. [How can untrusted context mislead an agent?](14-how-can-untrusted-context-mislead-an-agent/)
+15. [What are minimum effective instructions?](15-what-are-minimum-effective-instructions/)
 
 ## Scope notes
 

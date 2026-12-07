@@ -10,7 +10,6 @@ BOOK = ROOT / "book"
 LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
 GUIDE = re.compile(r"^# (.+)$", re.M)
 GUIDE_ID = re.compile(r"^\*\*Guide ID:\*\* (\d{2}\.\d{2})$", re.M)
-GUIDE_FILE = re.compile(r"(\d{2})-[a-z0-9-]+\.md")
 NUMBERED = re.compile(r"\d{2}-[a-z0-9-]+")
 PARTS = ["01-the-worker", "02-the-work", "03-the-workshop", "04-the-factory"]
 STAGES = ("Draft outline", "Draft manuscript", "Illustrated draft", "Reviewed")
@@ -40,7 +39,7 @@ def linked(index, heading):
 
 
 def inventory():
-    return [(part, [(topic, linked(topic, "Guides"))
+    return [(part, [(topic, [folder / "README.md" for folder in linked(topic, "Guides")])
                     for topic in linked(part, "Topics")])
             for part in linked(ROOT / "README.md", "Read the book")]
 
@@ -156,17 +155,17 @@ def check():
                 errors.append(f"{part.relative_to(ROOT)}: topic directories must be numbered consecutively in index order")
             for topic, guides in entries:
                 topics += 1
-                expected_guides = {p for p in topic.parent.glob("*.md")
-                                   if GUIDE_FILE.fullmatch(p.name)}
+                children = list(topic.parent.iterdir())
+                guide_dirs = {p for p in children if p.is_dir() and NUMBERED.fullmatch(p.name)}
+                expected_guides = {p / "README.md" for p in guide_dirs}
                 if (not guides or set(guides) != expected_guides
                         or len(guides) != len(expected_guides)):
                     errors.append(f"{topic.relative_to(ROOT)}: missing, duplicate or unexpected guide links")
-                extras = {p for p in topic.parent.glob("*.md")} - expected_guides - {topic}
-                if extras:
-                    errors.append(f"{topic.relative_to(ROOT)}: unexpected Markdown files: {extras}")
-                bad_dirs = {p.name for p in topic.parent.iterdir() if p.is_dir()} - {"assets", "research", "practice"}
-                if bad_dirs:
-                    errors.append(f"{topic.relative_to(ROOT)}: unexpected directories {bad_dirs}")
+                for child in children:
+                    if child.is_dir() and child not in guide_dirs and child.name != "practice":
+                        errors.append(f"{child.relative_to(ROOT)}: unexpected directory in topic")
+                    if child.suffix == ".md" and child not in {topic, topic.with_name("research.md")}:
+                        errors.append(f"{child.relative_to(ROOT)}: unexpected Markdown file in topic")
                 guide_lines = [line for line in heading_body(topic, "Guides").splitlines()
                                if re.match(r"^(?:- |\d+\. )\[", line)]
                 expected_lines = []
@@ -176,14 +175,14 @@ def check():
                     headings = GUIDE.findall(body)
                     guide_ids = GUIDE_ID.findall(body)
                     if (len(headings) != 1 or not body.startswith("# ")
-                            or len(guide_ids) != 1 or not GUIDE_FILE.fullmatch(guide.name)
+                            or len(guide_ids) != 1 or guide not in expected_guides
                             or re.match(r"\d{2}\.\d{2} · ", headings[0])):
                         errors.append(f"{label}: expected one plain title and separate stable guide ID")
                         continue
                     gid, title = guide_ids[0], headings[0]
-                    if guide.name.split("-", 1)[0] != f"{position:02d}":
-                        errors.append(f"{label}: filename must match reading position {position:02d}")
-                    expected_lines.append(f"{position}. [{title}]({guide.name})")
+                    if guide.parent.name.split("-", 1)[0] != f"{position:02d}":
+                        errors.append(f"{label}: guide folder must match reading position {position:02d}")
+                    expected_lines.append(f"{position}. [{title}]({guide.parent.name}/)")
                     if gid in ids:
                         errors.append(f"Duplicate guide {gid}: {ids[gid]}, {label}")
                     ids[gid] = label
@@ -194,12 +193,17 @@ def check():
                     else:
                         if status in ARTWORK_STATUS and not has_local_artwork(guide, body):
                             errors.append(f"{label}: illustrated or reviewed guide must link actual local artwork inline")
-                    if "[Topic overview](README.md)" not in body:
+                    note = guide.with_name("research.md")
+                    if not note.is_file() or not read(note).strip():
+                        errors.append(f"{label}: missing or empty research.md")
+                    if "[Supporting research](research.md)" not in body:
+                        errors.append(f"{label}: missing local research link")
+                    if "[Topic overview](../README.md)" not in body:
                         errors.append(f"{label}: missing topic return link")
                     if re.search(r"^### \d{2}\.\d{2} · ", body, re.M):
                         errors.append(f"{label}: multiple concept headings; split into individual guides")
                 if guide_lines != expected_lines:
-                    errors.append(f"{topic.relative_to(ROOT)}: numbered guide links must match titles and filename order")
+                    errors.append(f"{topic.relative_to(ROOT)}: numbered guide links must match titles and folder order")
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
     for source in ROOT.rglob("*.md"):
@@ -220,9 +224,8 @@ def check():
         print(error)
     if errors:
         return 1
-    research = len(list(BOOK.glob("*/*/research/*.md")))
     print(f"OK: {len(parts)} parts, {topics} topics, {len(ids)} unique guides, "
-          f"{research} research files; reading order, guide contracts and relative links checked.")
+          "reading order, guide folders, research notes and relative links checked.")
     return 0
 
 
@@ -275,7 +278,7 @@ def main():
                 print("  " + read(topic).splitlines()[0].removeprefix("# "))
             for guide in guides:
                 if args.list:
-                    print("    " + guide.name.split("-", 1)[0] + " · " + read(guide).splitlines()[0].removeprefix("# ")
+                    print("    " + guide.parent.name.split("-", 1)[0] + " · " + read(guide).splitlines()[0].removeprefix("# ")
                           + " (ID " + GUIDE_ID.search(read(guide))[1] + ") [" + guide_status(guide) + "]")
                 if args.guide and args.guide in GUIDE_ID.findall(read(guide)):
                     matches.append(guide)

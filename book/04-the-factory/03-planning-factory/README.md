@@ -4,16 +4,16 @@ Reconcile evidence with existing and planned assets, resolve permissions, and ap
 
 ## Guides
 
-1. [The planning factory](01-the-planning-factory.md)
-2. [How do we reconcile required and existing assets?](02-how-do-we-reconcile-required-and-existing-assets.md)
-3. [What is the engineering delta?](03-what-is-the-engineering-delta.md)
-4. [Before you build, look and link](04-before-you-build-look-and-link.md)
-5. [Plan the permission dependency](05-plan-the-permission-dependency.md)
-6. [Build a dependency-aware work graph](06-build-a-dependency-aware-work-graph.md)
-7. [How do we detect invalid dependencies?](07-how-do-we-detect-invalid-dependencies.md)
-8. [How do we prioritize and size the work?](08-how-do-we-prioritize-and-size-the-work.md)
-9. [How do we publish a plan without duplicating work?](09-how-do-we-publish-a-plan-without-duplicating-work.md)
-10. [Approve the engineering delta](10-approve-the-engineering-delta.md)
+1. [The planning factory](01-the-planning-factory/)
+2. [How do we reconcile required and existing assets?](02-how-do-we-reconcile-required-and-existing-assets/)
+3. [What is the engineering delta?](03-what-is-the-engineering-delta/)
+4. [Before you build, look and link](04-before-you-build-look-and-link/)
+5. [Plan the permission dependency](05-plan-the-permission-dependency/)
+6. [Build a dependency-aware work graph](06-build-a-dependency-aware-work-graph/)
+7. [How do we detect invalid dependencies?](07-how-do-we-detect-invalid-dependencies/)
+8. [How do we prioritize and size the work?](08-how-do-we-prioritize-and-size-the-work/)
+9. [How do we publish a plan without duplicating work?](09-how-do-we-publish-a-plan-without-duplicating-work/)
+10. [Approve the engineering delta](10-approve-the-engineering-delta/)
 
 ## Scope notes
 

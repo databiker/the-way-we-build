@@ -4,11 +4,11 @@ Orient the reader to Fabric, its tenant, capacities, workspaces and items.
 
 ## Guides
 
-1. [What is Microsoft Fabric?](01-what-is-microsoft-fabric.md)
-2. [What is a Fabric tenant?](02-what-is-a-fabric-tenant.md)
-3. [What is a Fabric capacity?](03-what-is-a-fabric-capacity.md)
-4. [What is a workspace?](04-what-is-a-workspace.md)
-5. [What is a Fabric item?](05-what-is-a-fabric-item.md)
+1. [What is Microsoft Fabric?](01-what-is-microsoft-fabric/)
+2. [What is a Fabric tenant?](02-what-is-a-fabric-tenant/)
+3. [What is a Fabric capacity?](03-what-is-a-fabric-capacity/)
+4. [What is a workspace?](04-what-is-a-workspace/)
+5. [What is a Fabric item?](05-what-is-a-fabric-item/)
 
 ## Scope notes
 

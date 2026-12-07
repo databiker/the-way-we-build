@@ -4,19 +4,19 @@ Understand notebooks, cells, execution state, compute engines, Spark and SQL; in
 
 ## Guides
 
-1. [What is a notebook?](01-what-is-a-notebook.md)
-2. [What happens when a notebook cell runs?](02-what-happens-when-a-notebook-cell-runs.md)
-3. [Spark and SQL](03-spark-and-sql.md)
-4. [What is Python and what is PySpark?](04-what-is-python-and-what-is-pyspark.md)
-5. [How does Spark distribute work?](05-how-does-spark-distribute-work.md)
-6. [What is a partition and a shuffle?](06-what-is-a-partition-and-a-shuffle.md)
-7. [What is a DataFrame?](07-what-is-a-dataframe.md)
-8. [What is a SQL query?](08-what-is-a-sql-query.md)
-9. [When does a DataFrame do its work?](09-when-does-a-dataframe-do-its-work.md)
-10. [How do we transform data?](10-how-do-we-transform-data.md)
-11. [How does a join connect two tables?](11-how-does-a-join-connect-two-tables.md)
-12. [How do we group and aggregate data?](12-how-do-we-group-and-aggregate-data.md)
-13. [How do we read and write a table?](13-how-do-we-read-and-write-a-table.md)
+1. [What is a notebook?](01-what-is-a-notebook/)
+2. [What happens when a notebook cell runs?](02-what-happens-when-a-notebook-cell-runs/)
+3. [Spark and SQL](03-spark-and-sql/)
+4. [What is Python and what is PySpark?](04-what-is-python-and-what-is-pyspark/)
+5. [How does Spark distribute work?](05-how-does-spark-distribute-work/)
+6. [What is a partition and a shuffle?](06-what-is-a-partition-and-a-shuffle/)
+7. [What is a DataFrame?](07-what-is-a-dataframe/)
+8. [What is a SQL query?](08-what-is-a-sql-query/)
+9. [When does a DataFrame do its work?](09-when-does-a-dataframe-do-its-work/)
+10. [How do we transform data?](10-how-do-we-transform-data/)
+11. [How does a join connect two tables?](11-how-does-a-join-connect-two-tables/)
+12. [How do we group and aggregate data?](12-how-do-we-group-and-aggregate-data/)
+13. [How do we read and write a table?](13-how-do-we-read-and-write-a-table/)
 
 ## Scope notes
 

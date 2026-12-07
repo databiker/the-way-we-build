@@ -19,7 +19,7 @@ Each illustrated guide makes one concept intuitive. Read the story in order or r
 - [III · The Workshop](book/03-the-workshop/README.md) — How do we equip the worker to succeed?
 - [IV · The Factory](book/04-the-factory/README.md) — How do we make good work repeatable at scale?
 
-Follow a part to its ordered topics, then directly to the individual illustrated guides. Directory order, the numbered topic indexes and production order agree. Each guide retains a stable work-tracking ID separately from its reading-order filename. An outline is planned coverage, not a completed illustrated guide.
+Follow a part to its ordered topics, then directly to the individual illustrated guides. Directory order, the numbered topic indexes and production order agree. Each guide retains a stable work-tracking ID separately from its numbered folder. An outline is planned coverage, not a completed illustrated guide.
 
 ## Work on the book
 
@@ -27,16 +27,16 @@ The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) p
 
 | Location | Owns |
 | --- | --- |
-| [Book](book/) | Four parts, ordered topics, canonical individual guides; topic assets, research and practice. |
+| [Book](book/) | Four parts, ordered topics, numbered guide folders, research, illustrations and shared practice. |
 | [Copilot instructions](.github/copilot-instructions.md) | Agent entry point, repository-wide operating rules and contribution process. |
 | [Editorial standards](docs/editorial-guide.md) and [visual standards](docs/visual-guide.md) | What good looks like, including guide completion. |
 | [Skills](.github/skills/) | Procedures for particular kinds of work. |
-| [Templates](docs/templates/) | Guide and topic file structure. |
+| [Templates](docs/templates/) | Guide, research note and topic index formats. |
 | [Design references](design/references/) | Approved visual examples; [Figma workspace](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH). |
 | [Scripts](scripts/) | Deterministic checks and guide lookup. |
 | [GitHub issues](https://github.com/databiker/the-way-we-build/issues) | Work orders and their desired outcomes. |
 
-Within `book/NN-part/NN-topic/`, each guide has one `NN-slug.md` file, numbered consecutively within its topic. The topic README lists guides in the same order; keep related assets, research and practice in the topic. Put live-session adaptations in `sessions/` when needed, not in a second guide hierarchy.
+Open a numbered guide folder to read its `README.md` on GitHub. Its `research.md`, illustration and editable artwork sources live beside it. For an example, open [What is a token?](book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/). Topic indexes list these guides in reading order. Shared practice stays with the topic, and the collection’s reusable visual components live in the [storybook kit](design/storybook/).
 
 ### Find and validate
 

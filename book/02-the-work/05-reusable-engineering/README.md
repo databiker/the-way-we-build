@@ -4,14 +4,14 @@ Separate reusable logic from configuration and validated parameters; keep the pr
 
 ## Guides
 
-1. [What is a function?](01-what-is-a-function.md)
-2. [What is a utility?](02-what-is-a-utility.md)
-3. [What are modules and libraries?](03-what-are-modules-and-libraries.md)
-4. [What is an engineering environment?](04-what-is-an-engineering-environment.md)
-5. [What is a configuration file?](05-what-is-a-configuration-file.md)
-6. [What is parameterization?](06-what-is-parameterization.md)
-7. [How do we validate configuration?](07-how-do-we-validate-configuration.md)
-8. [How do we test reusable code?](08-how-do-we-test-reusable-code.md)
+1. [What is a function?](01-what-is-a-function/)
+2. [What is a utility?](02-what-is-a-utility/)
+3. [What are modules and libraries?](03-what-are-modules-and-libraries/)
+4. [What is an engineering environment?](04-what-is-an-engineering-environment/)
+5. [What is a configuration file?](05-what-is-a-configuration-file/)
+6. [What is parameterization?](06-what-is-parameterization/)
+7. [How do we validate configuration?](07-how-do-we-validate-configuration/)
+8. [How do we test reusable code?](08-how-do-we-test-reusable-code/)
 
 ## Scope notes
 

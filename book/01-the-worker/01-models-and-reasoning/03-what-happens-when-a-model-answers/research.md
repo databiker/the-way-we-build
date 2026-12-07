@@ -1,0 +1,14 @@
+# Research · What happens when a model answers?
+
+[Guide 01.13](README.md)
+
+## Evidence
+
+Verified 2026-12-06. Scope: ordinary autoregressive text generation, not a claim about the private implementation of a specific commercial model.
+
+- **Next-token inference and stopping.** Hugging Face, [Transformers documentation: Text generation](https://huggingface.co/docs/transformers/en/llm_tutorial), introductory paragraphs and “Default generate” (accessed 2026-12-06): the prompt is tokenized, output tokens are generated conditioned on initial text and earlier generated tokens, and generation terminates at an EOS token or configured length. “Generation configuration” distinguishes generation strategies. This establishes the basic autoregressive mechanism and the distinction between prediction and selection; it does not require any specific decoding strategy or imply that every serving optimization generates exactly one token per hardware operation.
+- **Chat input and output probabilities.** Carnegie Mellon University, *Systems and Toolchains for AI Engineers*, Fall 2026, [Lecture 17: Large language models, what they are and how they are trained](https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l17/notes.html), “Why this matters”: a worked Qwen2.5-0.5B-Instruct chat example distinguishes the user-facing question from formatted model input and shows next-token probability estimates. The cat example and candidate alternatives in our illustration are explanatory, not measured outputs or a claim about a specific tokenizer. The drawn nodes represent a neural network schematically, not the exact transformer architecture.
+- **Fixed parameters and changed input.** Brown et al., [Language Models are Few-Shot Learners](https://openai.com/index/language-models-are-few-shot-learners/) (2020), summary of experiments: the trained autoregressive GPT-3 was used with task descriptions and examples without gradient updates or fine-tuning. This establishes that supplying different inputs does not itself require retraining. Separate training, application memory, retrieval and tools can occur outside ordinary inference; this is not an assertion about current model accuracy or product behavior.
+- **Limits.** A distribution over continuations is not a truth test or database query. The generation procedure can produce plausible but false text; factual reliability is addressed in 01.16. The guide's alternative chair input is a hypothetical demonstration, not a live test or a guarantee of the exact output.
+
+Scope: 01.12 establishes learning and weights; 01.13 explains using the trained model; 01.14 owns tokenization detail; 01.15 owns decoding variability. Context, memory, retrieval and tools are introduced in their respective later guides. No material evidence gap remains for the bounded explanation.
