@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.16
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![Learned patterns and a question feed a model reply claiming the nightly refresh starts at 02:00 UTC to avoid busy hours, although the decision record was not supplied. An approved current decision record D-07 states 04:00 UTC. A magnifier compares the conflicting times and prompts the reader to check the record or keep the answer unverified.](01.16-sound-right-still-wrong.png)
 
