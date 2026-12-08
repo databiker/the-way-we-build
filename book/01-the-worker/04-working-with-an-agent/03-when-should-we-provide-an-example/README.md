@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.35
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Provide an **example** when it makes an important expectation easier to understand: the shape of an answer, its tone, or what should happen to a particular input. A written rule says what applies generally; an input paired with its desired output makes that rule concrete. GitHub's prompting guidance recommends examples of inputs and outputs to help Copilot understand a request. [Give examples](https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#give-examples)
 
