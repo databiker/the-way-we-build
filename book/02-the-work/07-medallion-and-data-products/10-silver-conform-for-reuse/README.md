@@ -8,10 +8,10 @@ How many customers were in the West in January? How many seats did they have? Bo
 
 ![Two January records spell West differently. Silver gives both the same region label and keeps their customer IDs and seat counts. Two reports read those rows to count two customers and add up eighteen seats.](07.03-silver.png)
 
-In the source file, one customer’s region is written as “West.” Another’s is lowercase with a space on each side. Group the original rows by their exact labels and the two customers land in separate groups.
+Silver is where we prepare source records so different reports can use them the same way. To **conform** a field means agreeing on what its values mean and applying that agreement to the data. Here, “West” and “ west ” both name the same region.
 
-In Silver, we **conform** the region by applying one agreed rule to every row. Here we trim the spaces and use uppercase letters. Each row still describes one customer in one month. A report can count the customers or add their seats without having to decide again which spellings mean West.
+Imagine filtering the January source file for exactly “West.” You’d find only C102 and its eight seats. Silver removes the extra spaces and gives both records the label WEST. Now the customer report counts two customers, and the seat report adds 10 + 8. Each report can ask its own question because both start with the same definition of West.
 
-In the [January practice file](../../05-reusable-engineering/practice/02-make-the-implementation-reusable/january.csv), try the same two questions for EAST. You should find one customer with five seats. The [shared transformation](../practice/02-conform-and-publish-shared-data/product.py) applies the region rule before it builds the Gold product.
+You can trace the two customers in the [January source file](../../05-reusable-engineering/practice/02-make-the-implementation-reusable/january.csv) and see the rule in the [shared transformation](../practice/02-conform-and-publish-shared-data/product.py).
 
 [Topic overview](../README.md) · [Supporting research](research.md)
