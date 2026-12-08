@@ -4,6 +4,8 @@
 
 This standalone concept proof explores collaborating responsibilities. Data, semantic and application stewards maintain quality in their domains. They supply standards, examples and evaluations. Agentic systems engineering uses that knowledge to design the shared environment and repeatable workflows. Agents execute the work. A failed example gives the people at the bench something concrete to change and test. The labels describe work people can share across job titles.
 
+[See the fresh one-sentence run, its picture-only reading and the revision.](intent-only/README.md)
+
 ## What happens when the same method draws a relationship?
 
 ![The orders and customers copies each have an On success arrow into Match. Their separate files contain customer ID 1027, which the notebook uses to find Ava.](relationship/preview.jpg)
