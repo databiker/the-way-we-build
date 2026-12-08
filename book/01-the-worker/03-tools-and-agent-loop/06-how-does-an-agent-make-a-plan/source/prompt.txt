@@ -1,0 +1,30 @@
+Use case: scientific-educational, illustration-story.
+Generate one complete polished 16:9 illustrated book page answering "How does an agent make a plan?" for AI beginners. Reference image 1 (reasoning-effort-slide.webp) governs master visual identity: warm light parchment, crisp dark serif headings, ink-blue text, traditional watercolor and fine ink rendering, worn parchment panel edges, owl with lantern/books on shelf at upper right, ivy corners, small desk lower left, distant landscape lower right, bottom takeaway scroll. Reference image 2 (parquet-slide.png) governs clear technical teaching objects, legibility, sparse exact labels and visual relationships. These are style references, not edit targets. Match their illustrated central teaching quality, not just border decoration.
+
+Question and supported answer: the model proposes steps based on the goal and known information; a tool observation can refine the remaining plan; writing a plan does not execute it. An actual edit and readback provide evidence of the bounded change. Show a constructed example, not a product screen. No calendar service or sending message occurs. No private reasoning transcript.
+
+Composition: large title at top left "How does an agent make a plan?" Under it in blue: "Propose steps. Read the evidence. Revise what comes next." Four generous illustrated paper panels in a two-by-two grid, linked with thin navy arrows 1 → 2 → 3 → 4 (2 down-left to 3). Main content occupies most of the center; objects are hand-drawn tangible paper and pencil, not flat software cards. Readable at 1000px width. Bottom takeaway scroll. No decorative character in center. Keep owl small at upper right without overlapping title.
+
+Above panels a slim goal ribbon says: "Goal: Move the meeting to Wednesday; keep the time and reply deadline."
+Panel 1 upper left heading "1 · Propose a plan". An illustrated pencil beside a plan sheet. Exact plan copy, with numbered lines:
+"Read meeting.txt"
+"Update the meeting day"
+"Read back and check"
+Small blue caption "Proposed ≠ performed". Do NOT use checkmarks on these proposed steps.
+Panel 2 upper right heading "2 · Observe the file". A magnifying glass and open illustrated file sheet, labeled "Read result". Exact file text in dark ink:
+"Meeting: Tuesday, 10:00"
+"Reply by: Tuesday, 09:00"
+Highlight the two Tuesday words lightly. Small caption "Two dates: choose the right line."
+Panel 3 lower left heading "3 · Revise the remaining steps". A fresh plan sheet with pencil and light erasure marks on an older slip beneath. Exact main text:
+"Edit the meeting line only"
+"Keep the reply deadline"
+"Verify both lines"
+Small caption "A sharper plan; no edit yet."
+Panel 4 lower right heading "4 · Act, then check". A pen edits a file, arrow to a readback sheet labelled "After edit · read result". Exact file text:
+"Meeting: Wednesday, 10:00"
+"Reply by: Tuesday, 09:00"
+A modest green verification mark by this readback only. Small caption "Changed day; time and deadline preserved."
+Do not repeat line numbers as numbered checklist steps inside the panels; headings already establish the sequence. Show all times and punctuation correctly.
+Small footer above scroll "Constructed example · meeting.txt is a local text file".
+Bottom takeaway scroll exact text: "A plan proposes work. Observations guide revisions. Checks support completion."
+Use large clear text, airy spacing, no extra labels, no UI mockups, no glossy 3D, no clutter. Preserve warm neutral paper and ink-blue copy, illustrated mechanism throughout.
