@@ -1,15 +1,11 @@
-# The engineering workshop
+# What is an engineering workshop?
 
 **Guide ID:** 11.01
 
 **Status:** Draft outline
 
-Make the shared engineering environment and instructions discoverable.
+The engineering workshop is the shared environment that equips people and agents to build and maintain a product. A repository and its connected environment can provide architecture, standards, skills, tools, validation and reusable implementation patterns. Distinguish the environment from the worker, the product and the factory that coordinates repeated work.
 
-The shared environment equips humans and agents to work consistently. A repository and connected engineering environment can provide architecture, standards, skills, tools, validation and reusable implementation patterns.
-
-Introduce a fresh agent to a training repository. Give it a scoped work order and observe how it discovers governing guidance and examples.
-
-Design the environment so competent engineers can discover what they need.
+Introduce a fresh agent to a small training repository with a scoped work order. Observe whether it can discover the relevant governing guidance and examples. The goal is not a particular folder tree; it is competent work without repeatedly explaining the project in chat. The next guide separates the product from the workshop.
 
 [Topic overview](../README.md) · [Supporting research](research.md)

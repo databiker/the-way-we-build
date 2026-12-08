@@ -4,6 +4,6 @@
 
 **Status:** Draft outline
 
-Trace a fresh agent session from the entry point to the relevant standard, skill and canonical asset. Explain progressive disclosure, scoped instructions and avoiding duplicate sources of authority.
+Trace a fresh agent session from a bounded work order and entry point to the affected product asset, relevant scoped instruction, standard, skill and canonical example. Explain progressive disclosure, the difference between automatic and on-demand loading for the actual agent, and avoiding duplicated or conflicting authority. Compare what is loaded for two different workloads sharing a workshop; neither should need all unrelated guidance. Keep product-specific behavior and agent capability claims grounded in current documentation.
 
 [Topic overview](../README.md) · [Supporting research](research.md)
