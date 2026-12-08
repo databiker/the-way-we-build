@@ -93,9 +93,9 @@ class AcceptanceTest(unittest.TestCase):
         self.write(other + "/README.md", "# Draft\n\n**Status:** Draft outline\n")
         self.git("mv", self.folder + "/source/brief.md", other + "/brief.md")
         current = self.commit("move source from Reviewed guide")
-        self.assertEqual([self.guide], acceptance.required_guides(self.base, current))
-        self.assertIn("missing acceptance", self.errors([], head=current)[0])
-        self.assertIn("stale", self.errors(head=current)[0])
+        self.assertEqual([self.guide], acceptance.required_guides(self.head, current))
+        self.assertIn("missing acceptance", self.errors([], head=current, base=self.head)[0])
+        self.assertIn("stale", self.errors(head=current, base=self.head)[0])
 
     def test_missing_receipt_cannot_promote_reviewed(self):
         self.assertIn("missing acceptance", self.errors([])[0])
