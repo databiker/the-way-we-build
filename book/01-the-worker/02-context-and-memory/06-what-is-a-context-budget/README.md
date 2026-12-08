@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.23
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 A **context budget** is a plan for sharing a model request's finite token capacity between input and generation. Instructions, the current task, selected conversation history and retrieved information all consume input space. The reply needs room too; reasoning models can also use tokens for reasoning that you do not see in the answer. The exact accounting depends on the model and runtime. [OpenAI: managing the context window](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window)
 
