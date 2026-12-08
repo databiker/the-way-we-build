@@ -39,6 +39,30 @@ Think of each guide as a page in the same illustrated book, not a slide duplicat
 
 Register reusable variants in the storybook kit only after visual review against the original oracles. An unapproved asset is a candidate, not a production default. Do not require editable assembly for whole-page illustration.
 
+## Production routes
+
+Treat each page as three cooperating layers:
+
+| Layer | What is controlled |
+| --- | --- |
+| Visual identity | Approved palette, typography, character identity and recurring surroundings; reuse approved assets unchanged when assembling them. |
+| Composition | The arrangement, hierarchy, scale and relationships that make the answer visible. Choose for the question, not for a rigid template. |
+| Teaching artwork | Original concept-specific illustration, in the same watercolor/ink visual language. |
+
+Choose the route that serves the reader:
+
+| Route | When it helps | How to produce it |
+| --- | --- | --- |
+| Whole-page illustration | An integrated page or scenic arrangement where the complete image is the clearest way to tell the story. | Generate against the actual approved originals; review recurring character and identity as well as the central scene. |
+| Hybrid illustration | A connected scene or relationship diagram that benefits from preserving the approved recurring assets exactly. Prefer this route when identity drift is a known risk and the concept can be composed around those assets. | Generate the central scene as one original teaching layer using the actual references. Compose it with approved surroundings and editable text or connectors as useful. |
+| Precise editable assembly | Exact labels, diagrams, scale, or layout need controlled geometry or editability. | Use the kit and editable diagram primitives; integrate illustrated artwork where it helps explain the concept. |
+
+Composition patterns are examples, not requirements for equal cards or fixed placements. A dominant scene can follow the [Data Lake original](../design/references/data-lake-slide.webp); a comparison can follow the [reasoning-effort original](../design/references/reasoning-effort-slide.webp) or [Parquet original](../design/references/parquet-slide.png); the [workshop and factory example](../design/references/workshop-and-factory.webp) illustrates relationships and flow. The [layout production proofs](https://github.com/databiker/the-way-we-build/issues/220) are planned examples until accepted. A sequence should show the change between steps; an annotated object should place labels near the parts they explain. A relationship scene should make its connections, roles and dependencies visible in the artwork itself.
+
+For a hybrid scene, choose the teaching area's dimensions and intended composition first. Generate a cohesive illustration sized for that area, with transparent or intentionally integrated edges, rather than cutting independent pictures from a flattened page. Keep necessary relationships inside the scene; use editable labels or connectors when they improve accuracy or readability. The surrounding assets are reusable constraints, not substitutes for a composition. If the default layout does not fit, adapt placement using approved variants or choose the whole-page route rather than fragmenting the artwork to fit a grid.
+
+Record the chosen route, actual reference images supplied to generation and their revisions in the existing brief or handoff. Opening a reference in a reviewing session is not proof the generation step received it. If the generation surface cannot accept the required actual references, report that limitation and do not claim the route has been validated. Use an image-capable route that can accept those inputs or leave production blocked.
+
 ## Product captures
 
 Keep the main teaching visual illustrated in the original storybook style. Use genuine product screenshots below that illustration as supporting material when the reader needs to recognize the interface. Capture the worked example from a demo workspace where available. An official documentation screenshot can teach a specific control or relationship in another example. Identify that difference in the caption and ask only what the screenshot can answer.
@@ -47,9 +71,9 @@ Place supporting captures below the main illustration, beside the relevant guide
 
 ## Production and visual acceptance
 
-Generate a complete illustrated page with the actual master image and relevant original technical/scenic oracle as references. This applies to procedural guides as well as concept guides: explain the sequence through illustrated teaching objects and relationships. Preserve the storybook treatment throughout the teaching area; parchment, an owl and a scroll around screenshots do not meet this requirement. Keep genuine screenshots as supporting material below the main illustration. The [Silver ledger brief](../book/02-the-work/07-medallion-and-data-products/10-silver-conform-for-reuse/source/brief.md) shows how verified rows, exact copy and a reader question can guide one image. For a precise technical diagram or editable deliverable, the [storybook kit](../design/storybook/README.md) and Figma remain available. Record the production route.
+Produce a complete illustrated page using the selected [production route](#production-routes). This applies to procedural guides as well as concept guides: explain the sequence through illustrated teaching objects and relationships. Preserve the storybook treatment throughout the teaching area; parchment, an owl and a scroll around screenshots do not meet this requirement. Keep genuine screenshots as supporting material below the main illustration. The [Silver ledger brief](../book/02-the-work/07-medallion-and-data-products/10-silver-conform-for-reuse/source/brief.md) shows how verified rows, exact copy and a reader question can guide one image.
 
-At GitHub reading size, inspect the picture before reading the guide prose. Answer the guide’s question and point to the visual evidence. Look at the teaching area on its own: compare its illustration quality, hierarchy and legibility with the approved originals. Verify every rendered label, connection and number against the evidence. Revise the image if the reader needs the prose to see the central relationship, the styling lives only at the edges, or the rendered facts are wrong.
+At GitHub reading size, inspect the picture before reading the guide prose. Answer the guide’s question and point to the visual evidence. Look at the teaching area on its own: compare its illustration quality, hierarchy and legibility with the approved originals. Verify every rendered label, connection and number against the evidence. Assess identity and composition separately. Exact reuse of the owl, background and scroll (where promised) is evidence of identity consistency, not evidence of good illustration. Reject disconnected crops, repetitive cards or mechanical assembly when they obscure a relationship that should be visible in one connected scene. A precise panel comparison or diagram is appropriate when it serves the question. Revise the affected layer if the reader needs the prose to see the central relationship, the styling lives only at the edges, or the rendered facts are wrong.
 
 Before independent visual acceptance, make the candidate and the original oracles available together at exact Git revisions. The comparison helper creates a self-contained local HTML board from the committed image bytes; it does not change the artwork or give a verdict.
 

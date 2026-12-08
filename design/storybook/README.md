@@ -14,7 +14,7 @@ The kit separates fixed surroundings from the guide's teaching content. The exis
 | [template.svg](template.svg) | Fixed placements, title/subtitle/takeaway, reusable panel and arrow definitions. |
 | [fonts/](fonts/) | Bundled Liberation Serif regular/bold and its license; embedded in assembled SVG. |
 
-The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the editable assembly kit; human acceptance and merge were authorized in PR #163. New whole-page artwork follows the [current illustration procedure](../../.github/skills/design-illustration/SKILL.md) using the original references; use this kit when editable illustrated components are needed. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
+The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the editable assembly kit; human acceptance and merge were authorized in PR #163. New artwork follows the [illustration procedure](../../.github/skills/design-illustration/SKILL.md) and its [production routes](../../docs/visual-guide.md#production-routes). Use this kit for hybrid illustration (one original teaching scene plus approved surroundings) as well as precise editable diagrams. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
 
 ## Visual-language expansion
 
@@ -60,6 +60,8 @@ npx --yes playwright@1.63.0 screenshot --viewport-size="1672,941" \
 The screenshot command needs Playwright's Chromium installed (`npx --yes playwright@1.63.0 install chromium`). SVG assembly uses only Python's standard library and works offline. The assembled SVG embeds the original asset bytes and bundled fonts; keep temporary SVG/HTML comparison files outside Git. The committed PNG is a browser-rendered publication export, not an original generated image.
 
 Use the template for shared placement and typography; change the guide's composition and diagram for its concept. Figma can edit or consume the source assets but is not required. Do not regenerate the shared surroundings per guide. If a new layout or owl pose is needed, make it a reviewed shared variant rather than an incidental change hidden inside one guide.
+
+For a hybrid page, first compose the connected teaching scene for the space available, then embed the original scene as one guide-specific PNG in the teaching SVG; add editable labels or connectors only where useful. Use an appropriately transparent or visually integrated edge. Do not slice an existing page into separate crops merely to fit the template. The assembly script already supports this route. Choose a different approved arrangement or whole-page generation if the default layout weakens the explanation.
 
 Store the composition, teaching diagram and its guide-specific images together in the guide’s `source/` folder. Export the finished image one level up beside `README.md`. A teaching diagram can include an illustrated PNG with an SVG `<image href="filename.png">`. Use a path relative to the diagram. Assembly embeds the original bytes so the exported SVG can travel on its own.
 
