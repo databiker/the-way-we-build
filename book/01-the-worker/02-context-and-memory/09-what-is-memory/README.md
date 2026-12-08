@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.11
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Memory lets an agent retain information for later use. In a system with **persistent memory**, selected facts, preferences or progress notes can survive beyond the current conversation. The system saves them outside the model's active context and brings relevant information back when needed. Anthropic describes this pattern as structured note-taking. [Anthropic: structured note-taking](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents#structured-note-taking)
 
