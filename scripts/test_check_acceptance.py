@@ -218,6 +218,28 @@ class AcceptanceTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "unterminated"):
                     acceptance.extract_receipts(comments)
 
+    def test_later_rejection_with_crlf_or_cr_newlines_supersedes_acceptance(self):
+        accept = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```"
+        for ending in ("\r\n", "\r"):
+            for disposition in ("REVISE", "BLOCKED"):
+                with self.subTest(ending=ending, disposition=disposition):
+                    rejection = ending.join(("```guide-acceptance",
+                                             json.dumps(dict(self.receipt, disposition=disposition)), "```"))
+                    records = acceptance.extract_receipts([accept, rejection])
+                    self.assertEqual(2, len(records))
+                    self.assertIn("latest review", self.errors(records)[0])
+
+    def test_later_rejection_with_markdown_fence_variants_supersedes_acceptance(self):
+        accept = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```"
+        for indent, fence in (("   ", "```"), ("", "````"), (" ", "~~~~")):
+            with self.subTest(indent=indent, fence=fence):
+                rejection = indent + fence + " guide-acceptance\n" + json.dumps(dict(self.receipt, disposition="REVISE")) + "\n" + indent + fence
+                records = acceptance.extract_receipts([accept, rejection])
+                self.assertEqual(2, len(records))
+                self.assertIn("latest review", self.errors(records)[0])
+        ordinary_code = "````markdown\n```guide-acceptance\nnot JSON\n```\n````"
+        self.assertEqual([], acceptance.extract_receipts(["ordinary prose", ordinary_code]))
+
     def test_api_pagination_and_later_edited_rejection(self):
         accept = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```"
         revise = "```guide-acceptance\n" + json.dumps(dict(self.receipt, disposition="REVISE")) + "\n```"

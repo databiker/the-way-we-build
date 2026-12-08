@@ -14,8 +14,7 @@ from book import IMAGE, rendered_prose
 ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 STATUS = re.compile(rb"^\*\*Status:\*\*[ \t]*(Draft outline|Draft manuscript|Illustrated draft|Reviewed)[ \t]*$", re.M)
-RECEIPT = re.compile(r"^```guide-acceptance[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
-RECEIPT_START = re.compile(r"^```guide-acceptance[ \t]*(?:\n|$)", re.M)
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 ORACLES = ("design/references/reasoning-effort-slide.webp", "design/references/parquet-slide.png", "design/references/data-lake-slide.webp")
 
 
@@ -79,14 +78,27 @@ def required_guides(base, head):
 def extract_receipts(texts):
     result = []
     for text in texts:
-        matches = list(RECEIPT.finditer(text or ""))
-        if len(matches) != len(RECEIPT_START.findall(text or "")):
+        text = (text or "").replace("\r\n", "\n").replace("\r", "\n")
+        fence, receipt, body = None, False, []
+        for line in text.splitlines():
+            if fence is None:
+                opening = FENCE.match(line)
+                if opening:
+                    fence = opening[1]
+                    receipt = opening[2].strip() == "guide-acceptance"
+                    body = []
+                continue
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*", line):
+                if receipt:
+                    record = json.loads("\n".join(body))
+                    if not isinstance(record, dict):
+                        raise ValueError("acceptance block must contain one JSON object")
+                    result.append(record)
+                fence, receipt = None, False
+            elif receipt:
+                body.append(line)
+        if receipt:
             raise ValueError("unterminated acceptance block")
-        for match in matches:
-            receipt = json.loads(match[1])
-            if not isinstance(receipt, dict):
-                raise ValueError("acceptance block must contain one JSON object")
-            result.append(receipt)
     return result
 
 
