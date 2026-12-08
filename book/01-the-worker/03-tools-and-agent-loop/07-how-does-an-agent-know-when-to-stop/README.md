@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.30
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 An agent can keep reading, changing and checking. What makes the next step “report the result” rather than “try again”?
 
