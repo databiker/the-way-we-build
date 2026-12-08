@@ -10,7 +10,7 @@ Use the author's three approved original images as the fixed visual references f
 | [What Is a Parquet File?](../design/references/parquet-slide.png) | **Technical explanation and comparison.** A clean central teaching diagram, compact supporting explanation, readable labels and restrained information density. |
 | [What Is a Data Lake?](../design/references/data-lake-slide.webp) | **Scenic metaphor.** A dominant scene that makes an abstract concept intuitive, with supporting panels and a memorable takeaway. |
 
-Always use the reasoning-effort oracle for visual identity; choose the Parquet or Data Lake reference for the teaching composition as appropriate. Keep teaching characters optional and scenery subordinate to the explanation. The recurring owl and fixed page surroundings are part of the collection's visual identity. The aesthetic does not require a metaphor; a literal technical diagram is equally at home. Match the visual language and clarity, not a rigid layout. Review the actual rendered guide against these originals, never against a chain of recent generated drafts. Change the oracle set only with the author's explicit approval.
+Always use the reasoning-effort oracle for visual identity; choose the Parquet or Data Lake reference for the teaching composition as appropriate. Keep teaching characters optional and scenery subordinate to the explanation. The recurring owl and recognizable storybook surroundings are part of the collection's visual identity; their exact pose, placement and arrangement are not fixed. The aesthetic does not require a metaphor; a literal technical diagram is equally at home. Match the visual language and clarity, not a rigid layout. Review the actual rendered guide against these originals, never against a chain of recent generated drafts. Change the oracle set only with the author's explicit approval.
 
 These are visual acceptance references, not independent technical evidence. Check each guide's claims against authoritative sources and ensure the illustration conveys the correct relationships. An attractive image that misrepresents a concept is not a pass.
 
@@ -23,9 +23,21 @@ The [storybook kit](../design/storybook/README.md) stores the reusable backgroun
 ## The shared visual language
 
 - Use the softly worn paper edges in the originals when drawing paper panels or pieces. Give each pictured object a teaching purpose. A reader should be able to follow the picture using familiar words and the new term the guide explains.
-- Use warm parchment, dark serif titles and ink-blue explanatory text. Keep the recurring owl, ivy, lower-left desk and distant landscape in their template positions at the edges so the teaching illustration gets the center. Avoid expanding decorative scenery into the teaching area unless the scene itself explains the concept.
+- Use warm parchment, dark serif titles and ink-blue explanatory text. Keep the recognizable owl and restrained edge scenery, but vary their arrangement when it improves the composition. Keep decorations out of the teaching area. Avoid expanding decorative scenery into the teaching area unless the scene itself explains the concept.
 - Use characters and familiar objects only when they clarify the actual concept. Keep the canonical guide copy editable in Markdown. An original flattened illustration is acceptable for the illustrated-guide collection when its actual appearance and content meet these standards; do not claim it has editable layers. Preserve original bytes. If the requested deliverable is an editable composition or slide, keep text, artwork and meaningful connectors separately editable and verify the actual format. [Reusable Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726)
 - Choose the arrangement that best answers the learner’s question. The six layout guides include a model comparison, a pipeline process and a shortcut work order. Their dashed boxes mark where guide-specific illustrations go. [Figma layout guides](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749)
+
+## Variation within the visual language
+
+Think of each guide as a page in the same illustrated book, not a slide duplicated from a template. Preserve the original oracles, palette, typography, paper texture, character identity and watercolor/ink treatment. Do not introduce a new aesthetic to create variety.
+
+- Select a layout based on the explanation: dominant scene, side-by-side comparison, sequence, annotated object, or relationship diagram. These are starting points, not mandatory templates.
+- Give the owl a small repertoire of recognizable static poses: alert, curious, sleepy, excited and playful. Vary gaze and placement to support the page without distracting from its subject. Preserve its proportions, coloring and drawing style.
+- Reuse reviewed props, paper panels, arrows and connectors when they help. Create new teaching objects when the concept requires them; do not force a generic prop or character into every explanation.
+- Treat the current background as a default, not a requirement. Correct the awkward pen in a new reviewed background revision; preserve the original asset until the replacement is accepted.
+- Review variety across neighboring pages as well as the individual image. Repetition is acceptable when it aids comprehension, but avoid mechanically repeating composition or decorative poses.
+
+Register reusable variants in the storybook kit only after visual review against the original oracles. An unapproved asset is a candidate, not a production default. Do not require editable assembly for whole-page illustration.
 
 ## Product captures
 
