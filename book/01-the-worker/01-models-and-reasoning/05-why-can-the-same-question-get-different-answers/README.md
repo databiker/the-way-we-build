@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.15
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![The same question, “What does a language model do?”, leads to possible next tokens: It 60%, A 30%, and other tokens 10%. These probabilities are invented. Run 1 selects It and continues “It generates text.” Run 2 selects A and continues “A model generates text.” Both replies grow one token at a time.](01.15-different-answers.png)
 
