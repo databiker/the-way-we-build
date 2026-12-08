@@ -4,14 +4,12 @@
 
 **Status:** Reviewed
 
-![Two clerks can copy orders and customers into separate files at the same time. If both replace Today.csv, one delivery can erase the other.](06.28-parallel-activities.png)
+You’re arranging Monday’s deliveries in a Microsoft Fabric data pipeline. You need to copy the orders, copy the customer list, and match each order to a customer. Which steps can you start together?
 
-Monday’s orders and customers have both arrived. Each copy activity reads its own delivery and writes its own file. Either copy can finish first. An activity that matches each order to a customer, though, needs both files. Let the copies run together and have the match wait for both to succeed.
+![Two independent copy activities each have a green On success arrow leading to the match. The order and customer record both show customer ID 1027.](06.28-parallel-activities.png)
 
-Now trace the two deliveries on the right. If the orders copy replaces `Today.csv` and the customers copy then replaces it again, only the customers remain. Scheduling the writes one after the other still loses the orders. Give each delivery its own destination so the match can read both.
+Look at the circled **1027** on the order. It tells you which customer to look up. If the orders copy finishes while the customer list is still arriving, you have the number, but you can’t yet look up Ava. That’s why the match has two incoming **On success** arrows. It can start once both copies succeed. The copies themselves can start together because neither needs the other’s output and each writes its own file. [How Fabric pipeline connections work](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-canvas-experience#dependencies-and-connections)
 
-Even independent copies can compete for bandwidth. If one copy already fills the connection, starting the second can make both take longer. [Microsoft Learn’s copy performance guide](https://learn.microsoft.com/en-us/fabric/data-factory/copy-activity-performance-and-scalability-guide#copy-performance-and-scalability-achievable-using-data-factory-pipelines)
-
-**Before running two activities together, ask what each one needs, what it changes and which resources they share.**
+Before using the same pattern elsewhere, check where each copy writes. If both replace the same file, even running them one after the other can erase the first delivery. Separate destinations protect the two deliveries in this example. The copies can still share a network connection, so running them together may save little time if that connection is already full. [How bandwidth affects Fabric copies](https://learn.microsoft.com/en-us/fabric/data-factory/copy-activity-performance-and-scalability-guide#copy-performance-and-scalability-achievable-using-data-factory-pipelines)
 
 [Topic overview](../README.md) · [Supporting research](research.md)
