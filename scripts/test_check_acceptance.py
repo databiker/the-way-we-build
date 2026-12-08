@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -100,7 +101,7 @@ class AcceptanceTest(unittest.TestCase):
     def test_same_author_missing_first_look_open_findings_and_bad_schema_fail(self):
         cases = ({"reviewer": self.receipt["producer"]}, {"first_look": " "},
                  {"evidence": ""}, {"unresolved_findings": ["Fix labels"]},
-                 {"schema": 2}, {"schema": True}, {"candidate": self.candidate[:8]},
+                 {"candidate": self.candidate[:8]},
                  {"artwork_blob": "0" * 40}, {"artwork": "../outside.png"})
         for change in cases:
             with self.subTest(change=change):
@@ -109,12 +110,62 @@ class AcceptanceTest(unittest.TestCase):
     def test_other_guide_cannot_supply_acceptance(self):
         self.assertIn("missing acceptance", self.errors([dict(self.receipt, guide="book/elsewhere/README.md")])[0])
 
+    def test_malformed_later_receipt_cannot_leave_acceptance_green(self):
+        for guide in (None, "", "../README.md", "/book/README.md", "book//README.md", [], "book/guide.md"):
+            with self.subTest(guide=guide):
+                later = dict(self.receipt, guide=guide, disposition="REVISE")
+                if guide is None:
+                    del later["guide"]
+                with self.assertRaises(ValueError):
+                    self.errors([self.receipt, later])
+        for schema in (None, 2, True):
+            with self.subTest(schema=schema):
+                with self.assertRaisesRegex(ValueError, "schema"):
+                    self.errors([self.receipt, dict(self.receipt, schema=schema, guide="book/elsewhere/README.md")])
+
+    def test_advancing_main_does_not_make_docs_only_pr_require_acceptance(self):
+        self.write("docs/only.md", "Documentation branch\n")
+        docs_head = self.commit("docs-only PR")
+        self.git("reset", "--hard", self.head)
+        path = self.root / self.guide
+        path.write_bytes(path.read_bytes() + b"Updated on main only\n")
+        main = self.commit("main updates Reviewed guide")
+        self.assertEqual(([], []), acceptance.verify(main, docs_head, []))
+        self.assertEqual([], acceptance.verify(main, self.head, [self.receipt])[1])
+
     def test_unlinked_artwork_fails_even_when_current_snapshot_accepted(self):
         path = self.root / self.guide
         path.write_text(path.read_text().replace("![Guide](guide.png)", "Artwork guide.png"))
         current = self.commit("remove embed")
         record = dict(self.receipt, candidate=current)
         self.assertIn("not embedded", self.errors([record], head=current)[0])
+
+    def test_nonrendered_artwork_reference_cannot_supply_inline_embed(self):
+        image = "![Guide](guide.png)"
+        for hidden in (f"```markdown\n{image}\n```", f"<!-- {image} -->", f"`{image}`", "\\" + image):
+            with self.subTest(hidden=hidden):
+                self.git("reset", "--hard", self.head)
+                path = self.root / self.guide
+                path.write_text(path.read_text().replace(image, hidden))
+                current = self.commit("non-rendered image reference")
+                self.assertIn("not embedded", self.errors([dict(self.receipt, candidate=current)], head=current)[0])
+
+    def test_tooling_can_check_separate_older_checkout(self):
+        receipts = self.root / "receipts.json"
+        receipts.write_text(json.dumps([self.receipt]))
+        result = subprocess.run([sys.executable, str(Path(SPEC.origin).resolve()), "--repo", str(self.root),
+                                 "--base", self.base, "--head", self.head, "--receipts", str(receipts)],
+                                capture_output=True, text=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("1 changed Reviewed guide", result.stdout)
+        path = self.root / self.guide
+        path.write_bytes(path.read_bytes() + b"Unreviewed edit\n")
+        changed = self.commit("stale content in separate checkout")
+        result = subprocess.run([sys.executable, str(Path(SPEC.origin).resolve()), "--repo", str(self.root),
+                                 "--base", self.base, "--head", changed, "--receipts", str(receipts)],
+                                capture_output=True, text=True)
+        self.assertEqual(1, result.returncode)
+        self.assertIn("acceptance is stale", result.stderr)
 
     def test_docs_only_and_draft_changes_need_no_receipt(self):
         self.write("docs/editorial.md", "Changed standard")
@@ -158,6 +209,14 @@ class AcceptanceTest(unittest.TestCase):
         self.assertEqual([self.receipt], acceptance.extract_receipts(["ordinary prose", block]))
         with self.assertRaises(ValueError):
             acceptance.extract_receipts(["```guide-acceptance\nnot JSON\n```"])
+
+    def test_unterminated_later_rejection_cannot_leave_acceptance_green(self):
+        accept = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```"
+        rejection = "```guide-acceptance\n" + json.dumps(dict(self.receipt, disposition="REVISE"))
+        for comments in ([accept, rejection], [accept + "\n" + rejection]):
+            with self.subTest(comments=comments):
+                with self.assertRaisesRegex(ValueError, "unterminated"):
+                    acceptance.extract_receipts(comments)
 
     def test_api_pagination_and_later_edited_rejection(self):
         accept = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```"

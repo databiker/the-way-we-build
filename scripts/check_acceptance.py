@@ -9,10 +9,13 @@ import subprocess
 import sys
 import urllib.request
 
+from book import IMAGE, rendered_prose
+
 ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 STATUS = re.compile(rb"^\*\*Status:\*\*[ \t]*(Draft outline|Draft manuscript|Illustrated draft|Reviewed)[ \t]*$", re.M)
 RECEIPT = re.compile(r"^```guide-acceptance[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
+RECEIPT_START = re.compile(r"^```guide-acceptance[ \t]*(?:\n|$)", re.M)
 ORACLES = ("design/references/reasoning-effort-slide.webp", "design/references/parquet-slide.png", "design/references/data-lake-slide.webp")
 
 
@@ -58,7 +61,8 @@ def snapshot(ref, guide):
 
 
 def required_guides(base, head):
-    changed = set(filter(None, git("diff", "--name-only", "-z", base, head, "--", "book/").decode().split("\0")))
+    merge_base = git("merge-base", base, head).decode().strip()
+    changed = set(filter(None, git("diff", "--name-only", "-z", merge_base, head, "--", "book/").decode().split("\0")))
     guides = []
     for name in files(head, "book/"):
         if not name.endswith("/README.md"):
@@ -75,7 +79,10 @@ def required_guides(base, head):
 def extract_receipts(texts):
     result = []
     for text in texts:
-        for match in RECEIPT.finditer(text or ""):
+        matches = list(RECEIPT.finditer(text or ""))
+        if len(matches) != len(RECEIPT_START.findall(text or "")):
+            raise ValueError("unterminated acceptance block")
+        for match in matches:
             receipt = json.loads(match[1])
             if not isinstance(receipt, dict):
                 raise ValueError("acceptance block must contain one JSON object")
@@ -83,10 +90,19 @@ def extract_receipts(texts):
     return result
 
 
-def check_receipt(record, guide, head):
+def receipt_guide(record):
+    if not isinstance(record, dict):
+        raise ValueError("receipt must be a JSON object")
     if type(record.get("schema")) is not int or record["schema"] != 1:
         raise ValueError("unsupported acceptance schema")
-    if record.get("guide") != guide or canonical_path(guide).name != "README.md":
+    guide = record.get("guide")
+    if canonical_path(guide).name != "README.md":
+        raise ValueError("receipt guide must name a canonical README.md path")
+    return guide
+
+
+def check_receipt(record, guide, head):
+    if receipt_guide(record) != guide:
         raise ValueError("receipt guide path does not match")
     for key in ("producer", "reviewer", "first_look", "evidence"):
         if not isinstance(record.get(key), str) or not record[key].strip():
@@ -114,7 +130,7 @@ def check_receipt(record, guide, head):
     body = git("show", f"{head}:{guide}").decode("utf-8")
     # Link target must identify this exact local image, not merely appear in prose.
     relative = str(PurePosixPath(artwork).relative_to(PurePosixPath(guide).parent))
-    targets = re.findall(r"!\[[^\]\n]*\]\(([^)\s]+)(?:\s+[^)]*)?\)", body)
+    targets = IMAGE.findall(rendered_prose(body))
     if relative not in targets and "./" + relative not in targets:
         raise ValueError("accepted artwork is not embedded in the guide")
     for path in ORACLES:
@@ -125,9 +141,7 @@ def verify(base, head, records):
     needed = required_guides(base, head)
     latest = {}
     for record in records:
-        if not isinstance(record, dict):
-            raise ValueError("receipt must be a JSON object")
-        latest[record.get("guide")] = record
+        latest[receipt_guide(record)] = record
     errors = []
     for guide in needed:
         try:
@@ -169,13 +183,16 @@ def github_receipts(number, head):
 
 
 def main():
+    global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=ROOT, help="checkout containing the base and head commits")
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", default="HEAD")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--receipts", type=Path, help="JSON array of receipts, oldest to newest")
     source.add_argument("--github-pr", type=int, help="read receipts from trusted maintainer comments on this PR")
     args = parser.parse_args()
+    ROOT = args.repo.resolve()
     try:
         base, head = revision(args.base), revision(args.head)
         needed = required_guides(base, head)
