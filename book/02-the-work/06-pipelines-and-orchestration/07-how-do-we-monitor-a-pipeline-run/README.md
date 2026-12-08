@@ -2,22 +2,26 @@
 
 **Guide ID:** 06.30
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 A Microsoft Fabric pipeline can run many times. Monitoring means following **one execution** from its overall status into the activities and evidence that explain what happened.
 
-![Three monitoring steps with genuine Fabric interface excerpts: find the execution in run history, inspect its activity status and duration, then open Input, Output or error details.](06.30-monitor-pipeline-run.png)
+![Three painted panels follow the selected failed Run 242 at 09:00 into a successful Copy data activity, a failed Notebook activity, and the notebook's illustrative Access denied error.](06.30-monitor-pipeline-run.png)
 
-**1 · Find the run.** In the legacy interface, open the pipeline's workspace menu, choose **View run history**, then **Go to monitor**. Match the pipeline and start time to the attempt you care about, then open its run details. Check its status and keep the **run ID**, which identifies that execution. The first excerpt identifies a `First_Pipeline` attempt by name and start time. [Run history and details](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs)
+Start with the highlighted **09:00** attempt. The successful 08:00 run is a different execution. Follow Run 242 into the middle panel: the copy succeeded in 12 seconds, then the notebook failed after 4 seconds. The overall failed status tells you to investigate; the activity detail tells you **which step** needs attention. Durations also show where time was spent.
 
-**2 · Inspect its activities.** Read the activity rows to see which steps succeeded, failed or are still running. Check their durations to locate time spent; compare with previous runs before calling something unusually slow. In the second excerpt, `Copy data1` succeeded and took **17 seconds**. If a step fails, open that activity's **error details** to investigate the cause. This captured activity succeeded, so it has no failure to diagnose. [Activity evidence and errors](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity)
+Follow the failed notebook to its error record. **Access denied** is a reason to investigate that activity's access before choosing a recovery action. Its input settings and any reported output provide more context. The run labels, timings and error wording here are illustrative, rather than a recorded Fabric execution.
 
-**3 · Open the evidence.** The boxed **Input** and **Output** icons belong to that activity row. Input shows the execution's settings; output provides the reported result. Select the Copy activity itself for transfer details. The linked full Copy details capture shows **69,557 rows read** and **69,557 rows written**. Those counts describe the transfer. Available metrics depend on the copy type; row counts are unavailable when files are copied as-is without parsing. [Copy monitoring and metrics](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity)
+**Find this evidence in Fabric.** In the legacy interface, open the pipeline's workspace menu, choose **View run history**, then **Go to monitor**. Match the pipeline and start time, select the run, and keep its **run ID** so another person can inspect the same attempt. Read its activity statuses and durations, then open the relevant activity's Input, Output or failure details. [Run history and activity details](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs) · [Activity evidence and errors](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity)
 
-The image uses **Microsoft Learn's separate documentation examples in the legacy interface**, assembled with enlarged excerpts. Open the unchanged captures for context: [run history](06.30-fabric-run-history.png), [run details, including the run-ID pane](06.30-fabric-run-details.png), and [Copy activity details](06.30-fabric-copy-details.png).
+![Supporting Microsoft Fabric legacy screenshot: MyDemoPipeline run details, with the Copy data1 row showing Succeeded, a 17-second duration, and boxed Input and Output icons. The right pane contains the run ID.](06.30-fabric-run-details.png)
 
-In the documented **new Monitoring hub (preview)**, select the pipeline, open **Run history**, then select the relevant run ID. Its last-run view includes status, start/end times, duration and activities, with a refresh control for updated information. [Preview monitoring](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs-new-monitoring-hub)
+This supporting screenshot is **Microsoft Learn's separate example**, `MyDemoPipeline`. Find the `Copy data1` row: it succeeded in **17 seconds**, and its boxed **Input** and **Output** icons open that activity's evidence. The captured run succeeded, so it does not demonstrate an error. [Screenshot credit: Microsoft Learn](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs#open-the-pipeline-run-detail-view)
 
-Finally, check the destination against the promised delivery: expected records, period and freshness. Successful execution and matching transfer counts do not establish all of that. If a run failed, inspect what was written before choosing a rerun; the [recovery guide](../09-when-the-delivery-stops-halfway/) explains a failure after a write.
+For a Copy activity, select its name to inspect transfer details. Microsoft's separate [Copy details capture](06.30-fabric-copy-details.png) reports **69,557 rows read and written**. Available metrics depend on the copy type; row counts are unavailable for files copied as-is without parsing. The [full run-history capture](06.30-fabric-run-history.png) supplies additional navigation context. [Copy monitoring](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity)
+
+The documented **new Monitoring hub (preview)** uses pipeline → **Run history** → run ID. Its last-run view includes status, start/end times, duration and activities, with a refresh control. [Preview monitoring](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs-new-monitoring-hub)
+
+After inspecting the run, verify that the target contains the expected records and period. A successful execution or matching transfer counts do not prove the promised data arrived. Before rerunning a failure, inspect what was already written; the [recovery guide](../09-when-the-delivery-stops-halfway/) explains a failure after a write.
 
 [Topic overview](../README.md) · [Supporting research](research.md)

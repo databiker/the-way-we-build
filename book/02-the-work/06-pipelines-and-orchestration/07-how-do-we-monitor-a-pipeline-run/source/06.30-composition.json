@@ -1,9 +1,0 @@
-{
-  "guide": "book/02-the-work/06-pipelines-and-orchestration/07-how-do-we-monitor-a-pipeline-run/README.md",
-  "diagram": "book/02-the-work/06-pipelines-and-orchestration/07-how-do-we-monitor-a-pipeline-run/source/06.30-diagram.svg",
-  "title": "How do we monitor a pipeline run?",
-  "description": "A walkthrough using genuine Microsoft Fabric documentation captures: find the execution, inspect activity status and duration, then open input, output or errors.",
-  "eyebrow": "Microsoft Fabric \u00b7 Pipelines",
-  "subtitle": "Find the execution. Inspect its activities. Open the evidence.",
-  "takeaway": "Follow the run to its activities and evidence; then verify the delivered data."
-}
