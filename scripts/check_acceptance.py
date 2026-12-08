@@ -13,7 +13,7 @@ from book import IMAGE, rendered_prose
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"[0-9a-f]{40}\Z")
-STATUS = re.compile(rb"^\*\*Status:\*\*[ \t]*(Draft outline|Draft manuscript|Illustrated draft|Reviewed)[ \t]*$", re.M)
+STATUS = re.compile(rb"^\*\*Status:\*\*[ \t]*(Draft outline|Draft manuscript|Illustrated draft|Reviewed)[ \t]*\r?$", re.M)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 ORACLES = ("design/references/reasoning-effort-slide.webp", "design/references/parquet-slide.png", "design/references/data-lake-slide.webp")
 
@@ -61,7 +61,7 @@ def snapshot(ref, guide):
 
 def required_guides(base, head):
     merge_base = git("merge-base", base, head).decode().strip()
-    changed = set(filter(None, git("diff", "--name-only", "-z", merge_base, head, "--", "book/").decode().split("\0")))
+    changed = set(filter(None, git("diff", "--no-renames", "--name-only", "-z", merge_base, head, "--", "book/").decode().split("\0")))
     guides = []
     for name in files(head, "book/"):
         if not name.endswith("/README.md"):

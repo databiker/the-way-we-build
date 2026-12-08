@@ -71,6 +71,32 @@ class AcceptanceTest(unittest.TestCase):
     def test_status_only_promotion_accepts_exact_content(self):
         self.assertEqual([], self.errors())
 
+    def test_changed_reviewed_crlf_guide_cannot_skip_receipt(self):
+        path = self.root / self.guide
+        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+        current = self.commit("Reviewed guide with CRLF")
+        self.assertEqual([self.guide], acceptance.required_guides(self.base, current))
+        self.assertIn("missing acceptance", self.errors([], head=current)[0])
+        self.assertIn("stale", self.errors(head=current)[0])
+
+    def test_status_only_promotion_preserves_crlf_acceptance(self):
+        path = self.root / self.guide
+        body = path.read_bytes().replace(b"\n", b"\r\n")
+        path.write_bytes(body.replace(b"**Status:** Reviewed", b"**Status:** Illustrated draft"))
+        candidate = self.commit("CRLF illustrated candidate")
+        path.write_bytes(path.read_bytes().replace(b"**Status:** Illustrated draft", b"**Status:** Reviewed"))
+        current = self.commit("CRLF status only")
+        self.assertEqual([], self.errors([dict(self.receipt, candidate=candidate)], head=current))
+
+    def test_moving_source_to_draft_guide_requires_original_acceptance(self):
+        other = "book/01-worker/01-models/02-draft"
+        self.write(other + "/README.md", "# Draft\n\n**Status:** Draft outline\n")
+        self.git("mv", self.folder + "/source/brief.md", other + "/brief.md")
+        current = self.commit("move source from Reviewed guide")
+        self.assertEqual([self.guide], acceptance.required_guides(self.base, current))
+        self.assertIn("missing acceptance", self.errors([], head=current)[0])
+        self.assertIn("stale", self.errors(head=current)[0])
+
     def test_missing_receipt_cannot_promote_reviewed(self):
         self.assertIn("missing acceptance", self.errors([])[0])
 
