@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.28
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 You ask an AI worker to check whether `note.txt` fits a 30-word limit. It requests a word count. What can it conclude when the tool returns?
 
