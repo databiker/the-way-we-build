@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.20
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 A **message** is a unit of conversation content with a role identifying its source. An **instruction** tells the model what to do. A message can carry instructions, a question, evidence or an earlier reply; these are different uses of its content. In OpenAI's message format, a request supplies a list of messages and the model produces an assistant message. The role is structured information supplied by the application, not a label someone can grant themselves by typing “system” into a document. [OpenAI: message format](https://developers.openai.com/api/reference/resources/chat)
 
