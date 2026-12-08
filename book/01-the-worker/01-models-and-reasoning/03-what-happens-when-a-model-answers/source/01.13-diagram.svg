@@ -38,18 +38,18 @@
     <g font-size="31" text-anchor="middle">
       <rect x="1205" y="385" width="290" height="49" rx="10" fill="#f8edcf" stroke="#c6ab70"/>
       <text x="1350" y="420">A</text>
-      <path d="M1350 440 V456" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
+      <path d="M1350 440 V456" class="storybook-connector"/>
       <rect x="1205" y="466" width="290" height="49" rx="10" fill="#f8edcf" stroke="#c6ab70"/>
       <text x="1350" y="501">A mat</text>
-      <path d="M1350 521 V537" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
+      <path d="M1350 521 V537" class="storybook-connector"/>
       <rect x="1205" y="547" width="290" height="49" rx="10" fill="#f4df9d" stroke="#b69345"/>
       <text x="1350" y="582" class="heading">A mat.</text>
     </g>
     <text x="1350" y="637" text-anchor="middle" class="small">Stop at an end token or length limit.</text>
     <text x="1350" y="662" text-anchor="middle" font-size="21">Illustrative words; token boundaries vary.</text>
   </g>
-  <path d="M565 456 H589" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M1080 456 H1104" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M1350 684 V712 H835 V684" fill="none" stroke="#245d95" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M565 456 H589" class="storybook-connector"/>
+  <path d="M1080 456 H1104" class="storybook-connector"/>
+  <path d="M1350 684 V712 H835 V684" class="storybook-connector"/>
   <text x="1090" y="752" text-anchor="middle" font-size="28">Repeat using the original input and the growing reply.</text>
 </svg>

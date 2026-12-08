@@ -14,21 +14,33 @@ The kit separates fixed surroundings from the guide's teaching content. The exis
 | [template.svg](template.svg) | Fixed placements, title/subtitle/takeaway, reusable panel and arrow definitions. |
 | [fonts/](fonts/) | Bundled Liberation Serif regular/bold and its license; embedded in assembled SVG. |
 
-The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the editable assembly kit; human acceptance and merge were authorized in PR #163. New artwork follows the [illustration procedure](../../.github/skills/design-illustration/SKILL.md) and its [production routes](../../docs/visual-guide.md#production-routes). Use this kit for hybrid illustration (one original teaching scene plus approved surroundings) as well as precise editable diagrams. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
+The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the editable assembly kit; human acceptance and merge were authorized in PR #163. New artwork follows the [illustration procedure](../../.github/skills/design-illustration/SKILL.md) and its [production routes](../../docs/visual-guide.md#production-routes). Use this kit for hybrid illustration (one original teaching scene plus approved surroundings) as well as precise editable diagrams. The first proof uses the default owl. Five reviewed shelf variations now have [placement notes and reading-size previews](variants/).
 
 ## Visual-language expansion
 
-Follow the [visual standard](../../docs/visual-guide.md#variation-within-the-visual-language). The existing assets remain approved defaults. The following are planned candidates, not assets that already exist:
+Follow the [visual standard](../../docs/visual-guide.md#variation-within-the-visual-language). The kit includes six owl expressions. Other variations have separate work orders.
 
-| Candidate | Purpose |
+| Variation | Use or planned work |
 | --- | --- |
 | Corrected background | Fix the awkward desk pen while preserving the parchment, desk and landscape treatment. |
-| Owl pose set | Alert, curious, sleepy, excited and playful; preserve recognizable character identity. |
+| Owl pose set | Use the [reviewed variants](variants/) for attention, questions, reflection, discovery or a light aside. |
 | Placement variants | Reviewed edge placements with sufficient space for the central teaching content. |
 | Layout examples | Scene, comparison, sequence, annotated object and relationship diagram. |
-| Shared teaching components | Paper cards, arrows, connectors and recurring props where reuse is useful. |
+| Shared teaching components | The template supplies the paper panel, arrowhead and directional connector described below. |
 
 For each new reusable asset, record its source reference revisions, intended use, preview and independent visual acceptance before adding it to the approved kit. Keep original artwork intact. Prove the expanded kit on several distinct concepts rather than regenerating the entire collection.
+
+## Teaching components
+
+The editable [template](template.svg) defines these components. The [answer sequence](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-diagram.svg) shows them in use.
+
+| Component | Use in the teaching diagram |
+| --- | --- |
+| Paper panel | Place a panel with `<use href="#panel" x="85" y="255" width="470" height="420"/>`. Add labels separately to keep them editable. |
+| Directional connector | Draw a path with `<path class="storybook-connector" d="M565 456 H589"/>`. Change the path coordinates for a vertical step or return loop. The class supplies the line and the existing arrowhead. |
+| Arrowhead | Apply `marker-end="url(#arrow)"` when a diagram needs the same tip with its own line treatment. |
+
+The panel, blue line and arrowhead come from the original assembly proof in guide 01.13. Its five directional paths share the same stroke and tip. The guide retains its own geometry and labels.
 
 ## Produce one reusable variation
 
