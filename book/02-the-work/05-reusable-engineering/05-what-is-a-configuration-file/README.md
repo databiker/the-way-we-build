@@ -2,7 +2,7 @@
 
 **Guide ID:** 06.04
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 ![January and February settings send different CSV files through the same loading steps to separate monthly tables.](06.04-configuration.png)
 

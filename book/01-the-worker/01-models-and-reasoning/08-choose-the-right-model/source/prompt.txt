@@ -1,0 +1,36 @@
+Use case: scientific-educational. Create a complete landscape illustrated field-guide page titled "Choose the Right Model". This is an original page for an illustrated book, not a UI screenshot. Actual supplied images are REFERENCE IMAGES, not edit targets: image 1 reasoning-effort-slide.webp governs the master visual identity; image 2 parquet-slide.png governs technical teaching clarity. Match their beautifully painted storybook pen-and-watercolor treatment THROUGHOUT the central teaching objects: warm restrained parchment, dark serif title, ink-blue supporting text, worn paper panels, crisp readable words, ample open space. Preserve recurring owl/books/lantern on upper-right shelf, modest ivy at upper corners, desk/books lower-left, small distant landscape lower-right, and bottom rolled takeaway scroll. Decoration subordinate to the lesson.
+
+Question answered: How do I choose the right model for my task? Supported answer: match required capabilities and task complexity, compare the same bounded work, require correctness first, then weigh total time including repairs and reported usage cost. No model is best for every task. Do not imply specific model rankings.
+
+Composition: title and short subtitle at top, then a shallow band of three small illustrated task tiles, below that a large central comparison occupying left two-thirds and a clean right-side decision panel. Footer scroll at bottom. Keep all words comfortably readable at book/GitHub reading size. Use only the exact text below; no extra captions, no invented numbers. Paint real illustrated teaching objects with watercolor shading and fine linework, not flat corporate vector boxes. No human characters needed.
+
+Title: "Choose the Right Model"
+Subtitle: "Fit the task. Check the result. Count the whole cost."
+Upper three tiles, each pairs a small painted task object with its two-line exact label:
+paper edit and quill: "Quick edit" / "Fast responses"
+magnifying glass over a branching sketch: "Hard investigation" / "Reasoning capability"
+small framed picture: "Screenshot" / "Image input"
+
+Central panel header: "Compare on the same task"
+One single shared task parchment near its top, exact instruction:
+"Return names of Active customers only, in table order."
+Directly below draw a legible three-row table:
+"Customer" | "Status"
+"Ava" | "Active"
+"Ben" | "Closed"
+"Mia" | "Active"
+From this ONE task parchment draw two clear branching arrows, one to each of two lower illustrated answer slips side by side. Left slip heading "Model A", answer "Ava, Ben, Mia", a muted red cross and exact verdict "Includes Ben: fails". Right slip heading "Model B", answer "Ava, Mia", a green check and verdict "Meets the rule". Neither answer belongs to any named product. Below the two slips clearly print: "Illustrative answers, not measured results."
+
+Right panel header: "Decide with evidence"
+Three vertically spaced illustrated objects and text:
+magnifying glass/check: "Correctness first"
+small clock and repair quill: "Time including repairs"
+small coins and ledger: "Reported usage cost"
+Below, separate two-line statement:
+"If both pass,"
+"compare time and cost."
+
+Bottom rolled scroll with hourglass, heading "Key takeaway", exact takeaway:
+"Choose a model that does this job well within your time and cost budget."
+
+Avoid: invented test timings/prices, star ratings, performance bars, named models, claims that Model B is universally better, screenshot panels, excessive decoration, crowded text. Ensure every table row and answer matches exactly.

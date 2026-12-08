@@ -1,0 +1,42 @@
+# Reading site
+
+The GitHub Pages site is generated from the canonical book indexes, guide Markdown and existing storybook artwork. Only guides marked **Reviewed** are published, in indexed reading order. Guide URLs use stable IDs, so renumbering source folders does not change a reader's bookmark. The public collection grows when another reviewed guide is merged; no second publication list is maintained.
+
+The first version includes a homepage, readable guide pages with previous/next navigation, full-size image exploration, source and feedback links, and a real production walkthrough. Fonts and artwork are served locally. Guide text reflows on phones; wide comparisons scroll within their own region. Illustrations keep their original bytes and alt text. The image viewer opens at original size; without JavaScript, the link still opens the original image. Source/research/practice links go to GitHub. Links to unfinished guides are explicitly labeled as drafts on GitHub and are excluded from site navigation.
+
+## Preview locally
+
+From the repository root:
+
+```sh
+python3 -m pip install -r site/requirements.txt
+python3 scripts/build_site.py --out /tmp/the-way-we-build-preview --base-path ''
+python3 -m http.server 8000 --directory /tmp/the-way-we-build-preview
+```
+
+Open `http://localhost:8000`. Choose a fresh output directory on each build. The default output is `_site/` with the Pages project prefix `/the-way-we-build`; `--base-path ''` is convenient for root-hosted local review. Use `--base-path /the-way-we-build` when testing the production subpath. Temporary exports and `_site/` are not source files and stay out of Git.
+
+```sh
+python3 -m unittest discover -s scripts -p test_build_site.py -v
+python3 scripts/book.py --check
+```
+
+Publication tests check reviewed-only scope, reading order, local links under the Pages prefix, image-byte preservation, missing-artwork failures and rendered content. These checks do not establish teaching quality. Review the rendered site at phone and desktop widths, open a full-size illustration, check keyboard/Escape navigation, and inspect a table and supporting screenshots before release.
+
+The optional browser check uses Playwright (installed separately from the site's single build dependency). It serves the build temporarily and exercises 320, 390, 768 and 1440 px widths, the full-size viewer, keyboard focus, reading navigation and the JavaScript-free image link:
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 scripts/check_site_browser.py --screenshots /tmp/the-way-we-build-screenshots
+```
+
+Use `--site` and `--base-path` for a different build, or `--chromium /path/to/chromium` to reuse an installed browser. The screenshots remain outside the repository. Browser checks are a local release check; CI runs the publication tests and static build.
+
+## GitHub Pages
+
+After reviewing the PR, set **Settings → Pages → Build and deployment → Source → GitHub Actions** once. The [publishing workflow](../.github/workflows/publish-site.yml) builds and tests PRs and uploads a `github-pages` artifact for review; PRs do not deploy the public site. Download that artifact from the workflow run, extract the ZIP and its `artifact.tar`, then serve the extracted directory with `python3 -m http.server` (under `/the-way-we-build/` for the default build). Artifacts expire after seven days.
+
+On a merge to `main`, the workflow rebuilds and deploys to `https://databiker.github.io/the-way-we-build/`. It can also be run manually from `main`. Only the deploy job receives Pages write and OIDC permissions. Repository settings and the first live deployment are separate from PR build validation; neither is established by a passing local build. For a future custom domain, adjust the base path and Pages configuration together.
+
+The homepage's featured Silver guide and the pipeline-monitoring walkthrough are deliberately curated examples. The guide library and reading navigation are discovered automatically. Edit presentation in `site/assets/` and `scripts/build_site.py`; edit guide content in its existing book folder. Keep procedural handoffs, hashes and production notes on GitHub rather than on reader pages.
