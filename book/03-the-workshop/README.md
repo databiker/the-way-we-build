@@ -4,7 +4,7 @@ Equip a shared engineering environment so a fresh worker can discover what to do
 
 ## Topics
 
-- [Organizing the workshop](01-organizing-the-workshop/README.md) — Distinguish the shared environment from the agent and the factory; make the repository and instructions discoverable.
+- [Organizing the workshop](01-organizing-the-workshop/README.md) — Separate the product from the shared engineering environment; organize the repository for discoverability, reuse, multi-contributor maintenance and repeatability.
 - [Git and version control](02-git-and-version-control/README.md) — Understand shared history, branches, working copies and pull requests.
 - [Work orders and Azure DevOps](03-work-orders-and-work-tracking/README.md) — Specify outcomes, make planned work findable, and distinguish hierarchy, links and actual dependencies.
 - [Identity and permissions](04-identity-and-permissions/README.md) — Distinguish authentication and authorization; compare identities and create or verify the earlier shortcut using an approved identity.

@@ -1,6 +1,6 @@
 # The Way We Build
 
-This repository is the shared workshop for an illustrated guide collection about agentic data and analytics engineering.
+This repository contains the illustrated guide collection and reading website (the product), together with the shared engineering workshop used to build and maintain them. Reuse existing workshop capabilities before adding competing ones.
 
 - Start at the [README](../README.md): find the existing part, topic and guide, then read only the relevant standards and skill. Use the [editorial](../docs/editorial-guide.md) and [visual](../docs/visual-guide.md) standards for acceptance; use skills for procedure.
 - A request to develop an illustrated guide routes to [draft-guide](skills/draft-guide/SKILL.md), including actual artwork unless the assignment explicitly requests only a plan or brief. Do not treat developed prose or a composition brief as a finished illustration.

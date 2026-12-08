@@ -1,4 +1,4 @@
-# Research · The engineering workshop
+# Research · What is an engineering workshop?
 
 [Guide 11.01](README.md)
 
