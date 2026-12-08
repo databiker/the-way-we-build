@@ -1,0 +1,9 @@
+{
+  "eyebrow": "Microsoft Fabric · Data pipelines",
+  "title": "When can activities run in parallel?",
+  "subtitle": "Two copies write to separate files. Match needs both to succeed.",
+  "takeaway": "The arrows start the notebook. Its code joins the records on customer ID.",
+  "description": "Independent orders and customers copies each have an On success connection into Match. The notebook matches the order to Ava using customer ID 1027.",
+  "guide": "book/02-the-work/06-pipelines-and-orchestration/05-when-can-activities-run-in-parallel/README.md",
+  "diagram": "design/storybook/proofs/factory-regression/relationship/diagram.svg"
+}

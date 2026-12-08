@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g text-anchor="middle" font-size="32" class="heading">
+    <text x="380" y="258">Data, semantic and app stewards</text>
+    <text x="872" y="258">Agentic systems engineering</text>
+    <text x="1330" y="258">Agents</text>
+  </g>
+  <image x="166" y="316" width="1340" height="447" href="artwork.png"/>
+  <g text-anchor="middle" font-size="27">
+    <text x="381" y="306">Set standards and evaluate examples.</text>
+    <text x="874" y="306">Build shared tools and repeatable workflows.</text>
+    <text x="1330" y="306">Run the work orders.</text>
+  </g>
+</svg>

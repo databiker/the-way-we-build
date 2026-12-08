@@ -1,0 +1,9 @@
+{
+  "eyebrow": "Concept proof · Engineering practice",
+  "title": "Who engineers the factory?",
+  "subtitle": "People design the work, decide what good means and learn from each run.",
+  "takeaway": "A failed check gives people an example to improve the next run.",
+  "description": "Domain stewards pass a checked example to a systems engineer. Agents execute the workflow. A rejected work order returns for review.",
+  "guide": "design/storybook/proofs/factory-regression/README.md",
+  "diagram": "design/storybook/proofs/factory-regression/factory/diagram.svg"
+}
