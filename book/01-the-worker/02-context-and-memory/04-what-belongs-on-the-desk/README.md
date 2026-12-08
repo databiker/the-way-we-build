@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.05
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The model needs enough information to do **this task**: the desired result, its scope, the instructions that apply, and the evidence needed to support the answer. Include where that evidence came from and why it applies. A repository can contain everything needed while the model's current input still lacks the decisive record.
 
