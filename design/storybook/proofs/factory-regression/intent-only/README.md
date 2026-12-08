@@ -2,6 +2,18 @@
 
 > Show how agentic systems engineering builds a shared environment for data, semantic, and application workshops, and how domain stewards define good work in each.
 
+## Complete teaching infographic
+
+![Three domain workshops define different checks using the same engineering environment.](infographic/infographic.png)
+
+The one-sentence work order above was passed verbatim to a fresh producer. The skill supplies the infographic format, hierarchy and review method. The producer selected a shared structure labeled with tools, permissions and test runs. Each steward supplied a different example of a quality check within that structure.
+
+An independent reviewer read the full page at 836 pixels wide before seeing the intent. They identified who builds the shared environment, who chooses the checks, and all three examples. They also caught ambiguous units in the first semantic example. The revised page uses a local definition of fulfillment with two cases: shipped passes, packed fails. The reviewer inspected the revised page at the same size and accepted it. The production test used one work order and one traced correction.
+
+[First original](infographic/first.png) · [Exact production prompt](infographic/prompt.txt) · [Exact correction prompt](infographic/revision-prompt.txt). Production used the master, Parquet and Data Lake originals listed below in that order. The correction used the first original followed by the same three references. Final original PNG blob: `06c3a9b23110b4f4290f5612cfb40bbb88b4ed34`.
+
+## Earlier picture-only experiment
+
 ![Three domain workshops sit on a common engineered support. A human at each station stamps an example above an agent’s work surface.](revised.png)
 
 **Result: partial picture-only pass.** Two independent readers recognized a common structure maintained by one person across three workshops. The revision made local human judgment visible. Its stamp can mean approval of an output; readers needed the explanatory words to identify the person as the author of the local standard. Retain the full page as a captioned concept proof. This run does not establish repeatability.

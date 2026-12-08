@@ -1,0 +1,15 @@
+Show how agentic systems engineering builds a shared environment for data, semantic, and application workshops, and how domain stewards define good work in each.
+
+Create one finished wide storybook teaching infographic. Image 1 supplies the book's visual identity: warm ivory paper, expressive watercolor and ink, large black serif title, deep blue annotations, recognizable small shelf owl. Image 2 supplies lucid technical comparison and typography. Image 3 supplies how to integrate labels into a purposeful teaching scene. Illustrate the new subject. Whole-page original, generous open margins, designed to remain legible at 900 pixels across.
+
+Title: “Who defines good work for agents?”
+Subtitle: “Agentic systems engineering builds the shared environment.”
+Draw a single open-front timber workshop with a continuous roof and three neighboring benches on one foundation. Show three different domain stewards each physically pinning up or marking their local acceptance rule, next to the artifact being checked. Put the local rules in large, legible first-person speech or handwritten-on-paper annotations visibly attributed to the workers. Make each artifact recognizable: an order ledger being checked for duplicate keys, a metric definition beside a returned order, an order-status lookup on a laptop. The benches are peers sharing the same infrastructure, without flow arrows between them. Feature a fourth figure, the systems engineer, installing the shared tooling below the benches, reaching into the common foundation visibly supporting the full width. Indicate shared facilities using a single long foreground beam in cutaway, with the three named capabilities distributed along its length as one clear inscription. Keep hardware metaphor simple. Put the owl at the page edge and retain the original's restrained takeaway scroll. Prioritize easy-to-read words and instructive action over scenery.
+
+Exact remaining page copy, in this order within each grouping:
+“Data workshop” / “Each order ID must be unique.”
+“Semantic workshop” / “Net sales must exclude returns.”
+“Application workshop” / “Customers must see only their own orders.”
+On the shared foundation: “Shared tools, permissions and test runs”
+On the takeaway scroll: “Domain stewards decide which checks an agent’s work must pass.”
+Keep headings directly over the correct stations and each rule immediately beside the steward and corresponding artifact. Use natural line breaks, dramatic scale contrast and crisp type. Only the quoted page copy should appear; avoid tiny dummy text, unrelated machinery, visual clutter, legends, badge numbers or unrelated props from the reference topics.
