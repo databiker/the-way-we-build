@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.04
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 An agent may have access to a whole project while its model receives only a few pieces of it in a particular request. The model's **context window** is the limit on how much information that request can hold, measured in [tokens](../../01-models-and-reasoning/04-what-is-a-token/README.md). Instructions, your question, selected conversation history and supplied file content share that finite capacity. The software running the agent assembles those inputs. [Microsoft: context and its limits](https://code.visualstudio.com/docs/agents/concepts/context#context-window-and-compaction)
 
