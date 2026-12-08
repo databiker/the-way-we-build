@@ -10,7 +10,7 @@ Keep the original outcome in view. Describe the actual mismatch, ask for a corre
 
 ![A blue cord ties the original name-display goal to evidence of an unwanted space, a focused correction note and a ledger holding the same two expected names. A separate nickname request waits behind a closed decision gate.](01.38-feedback-goal.png)
 
-The pinned request stays attached to every step: remove the extra space when the last name is empty, and keep full names working. The magnifier points to the unwanted space after `Ada`. The correction note asks for that case to be fixed. The ledger still holds `"Ada"` and `"Ada Lovelace"`; its empty boxes mean those checks must run again, not that they have passed.
+The pinned request stays attached to every step: remove the extra space when the last name is empty, and keep full names working. The red bracket labelled “extra space” points to the unwanted gap after `Ada`; it is an annotation below the output, not part of the returned text. The correction note asks for that case to be fixed. The ledger still holds `"Ada"` and `"Ada Lovelace"`; its empty boxes mean those checks must run again, not that they have passed.
 
 This is a constructed example, not a recorded Copilot conversation. Suppose you inspect a proposed repair and then find:
 
