@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.29
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 You ask an AI worker to move the meeting to Wednesday in `meeting.txt`, keeping the meeting time and the reply deadline unchanged. How can it organize the work before it knows what is in the file?
 
