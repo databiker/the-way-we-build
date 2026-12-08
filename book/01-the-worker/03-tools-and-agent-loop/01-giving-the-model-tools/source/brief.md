@@ -6,7 +6,7 @@ Work order: [#72](https://github.com/databiker/the-way-we-build/issues/72), pare
 
 The reader knows that a model generates responses using supplied context, and that retrieval can bring information into that context. No programming, analytics or Fabric knowledge is assumed. The new question is: **How can a model read a file or do something outside its response?**
 
-A tool exposes a capability. The model requests it; runtime software applies permission rules and coordinates execution; the tool acts on the environment and returns output through the runtime to the model as context. A request, action and result are distinct. Available tools and permitted access constrain what can happen. The evidence is recorded in the sibling research note.
+A tool exposes a capability. The model requests it; runtime software applies permission rules and coordinates execution; the tool acts on the environment and returns output through the runtime to the model as context. A request, action and result are distinct. Available tools and permitted access constrain what can happen. Ordinary approval to run an action and a separate request for more access are distinct decisions; an explicit access grant can change the limits where settings and policy permit it. The evidence, including the current sandboxing source and its scope, is recorded in the sibling research note. This wording correction does not change the pictured permitted read or its labels; preserve the original artwork and historical generation prompt.
 
 ## Visible explanation
 

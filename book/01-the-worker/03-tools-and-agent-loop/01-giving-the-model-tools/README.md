@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.07
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 How can a model read a file that you have not pasted into the conversation?
 
@@ -14,7 +14,7 @@ Follow the request across the picture. You ask, “When is the meeting? Read mee
 
 Here the returned text says “Tuesday, 10:00.” The request slip alone would not tell us that. This is a constructed successful read, not a recording of an agent session. If the file is missing or access is denied, a failed read supplies no evidence of the meeting time; the model should report the gap instead of inventing an answer.
 
-Having a reading tool does not by itself provide an editing capability or permission to change the file. The tools offered to the model and the access allowed in the environment constrain what it can do. If an approval prompt appears, inspect the requested action and its target before allowing it. Approval does not remove access restrictions, and some calls can run without a prompt. [Approvals and permissions](https://code.visualstudio.com/docs/agents/run/approvals#how-approvals-work)
+Having a reading tool does not by itself provide an editing capability or permission to change the file. The tools offered to the model and the access allowed in the environment constrain what it can do. If an approval prompt appears, inspect the requested action and its target before allowing it. Some calls can run without a prompt. Ordinary approval lets an action run within existing access limits. Approving a separate request for more access can change those limits where permitted; inspect that as a separate decision. [Approvals and permissions](https://code.visualstudio.com/docs/agents/run/approvals#how-approvals-work) · [Requests for more access](https://code.visualstudio.com/docs/agents/run/agent-sandboxing#control-approval-and-fallback-behavior)
 
 Keep three things separate when watching an agent: **what it requested, what actually ran and what came back**. “I changed the file” or “the test passed” is a claim to check against the action, resulting file and test output. In VS Code, you can expand tool calls to inspect their inputs and outputs. [Review tool calls and results](https://code.visualstudio.com/docs/agents/run/tools#review-tool-calls-and-results)
 
