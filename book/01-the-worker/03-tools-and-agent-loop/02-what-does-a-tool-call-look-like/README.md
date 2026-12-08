@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.26
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 “When is the meeting? Read meeting.txt.” How does that request become something a file-reading tool can act on?
 
