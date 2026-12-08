@@ -2,7 +2,7 @@
 
 **Guide ID:** 06.30
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 A Microsoft Fabric pipeline can run many times. Monitoring means following **one execution** from its overall status into the activities and evidence that explain what happened.
 
