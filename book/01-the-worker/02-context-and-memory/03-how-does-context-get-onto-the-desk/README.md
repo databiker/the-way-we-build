@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.21
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The message you type is one ingredient of the model's input. The **runtime**, the software running the agent, assembles that input for each model request. It combines instructions, your message, selected conversation history and supplied evidence. Files you reference, editor selections and tool results can also contribute, depending on the application and its settings. [Microsoft: how context is assembled](https://code.visualstudio.com/docs/agents/concepts/context#how-vs-code-assembles-context)
 
