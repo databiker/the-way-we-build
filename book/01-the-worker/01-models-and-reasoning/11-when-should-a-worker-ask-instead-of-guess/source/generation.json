@@ -1,0 +1,36 @@
+{
+  "guide_id": "01.18",
+  "route": "built-in image_gen.imagegen; complete reference-guided flattened page",
+  "generated_at": "2026-12-08",
+  "original_source": "/workspace/scratch/0cb2750c20fb/generated_images/exec-47005f5a-dcca-427c-8973-839e0889db27.png",
+  "destination": "book/01-the-worker/01-models-and-reasoning/11-when-should-a-worker-ask-instead-of-guess/01.18-ask-instead-of-guess.png",
+  "format": "PNG",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "bytes": 2557569,
+  "git_blob_sha": "f3dc0c6690a7d9feb65816caec292da9f6606f9c",
+  "sha256": "db161a272d34383d8022e8e7e9ad79cf9b7d8cb3b87abe1656a5df4f3dcde3d6",
+  "original_bytes_preserved": true,
+  "invocations": 1,
+  "selected_invocation": 1,
+  "prompt_file": "prompt.md",
+  "transparent_background": false,
+  "reference_revision": "622d4ec0314e6f4d2c970eddf1714741be9822ae",
+  "references": [
+    {
+      "path": "design/references/reasoning-effort-slide.webp",
+      "role": "master visual identity",
+      "blob_sha": "2cfcc2a0bdab09c89ac8e13bceaeb849a4b662e8"
+    },
+    {
+      "path": "design/references/parquet-slide.png",
+      "role": "technical composition",
+      "blob_sha": "a512c26c7518fee1c7e415d1de3057bd8b8a3268"
+    }
+  ],
+  "inspected_additional_oracle": "design/references/data-lake-slide.webp",
+  "editable_layers": false,
+  "transfer": "Direct local byte-for-byte copy; no Drive staging or re-encoding."
+}
