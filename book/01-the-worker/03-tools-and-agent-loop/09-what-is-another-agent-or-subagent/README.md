@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.31
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Suppose you ask an agent to prepare a short reminder for a library visit. Before writing it, the agent needs to find what visitors should bring. It could read the documents itself, or give that investigation to another agent.
 
