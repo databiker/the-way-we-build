@@ -27,6 +27,12 @@ The [storybook kit](../design/storybook/README.md) stores the reusable backgroun
 - Use characters and familiar objects only when they clarify the actual concept. Keep the canonical guide copy editable in Markdown. An original flattened illustration is acceptable for the illustrated-guide collection when its actual appearance and content meet these standards; do not claim it has editable layers. Preserve original bytes. If the requested deliverable is an editable composition or slide, keep text, artwork and meaningful connectors separately editable and verify the actual format. [Reusable Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726)
 - Choose the arrangement that best answers the learner’s question. The six layout guides include a model comparison, a pipeline process and a shortcut work order. Their dashed boxes mark where guide-specific illustrations go. [Figma layout guides](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749)
 
+## Product captures
+
+Use a genuine product screenshot when the use case calls for reading the interface. Capture the worked example from a demo workspace where available. An official documentation screenshot can teach a specific control or relationship in another example. Identify that difference in the caption and ask only what the screenshot can answer.
+
+Place the capture beside the relevant guide text. Give it descriptive alt text, credit the source, and record the source revision or capture date and reproduction details in the existing brief. During review, open it at reading size and answer the reader’s question from the visible controls, connections or state. If an exact capture is missing, record that gap in the handoff. Generated interface artwork cannot establish what the product displays.
+
 ## Production and visual acceptance
 
 Default to generating a complete illustrated page with the actual master image as a reference. Choose the central composition for the learner’s question. The [Silver ledger brief](../book/02-the-work/07-medallion-and-data-products/10-silver-conform-for-reuse/source/brief.md) shows how verified rows, exact copy and a reader question can guide one image. For a precise technical diagram or editable deliverable, the [storybook kit](../design/storybook/README.md) and Figma remain available. Record the production route.
