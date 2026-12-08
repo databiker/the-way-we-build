@@ -1,15 +1,21 @@
 # Illustration brief · 06.30
 
-**Reader's situation.** You are checking a Microsoft Fabric customer-history pipeline before using February data for churn analysis. Its Copy data activity is called Load February and the run says Succeeded. Can you trust the delivery?
+**Assigned question.** How do we monitor a pipeline run?
 
-**Research → use case.** [Verified monitoring behavior](../research.md) exposes activity inputs and transfer metrics. The source fixtures contain three January rows and four February rows. Our synthetic copy selected `january.csv`. Three rows read and three copied can be a successful transfer of the wrong month. Target inspection is separate evidence, not an automatic monitoring output.
+**Answer from research.** Locate the intended execution, open its details, inspect activity status and duration, then open Input, Output or failure evidence. Check delivered data separately. [Evidence](../research.md)
 
-**Expected decision and visible reason.** Investigate the source selection before using the target. Show the green success badge, actual input `january.csv`, output of 3 rows read / 3 rows copied, and independent target check: expected `2026-02` / 4 rows versus found `2026-01` / 3 rows. Success and the wrong month must be simultaneously visible.
+**Form.** A product walkthrough using genuine interface captures. The central picture should let a reader follow the monitoring task. No separate business scenario is needed.
 
-**Picture and exact copy.** Complete generated storybook page using the master identity and Parquet comparison oracles. Title: “How do we monitor a pipeline run?” Series line: “Microsoft Fabric · Pipelines”. Subtitle: “The copy succeeded. Did it deliver February?” Two connected illustrated evidence panels. Left: painted run record and open input/output slips, labeled “1 · Inspect the run”, “Load February”, “Succeeded”, “Input: january.csv”, “Rows read: 3”, “Rows copied: 3”. Right: painted lakehouse table and magnifying glass, labeled “2 · Check the target”, “ch06_february”, comparison “Expected: 2026-02 · 4 rows” / “Found: 2026-01 · 3 rows”. Warmly highlight the wrong file and month. Beneath: “The wrong file was copied successfully.” Caption: “Synthetic example · simplified evidence, not a Fabric screenshot”. Takeaway scroll: “Check the run, then verify the data.” Canonical owl/shelf, ivy, lower-left desk and distant landscape at the edges. Parchment, dark serif title, ink-blue explanation, restrained green status and amber discrepancy. Richly drawn teaching objects and open space.
+**Composition.** Three numbered rows: find the run by pipeline/start time; inspect activity status and duration; open evidence. Use enlarged, clipped viewports onto unchanged captures. Keep labels editable in `06.30-diagram.svg`; `06.30-composition.json` supplies the title, subtitle and takeaway to the existing storybook assembler. Reuse the stored background, owl and scroll unchanged. Explain the conditional failure path in copy without inventing a failure control or altering a successful status.
 
-**What waits.** Reruns belong to 06.29 and recovery to 06.08. Alerts, KQL and capacity tuning are outside this guide. Explain errors and limits of counts in the prose.
+**Capture provenance.** All three originals come from Microsoft Learn / MicrosoftDocs/fabric-docs [revision `527e037`](https://github.com/MicrosoftDocs/fabric-docs/tree/527e037de260ca98d321fb8574013c4496fda5f6/docs/data-factory/media/monitor-pipeline-runs):
 
-**Product capture.** Teach recognition of activity status and Input/Output controls using Microsoft's legacy run-detail example, unchanged from `docs/data-factory/media/monitor-pipeline-runs/view-recent-run-additional-details.png` at [revision 527e037](https://github.com/MicrosoftDocs/fabric-docs/blob/527e037de260ca98d321fb8574013c4496fda5f6/docs/data-factory/media/monitor-pipeline-runs/view-recent-run-additional-details.png). Credit Microsoft Learn beside it, identify the different example and legacy interface, and ask only what is visible. An exact capture of the synthetic run is unavailable. Record original bytes, hash and inspection in the PR.
+| Published original | Documentation filename | Visible evidence |
+| --- | --- | --- |
+| `../06.30-fabric-run-history.png` | `view-recent-pipeline-runs.png` | First_Pipeline executions, start times and Go to Monitor. |
+| `../06.30-fabric-run-details.png` | `view-recent-run-additional-details.png` | Copy data1 status, 17-second duration, Input/Output icons, run-ID pane. |
+| `../06.30-fabric-copy-details.png` | `performance-details.png` | Copy metrics, including 69,557 rows read/written. |
 
-**Production.** Complete page generated with original master and Parquet images as references. The illustration is not product-interface evidence. Canonical prose is editable in README.md; the flattened artwork has no editable layers. Oracles pinned to main `01bfe533eb07423b141ec137c6ae19d766615872`.
+These are separate documentation examples, explicitly labeled in the picture and guide. No same-run lineage or failure screenshot is claimed. Original PNG bytes are retained at the guide level and linked for full context; only SVG viewports crop their display. The guide distinguishes legacy and preview navigation.
+
+**Production.** `python3 scripts/assemble_guide.py <composition> --out <temporary.svg>`; render that assembled SVG with CairoSVG to `../06.30-monitor-pipeline-run.png`. The PNG is a publication export, not an original generated image. Preserve source-capture and shared-kit bytes. Compare the final result with all three approved oracles at `01bfe533eb07423b141ec137c6ae19d766615872` and record exact candidate acceptance in PR #173. This supersedes the earlier generated February diagnosis.
