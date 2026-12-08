@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.32
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 You can ask an AI worker what is wrong with a sentence, tell it exactly which correction to make, or ask it to fix the spelling and choose the steps. What changes between those requests?
 
