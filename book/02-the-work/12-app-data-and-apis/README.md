@@ -13,6 +13,6 @@ Distinguish app-owned operational records from governed analytical data; underst
 
 ## Scope notes
 
-Use app-owned follow-up notes or tasks to teach persistence. Keep the governed churn metric in its semantic model, not a second GraphQL calculation. Treat mutations and schema changes as controlled operations.
+Use app-owned follow-up notes or tasks to teach persistence. Keep governed analytical metrics in their semantic model, not a second GraphQL calculation. Treat mutations and schema changes as controlled operations.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)

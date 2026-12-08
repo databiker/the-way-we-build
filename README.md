@@ -4,9 +4,9 @@ We’re building an illustrated field guide to data and analytics engineering wi
 
 This repository is also where we test the way of working the guides teach. We give an agent a work order, review what a reader can learn from the finished guide, and use that feedback to improve the instructions and examples for the next one.
 
-**The worker.** Understand models, reasoning, context, memory, tools and agents.
+**The worker.** Understand models, reasoning, context, memory, tools and agents. No data or Fabric background is needed.
 
-**The work.** Follow a business question about customer churn through data storage, processing, architecture, semantics and consumption.
+**The work.** Follow data from a business question through storage, processing, architecture, semantics and consumption.
 
 **The workshop.** Equip the engineering environment with repositories, work orders, instructions, tools, skills, permissions and safeguards.
 

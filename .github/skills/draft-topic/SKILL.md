@@ -25,7 +25,7 @@ Keep a topic in one work order and PR. In a whole-book assignment, return its ar
 Use only for collection planning or cross-topic gaps.
 
 1. **Ground.** Derive the audience, starting knowledge and observable destination from the editorial standard. Record material learner outcomes and unresolved assumptions there.
-2. **Audit and reshape.** Follow the book index through the four parts and topic outcomes; inspect guide scope, actual content, practice and evidence where needed. Challenge coverage, depth, prerequisites, sequencing, repetition and the continuing example. Use research and topic planning to expand, split, combine or reorder material. Update canonical indexes and affected guides, not a parallel outline or coverage tracker.
+2. **Audit and reshape.** Follow the book index through the four parts and topic outcomes; inspect guide scope, actual content, practice and evidence where needed. Challenge coverage, depth, prerequisites, sequencing, repetition and example choices. Use research and topic planning to expand, split, combine or reorder material. Update canonical indexes and affected guides, not a parallel outline or coverage tracker.
 3. **Review and repeat.** Obtain fresh-context review against the guiding intent, learner destination and proposed progression. Resolve material findings and repeat. Finish when no material in-scope planning findings remain, or report blockers.
 4. **Test through drafting.** Select a representative topic or guide that tests a material planning assumption. If drafting is in scope, use the development loop; otherwise name the pending test. A reviewed plan is not evidence that guides or exercises are complete.
 

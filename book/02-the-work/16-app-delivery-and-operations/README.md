@@ -14,6 +14,6 @@ Build, deploy, verify and operate the experience with reproducible configuration
 
 ## Scope notes
 
-The capstone remains one small governed churn experience; progressively extend it only with a justified follow-up workflow. Verify the actual connection, browser states, known answers, access, deployment and recovery. A published frontend or passing local test does not establish production readiness.
+The capstone remains one small governed analytical experience; progressively extend it only with a justified follow-up workflow. Verify the actual connection, browser states, known answers, access, deployment and recovery. A published frontend or passing local test does not establish production readiness.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)

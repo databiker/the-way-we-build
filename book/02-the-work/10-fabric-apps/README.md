@@ -15,6 +15,6 @@ Choose an experience for the business question; understand the managed runtime, 
 
 ## Scope notes
 
-Start with the continuing churn question. Compare the experience options and inspect a small scaffold. Confirm tenant enablement, region, capacity, versions and approved workspace/model access. Agent-assisted work is a practical bridge to the Workshop.
+Start with a concrete reader need and an appropriate analytical question. Compare the experience options and inspect a small scaffold. Confirm tenant enablement, region, capacity, versions and approved workspace/model access. Agent-assisted work is a practical bridge to the Workshop.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)
