@@ -2,7 +2,7 @@
 
 **Guide ID:** 06.30
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Your Microsoft Fabric pipeline has finished its customer-history delivery. The activity is called **Load February** and its status is **Succeeded**. Can you use the result for February's churn analysis?
 
