@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.17
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![A report repair is split into three questions: which rows belong, which rows were used, and what needs changing. A West-only rule selects Ava's $20 and Mia's $40, while the supplied faulty calculation also includes Ben's East $30. Filtering before summing is proposed; West $60 and all-regions $90 remain required checks with empty checkboxes.](01.17-break-down-a-hard-problem.png)
 
