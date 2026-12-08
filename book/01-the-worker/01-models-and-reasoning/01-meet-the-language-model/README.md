@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.01
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![Two-stage diagram: during training, text and code are used to adjust a neural network's parameters. The trained model then receives “The cat sat on the” and generates a possible continuation, “mat.”, token by token. Responses can be useful but wrong.](01.01-meet-the-language-model.png)
 
