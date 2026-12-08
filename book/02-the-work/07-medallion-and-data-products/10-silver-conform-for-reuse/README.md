@@ -2,11 +2,11 @@
 
 **Guide ID:** 07.03
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 How many customers were in the West in January? How many seats did they have? Both questions depend on what counts as “West.”
 
-![Two January records spell West differently. Silver gives both the same region label and keeps their customer IDs and seat counts. Two reports read those rows to count two customers and add up eighteen seats.](07.03-silver.png)
+![An open ledger shows an exact West filter finding only C102 and eight seats. On the facing page both region labels read WEST. Two report tabs show two customers and eighteen seats.](07.03-silver.png)
 
 Silver is where we prepare source records so different reports can use them the same way. To **conform** a field means agreeing on what its values mean and applying that agreement to the data. Here, “West” and “ west ” both name the same region.
 

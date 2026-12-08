@@ -1,9 +1,0 @@
-{
-  "guide": "book/02-the-work/07-medallion-and-data-products/10-silver-conform-for-reuse/README.md",
-  "eyebrow": "\u2014 Medallion and data products \u2014",
-  "title": "Silver: conform for reuse",
-  "subtitle": "Two January reports need the same answer to \u201cWhich customers are in the West?\u201d",
-  "description": "Two raw customer records converge on a shared region spelling. The conformed records feed a customer count and a seat total.",
-  "takeaway": "Agree on the region once. Both reports can use the same customer records.",
-  "diagram": "book/02-the-work/07-medallion-and-data-products/10-silver-conform-for-reuse/source/diagram.svg"
-}
