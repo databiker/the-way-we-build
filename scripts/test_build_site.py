@@ -2,6 +2,7 @@
 import hashlib
 import tempfile
 import unittest
+from contextlib import contextmanager
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
@@ -14,7 +15,7 @@ from build_site import ROOT, Guide, Site, published_guides
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
-        self.refs, self.ids, self.images = [], [], []
+        self.refs, self.ids, self.images, self.links = [], [], [], []
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrs):
@@ -23,6 +24,8 @@ class Page(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "img":
             self.images.append(attrs)
+        if tag == "a":
+            self.links.append(attrs)
         for key in ("href", "src"):
             if attrs.get(key):
                 self.refs.append(attrs[key])
@@ -53,6 +56,100 @@ class PublicationTests(unittest.TestCase):
 
     def test_all_local_links_images_scripts_and_fragments_resolve_below_pages_base(self):
         self.assert_local_links(self.site)
+
+    def test_cover_and_contents_expose_parts_instead_of_a_flat_guide_catalog(self):
+        home = Page(self.site.out / "index.html")
+        part_links = [ref for ref in home.refs if ref.startswith(self.site.url("book/"))]
+        # The cover begins at the first chapter; the contents then list all four parts.
+        self.assertEqual(part_links[1:], [self.site.url(p.route) for p in self.site.parts])
+        self.assertFalse(any(ref.startswith(self.site.url("guides/")) for ref in home.refs))
+
+    def test_chapter_contents_follow_the_index_and_keep_drafts_unpublished(self):
+        available = [c for c in self.site.chapters if c.guides]
+        pages = list((self.site.out / "book").glob("*/*/index.html"))
+        self.assertEqual(len(pages), len(available))
+        for part in self.site.parts:
+            part_text = (self.site.out / part.route / "index.html").read_text()
+            for chapter in part.chapters:
+                self.assertIn(chapter.title.replace("&", "&amp;"), part_text)
+                path = self.site.out / chapter.route / "index.html"
+                if not chapter.guides:
+                    self.assertFalse(path.exists())
+                    continue
+                page = Page(path)
+                links = [urlsplit(x["href"]).path for x in page.links
+                         if urlsplit(x.get("href", "")).path.startswith(self.site.url("guides/"))]
+                self.assertEqual(links[1:], [self.site.url(g.route) for g in chapter.guides])
+
+    def test_reading_position_and_navigation_are_scoped_to_the_chapter(self):
+        for chapter in self.site.chapters:
+            for i, guide in enumerate(chapter.guides):
+                path = self.site.out / guide.route / "index.html"
+                text, page = path.read_text(), Page(path)
+                self.assertIn(f"Chapter {chapter.number} · Guide {chapter.position(guide)} of {len(chapter.sources)}", text)
+                self.assertEqual([a["href"] for a in page.links if a.get("aria-current") == "page"],
+                                 [self.site.url(guide.route)])
+                previous = [a["href"] for a in page.links if a.get("rel") == "prev"]
+                self.assertEqual(previous, [self.site.url(chapter.guides[i - 1].route)] if i else [])
+                if i + 1 < len(chapter.guides):
+                    self.assertEqual([a["href"] for a in page.links if a.get("rel") == "next"],
+                                     [self.site.url(chapter.guides[i + 1].route)])
+
+    @contextmanager
+    def chapter_fixture(self, published=(0, 1, 2), next_available=True):
+        """Explicit publication states, independent of the live collection's gaps."""
+        first_part, second_part = self.site.parts[:2]
+        first, following = first_part.chapters[:2]
+        guides = first.guides[:3]
+        next_guide = following.guides[0]
+        later = next(g for g in self.site.guides if g.gid == "06.04")
+        later_chapter = self.site.chapter_for[later.source.resolve()]
+        inventory = [(first_part.source, [(first.source, [g.source for g in guides]),
+                                          (following.source, [next_guide.source])]),
+                     (second_part.source, [(later_chapter.source, [later.source])])]
+        reviewed = [guides[i] for i in published] + ([next_guide] if next_available else []) + [later]
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("book.inventory", return_value=inventory), patch("build_site.published_guides", return_value=reviewed):
+                site = Site(Path(tmp) / "site", "/the-way-we-build")
+            site.chapter_pages()
+            site.guide_pages()
+            yield site
+
+    def test_completed_chapter_enters_the_next_chapter_through_its_opening(self):
+        with self.chapter_fixture() as site:
+            first, following = site.chapters[:2]
+            source = site.out / first.guides[-1].route / "index.html"
+            next_links = [a["href"] for a in Page(source).links if a.get("rel") == "next"]
+            self.assertEqual(next_links, [site.url(following.route)])
+            self.assertIn("end of Chapter 1", source.read_text())
+
+    def test_unwritten_next_chapter_stops_the_reader_without_skipping_to_another_part(self):
+        with self.chapter_fixture(next_available=False) as site:
+            chapter, following = site.chapters[:2]
+            source = site.out / chapter.guides[-1].route / "index.html"
+            page = Page(source)
+            self.assertFalse(any(a.get("rel") == "next" for a in page.links))
+            self.assertNotIn(site.url("guides/06.04/"), page.refs)
+            self.assertIn(f"{following.title}, is being written", source.read_text())
+            self.assertIn(site.url(chapter.part_route), page.refs)
+
+    def test_partial_chapter_preserves_canonical_positions_and_does_not_claim_completion(self):
+        for published in ((1,), (0, 2)):
+            with self.subTest(published=published), self.chapter_fixture(published=published) as site:
+                chapter = site.chapters[0]
+                opening = (site.out / chapter.route / "index.html").read_text()
+                action = "Begin this chapter" if published[0] == 0 else "Read an available guide"
+                self.assertIn(action, opening)
+                self.assertIn(chapter.availability, opening)
+                for index, guide in zip(published, chapter.guides):
+                    self.assertEqual(chapter.position(guide), index + 1)
+                    self.assertIn(f'li value="{index + 1}"', opening)
+                if len(published) > 1:
+                    first = (site.out / chapter.guides[0].route / "index.html").read_text()
+                    self.assertIn("Next available guide", first)
+                last = (site.out / chapter.guides[-1].route / "index.html").read_text()
+                self.assertIn("end of the available guides", last)
+                self.assertNotIn(f"end of Chapter {chapter.number}", last)
 
     def assert_local_links(self, site):
         for source in site.out.rglob("*.html"):

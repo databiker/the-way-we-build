@@ -7,6 +7,7 @@ from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
+from build_site import Site
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -21,6 +22,9 @@ def main():
     parser.add_argument("--chromium", help="Optional path to an installed Chromium executable")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
+    chapters = Site(args.site, args.base_path).chapters
+    context = next(c for c in chapters if c.route == "book/the-worker/context-and-memory/")
+    following = chapters[chapters.index(context) + 1]
     base = args.base_path.strip("/")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -34,8 +38,8 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             url = f"http://127.0.0.1:{server.server_port}/" + (base + "/" if base else "")
-            routes = [""] + [p.relative_to(args.site).parent.as_posix() + "/"
-                             for p in sorted(args.site.glob("guides/*/index.html"))] + ["how-we-build/", "404/"]
+            routes = [""] + [p.parent.relative_to(args.site).as_posix() + "/"
+                             for p in sorted(args.site.rglob("index.html")) if p.parent != args.site]
             errors = []
             with sync_playwright() as p:
                 browser = p.chromium.launch(executable_path=args.chromium)
@@ -52,10 +56,28 @@ def main():
                             # Images in the viewport must load, and all image URLs must be present.
                             for image in page.locator(".guide-body img").all():
                                 assert image.get_attribute("src"), route
-                            if args.screenshots and width in (390, 1440) and route in ("", "guides/01.14/", "how-we-build/"):
+                            if args.screenshots and width in (390, 1440) and route in ("", "book/the-worker/", "book/the-worker/context-and-memory/", "guides/01.14/", "how-we-build/"):
                                 args.screenshots.mkdir(parents=True, exist_ok=True)
                                 filename = (route.strip("/").replace("/", "-") or "home") + f"-{width}.png"
                                 page.screenshot(path=str(args.screenshots / filename), full_page=True)
+                        page.goto(url, wait_until="networkidle")
+                        page.get_by_role("link", name="Begin Chapter 1", exact=True).click()
+                        assert page.get_by_role("heading", name="Models and reasoning", exact=True).count() == 1
+                        page.get_by_role("link", name="Begin this chapter", exact=True).click()
+                        page.locator(".chapter-contents summary").click()
+                        assert page.locator(".chapter-contents").evaluate("el => el.open")
+                        page.locator(".chapter-contents").get_by_role("link", name="When should a worker ask instead of guess?", exact=True).click()
+                        page.locator('a[rel="next"]').click()
+                        assert "/book/the-worker/context-and-memory/" in page.url
+                        page.get_by_role("link", name="What changes in a fresh session?", exact=True).click()
+                        assert page.locator(".chapter-ending").count() == 1
+                        if (args.site / following.route / "index.html").is_file():
+                            assert page.locator('a[rel="next"]').get_attribute("href") == "/" + (base + "/" if base else "") + following.route
+                            page.locator('a[rel="next"]').click()
+                            assert page.get_by_role("heading", name=following.title, exact=True).count() == 1
+                        else:
+                            assert page.locator('a[rel="next"]').count() == 0
+                            assert f"{following.title}, is being written" in page.locator(".chapter-ending").inner_text()
                         page.goto(url + "guides/01.14/", wait_until="networkidle")
                         opener = page.locator(".expand-image").first
                         opener.click()
