@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.06
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Manage context by choosing sufficient information for the current task, keeping it useful as work changes, and saving important state where it can be retrieved later. This ongoing selection is **context engineering**. It covers evidence and history as well as the wording of your prompt. Anthropic describes it as curating the information supplied across successive model requests. [Anthropic: context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents#context-engineering-vs-prompt-engineering)
 
