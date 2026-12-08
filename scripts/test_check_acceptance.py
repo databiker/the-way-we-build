@@ -1,0 +1,178 @@
+"""Acceptance must follow current content and the latest review, not a status label."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+SPEC = importlib.util.spec_from_file_location("acceptance", Path(__file__).with_name("check_acceptance.py"))
+acceptance = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(acceptance)
+
+
+class AcceptanceTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.guide = "book/01-worker/01-models/01-example/README.md"
+        self.folder = str(Path(self.guide).parent)
+        self.art = self.folder + "/guide.png"
+        self.patch = patch.object(acceptance, "ROOT", self.root)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        self.git("init", "-q")
+        self.write(self.guide, "# Example\n\n**Guide ID:** 01.01\n\n**Status:** Draft outline\n\n![Guide](guide.png)\n")
+        self.write(self.art, b"original image\0")
+        self.write(self.folder + "/research.md", "Evidence A\n")
+        self.write(self.folder + "/source/brief.md", "Brief A\n")
+        for name in acceptance.ORACLES:
+            self.write(name, b"oracle\0")
+        self.base = self.commit("outline")
+        self.set_status("Illustrated draft")
+        self.candidate = self.commit("illustrated candidate")
+        self.set_status("Reviewed")
+        self.head = self.commit("status only")
+        self.receipt = {
+            "schema": 1, "guide": self.guide, "candidate": self.candidate,
+            "oracles": self.base, "artwork": self.art,
+            "artwork_blob": self.git("rev-parse", f"{self.head}:{self.art}").strip(),
+            "producer": "/controller/producer", "reviewer": "/controller/reviewer",
+            "disposition": "ACCEPT", "unresolved_findings": [],
+            "first_look": "The picture contrasts a claim with its source record.",
+            "evidence": "Actual image, originals and sources opened; no material findings."
+        }
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.root), *args], stderr=subprocess.DEVNULL).decode()
+
+    def write(self, name, text):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(text if isinstance(text, bytes) else text.encode())
+
+    def commit(self, message):
+        self.git("add", ".")
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", message)
+        return self.git("rev-parse", "HEAD").strip()
+
+    def set_status(self, value):
+        path = self.root / self.guide
+        body = acceptance.STATUS.sub(("**Status:** " + value).encode(), path.read_bytes())
+        path.write_bytes(body)
+
+    def errors(self, records=None, head=None, base=None):
+        return acceptance.verify(base or self.base, head or self.head,
+                                 [self.receipt] if records is None else records)[1]
+
+    def test_status_only_promotion_accepts_exact_content(self):
+        self.assertEqual([], self.errors())
+
+    def test_missing_receipt_cannot_promote_reviewed(self):
+        self.assertIn("missing acceptance", self.errors([])[0])
+
+    def test_stale_copy_research_artwork_and_sources_fail(self):
+        for name in (self.guide, self.folder + "/research.md", self.art, self.folder + "/source/brief.md"):
+            with self.subTest(name=name):
+                self.git("reset", "--hard", self.head)
+                path = self.root / name
+                path.write_bytes(path.read_bytes() + b"changed\n")
+                changed = self.commit("material change")
+                self.assertIn("stale", self.errors(head=changed)[0])
+
+    def test_new_and_deleted_files_invalidate_acceptance(self):
+        self.write(self.folder + "/source/new.md", "new")
+        changed = self.commit("new input")
+        self.assertIn("stale", self.errors(head=changed)[0])
+        self.git("reset", "--hard", self.head)
+        (self.root / self.folder / "source/brief.md").unlink()
+        changed = self.commit("deleted input")
+        self.assertIn("stale", self.errors(head=changed)[0])
+
+    def test_latest_revise_or_blocked_supersedes_accept(self):
+        for disposition in ("REVISE", "BLOCKED"):
+            later = dict(self.receipt, disposition=disposition)
+            self.assertIn("latest review", self.errors([self.receipt, later])[0])
+            self.assertEqual([], self.errors([later, self.receipt]))
+
+    def test_same_author_missing_first_look_open_findings_and_bad_schema_fail(self):
+        cases = ({"reviewer": self.receipt["producer"]}, {"first_look": " "},
+                 {"evidence": ""}, {"unresolved_findings": ["Fix labels"]},
+                 {"schema": 2}, {"schema": True}, {"candidate": self.candidate[:8]},
+                 {"artwork_blob": "0" * 40}, {"artwork": "../outside.png"})
+        for change in cases:
+            with self.subTest(change=change):
+                self.assertTrue(self.errors([dict(self.receipt, **change)]))
+
+    def test_other_guide_cannot_supply_acceptance(self):
+        self.assertIn("missing acceptance", self.errors([dict(self.receipt, guide="book/elsewhere/README.md")])[0])
+
+    def test_unlinked_artwork_fails_even_when_current_snapshot_accepted(self):
+        path = self.root / self.guide
+        path.write_text(path.read_text().replace("![Guide](guide.png)", "Artwork guide.png"))
+        current = self.commit("remove embed")
+        record = dict(self.receipt, candidate=current)
+        self.assertIn("not embedded", self.errors([record], head=current)[0])
+
+    def test_docs_only_and_draft_changes_need_no_receipt(self):
+        self.write("docs/editorial.md", "Changed standard")
+        doc_head = self.commit("docs only")
+        self.assertEqual([], acceptance.required_guides(self.head, doc_head))
+        self.set_status("Illustrated draft")
+        draft_head = self.commit("return to draft")
+        self.assertEqual([], acceptance.required_guides(self.base, draft_head))
+
+    def test_same_content_nonancestor_candidate_is_supported(self):
+        # Publication APIs may create another commit for the same reviewed tree.
+        tree = self.git("rev-parse", f"{self.candidate}^{{tree}}").strip()
+        alternate = self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                             "commit-tree", tree, "-p", self.base, "-m", "alternate metadata").strip()
+        self.assertEqual([], self.errors([dict(self.receipt, candidate=alternate)]))
+
+    def test_untrusted_comment_cannot_accept(self):
+        block = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```"
+        pr = {"head": {"sha": self.head}, "body": block}
+        comment = {"id": 1, "updated_at": "2026-12-08T03:00:00Z", "body": block, "author_association": "NONE"}
+        with patch.object(acceptance, "api_json", side_effect=[pr, [comment]]):
+            self.assertIn("missing acceptance", self.errors(acceptance.github_receipts(176, self.head))[0])
+
+    def test_outline_candidate_and_duplicate_status_fail(self):
+        self.assertIn("candidate must be", self.errors([dict(self.receipt, candidate=self.base)])[0])
+        path = self.root / self.guide
+        path.write_bytes(path.read_bytes() + b"\n**Status:** Illustrated draft\n")
+        duplicate = self.commit("duplicate status")
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            acceptance.snapshot(duplicate, self.guide)
+
+    def test_missing_oracles_fail(self):
+        self.write("design/references/parquet-slide.png", b"different")
+        changed = self.commit("new reference")
+        self.git("rm", "design/references/parquet-slide.png")
+        missing = self.commit("missing reference")
+        self.assertTrue(self.errors([dict(self.receipt, oracles=missing)], head=self.head))
+
+    def test_extract_json_and_fail_closed_for_malformed_block(self):
+        block = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```\n"
+        self.assertEqual([self.receipt], acceptance.extract_receipts(["ordinary prose", block]))
+        with self.assertRaises(ValueError):
+            acceptance.extract_receipts(["```guide-acceptance\nnot JSON\n```"])
+
+    def test_api_pagination_and_later_edited_rejection(self):
+        accept = "```guide-acceptance\n" + json.dumps(self.receipt) + "\n```"
+        revise = "```guide-acceptance\n" + json.dumps(dict(self.receipt, disposition="REVISE")) + "\n```"
+        first = {"id": 2, "updated_at": "2026-12-08T02:00:00Z", "body": accept, "author_association": "OWNER"}
+        edited = {"id": 1, "updated_at": "2026-12-08T03:00:00Z", "body": revise, "author_association": "OWNER"}
+        pr = {"head": {"sha": self.head}, "updated_at": "2026-12-08T01:00:00Z", "body": ""}
+        with patch.object(acceptance, "api_json", side_effect=[pr, [first] * 99 + [edited], []]) as api:
+            records = acceptance.github_receipts(176, self.head)
+            self.assertEqual(3, api.call_count)
+            self.assertIn("latest review", self.errors(records)[0])
+        with patch.object(acceptance, "api_json", return_value=dict(pr, head={"sha": self.base})):
+            with self.assertRaisesRegex(ValueError, "head moved"):
+                acceptance.github_receipts(176, self.head)
+
+
+if __name__ == "__main__":
+    unittest.main()
