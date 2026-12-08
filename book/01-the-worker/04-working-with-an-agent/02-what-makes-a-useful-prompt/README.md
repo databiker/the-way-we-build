@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.34
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 A **prompt** is the request you give a model or agent. A clear outcome says what success means; a useful prompt also helps the worker find the information it needs and understand the boundaries of the task. State the question or task, point to relevant evidence, and say what response you want. GitHub's prompting guidance recommends specific requirements, unambiguous references and relevant context. [Prompt engineering for GitHub Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#avoid-ambiguity)
 
