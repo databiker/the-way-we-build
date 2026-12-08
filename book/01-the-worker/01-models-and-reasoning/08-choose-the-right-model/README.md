@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.02
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![Task tiles match a quick edit to fast responses, a hard investigation to reasoning capability and a screenshot to image input. A shared table task branches to two constructed model answers: A includes the Closed customer Ben and fails; B returns Ava and Mia and passes. A decision panel puts correctness before time including repairs and reported usage cost.](01.02-choose-the-right-model.png)
 
