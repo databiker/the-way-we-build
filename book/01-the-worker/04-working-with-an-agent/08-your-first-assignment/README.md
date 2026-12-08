@@ -78,6 +78,6 @@ If you're curious about model choice, repeat from an untouched copy of the start
 
 **You can now connect a request, an agent's actions and a result you checked yourself.**
 
-Our first assignment fitted inside a small folder. Next, a business leader asks about customer churn. Where does the data needed to answer that question live?
+Our first assignment fitted inside a small folder. The next part introduces data engineering: how do we turn source data into an analytical experience someone can trust?
 
 [Topic overview](../README.md) · [Supporting research](research.md)

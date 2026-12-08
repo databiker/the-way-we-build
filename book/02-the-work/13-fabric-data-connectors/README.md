@@ -14,6 +14,6 @@ Reuse authoritative Fabric sources and choose the correct connector, operations 
 
 ## Scope notes
 
-Use the delegated semantic-model path for the churn experience. Other connectors are comparisons or isolated exercises, not mandatory services for the first app. Recheck source operations, permissions, limits and feature availability for the chosen versions.
+Use a delegated semantic-model path for the first governed analytical experience. Other connectors are comparisons or isolated exercises, not mandatory services for the first app. Recheck source operations, permissions, limits and feature availability for the chosen versions.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)

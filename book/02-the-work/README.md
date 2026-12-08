@@ -1,6 +1,6 @@
 # The Work
 
-Follow the business question about customer churn from source data to a governed analytical experience. Understand the craft before automating it.
+Follow data from a business question to a governed analytical experience. Understand the craft before automating it.
 
 ## Topics
 

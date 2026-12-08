@@ -17,6 +17,6 @@ Build the mental model for a usable, maintainable browser experience before conn
 
 ## Scope notes
 
-Use a small region selector, churn card, results table and detail view; distinguish real data from local fixtures. Ground general web development, accessibility and visualization claims in authoritative sources during guide development.
+Use a small selector, metric card, results table and detail view suited to the concept; distinguish real data from local fixtures. Ground general web development, accessibility and visualization claims in authoritative sources during guide development.
 
 [Part overview](../README.md) · [Book index](../../../README.md#read-the-book)
