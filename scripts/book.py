@@ -117,6 +117,20 @@ def rendered_prose(body):
     return re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", prose, flags=re.S)
 
 
+def has_local_artwork(guide, body):
+    # Presence only: visual, technical and independent review still require people/agents.
+    prose = rendered_prose(body)
+    for match in IMAGE.finditer(prose):
+        url = urlsplit(match[1])
+        if url.scheme or url.netloc or not url.path:
+            continue
+        target = (guide.parent / unquote(url.path)).resolve()
+        if (target.is_relative_to(ROOT) and target.suffix.lower() in IMAGE_SUFFIXES
+                and target.is_file() and target.stat().st_size > 0):
+            return True
+    return False
+
+
 def guide_artwork_errors(guide, body, status):
     """Check what the guide displays and where its rebuild files live."""
     folder = guide.parent
@@ -137,7 +151,18 @@ def guide_artwork_errors(guide, body, status):
     if status in ARTWORK_STATUS and not published:
         errors.append(f"{guide.relative_to(ROOT)}: illustrated or reviewed guide must embed its finished image")
 
-    allowed = published | {guide, folder / "research.md"}
+    # Supporting captures can be linked for inspection instead of embedded.
+    # Only reader-facing image files beside README.md belong at this level.
+    reader_images = set()
+    for match in LINK.finditer(rendered_prose(body)):
+        url = urlsplit(match[1])
+        if url.scheme or url.netloc or not url.path:
+            continue
+        image = (folder / unquote(url.path)).resolve()
+        if (image.parent == folder and image.suffix.lower() in IMAGE_SUFFIXES
+                and image.is_file() and image.stat().st_size):
+            reader_images.add(image)
+    allowed = published | reader_images | {guide, folder / "research.md"}
     for entry in folder.iterdir():
         if entry.name == "source" and entry.is_dir():
             continue

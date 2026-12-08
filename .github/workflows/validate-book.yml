@@ -4,6 +4,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Guide PR to recheck after recording acceptance (0 runs normal validation)
+        required: false
+        type: number
+        default: 0
 
 permissions:
   contents: read
@@ -23,3 +29,35 @@ jobs:
         run: python3 -m unittest discover -s scripts -p test_visual_review.py -v
       - name: Check reusable storybook assembly
         run: python3 -m unittest discover -s scripts -p test_assemble_guide.py -v
+      - name: Check acceptance failure cases
+        run: python3 -m unittest discover -s scripts -p test_check_acceptance.py -v
+
+  acceptance:
+    name: Check recorded guide acceptance
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pr_number > 0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - name: Check out validation tooling from workflow revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: acceptance-tooling
+          persist-credentials: false
+      - name: Check out exact PR content with history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || format('refs/pull/{0}/head', inputs.pr_number) }}
+          path: acceptance-content
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify current acceptance
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ACCEPTANCE_BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+          ACCEPTANCE_PR: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: python3 acceptance-tooling/scripts/check_acceptance.py --repo acceptance-content --base "$ACCEPTANCE_BASE" --github-pr "$ACCEPTANCE_PR"

@@ -1,6 +1,8 @@
 # The Way We Build
 
-An illustrated guide collection about modern data and analytics engineering in an agentic world, told through four connected parts.
+We’re building an illustrated field guide to data and analytics engineering with AI agents.
+
+This repository is also where we test the way of working the guides teach. We give an agent a work order, review what a reader can learn from the finished guide, and use that feedback to improve the instructions and examples for the next one.
 
 **The worker.** Understand models, reasoning, context, memory, tools and agents.
 
@@ -23,6 +25,8 @@ Follow a part to its ordered topics, then directly to the individual illustrated
 
 ## Work on the book
 
+The [reading website](site/README.md) publishes reviewed guides from this collection to GitHub Pages. Its layout, local preview and publication setup live in `site/`; the book folders remain the content source.
+
 The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) per concept, not a chapter manuscript or a lesson plan. Find it through the book index or its stable ID.
 
 | Location | Owns |
@@ -36,7 +40,7 @@ The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) p
 | [Scripts](scripts/) | Deterministic checks and guide lookup. |
 | [GitHub issues](https://github.com/databiker/the-way-we-build/issues) | Work orders and their desired outcomes. |
 
-Open a numbered guide folder to read its `README.md` on GitHub. The guide, `research.md` and the image shown to readers sit at the top level. Put any guide-specific files needed to rebuild the image in `source/`. Create that folder only when there are separate inputs. For an example, open [What is a token?](book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/). Topic indexes list these guides in reading order. Shared practice stays with the topic, and the collection’s reusable visual components live in the [storybook kit](design/storybook/).
+Open a numbered guide folder to read its `README.md` on GitHub. The guide, `research.md`, finished illustration and any supporting images linked for readers sit at the top level. Put any guide-specific files needed to rebuild the image in `source/`. Create that folder only when there are separate inputs. For an example, open [What is a token?](book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/). Topic indexes list these guides in reading order. Shared practice stays with the topic, and the collection’s reusable visual components live in the [storybook kit](design/storybook/).
 
 ### Find and validate
 
@@ -51,6 +55,7 @@ Open a numbered guide folder to read its `README.md` on GitHub. The guide, `rese
 | Work | Skill |
 | --- | --- |
 | Develop one illustrated guide | [Draft a guide](.github/skills/draft-guide/SKILL.md) |
+| Run several guide work orders in ChatGPT | [Run a guide batch](.github/skills/run-guide-batch/SKILL.md) |
 | Plan or develop a topic or the collection | [Draft a topic](.github/skills/draft-topic/SKILL.md) |
 | Verify technical foundations | [Research a guide](.github/skills/research-guide/SKILL.md) |
 | Create artwork | [Design an illustration](.github/skills/design-illustration/SKILL.md) |

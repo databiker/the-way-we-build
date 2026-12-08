@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.14
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 ![A sleeping cat introduces “The cat naps.” Three words take five tokens in this example. Below, two equal bars show a 1,000-token limit for the question “Why were June deliveries late?” With the whole report, 900 tokens are used and 100 remain for the answer. With just the June deliveries section, 300 are used and 700 remain.](01.14-what-is-a-token.png)
 

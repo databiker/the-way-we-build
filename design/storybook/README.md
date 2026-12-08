@@ -14,7 +14,7 @@ The kit separates fixed surroundings from the guide's teaching content. Every co
 | [template.svg](template.svg) | Fixed placements, title/subtitle/takeaway, reusable panel and arrow definitions. |
 | [fonts/](fonts/) | Bundled Liberation Serif regular/bold and its license; embedded in assembled SVG. |
 
-The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the default assembly kit; human acceptance and merge were authorized in PR #163. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
+The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the editable assembly kit; human acceptance and merge were authorized in PR #163. New whole-page artwork follows the [current illustration procedure](../../.github/skills/design-illustration/SKILL.md) using the original references; use this kit when editable illustrated components are needed. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
 
 ## Assemble one guide
 
