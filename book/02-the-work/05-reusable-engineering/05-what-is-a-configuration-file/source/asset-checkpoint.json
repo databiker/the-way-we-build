@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "work_order": 129,
+  "pull_request": 170,
+  "branch": "repair-config-170",
+  "production_route": "Built-in imagegen; complete page using actual master and Parquet reference images",
+  "source_file": "/workspace/scratch/0cb2750c20fb/generated_images/exec-7fff624e-ea3f-483d-840e-2ffcf9afb5fc.png",
+  "destination": "book/02-the-work/05-reusable-engineering/05-what-is-a-configuration-file/06.04-configuration.png",
+  "format": "PNG",
+  "bytes": 2613980,
+  "git_blob": "9ba2b1a133a62db700c1645cbdd7a2341ce3f61e",
+  "sha256": "a789ee9ec8a8958acd8a5ec93cf8b1971386bb8004e124ec28804918bc12cd96",
+  "source_hash_captured_before_copy": true,
+  "transformations": "None; exact byte copy",
+  "status": "Local candidate only; independent review pending"
+}
