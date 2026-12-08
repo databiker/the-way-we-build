@@ -85,6 +85,7 @@ class PublicationTests(unittest.TestCase):
             self.assert_local_links(site)
             walkthrough = (site.out / "how-we-build/index.html").read_text()
             self.assertIn('href="https://github.com/databiker/the-way-we-build/pull/173"', walkthrough)
+            self.assertIn("(review history on GitHub)", walkthrough)
 
     def test_published_media_matches_canonical_bytes(self):
         images = list((self.site.out / "media").rglob("*"))
