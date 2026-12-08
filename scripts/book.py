@@ -1,5 +1,6 @@
 """Read and validate The Way We Build from its canonical Markdown indexes."""
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -49,6 +50,35 @@ def guide_status(guide, body=None):
     if len(states) != 1 or states[0] not in STATUS:
         raise ValueError(f"{guide.relative_to(ROOT)}: expected one valid status")
     return states[0]
+
+
+def scope_rows(parts, scope):
+    """Resolve an exact indexed topic or part into canonical reading-order rows."""
+    matches = []
+    for part, topics in parts:
+        if part.relative_to(ROOT).as_posix() == scope:
+            matches.append([guide for _, guides in topics for guide in guides])
+        for topic, guides in topics:
+            if topic.relative_to(ROOT).as_posix() == scope:
+                matches.append(guides)
+    if len(matches) != 1 or not matches[0]:
+        raise ValueError(f"expected one nonempty indexed part or topic: {scope}")
+    rows = []
+    ids = set()
+    for guide in matches[0]:
+        body = read(guide)
+        guide_ids = GUIDE_ID.findall(body)
+        titles = GUIDE.findall(body)
+        if len(guide_ids) != 1 or len(titles) != 1 or guide_ids[0] in ids:
+            raise ValueError(f"{guide.relative_to(ROOT)}: invalid or duplicate guide identity")
+        ids.add(guide_ids[0])
+        rows.append({
+            "guide_id": guide_ids[0],
+            "title": titles[0],
+            "path": guide.relative_to(ROOT).as_posix(),
+            "status": guide_status(guide, body),
+        })
+    return rows
 
 
 def next_unfinished(parts):
@@ -276,11 +306,15 @@ def main():
     actions.add_argument("--status", action="store_true", help="Guide progress by part")
     actions.add_argument("--next", action="store_true", help="First unfinished guide in reading order")
     actions.add_argument("--guide", help="Stable guide ID, e.g. 02.09")
+    actions.add_argument("--scope", help="Exact indexed part or topic README path; emit ordered JSON")
     args = parser.parse_args()
     if args.check:
         return check()
     try:
         parts = inventory()
+        if args.scope is not None:
+            print(json.dumps(scope_rows(parts, args.scope), indent=2, ensure_ascii=False))
+            return 0
         if args.status:
             print_status(parts)
             return 0

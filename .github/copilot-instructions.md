@@ -4,7 +4,7 @@ This repository is the shared workshop for an illustrated guide collection about
 
 - Start at the [README](../README.md): find the existing part, topic and guide, then read only the relevant standards and skill. Use the [editorial](../docs/editorial-guide.md) and [visual](../docs/visual-guide.md) standards for acceptance; use skills for procedure.
 - A request to develop an illustrated guide routes to [draft-guide](skills/draft-guide/SKILL.md), including actual artwork unless the assignment explicitly requests only a plan or brief. Do not treat developed prose or a composition brief as a finished illustration.
-- A bounded batch of guide work orders routes to [run-guide-batch](skills/run-guide-batch/SKILL.md), with fresh production/review agents, durable checkpoints and one PR per guide.
+- A bounded batch or parent work order with an indexed part/topic `Scope` routes to [run-guide-batch](skills/run-guide-batch/SKILL.md), with fresh production/review agents, durable checkpoints and one PR per guide. Editorial coverage and sequencing changes instead route to [draft-topic](skills/draft-topic/SKILL.md).
 - Keep the work scoped to the requested outcome. Use the [alignment rule](#maintain-alignment). For repository changes, use a working branch (`work-order-<issue>-<slug>` for issue-backed work), run applicable checks, and open a PR using the [template](pull_request_template.md). Link the issue; use `Closes #N` only when resolved. Do not commit directly to main or merge without explicit human approval. Read-only work needs neither a branch nor a PR.
 
 ## Maintain alignment

@@ -1,4 +1,4 @@
-"""Guide folder checks preserve reader captures while separating rebuild inputs."""
+"""Guide folder checks and canonical parent-work-order scope selection."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -71,6 +71,67 @@ class GuideArtworkTests(unittest.TestCase):
 
     def test_outline_needs_no_source_or_artwork(self):
         self.assertEqual([], book.guide_artwork_errors(self.guide, "# Planned guide", "Draft outline"))
+
+
+class ScopeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        root_patch = patch.object(book, "ROOT", self.root)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+        self.part = self.root / "book/01-worker/README.md"
+        self.first = self.part.parent / "01-models/README.md"
+        self.second = self.part.parent / "02-context/README.md"
+        self.other = self.root / "book/02-work/README.md"
+        self.other_topic = self.other.parent / "01-storage/README.md"
+        self.a = self.make_guide(self.first, "01-first", "01.19", "Reviewed")
+        self.b = self.make_guide(self.second, "01-context", "01.20", "Draft manuscript")
+        self.c = self.make_guide(self.second, "02-more", "01.04", "Draft outline")
+        self.d = self.make_guide(self.other_topic, "01-storage", "02.01", "Reviewed")
+        self.parts = [
+            (self.part, [(self.first, [self.a]), (self.second, [self.b, self.c])]),
+            (self.other, [(self.other_topic, [self.d])]),
+        ]
+
+    def make_guide(self, topic, folder, gid, status):
+        path = topic.parent / folder / "README.md"
+        path.parent.mkdir(parents=True)
+        path.write_text(f"# {folder}\n\n**Guide ID:** {gid}\n\n**Status:** {status}\n",
+                        encoding="utf-8")
+        return path
+
+    def scope(self, index):
+        return book.scope_rows(self.parts, index.relative_to(self.root).as_posix())
+
+    def test_topic_preserves_index_order_and_status(self):
+        rows = self.scope(self.second)
+        self.assertEqual(["01.20", "01.04"], [row["guide_id"] for row in rows])
+        self.assertEqual(["Draft manuscript", "Draft outline"], [row["status"] for row in rows])
+        self.assertEqual(self.b.relative_to(self.root).as_posix(), rows[0]["path"])
+
+    def test_part_flattens_topics_in_order_including_reviewed(self):
+        rows = self.scope(self.part)
+        self.assertEqual(["01.19", "01.20", "01.04"], [row["guide_id"] for row in rows])
+        self.assertEqual("Reviewed", rows[0]["status"])
+
+    def test_unknown_guide_or_noncanonical_scope_is_rejected(self):
+        for scope in ("", "README.md", "../README.md",
+                      self.second.parent.relative_to(self.root).as_posix(),
+                      self.b.relative_to(self.root).as_posix(), str(self.second)):
+            with self.subTest(scope=scope), self.assertRaises(ValueError):
+                book.scope_rows(self.parts, scope)
+
+    def test_invalid_status_fails_closed(self):
+        self.b.write_text(self.b.read_text().replace("Draft manuscript", "Ready"))
+        with self.assertRaises(ValueError):
+            self.scope(self.second)
+
+    def test_duplicate_ids_fail_closed(self):
+        self.c.write_text(self.c.read_text().replace("01.04", "01.20"))
+        with self.assertRaises(ValueError):
+            self.scope(self.second)
 
 
 if __name__ == "__main__":
