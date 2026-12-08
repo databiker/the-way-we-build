@@ -25,6 +25,8 @@ Follow a part to its ordered topics, then directly to the individual illustrated
 
 ## Work on the book
 
+The [reading website](site/README.md) publishes reviewed guides from this collection to GitHub Pages. Its layout, local preview and publication setup live in `site/`; the book folders remain the content source.
+
 The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) per concept, not a chapter manuscript or a lesson plan. Find it through the book index or its stable ID.
 
 | Location | Owns |
