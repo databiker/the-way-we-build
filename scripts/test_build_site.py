@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
 
 import book
 from build_site import ROOT, Guide, Site, published_guides
@@ -223,6 +224,50 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(Site(Path(self.tmp.name) / "root", "").url("guides/01.12/"), "/guides/01.12/")
         with self.assertRaises(ValueError):
             Site(Path(self.tmp.name) / "bad", "https://example.com")
+
+    def test_bare_practice_details_render_content_and_copy_capture_bytes(self):
+        source = ROOT / "book/01-the-worker/04-working-with-an-agent/04-meet-github-copilot/README.md"
+        guide = Guide(source, "01.09", "Meet GitHub Copilot", "The Worker", "Working with an agent")
+        before = source.read_bytes()
+        rendered = self.site.render_guide(guide)
+        practice = ET.fromstring("<root>" + rendered + "</root>").find("details")
+        self.assertIsNotNone(practice)
+        self.assertNotIn("markdown", practice.attrib)
+        self.assertEqual(practice.findtext("summary"), "Try a first turn: read the name-display example")
+        table = practice.find(".//table")
+        self.assertIsNotNone(table)
+        self.assertEqual([cell.text for cell in table.findall("thead/tr/th")],
+                         ["System", "Check Python", "Run the test"])
+        self.assertIn("py -3 -m unittest -v", "".join(table.itertext()))
+        self.assertIn("python3 -m unittest -v", "".join(table.itertext()))
+        self.assertEqual(len(practice.findall(".//pre/code[@class='language-python']")), 2)
+        self.assertTrue(any(a.get("href") == "https://code.visualstudio.com/docs/setup/copilot"
+                            for a in practice.iter("a")))
+        capture = source.with_name("copilot-session-controls.png")
+        image = practice.find(".//img")
+        expected_url = self.site.url("media/" + capture.relative_to(ROOT).as_posix())
+        self.assertEqual(image.get("src"), expected_url)
+        self.assertTrue(any(a.get("href") == expected_url for a in practice.iter("a")))
+        published = self.site.out / unquote(urlsplit(expected_url).path.removeprefix(self.site.base + "/"))
+        self.assertEqual(published.read_bytes(), capture.read_bytes())
+        self.assertNotIn("| System |", rendered)
+        self.assertNotIn("![Official VS Code", rendered)
+        self.assertEqual(source.read_bytes(), before)
+
+    def test_details_inside_fenced_html_examples_stay_literal(self):
+        guide = self.site.guides[0]
+        example = '<details>\n<summary>Literal</summary>\n![Example](missing-image.png)\n</details>\n'
+        body = ("# Example\n\n```html\n" + example + "```\n\n"
+                "<details>\n<summary>Practice</summary>\n\n"
+                "[Read the docs](https://example.com/docs)\n\n"
+                "~~~~html\n" + example + "~~~~\n\n</details>\n")
+        with patch("book.read", return_value=body):
+            rendered = self.site.render_guide(guide)
+        root = ET.fromstring("<root>" + rendered + "</root>")
+        self.assertEqual(len(list(root.iter("details"))), 1)
+        self.assertEqual([node.text for node in root.iter("code")], [example, example])
+        self.assertFalse(list(root.iter("img")))
+        self.assertEqual(root.find("details/p/a").get("href"), "https://example.com/docs")
 
     def test_missing_artwork_blocks_publication(self):
         with patch("book.has_local_artwork", return_value=False):

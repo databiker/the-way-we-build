@@ -10,6 +10,7 @@ from urllib.parse import quote, unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 import markdown
+from markdown.preprocessors import Preprocessor
 from markdown.treeprocessors import Treeprocessor
 
 import book
@@ -158,7 +159,9 @@ class Site:
         body = "\n".join(line for line in lines[1:]
                          if not re.match(r"^\*\*(Guide ID|Status):\*\*", line)
                          and not re.match(r"^\[(Topic overview|Editable illustration source|Shared storybook kit)\]\(", line))
-        md = markdown.Markdown(extensions=["tables", "fenced_code"])
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "md_in_html"])
+        # Fenced code is already stashed (priority 25); HTML is parsed next (20).
+        md.preprocessors.register(PracticeDetails(md), "practice_details", 21)
         md.treeprocessors.register(PublicationLinks(md, self, guide), "publication", 15)
         return md.convert(body)
 
@@ -322,6 +325,14 @@ class Site:
         shutil.copyfile(self.out / "404/index.html", self.out / "404.html")
         (self.out / ".nojekyll").touch()
         print(f"Built {len(self.guides)} reviewed guides in {self.out} (base: {self.base or '/'})")
+
+
+class PracticeDetails(Preprocessor):
+    """Parse existing bare practice containers without changing canonical copy."""
+
+    def run(self, lines):
+        return [re.sub(r"^( {0,3})<details>\s*$", r'\1<details markdown="1">', line)
+                for line in lines]
 
 
 class PublicationLinks(Treeprocessor):
