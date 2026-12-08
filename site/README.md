@@ -2,7 +2,11 @@
 
 The GitHub Pages site is generated from the canonical book indexes, guide Markdown and existing storybook artwork. Only guides marked **Reviewed** are published, in indexed reading order. Guide URLs use stable IDs, so renumbering source folders does not change a reader's bookmark. The public collection grows when another reviewed guide is merged; no second publication list is maintained.
 
-The first version includes a homepage, readable guide pages with previous/next navigation, full-size image exploration, source and feedback links, and a real production walkthrough. Fonts and artwork are served locally. Guide text reflows on phones; wide comparisons scroll within their own region. Illustrations keep their original bytes and alt text. The image viewer opens at original size; without JavaScript, the link still opens the original image. Source/research/practice links go to GitHub. Links to unfinished guides are explicitly labeled as drafts on GitHub and are excluded from site navigation.
+The site presents the collection as an illustrated book. The homepage is a cover and four-part table of contents. Each part lists its chapters, drawn from the canonical topic indexes; each available chapter has an opening, introduction and ordered guide contents. Chapters with no reviewed guides are marked Coming later. Part and chapter pages expose the book's shape without publishing draft guide content.
+
+Each guide remains on its own stable reading page, with breadcrumbs, its chapter/guide position and expandable chapter contents. Previous/next guide links stay within the chapter. A completed chapter leads to the next chapter's opening; if that chapter is unwritten, the reader gets a clear pause instead of a jump across missing chapters. Partial chapters retain the canonical guide positions and explicitly describe their available pages.
+
+Fonts and artwork are served locally. Guide text reflows on phones; wide comparisons scroll within their own region. Illustrations keep their original bytes and alt text. The image viewer opens at original size; without JavaScript, the link still opens the original image. Source/research/practice links go to GitHub. Links to unfinished guides in source prose are explicitly labeled as drafts on GitHub and are excluded from reading navigation.
 
 ## Preview locally
 
@@ -21,7 +25,7 @@ python3 -m unittest discover -s scripts -p test_build_site.py -v
 python3 scripts/book.py --check
 ```
 
-Publication tests check reviewed-only scope, reading order, local links under the Pages prefix, image-byte preservation, missing-artwork failures and rendered content. These checks do not establish teaching quality. Review the rendered site at phone and desktop widths, open a full-size illustration, check keyboard/Escape navigation, and inspect a table and supporting screenshots before release.
+Publication tests check reviewed-only scope, canonical part/chapter order, chapter entry and ending behavior, partial-chapter positions, local links under the Pages prefix, image-byte preservation, missing-artwork failures and rendered content. These checks do not establish teaching quality. Review the rendered site at phone and desktop widths, open a full-size illustration, check keyboard/Escape navigation, and inspect a table and supporting screenshots before release.
 
 The optional browser check uses Playwright (installed separately from the site's single build dependency). It serves the build temporarily and exercises 320, 390, 768 and 1440 px widths, the full-size viewer, keyboard focus, reading navigation and the JavaScript-free image link:
 
@@ -39,4 +43,4 @@ After reviewing the PR, set **Settings → Pages → Build and deployment → So
 
 On a merge to `main`, the workflow rebuilds and deploys to `https://databiker.github.io/the-way-we-build/`. It can also be run manually from `main`. Only the deploy job receives Pages write and OIDC permissions. Repository settings and the first live deployment are separate from PR build validation; neither is established by a passing local build. For a future custom domain, adjust the base path and Pages configuration together.
 
-The homepage's featured Silver guide and the pipeline-monitoring walkthrough are deliberately curated examples. The guide library and reading navigation are discovered automatically. Edit presentation in `site/assets/` and `scripts/build_site.py`; edit guide content in its existing book folder. Keep procedural handoffs, hashes and production notes on GitHub rather than on reader pages.
+The pipeline-monitoring walkthrough is a deliberately curated example on the separate How we build page. Parts, chapter introductions, guide contents and reading navigation are discovered automatically from the book indexes. No second chapter inventory is maintained. Edit presentation in `site/assets/` and `scripts/build_site.py`; edit guide content in its existing book folder. Keep procedural handoffs, hashes and production notes on GitHub rather than on reader pages.
