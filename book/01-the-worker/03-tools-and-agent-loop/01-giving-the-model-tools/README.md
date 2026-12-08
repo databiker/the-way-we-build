@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.07
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 How can a model read a file that you have not pasted into the conversation?
 
