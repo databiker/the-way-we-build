@@ -8,7 +8,7 @@ from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
 import book
-from build_site import ROOT, Site, published_guides
+from build_site import ROOT, Guide, Site, published_guides
 
 
 class Page(HTMLParser):
@@ -113,7 +113,9 @@ class PublicationTests(unittest.TestCase):
                     self.assertIn('href="' + image["src"] + '"', text)
             self.assertIn("Sources and research", text)
             self.assertIn("issues/new?title=Reader%20feedback", text)
-        token = (self.site.out / "guides/01.14/index.html").read_text()
+        # Exercise table rendering even while this source awaits renewed acceptance.
+        token_source = ROOT / "book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md"
+        token = self.site.render_guide(Guide(token_source, "01.14", "What is a token?", "The Worker", "Models and reasoning"))
         self.assertIn("<table>", token)
         self.assertIn("table-scroll", token)
         self.assertIn("Up to 700 tokens", token)

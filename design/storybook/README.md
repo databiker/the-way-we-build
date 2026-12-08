@@ -14,17 +14,17 @@ The kit separates fixed surroundings from the guide's teaching content. Every co
 | [template.svg](template.svg) | Fixed placements, title/subtitle/takeaway, reusable panel and arrow definitions. |
 | [fonts/](fonts/) | Bundled Liberation Serif regular/bold and its license; embedded in assembled SVG. |
 
-The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the default assembly kit; human acceptance and merge were authorized in PR #163. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
+The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the editable assembly kit; human acceptance and merge were authorized in PR #163. New whole-page artwork follows the [current illustration procedure](../../.github/skills/design-illustration/SKILL.md) using the original references; use this kit when editable illustrated components are needed. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
 
 ## Assemble one guide
 
-Guide [01.13](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/README.md) proves the route. Its [composition JSON](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-composition.json) supplies editable copy and points to a [teaching-only SVG](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-diagram.svg). That layer uses the template's panel and arrow definitions.
+Guide [01.13](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/README.md) proves the route. Its [composition JSON](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-composition.json) supplies editable copy and points to a [teaching-only SVG](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-diagram.svg). That layer uses the template's panel and arrow definitions.
 
 From the repository root:
 
 ```sh
 python3 scripts/assemble_guide.py \
-  book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-composition.json \
+  book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-composition.json \
   --out /tmp/01.13.svg
 # Open the SVG directly, or export its publication PNG using the existing browser route:
 npx --yes playwright@1.63.0 screenshot --viewport-size="1672,941" \
@@ -36,7 +36,7 @@ The screenshot command needs Playwright's Chromium installed (`npx --yes playwri
 
 Use the template for shared placement and typography; change the guide's composition and diagram for its concept. Figma can edit or consume the source assets but is not required. Do not regenerate the shared surroundings per guide. If a new layout or owl pose is needed, make it a reviewed shared variant rather than an incidental change hidden inside one guide.
 
-A teaching diagram can include an illustrated PNG with an SVG `<image href="filename.png">`. Use a path relative to the diagram. Assembly embeds the original bytes so the exported SVG can travel on its own.
+Store the composition, teaching diagram and its guide-specific images together in the guide’s `source/` folder. Export the finished image one level up beside `README.md`. A teaching diagram can include an illustrated PNG with an SVG `<image href="filename.png">`. Use a path relative to the diagram. Assembly embeds the original bytes so the exported SVG can travel on its own.
 
 ## Check consistency
 

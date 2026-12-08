@@ -23,4 +23,4 @@ The tool that divides text into numbered pieces is called a **tokenizer**. It ha
 
 [Topic overview](../README.md) · [Supporting research](research.md) · [Next guide](../05-why-can-the-same-question-get-different-answers/README.md)
 
-[Editable illustration source](01.14-composition.json)
+[Editable illustration source](source/01.14-composition.json)

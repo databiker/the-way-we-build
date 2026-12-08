@@ -5,7 +5,7 @@
 **Status:** Draft outline
 
 <!-- Start with the reader's question. Explain one real concept through a concrete example. -->
-<!-- When the illustration exists, embed it here with a relative path and descriptive alt text. -->
+<!-- Embed the finished image from this folder with descriptive alt text. Keep any separate rebuild files in source/. -->
 <!-- Point out what the reader can see, cite material claims close to the text and end with the takeaway. -->
 
 [Topic overview](../README.md) · [Supporting research](research.md)
