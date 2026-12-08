@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.03
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![The same model receives Ava $20, Ben $30, Mia $40 and a reported total of $60. Less reasoning calculates a $90 sum and $30 difference; more reasoning considers filters, missing rows and an old report. Both paths still lack the report definition needed to check the cause.](01.03-giving-the-model-time-to-think.png)
 
