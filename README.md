@@ -47,6 +47,7 @@ Open a numbered guide folder to read its `README.md` on GitHub. The guide, `rese
 - `python3 scripts/book.py --list` — list the collection and guide statuses in reading order.
 - `python3 scripts/book.py --status` — summarize production progress by part.
 - `python3 scripts/book.py --next` — find the first unfinished guide in reading order; apply the [work selection rule](.github/skills/draft-guide/SKILL.md#select-the-next-guide) before starting.
+- `python3 scripts/book.py --scope book/01-the-worker/02-context-and-memory/README.md` — resolve an indexed topic or part into ordered guide IDs, paths and statuses (JSON).
 - `python3 scripts/book.py --guide 02.09` — read one canonical guide by its stable work-tracking ID (even after it moves).
 - `python3 scripts/book.py --check` — validate structure, reading order, guide IDs, links and required artwork for illustrated or reviewed guides. CI runs the same check; it does not establish visual, editorial or technical correctness.
 
@@ -55,12 +56,14 @@ Open a numbered guide folder to read its `README.md` on GitHub. The guide, `rese
 | Work | Skill |
 | --- | --- |
 | Develop one illustrated guide | [Draft a guide](.github/skills/draft-guide/SKILL.md) |
-| Run several guide work orders in ChatGPT | [Run a guide batch](.github/skills/run-guide-batch/SKILL.md) |
-| Plan or develop a topic or the collection | [Draft a topic](.github/skills/draft-topic/SKILL.md) |
+| Run a batch, topic or part parent work order in ChatGPT | [Run a guide batch](.github/skills/run-guide-batch/SKILL.md) |
+| Plan or reshape editorial coverage and progression | [Draft a topic](.github/skills/draft-topic/SKILL.md) |
 | Verify technical foundations | [Research a guide](.github/skills/research-guide/SKILL.md) |
 | Create artwork | [Design an illustration](.github/skills/design-illustration/SKILL.md) |
 | Preserve original image bytes | [Transfer an image asset](.github/skills/transfer-image-asset/SKILL.md) |
 | Review a deliverable | [Review a publication](.github/skills/review-publication/SKILL.md) |
 | Adapt a guide or topic for a live session | [Adapt a live session](.github/skills/adapt-live-session/SKILL.md) |
+
+To produce a topic or part, execute its parent GitHub issue (for example, [#184 — Complete Context and Memory](https://github.com/databiker/the-way-we-build/issues/184)). The issue names the outcome and indexed scope; the batch controller resolves existing guide work orders, coordinates one PR per guide and holds them for human approval. The canonical indexes still own reading order and guide status. See the [parent-work-order procedure](.github/skills/run-guide-batch/SKILL.md#parent-work-orders).
 
 Follow the [contribution instructions](.github/copilot-instructions.md) for repository changes.
