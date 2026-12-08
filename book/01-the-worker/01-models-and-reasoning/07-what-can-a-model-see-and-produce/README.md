@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.19
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![Three illustrative capability profiles compare text and code input/output, text plus image input producing a written apple description, and a prompt with an optional reference image producing a new apple image. A separate SQL strip shows that running a query requires an application, a tool and approved access.](01.19-model-inputs-and-outputs.png)
 
