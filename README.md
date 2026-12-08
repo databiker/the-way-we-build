@@ -53,6 +53,7 @@ Open a numbered guide folder to read its `README.md` on GitHub. Its `research.md
 | Work | Skill |
 | --- | --- |
 | Develop one illustrated guide | [Draft a guide](.github/skills/draft-guide/SKILL.md) |
+| Run several guide work orders in ChatGPT | [Run a guide batch](.github/skills/run-guide-batch/SKILL.md) |
 | Plan or develop a topic or the collection | [Draft a topic](.github/skills/draft-topic/SKILL.md) |
 | Verify technical foundations | [Research a guide](.github/skills/research-guide/SKILL.md) |
 | Create artwork | [Design an illustration](.github/skills/design-illustration/SKILL.md) |
