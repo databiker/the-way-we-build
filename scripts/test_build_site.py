@@ -52,7 +52,10 @@ class PublicationTests(unittest.TestCase):
             self.assertNotIn(removed, [g.source.resolve() for g in published_guides()])
 
     def test_all_local_links_images_scripts_and_fragments_resolve_below_pages_base(self):
-        for source in self.site.out.rglob("*.html"):
+        self.assert_local_links(self.site)
+
+    def assert_local_links(self, site):
+        for source in site.out.rglob("*.html"):
             for ref in Page(source).refs:
                 url = urlsplit(ref)
                 if url.scheme or url.netloc:
@@ -62,12 +65,26 @@ class PublicationTests(unittest.TestCase):
                         target = source
                     else:
                         self.assertTrue(url.path.startswith("/the-way-we-build/"))
-                        target = self.site.out / unquote(url.path.removeprefix("/the-way-we-build/"))
+                        target = site.out / unquote(url.path.removeprefix("/the-way-we-build/"))
                     if target.is_dir():
                         target /= "index.html"
                     self.assertTrue(target.is_file(), ref)
                     if url.fragment:
                         self.assertIn(unquote(url.fragment), Page(target).ids)
+
+    def test_curated_examples_cannot_bypass_publication_status(self):
+        removed = {g.source.resolve() for g in self.site.guides if g.gid in {"07.03", "06.30"}}
+        original = book.guide_status
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("book.guide_status", side_effect=lambda path: "Illustrated draft" if path.resolve() in removed else original(path)):
+                site = Site(Path(tmp) / "site", "/the-way-we-build")
+                site.build()
+            home = (site.out / "index.html").read_text()
+            self.assertNotIn("A shared definition.", home)
+            self.assertNotIn("An illustrated Silver ledger", home)
+            self.assert_local_links(site)
+            walkthrough = (site.out / "how-we-build/index.html").read_text()
+            self.assertIn('href="https://github.com/databiker/the-way-we-build/pull/173"', walkthrough)
 
     def test_published_media_matches_canonical_bytes(self):
         images = list((self.site.out / "media").rglob("*"))
