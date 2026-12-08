@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.22
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 **Retrieval brings information from a stored source into the model's current context.** The agent finds candidate records, inspects what they contain, and follows references when it needs more evidence. A repository or search index helps locate information; it does not automatically put the whole project into every model request. [Microsoft: workspace search and reading](https://code.visualstudio.com/docs/agents/reference/workspace-context#search-and-read-tools)
 
