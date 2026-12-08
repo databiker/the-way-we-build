@@ -35,6 +35,16 @@ class GuideArtworkTests(unittest.TestCase):
         self.assertEqual([], book.guide_artwork_errors(self.guide, body, "Reviewed"))
         self.assertTrue(book.has_local_artwork(self.guide, body))
 
+    def test_linked_supporting_capture_accepts_optional_markdown_titles(self):
+        self.image("finished.png")
+        self.image("capture.png")
+        for title in ['"Run details"', "'Run details'", '(Run details)']:
+            with self.subTest(title=title):
+                link = f"[Capture](capture.png {title})"
+                body = "![Explanation](finished.png)\n" + link
+                self.assertEqual([], book.guide_artwork_errors(self.guide, body, "Reviewed"))
+                self.assertEqual("capture.png", book.LINK.search(link)[1])
+
     def test_linked_capture_does_not_replace_inline_finished_artwork(self):
         self.image("capture.png")
         errors = book.guide_artwork_errors(self.guide, "[Capture](capture.png)", "Illustrated draft")

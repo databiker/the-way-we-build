@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
-LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
+LINK = re.compile(r"""\[[^\]\n]+\]\(([^)\s]+)(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*\)""")
 GUIDE = re.compile(r"^# (.+)$", re.M)
 GUIDE_ID = re.compile(r"^\*\*Guide ID:\*\* (\d{2}\.\d{2})$", re.M)
 NUMBERED = re.compile(r"\d{2}-[a-z0-9-]+")
