@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.27
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 You ask an AI worker, “Read meeting.txt.” How does it know whether it has a file reader, and what information that reader needs?
 
@@ -16,7 +16,7 @@ The middle card opens up the selected definition. Its **name** identifies the op
 
 Where does the catalog come from? In MCP, the connecting software asks a tool server for its list with `tools/list`. That is discovery; `tools/call` is a separate request to invoke one tool. The model need not send the discovery message itself. The runtime obtains definitions and presents the relevant capabilities to it. Other systems can supply definitions differently; the wooden catalog represents that information, not a screen every product displays. [Listing and calling tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#listing-tools)
 
-Now look at the right-hand ledger. Being offered `read_file` lets the model request a read; it does not grant access to every file. In our example, the rules permit workspace reads and block reads outside that folder. These are chosen teaching rules, not universal defaults. The runtime applies the actual session's permissions to the requested action and target. Some calls need approval; others can proceed under existing rules. Approval itself does not expand sandbox access. [How approvals work](https://code.visualstudio.com/docs/agents/run/approvals#how-approvals-work)
+Now look at the right-hand ledger. Being offered `read_file` lets the model request a read; it does not grant access to every file. In our example, the rules permit workspace reads and block reads outside that folder. These are chosen teaching rules, not universal defaults. The runtime applies the actual session's permissions to the requested action and target. Some calls need approval; others can proceed under existing rules. Ordinary tool approval lets a call run within existing access limits. Approving a separate request for more access can change those limits where permitted; inspect that request separately. [How approvals work](https://code.visualstudio.com/docs/agents/run/approvals#how-approvals-work) · [Requests for more access](https://code.visualstudio.com/docs/agents/run/agent-sandboxing#control-approval-and-fallback-behavior)
 
 The closed `send_email` drawer shows a different limit: that capability is not offered in this session. Naming it in a prompt does not add it. In VS Code's Copilot harness, you can inspect the session's tools in the Agent Customizations editor's Tools tab. If a needed capability is missing, check its setup, connection and authentication; making it available and approving its actions are separate decisions. [Manage available tools](https://code.visualstudio.com/docs/agents/run/tools#manage-available-tools)
 
