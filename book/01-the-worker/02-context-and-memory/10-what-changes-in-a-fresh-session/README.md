@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.25
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 A fresh conversation changes the information available for the next decision. The project can still exist in the same repository while the earlier discussion is absent from the new chat. In VS Code, other chats do not automatically inherit conversation history; retained instructions and memory can supply context when discovered and included. [Microsoft: why context matters](https://code.visualstudio.com/docs/agents/concepts/context#why-context-matters)
 
