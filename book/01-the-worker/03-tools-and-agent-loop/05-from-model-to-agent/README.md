@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.08
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 You ask an AI worker to fix a name-display function. When the first name is Ada and the last name is empty, it should display `Ada`, with no trailing space. What turns a suggested fix into work the system can carry out and check?
 
