@@ -2,6 +2,16 @@
 
 [Guide 01.04](README.md)
 
+## Production verification · 2026-12-08 · work order #62
+
+Reopened the actual sources below for the illustrated draft. The earlier cross-guide research remains authoring background; no experiment or model-effectiveness claim is required for this guide.
+
+- **01.04 — Finite per-request context and assembled inputs.** Microsoft, [Understand context in AI agents](https://code.visualstudio.com/docs/agents/concepts/context), accessed 2026-12-08, sections “Context, knowledge, and memory,” “How VS Code assembles context” and “Context window and compaction.” The window limits one request; software combines instructions, messages, selected history, references and tool results. Files available through the workspace are separate from included content. Adding context does not itself retrain the model. Documented VS Code behavior; assembly details vary by runtime. This supports the desk/cabinet relationship, not a literal memory surface.
+- **01.04 — Capacity includes generation.** OpenAI, [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window), accessed 2026-12-08, “Managing the context window” and “Managing context for text generation.” The API's window includes input, output and reasoning tokens for reasoning models; a separate output limit can also apply. The guide attributes this accounting to OpenAI, gives no product capacity number and explicitly leaves exact limits to the selected model and software. The picture's response area is schematic and includes generation capacity; it is not a recommended fraction or a claim about a universal fixed reservation.
+- **01.04 — Hypothetical example and analogy limits.** “30 days inactive” is an invented project decision for teaching inclusion, not a recommended churn definition, a live tool trace or an observed agent answer. The cabinet shows potentially retrievable files, not training; the desk shows request capacity, not guaranteed attention or correctness. No live exercise is claimed. Detailed budget arithmetic, assembly, retrieval, compaction and memory remain with neighboring guides.
+
+The current illustration does not depend on empirical performance rates. Earlier benchmark findings below do not establish current model behavior and are not promoted into the reader-facing explanation.
+
 ## Research · From the file drawer to the desk
 
 Research verified and refreshed: 2026-12-05 (work order #1). Authoring evidence only; omit from publication. Findings below distinguish documented behavior, empirical results and proposed teaching exercises.
