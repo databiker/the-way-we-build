@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <defs>
+    <!-- The three illustrations are clipped from the reviewed guide's painted objects. -->
+    <image id="paint" width="1672" height="941" href="../../../../book/02-the-work/06-pipelines-and-orchestration/05-when-can-activities-run-in-parallel/06.28-parallel-activities.png"/>
+    <clipPath id="crate"><path d="M81 388 Q70 376 80 355 L80 325 100 310 108 309 109 269 124 258 125 229 147 218 161 214 170 204 198 209 222 209 230 197 255 190 280 194 301 184 332 199 350 204 357 238 382 240 394 252 395 349 404 360 404 380 381 390 301 404 192 414 129 409Z"/></clipPath>
+    <clipPath id="ledger"><path d="M77 622 L84 575 121 545 130 522 132 477 Q138 453 168 452 L341 437 Q357 436 364 461 L377 510 386 532 380 554 391 620 Q391 649 362 650 L170 660 118 651 87 639Z"/></clipPath>
+    <clipPath id="notebook"><path d="M966 568 L981 520 978 481 971 430 981 390 Q986 377 1015 415 L1020 357 Q1027 337 1053 337 L1241 330 1263 340 1268 375 1284 344 Q1286 332 1310 332 L1508 340 Q1534 344 1534 370 L1529 436 1555 409 1569 427 1577 435 1585 465 1582 499 1575 508 1578 554 1562 574 1542 579 Q1554 590 1550 610 Q1551 629 1535 632 L1476 618 1455 607 1430 615 1367 613 1330 601 1250 606 1151 620 1111 627 1041 631 1001 613 985 604Z"/></clipPath>
+    <filter id="success-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .18  0 0 0 0 .39  0 0 0 0 .18  0 0 0 1 0"/></filter>
+    <style>
+      .activity { font-size: 41px; font-weight: bold; fill: #20190f }
+      .detail { font-size: 31px }
+      .success { font-size: 30px; fill: #355d31; font-style: italic; font-weight: bold }
+    </style>
+  </defs>
+  <!-- Nested viewports stretch the kit paper once per card while retaining its irregular edges. -->
+  <g transform="translate(80 255) scale(1.42 .48)"><use href="#panel" width="470" height="420"/></g>
+  <g transform="translate(80 501) scale(1.42 .48)"><use href="#panel" width="470" height="420"/></g>
+  <g transform="translate(1010 247) scale(1.24 1.14)"><use href="#panel" width="470" height="420"/></g>
+  <g transform="translate(64 118) scale(.76)"><use href="#paint" clip-path="url(#crate)"/></g>
+  <g transform="translate(65 175) scale(.78)"><use href="#paint" clip-path="url(#ledger)"/></g>
+  <text class="activity" x="396" y="335">Copy orders</text>
+  <text class="detail" x="396" y="389">Writes <tspan font-style="italic">orders.csv</tspan></text>
+  <text class="activity" x="396" y="580">Copy customers</text>
+  <text class="detail" x="396" y="635">Writes <tspan font-style="italic">customers.csv</tspan></text>
+  <g fill="none" filter="url(#success-ink)" stroke-linecap="round">
+    <path class="storybook-connector" style="stroke-width:6" d="M748 365 C852 365 897 411 1005 411"/>
+    <path class="storybook-connector" style="stroke-width:6" d="M748 608 C852 608 897 560 1005 560"/>
+  </g>
+  <text class="success" x="782" y="349">On success</text>
+  <text class="success" x="785" y="645">On success</text>
+  <text class="detail" x="1301" y="298" text-anchor="middle" font-style="italic">Notebook activity</text>
+  <text class="activity" x="1301" y="353" text-anchor="middle">Match orders to customers</text>
+  <g transform="translate(201 95) scale(.86)"><use href="#paint" clip-path="url(#notebook)"/></g>
+  <text class="detail" x="1301" y="680" text-anchor="middle">Code joins the files on customer ID.</text>
+</svg>

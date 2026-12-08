@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/06-pipelines-and-orchestration/05-when-can-activities-run-in-parallel/README.md",
+  "diagram": "design/storybook/proofs/06.28-relationship/diagram.svg",
+  "eyebrow": "Microsoft Fabric · Data pipelines",
+  "title": "When can activities run in parallel?",
+  "subtitle": "Monday’s deliveries go to separate files. Follow the two success conditions into the notebook.",
+  "takeaway": "Start the independent copies together. Match after both succeed.",
+  "description": "Copy orders writes orders.csv. Copy customers writes customers.csv. Each has its own On success connection into the Match notebook. Its code joins order and customer records on customer ID 1027 to find Ava."
+}
