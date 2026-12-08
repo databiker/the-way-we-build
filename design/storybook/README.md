@@ -30,6 +30,17 @@ Follow the [visual standard](../../docs/visual-guide.md#variation-within-the-vis
 
 For each new reusable asset, record its source reference revisions, intended use, preview and independent visual acceptance before adding it to the approved kit. Keep original artwork intact. Prove the expanded kit on several distinct concepts rather than regenerating the entire collection.
 
+## Produce one reusable variation
+
+Open one issue for one named addition to the kit. A request can be as short as “Create a sleepy owl for quiet or reflective moments.” Identify the approved starting asset, what changes, and where a guide will use it. For a new pose, deliver a transparent PNG. For a new placement, reuse an approved PNG and deliver editable placement settings. A preview shows the asset in use.
+
+1. Open the actual starting asset and the [master identity reference](../references/reasoning-effort-slide.webp). Record their paths and Git revision. Check the kit and open PRs for an existing candidate.
+2. Make one candidate on the issue branch. For a pose, use the approved owl and master image as generation inputs. For a placement, position the existing asset on the approved background. Commit the reusable source first and link the commit from the issue so another session can resume there.
+3. Render a reading-size preview using the existing assembly proof or a sample composition. Link the source and preview in one PR. Check the requested change, recognizable identity, transparent edges where applicable, and clearance for teaching content.
+4. An independent visual reviewer opens the original references and the exact candidate. Record acceptance or a specific correction on the PR. On acceptance, add the asset path, intended use and example placement to the kit inventory. Merge makes it available to future guides.
+
+After an interruption, open the issue and linked branch. Continue from the latest committed source, preview or review finding. A missing preview calls for rendering the saved candidate. A review correction applies to that variation alone.
+
 ## Assemble one guide
 
 Guide [01.13](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/README.md) proves the route. Its [composition JSON](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-composition.json) supplies editable copy and points to a [teaching-only SVG](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/source/01.13-diagram.svg). That layer uses the template's panel and arrow definitions.
