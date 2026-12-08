@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.27
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 You ask an AI worker, “Read meeting.txt.” How does it know whether it has a file reader, and what information that reader needs?
 
