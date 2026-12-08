@@ -7,6 +7,14 @@ description: Run a bounded queue of illustrated-guide work orders or an indexed 
 
 Use ChatGPT Work as the controller. Reuse [draft-guide](../draft-guide/SKILL.md) for production and [review-publication](../review-publication/SKILL.md) for acceptance. Keep each issue's deliverable in its own PR; this is a queue of work orders, distinct from the single-PR topic/collection development loop. Do not merge without human authorization.
 
+## Reusable design assets
+
+“Execute #218” runs its listed asset issues in order. For an asset parent, use its child checklist as the bounded queue and the [storybook kit procedure](../../../design/storybook/README.md#produce-one-reusable-variation) as the producer's instructions. Each child names one variation and its intended use. Check the kit inventory, issue claims and existing PRs before dispatch.
+
+Apply the same claim, fresh producer, separate image-capable reviewer, repair limit, one-PR-per-issue and resume rules below. For the unaided reading, ask what expression or placement the reviewer sees in the preview. Then compare the exact source and preview to the original references and the child's acceptance criteria. Record the reviewed commit, original asset hash, independent verdict and checks in the child PR. A pose needs a reusable transparent image and an in-context preview. A placement needs editable settings and a preview assembled with the existing art.
+
+Advance when the child PR has passed review or the child has a recorded blocker independent of the next item. Keep the parent checkpoint current. Human approval and the accepted variations appearing in the kit on main complete an asset batch. Book indexes, guide research and Pages publication apply to guide deliverables.
+
 ## Parent work orders
 
 A guide issue defines one deliverable. A parent issue defines the outcome for an indexed topic or part, with a single scope line, for example:
