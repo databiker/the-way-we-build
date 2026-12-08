@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.36
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The agent says, “Fixed!” What, exactly, did it change?
 
