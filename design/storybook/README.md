@@ -4,7 +4,7 @@ Shared assets adopted through [PR #163](https://github.com/databiker/the-way-we-
 
 ![Fixed background](background.png)
 
-The kit separates fixed surroundings from the guide's teaching content. Every composition uses the same parchment/desk/village background, default upper-right owl/shelf, blank takeaway scroll, panel definition and bundled serif fonts. The owl is recurring visual identity; characters within a teaching diagram remain optional.
+The kit separates fixed surroundings from the guide's teaching content. The existing assembly template uses the default parchment/desk/village background, upper-right owl/shelf, blank takeaway scroll, panel definition and bundled serif fonts. These are reusable defaults, not mandatory arrangements for every illustrated page. The owl is recurring visual identity; characters within a teaching diagram remain optional.
 
 | Source | Purpose |
 | --- | --- |
@@ -15,6 +15,20 @@ The kit separates fixed surroundings from the guide's teaching content. Every co
 | [fonts/](fonts/) | Bundled Liberation Serif regular/bold and its license; embedded in assembled SVG. |
 
 The three PNGs were created with built-in image generation from the actual approved originals. They are derived artwork, not pixel extractions or replacements for those originals. Their original bytes are preserved. This is the editable assembly kit; human acceptance and merge were authorized in PR #163. New whole-page artwork follows the [current illustration procedure](../../.github/skills/design-illustration/SKILL.md) using the original references; use this kit when editable illustrated components are needed. Future owl poses can be separate static transparent assets with reviewed placements; this first proof includes one default pose.
+
+## Visual-language expansion
+
+Follow the [visual standard](../../docs/visual-guide.md#variation-within-the-visual-language). The existing assets remain approved defaults. The following are planned candidates, not assets that already exist:
+
+| Candidate | Purpose |
+| --- | --- |
+| Corrected background | Fix the awkward desk pen while preserving the parchment, desk and landscape treatment. |
+| Owl pose set | Alert, curious, sleepy, excited and playful; preserve recognizable character identity. |
+| Placement variants | Reviewed edge placements with sufficient space for the central teaching content. |
+| Layout examples | Scene, comparison, sequence, annotated object and relationship diagram. |
+| Shared teaching components | Paper cards, arrows, connectors and recurring props where reuse is useful. |
+
+For each new reusable asset, record its source reference revisions, intended use, preview and independent visual acceptance before adding it to the approved kit. Keep original artwork intact. Prove the expanded kit on several distinct concepts rather than regenerating the entire collection.
 
 ## Assemble one guide
 
