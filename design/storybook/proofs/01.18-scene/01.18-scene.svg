@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title desc">
+  <title id="title">When should a worker ask instead of guess?</title>
+  <desc id="desc">At a desk the worker asks the report owner whether to count only West sales ($60) or all sales ($90). Ava sold $20 in West, Ben $30 in East, and Mia $40 in West. The current report shows $50, and the files do not specify its scope.</desc>
+  <defs>
+    <style>
+      text {font-family: 'Liberation Serif', serif; fill: #173f77;}
+      .heading {fill:#251c13; font-weight:bold;}
+      .table {font-size:37px;}
+      .rule {stroke:#9f7854;stroke-opacity:.57;stroke-width:1.7;}
+    </style>
+  </defs>
+  <g id="surroundings">
+    <image xlink:href="../../background-refined.png" width="1672" height="941"/>
+    <svg x="1312" y="9" width="342" height="229" viewBox="300 0 1370 900">
+      <image xlink:href="../../owl-shelf-curious.png" width="1774" height="887"/>
+    </svg>
+    <svg x="215" y="787" width="1240" height="137" viewBox="40 155 2090 370" preserveAspectRatio="none">
+      <image xlink:href="../../takeaway-scroll.png" width="2172" height="724"/>
+    </svg>
+  </g>
+  <g id="introduction">
+    <text x="85" y="49" font-size="25" font-style="italic">Guide 01.18</text>
+    <text x="85" y="118" font-size="57" class="heading">When should a worker ask instead of guess?</text>
+    <text x="85" y="179" font-size="33">“Fix the total.” The report shows $50. The sales ledger tells a different story.</text>
+  </g>
+  <g id="sales-ledger">
+    <use xlink:href="../../template.svg#panel" x="98" y="246" width="536" height="440" preserveAspectRatio="none"/>
+    <text x="145" y="322" font-size="45" class="heading">Sales ledger</text>
+    <g font-size="29" font-style="italic">
+      <text x="146" y="380">Seller</text><text x="313" y="380">Region</text><text x="553" y="380" text-anchor="end">Sale</text>
+    </g>
+    <g class="rule">
+      <path d="M144 393 H559 M144 455 H559 M144 517 H559 M144 579 H559" fill="none"/>
+    </g>
+    <g class="table">
+      <text x="145" y="439">Ava</text><text x="313" y="439">West</text><text x="553" y="439" text-anchor="end">$20</text>
+      <text x="145" y="501">Ben</text><text x="313" y="501">East</text><text x="553" y="501" text-anchor="end">$30</text>
+      <text x="145" y="563">Mia</text><text x="313" y="563">West</text><text x="553" y="563" text-anchor="end">$40</text>
+    </g>
+    <text x="145" y="629" font-size="31" font-style="italic">Files checked. No scope specified.</text>
+  </g>
+  <g id="conversation">
+    <image xlink:href="01.18-conversation.png" x="670" y="324" width="822" height="463" preserveAspectRatio="xMidYMid meet"/>
+    <path d="M716 217 Q705 219 703 234 L701 294 Q703 310 720 311 L841 312 L830 350 L890 313 L1295 312 Q1310 311 1312 297 L1311 235 Q1309 219 1292 217 Z" stroke="#aa8053" stroke-width="2.8" fill="#fff3d7"/>
+    <text x="1008" y="256" font-size="34" text-anchor="middle" class="heading">“Should I count West only ($60)</text>
+    <text x="1008" y="294" font-size="34" text-anchor="middle" class="heading">or all regions ($90)?”</text>
+    <text x="688" y="652" text-anchor="middle" font-size="29" font-style="italic">Worker</text>
+    <text x="1498" y="652" text-anchor="middle" font-size="29" font-style="italic">Report owner</text>
+  </g>
+  <g id="takeaway">
+    <text x="300" y="837" font-size="29" class="heading">Key takeaway</text>
+    <text x="300" y="879" font-size="32">Ask the owner when the missing choice changes the result.</text>
+  </g>
+</svg>
