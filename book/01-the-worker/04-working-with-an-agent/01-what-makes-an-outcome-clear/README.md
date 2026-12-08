@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.33
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 “Fix the names” could mean correcting spelling, changing the order of a list or showing more of a person's name. An agent can carry out a plausible interpretation and still solve the wrong problem.
 
