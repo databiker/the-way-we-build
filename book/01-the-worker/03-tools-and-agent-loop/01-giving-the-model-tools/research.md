@@ -2,6 +2,21 @@
 
 [Guide 01.07](README.md)
 
+## Current question and findings · 2026-12-08
+
+Work order [#72](https://github.com/databiker/the-way-we-build/issues/72), parent [#196](https://github.com/databiker/the-way-we-build/issues/196). Question: **How can a model read a file or act outside its response?** The illustrated answer is one permitted read of a familiar text file. Schema details, tool discovery, interpreting results and the repeated agent loop belong to the following indexed guides.
+
+Opened and read all four current Microsoft primary sources below on 2026-12-08. Their displayed revision date is 2026-12-02. Applicability: the general mechanism and, where stated, Copilot harness sessions in VS Code; tool names, interfaces, organization policy and permissions vary. No installed VS Code/Copilot release or live agent trace was tested.
+
+- **Capability and output.** [Understand tools in AI agents](https://code.visualstudio.com/docs/agents/concepts/tools), introduction, “Tools in the agent loop” and “Control which tools are available”: tools read, search, edit or execute; output supplies subsequent context; enabled capability is distinct from call approval. This establishes supported behavior, not reliable selection or guaranteed completion.
+- **Actors.** [Understand agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses#follow-a-turn-through-an-agent-harness), introduction and “Follow a turn through an agent harness,” steps 1–5: the model returns a response or tool request; runtime software handles permissions, execution routing and the returned result. Its diagram explicitly shows responsibilities rather than deployment boundaries. The guide uses “runtime” first and introduces “harness” as the alternative term.
+- **Access and review.** [Manage approvals and permissions](https://code.visualstudio.com/docs/agents/run/approvals#how-approvals-work), “How approvals work” and “Tool approval”: approvals authorize actions within access restrictions. [Use tools with agents](https://code.visualstudio.com/docs/agents/run/tools#review-tool-calls-and-results), “Review tool calls and results”: inspect inputs/output; some calls run without prompting. The guide prescribes no universal control sequence or permission-setting change.
+- **Teaching construction and limits.** `meeting.txt` containing `Tuesday, 10:00` is invented source content, not retrieved information about a real meeting. The pictured successful read and answer are an explanatory trace, not an observed Copilot outcome. Reporting a failed read as a gap and checking claims against actual output are our engineering recommendations. The picture illustrates one successful request/result relationship; it does not establish that the model always uses output faithfully or that a read result proves an edit or test happened.
+
+**Alignment:** the current assigned scope needs no name-repair exercise or data-engineering prerequisites. The earlier shared research below remains historical support for neighboring drafts and their repair example. This revision replaces 01.07's earlier draft explanation; it does not alter or validate those guides. The full agent loop remains 01.08 at its current indexed position. No empirical performance claim needs an older study or a new benchmark.
+
+**Validation:** author inspected the actual original oracles and generated artwork. Structural checks and original-byte transfer verification are recorded in the PR handoff. No hands-on learner exercise, screenshot capture, installed product verification or agent success rate is claimed. Independent acceptance is pending.
+
 ## Research · Watch the agent work
 
 Verified 2026-12-05 for work order #11. Authoring evidence only; exclude from the published book. Operational sources below are Microsoft's current VS Code documentation (updated 2026-12-02), with Copilot sessions as the teaching target. No installed VS Code/Copilot version or live agent trace was tested.

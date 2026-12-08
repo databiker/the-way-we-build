@@ -2,14 +2,26 @@
 
 **Guide ID:** 01.07
 
-**Status:** Draft manuscript
+**Status:** Illustrated draft
 
-A **tool** gives an agent a way to interact with its environment: search, read a file, edit code, query data or run a test. The model requests an action; the runtime invokes a permitted tool and returns its result. Available tools and access determine what can happen. [How tools work](https://code.visualstudio.com/docs/agents/concepts/tools)
+How can a model read a file that you have not pasted into the conversation?
 
-For example, a file-search tool returns matching paths, and a file-read tool returns contents. An edit and a test command each require an actual action. A statement that a change was made or a test passed is not evidence that it happened.
+A **tool** gives the system around the model a callable capability: search for a file, read its contents, edit it or run a test. The model can request that capability. A file-reading tool supplies information; an editing tool changes something outside the response. [How tools work](https://code.visualstudio.com/docs/agents/concepts/tools)
 
-When a tool asks for approval, inspect the action and its target before allowing it.
+![A permitted file read: the model requests Read meeting.txt, runtime software checks permission and runs a file-reading tool, and the file's Tuesday, 10:00 result returns through the runtime as context for the model's answer.](01.07-giving-the-model-tools.png)
 
-**Tools connect generated instructions to observable actions in the environment.**
+Follow the request across the picture. You ask, “When is the meeting? Read meeting.txt.” The model requests a read. The **runtime** is the coordinating software, also called the **harness**: it applies permission rules and routes the request to the tool. The tool reads the file, and the runtime returns its output to the model. The model can now use that output in its answer. The three stations show responsibilities, not three physical machines. [How the harness coordinates a turn](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses#follow-a-turn-through-an-agent-harness)
+
+Here the returned text says “Tuesday, 10:00.” The request slip alone would not tell us that. This is a constructed successful read, not a recording of an agent session. If the file is missing or access is denied, a failed read supplies no evidence of the meeting time; the model should report the gap instead of inventing an answer.
+
+Having a reading tool does not by itself provide an editing capability or permission to change the file. The tools offered to the model and the access allowed in the environment constrain what it can do. If an approval prompt appears, inspect the requested action and its target before allowing it. Approval does not remove access restrictions, and some calls can run without a prompt. [Approvals and permissions](https://code.visualstudio.com/docs/agents/run/approvals#how-approvals-work)
+
+Keep three things separate when watching an agent: **what it requested, what actually ran and what came back**. “I changed the file” or “the test passed” is a claim to check against the action, resulting file and test output. In VS Code, you can expand tool calls to inspect their inputs and outputs. [Review tool calls and results](https://code.visualstudio.com/docs/agents/run/tools#review-tool-calls-and-results)
+
+If the picture stopped at “Read meeting.txt,” could you answer the meeting question? What evidence would still be missing?
+
+**The model requests. The runtime coordinates. The tool acts. Its result gives the model something new to work with.**
+
+Next, [look inside a tool call](../02-what-does-a-tool-call-look-like/README.md) to see how the requested operation and its inputs are represented.
 
 [Topic overview](../README.md) · [Supporting research](research.md)
