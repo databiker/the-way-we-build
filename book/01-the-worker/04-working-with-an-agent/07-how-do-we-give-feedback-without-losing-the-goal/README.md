@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.38
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The result is close, but one check still fails. What should you say next?
 
