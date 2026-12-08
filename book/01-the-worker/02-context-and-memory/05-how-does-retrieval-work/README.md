@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.22
 
-**Status:** Reviewed
+**Status:** Illustrated draft
 
 **Retrieval brings information from a stored source into the model's current context.** The agent finds candidate records, inspects what they contain, and follows references when it needs more evidence. A repository or search index helps locate information; it does not automatically put the whole project into every model request. [Microsoft: workspace search and reading](https://code.visualstudio.com/docs/agents/reference/workspace-context#search-and-read-tools)
 
@@ -10,7 +10,7 @@
 
 Follow the blue arrows. The first panel locates possible sources. The middle panel establishes what applies: `churn-r1.md` says 60 days but is superseded for July; `approvals.md` identifies `churn-r2.md` as the Data team's approved July revision. The right panel carries the 30-day excerpt and its approval into the next request. The approval is evidence for choosing that revision; a high search rank would not supply that reason.
 
-These are synthetic project records, available [beside the illustration brief](source/project-records/). Their short rule fragments teach source selection, not a complete churn calculation. The picture is an explanation, not a captured agent run.
+These are synthetic project records, available [in the teaching-records folder on GitHub](https://github.com/databiker/the-way-we-build/tree/main/book/01-the-worker/02-context-and-memory/05-how-does-retrieval-work/source/project-records). Their short rule fragments teach source selection, not a complete churn calculation. The picture is an explanation, not a captured agent run.
 
 Search can start from different clues. A filename search helps when you know the naming convention. Text search finds words or patterns in file contents. Semantic search looks for meaning when you do not know the exact wording; in VS Code, it needs an available workspace index. These are alternative discovery methods, not three mandatory steps. [Microsoft: search tools and semantic search](https://code.visualstudio.com/docs/agents/reference/workspace-context#semantic-search)
 
