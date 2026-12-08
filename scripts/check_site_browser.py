@@ -7,6 +7,7 @@ from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
+from build_site import Site
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -21,6 +22,9 @@ def main():
     parser.add_argument("--chromium", help="Optional path to an installed Chromium executable")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
+    chapters = Site(args.site, args.base_path).chapters
+    context = next(c for c in chapters if c.route == "book/the-worker/context-and-memory/")
+    following = chapters[chapters.index(context) + 1]
     base = args.base_path.strip("/")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -67,8 +71,13 @@ def main():
                         assert "/book/the-worker/context-and-memory/" in page.url
                         page.get_by_role("link", name="What changes in a fresh session?", exact=True).click()
                         assert page.locator(".chapter-ending").count() == 1
-                        assert page.locator('a[rel="next"]').count() == 0
-                        assert "Tools and the agent loop, is being written" in page.locator(".chapter-ending").inner_text()
+                        if (args.site / following.route / "index.html").is_file():
+                            assert page.locator('a[rel="next"]').get_attribute("href") == "/" + (base + "/" if base else "") + following.route
+                            page.locator('a[rel="next"]').click()
+                            assert page.get_by_role("heading", name=following.title, exact=True).count() == 1
+                        else:
+                            assert page.locator('a[rel="next"]').count() == 0
+                            assert f"{following.title}, is being written" in page.locator(".chapter-ending").inner_text()
                         page.goto(url + "guides/01.14/", wait_until="networkidle")
                         opener = page.locator(".expand-image").first
                         opener.click()
