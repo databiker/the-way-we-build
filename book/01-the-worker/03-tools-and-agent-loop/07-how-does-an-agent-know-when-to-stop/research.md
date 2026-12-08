@@ -16,4 +16,4 @@ The picture compares three possible runs of correcting `Bring teh book.` to `Bri
 
 ## Alignment
 
-Develops the existing guide scope: successful checks, missing permission and exhausted attempts, with handoff rather than indefinite correction. Preserves 01.29's distinction between planned work and observed work; leaves autonomy settings to 01.31. No neighboring guide changes are required.
+Develops the existing guide scope: successful checks, missing permission and exhausted attempts, with handoff rather than indefinite correction. Preserves 01.29's distinction between planned work and observed work; leaves autonomy settings to 01.32. No neighboring guide changes are required.
