@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.24
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 As a conversation grows, messages and tool results compete for the same finite context window. The software running the agent has to keep each model request within its limits. Two ways to make room are **trimming**, which removes selected material, and **compaction**, which replaces a longer history with a shorter representation. In VS Code, older conversation is automatically compacted into a summary as the limit approaches; earlier details can be summarized or omitted. [Microsoft: context window and compaction](https://code.visualstudio.com/docs/agents/concepts/context#context-window-and-compaction)
 
