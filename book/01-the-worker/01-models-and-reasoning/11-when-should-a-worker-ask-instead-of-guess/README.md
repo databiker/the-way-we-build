@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.18
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 ![An ambiguous request to fix a $50 report branches into two possible scopes: West only, Ava $20 plus Mia $40, gives $60; all regions also includes Ben's East $30 and gives $90. Checked files contain no approved scope, so the worker asks the owner which result is intended. Separate notes say to inspect an uncertain calculation and state a small reversible assumption about draft layout.](01.18-ask-instead-of-guess.png)
 
