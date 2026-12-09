@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.20
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Yesterday your report showed Summit Coffee in the East region. Today the customer table is empty. Can the report still find the column called `Region`?
 
