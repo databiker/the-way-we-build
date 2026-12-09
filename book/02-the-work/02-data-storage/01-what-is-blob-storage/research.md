@@ -10,7 +10,7 @@ Checked Microsoft’s Azure documentation on 2026-12-09.
 - [Naming and Referencing Containers, Blobs, and Metadata](https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata) (Azure Storage REST API, 2023-10-10), “Resource Names” and “Resource URI Syntax”. Names are unique within a container. The same name in a second container identifies another object. We show the part after the account endpoint for ordinary named containers. These are illustrative paths, not access credentials.
 - [Azure Data Lake Storage overview](https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction) (2026-07-03), “Built on Azure Blob Storage” and “Hierarchical directory structure”. Azure adds capabilities for analytics on this storage foundation. The picture describes Azure resources and makes no claim that a Fabric workspace maps to a storage account.
 
-The scroll describes interpretation by a reader or program. A file can already contain structured records when stored. Detecting duplicates is our example of an analytical task.
+A file can already contain structured records when stored. The revised scroll assigns duplicate detection to a program. This is an example of an analytical task, separate from storing the blob.
 
 ## Shared evidence
 
