@@ -10,9 +10,9 @@ The example also distinguishes the 700 free positions in the picture from a hypo
 
 Both existing destinations stay available. Guide 01.14 carries the combined explanation. [Guide 01.23](../../book/01-the-worker/02-context-and-memory/06-what-is-a-context-budget/README.md) keeps the full allocation exercise and its original illustration. Neither ID moves. Any decision to retire that second page is separate.
 
-The comparison below records the earlier pilot. Its six answers apply to the linked versions. The independent review of this revision is recorded on [PR #260](https://github.com/databiker/the-way-we-build/pull/260).
+[Independent publication review](https://github.com/databiker/the-way-we-build/pull/260#issuecomment-7556035100) accepted [the revised teaching copy at 844cb30](https://github.com/databiker/the-way-we-build/blob/844cb307bd1ce78a8c284c43de1238b710cb3e0e/book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md), including the 200-token cap and the 50-token reasoning example. The only subsequent change to the guide was its status, now **Reviewed**. The merge decision remains with the author.
 
-## Compare the actual guides
+## Earlier pilot · versions used for the six questions
 
 | Version | Read it | Teaching shape |
 | --- | --- | --- |
@@ -61,13 +61,13 @@ The baseline reader found the visual capacity tradeoff clear, but noted that 01.
 
 The bounded coverage check supports continuing with this combination for author review: the important budget distinctions fit around the accepted token picture without introducing the second business scenario. It does **not** show that comprehension improved: both AI readers answered the same questions successfully. The reason to prefer the candidate at this stage is editorial coherence and reduced repeated explanation, not a demonstrated learning gain.
 
-Independent publication review found no material technical or visual blocker for this bounded comparison, while noting that the original budget folios make full-input accounting visible and the candidate supplies it in prose. The draft stays at Illustrated draft: comparison readiness is not whole-guide publication acceptance. The review prompted the terminology/accounting clarifications above. Exact candidate-specific re-review and structural/site validation are recorded in [PR #260](https://github.com/databiker/the-way-we-build/pull/260). The final human decision is whether the single question reads better and retains enough depth. If that judgment or a novice trial finds the combined explanation crowded, retain separate guides or revise the boundary; a lower guide count is not acceptance evidence.
+The original review cleared the comparison and left that version at **Illustrated draft**. It noted that the budget illustration shows full-input accounting while the pilot explains it in prose. That feedback prompted the terminology and accounting clarifications. The author still needs to judge whether one question can carry the explanation without crowding the page.
 
 ## Limits of the original comparison
 
 This was one AI reader per version, not a human learner study. Citation requirements cannot eliminate a model's prior knowledge. No API call, live token-allocation experiment or measured model-quality improvement was performed. The numbers are illustrative capacity arithmetic. The reader responses are coverage evidence, not proof of audience engagement.
 
-If this candidate is accepted, choose its final location in the Worker sequence and decide how 01.23 remains resolvable before removing its standalone page. Update canonical indexes, navigation, affected links and dependent materials together. Preserve both original artworks and source research. This PR asks for comparison of one pilot, not approval to execute all 22 proposed destinations.
+The revised guide stays at 01.14. Retiring 01.23 or changing the wider reading order would require a separate decision covering existing links, indexes, navigation, artwork and source research.
 
 The first site run failed because an existing renderer test required the live token guide to contain a Markdown table. The pilot explains the bars in prose, so that content assumption no longer holds. The test now uses a small fixed Markdown table through the same guide-rendering path and retains its table/scroll-container/content assertions. No renderer or publication-status rule changed. Final workflow results are recorded in the PR.
 

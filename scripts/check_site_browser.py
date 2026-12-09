@@ -55,7 +55,8 @@ def main():
                         page = browser.new_page(viewport={"width": width, "height": 900})
                         page.on("pageerror", lambda error: errors.append(str(error)))
                         for route in routes:
-                            response = page.goto(url + route, wait_until="networkidle")
+                            response = page.goto(url + route, wait_until="load")
+                            page.evaluate("document.fonts.ready.then(() => true)")
                             assert response.status == 200, route
                             assert page.locator("h1").count() == 1, route
                             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (width, route, "page overflow")
@@ -63,6 +64,7 @@ def main():
                             # Images in the viewport must load, and all image URLs must be present.
                             for image in page.locator(".guide-body img").all():
                                 assert image.get_attribute("src"), route
+                                image.evaluate("img => { img.loading = 'eager'; return img.decode(); }")
                             if args.screenshots and width in (390, 1440) and route in ("", "book/the-worker/", "book/the-worker/context-and-memory/", viewer.route, "how-we-build/"):
                                 args.screenshots.mkdir(parents=True, exist_ok=True)
                                 filename = (route.strip("/").replace("/", "-") or "home") + f"-{width}.png"
@@ -74,8 +76,16 @@ def main():
                         page.locator(".chapter-contents summary").click()
                         assert page.locator(".chapter-contents").evaluate("el => el.open")
                         page.locator(".chapter-contents").get_by_role("link", name="When should a worker ask instead of guess?", exact=True).click()
-                        page.locator('a[rel="next"]').click()
-                        assert "/book/the-worker/context-and-memory/" in page.url
+                        if models.complete:
+                            page.locator('a[rel="next"]').click()
+                        else:
+                            # An incomplete chapter ends at its contents, not the next chapter.
+                            assert page.locator('a[rel="next"]').count() == 0
+                            assert "available guides" in page.locator(".chapter-ending").inner_text()
+                            page.locator(".reading-nav").get_by_role("link", name="Chapter contents").click()
+                            assert page.url == url + models.route
+                            page.goto(url + context.route)
+                        assert page.url == url + context.route
                         page.get_by_role("link", name="What changes in a fresh session?", exact=True).click()
                         assert page.locator(".chapter-ending").count() == 1
                         if (args.site / following.route / "index.html").is_file():
@@ -107,7 +117,9 @@ def main():
                         page.locator('a[rel="prev"]').click()
                         assert page.url == url + viewer.route
                         # Exercise the production renderer and CSS without publishing a fixture.
-                        page.set_content(table_page, wait_until="load")
+                        fixture_url = url + "table-fixture/"
+                        page.route(fixture_url, lambda route: route.fulfill(content_type="text/html", body=table_page))
+                        page.goto(fixture_url)
                         table = page.locator(".table-scroll")
                         assert "Up to 700 tokens" in table.inner_text()
                         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
