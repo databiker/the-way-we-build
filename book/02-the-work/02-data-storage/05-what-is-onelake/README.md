@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.03
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Where does Fabric keep the original cancellation notices and the table the team prepared? If Sales sets up a second workspace, will it need another data lake?
 
