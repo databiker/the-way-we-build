@@ -2,42 +2,34 @@
 
 **Guide ID:** 02.06
 
-**Status:** Draft manuscript
+**Status:** Illustrated draft
 
-The shortcut symbol beside `Customers` identifies a reference. The table appears inside `CustomerData`, yet another team maintains the records.
+Remember [customer 17](../../02-data-storage/07-what-is-a-sql-analytics-endpoint/)? The team corrected her name from **Ava** to **Eva**. Your lookup now says Eva. A freshly printed envelope still says Ava. Did someone miss the correction?
 
-A **OneLake shortcut** is a reference to another storage location. The **shortcut path** is where it appears; the **target path** is the location it points to. Supported targets include locations inside OneLake and external storage such as Azure Data Lake Storage Gen2 and Amazon S3. A lakehouse can recognize a shortcut to a supported Delta table in its Tables area as a table. [OneLake shortcuts — paths and targets](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts) · [Shortcuts in a lakehouse](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts)
+![In the CustomerPractice workspace, the CustomerData lakehouse has a shortcut at Tables/dbo/Customers. It points to the same path in SharedCustomerData in the CustomerSource workspace. The source and the shortcut give Eva for ID 17. A separate copy still says Ava. Both lists show Mia for ID 42.](02.06-shortcut.png)
 
-Here are the fictional details for the table we just counted. Both workspaces belong to `PracticeCo`:
+A **[OneLake shortcut](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts#what-are-shortcuts)** is a link to data stored elsewhere. The **shortcut path** is where you find the link. The **target path** is where it points.
 
-| Detail | Practice value |
-| --- | --- |
-| Consuming workspace and lakehouse | `CustomerPractice` / `CustomerData` |
-| Shortcut name and location within that lakehouse | `Customers` at `Tables/dbo/Customers` |
-| Target workspace and lakehouse | `CustomerSource` / `SharedCustomerData` |
-| Target location within that lakehouse | `Tables/dbo/Customers` |
-| Separate copied table in the consuming lakehouse | `Tables/dbo/CustomersSnapshot` |
+Start at the blue link on the left. In our fictional PracticeCo tenant, open the `CustomerPractice` workspace and find the **Lakehouse** item named `CustomerData`. Under **Tables** → **dbo** → **Customers**, the shortcut lets you [query the linked Delta table](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts#where-to-place-shortcuts-in-a-lakehouse).
 
-These are readable location records, not URLs to paste into a connection dialog. Notice that the two paths ending in `Tables/dbo/Customers` belong to different lakehouses. Keep the workspace and item with the path so that a teammate can distinguish them.
+Follow the arrow. The last part of the address still reads `Tables/dbo/Customers`. What changed? **Both the workspace and the lakehouse.** OneLake stores the table’s files and [transaction log](../11-what-does-a-transaction-log-tell-us/) in the `CustomerSource` workspace, inside the `SharedCustomerData` lakehouse. That’s where the owner made the correction.
 
-In the live sandbox, inspect the existing shortcut. In the Lakehouse explorer, open its **…** menu and choose **Manage shortcut** to view the target details. Record the consuming workspace, lakehouse and shortcut location, then the target workspace, item and path. Compare them with the organizer's source record. If your permissions or interface do not expose the details, ask for a read-only target record and label what you could not inspect yourself. Leave the shortcut unchanged. [OneLake quickstart — inspect an existing shortcut](https://learn.microsoft.com/en-us/fabric/onelake/quickstart-get-data#reuse-the-data-with-a-shortcut-from-a-second-lakehouse)
+Now compare the gold rows. Before the correction, the mailing team copied both rows into `dbo.CustomersSnapshot` in `CustomerData`. Nobody updated that copy. In this example, your later lookup through the shortcut sees the correction. The copy still has Ava.
 
-Now compare the reference with the separate copy. In our paper example, the owner copied the original three rows into `CustomersSnapshot`. At that moment both tables returned three. Later, the source owner adds customer C104, Willow Books, in the West region. The copied table is left unchanged. Assume a subsequent read through the shortcut sees that committed source update:
+Both lists have **two rows**. Even a perfect count would miss the one letter that changed.
 
-| Evidence in the constructed example | Through `Customers` shortcut | Separate `CustomersSnapshot` copy |
-| --- | --- | --- |
-| Initial row count | 3 | 3 |
-| Row count after the source addition | 4 | 3 |
-| Location supplying the rows | The target in `SharedCustomerData` | Separate stored data in `CustomerData` |
+## How do you check where a shortcut leads?
 
-Explain why the two counts diverge. The shortcut references the source; the copy retains its earlier rows until something updates it. Equal counts at the start did not establish how either table obtained its data. The target record supplies the missing evidence. This is a constructed comparison, not an observed Fabric run or a promise about update latency.
+Seeing a shortcut [doesn’t prove you can read the rows](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcut-security). You can trace the example on paper. To try it in the Fabric web portal, you’ll need an existing table shortcut you’re allowed to inspect and the organizer’s record of its source.
 
-If you have the prepared sandbox pair, inspect the copied table's location in its properties and count its rows with the same SQL pattern, using its actual name. Compare its location and count with the shortcut's target record and query result. Record whether the counts match; either result is useful. No source change is required, and matching counts alone do not prove identical contents or a shortcut relationship. The live evidence establishes only what you inspected and could read at that time.
+1. Record the workspace, lakehouse and path under **Tables**. Look for the little link on the table icon. You can also check for [**Shortcut Type** in its properties](https://learn.microsoft.com/en-us/fabric/onelake/shortcuts/create-onelake-shortcut#create-a-shortcut).
+2. In Lakehouse explorer, open the table’s **…** menu and choose [**Manage shortcut**](https://learn.microsoft.com/en-us/fabric/onelake/quickstart-get-data#reuse-the-data-with-a-shortcut-from-a-second-lakehouse). Read **Target location** and **Target subpath**. Close the pane without saving.
+3. Match the target item and path to the organizer’s source record. Include the target workspace. If details are hidden or disagree, stop and say what you couldn’t verify. Leave the shortcut and permissions unchanged.
 
-A shortcut does not grant permission to its target, and a moved or deleted target can break the reference. A shortcut is also not an independent backup. External shortcut configurations may cache data, so do not assume that every read always goes straight to a remote source. We chose a same-tenant OneLake target for this exercise and leave access configuration to the identity and permissions topic. [Shortcut behavior and caching](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts) · [Shortcut security](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcut-security)
+![Microsoft’s Manage shortcut pane shows the folder shortcut contoso_data under Tables. Its target location is SampleWarehouse and its target subpath is Tables/dbo.](02.06-manage-shortcut.png)
 
-Finish the storage trace by explaining the complete trace to a teammate, using your confirmed sandbox evidence or labeling the paper record as fictional: “In Fabric, workspace ___ contains lakehouse ___. Its customer table is exposed through shortcut ___, which points to ___ in workspace ___. The separate copy is stored at ___. I know the reference target from ___.” For the paper route, the consuming pair is `CustomerPractice` / `CustomerData`, the shortcut is `Customers`, and its target is `SharedCustomerData/Tables/dbo/Customers` in `CustomerSource`. The copy is `CustomerData/Tables/dbo/CustomersSnapshot`; the supplied shortcut details establish the reference.
+[Microsoft’s example](https://learn.microsoft.com/en-us/fabric/onelake/shortcuts/edit-delete-shortcut#edit-a-shortcut) shows a **folder** in `SampleWarehouse`. Can you name its workspace from this pane alone? That detail is missing. In our customer example, the tab on the right gives you the missing piece, `CustomerSource`.
 
-That trace reaches the upstream table in this example. It does not establish how that upstream table was originally populated or whether it is suitable for answering the churn question. We have enough of the map to begin working with the data. The workshop will return to who can create a reference and how to verify the intended identity.
+What about the envelope? **Check which table the printer’s list came from.** If the mailing team keeps printing from the unchanged `CustomersSnapshot`, correcting the source again won’t change a single letter on the next envelope.
 
 [Topic overview](../README.md) · [Supporting research](research.md)
