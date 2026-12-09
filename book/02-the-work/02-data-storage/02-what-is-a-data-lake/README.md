@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.08
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 What do a customer list, a photo and a record of website visits have in common? A team can keep all three in a **data lake**, a shared place to store many kinds of data for analysis as the collection grows.
 
