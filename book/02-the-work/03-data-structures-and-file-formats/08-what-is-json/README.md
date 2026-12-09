@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.13
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Sam is filling out a return form for the 5 kg box. The form asks for a box ID. Searching the shipping message for `id` turns up three numbers. Which one belongs on the form?
 
