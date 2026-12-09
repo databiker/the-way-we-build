@@ -10,9 +10,9 @@ You want to know why June’s deliveries were late. You have a year’s worth of
 
 A [**token**](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens) is a piece of text a model reads or writes. Look at the sleeping cat. “The cat naps.” has three words. Here’s how one **tokenizer**, the program that splits the text, turns them into five pieces.
 
-`The` · ` cat` · ` n` · `aps` · `.`
+`"The"` · `" cat"` · `" n"` · `"aps"` · `"."`
 
-The spaces travel with the next word or word fragment. Even the period gets a token. [Another tokenizer](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken) can split the same sentence differently.
+The quotes mark the edges of each piece. Notice the space before **cat** and the one before **n**. Even the period gets a token. [Another tokenizer](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken) can split the same sentence differently.
 
 ## How much room is left?
 
