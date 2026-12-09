@@ -1,8 +1,8 @@
 # Three ways to revise a page in The Worker
 
-[Inference](#inference) · [Tool results](#tool-results) · [Prompt examples](#prompt-examples) · [Reader check](#reader-check)
+[Inference](#inference) · [What the reruns showed](#what-the-reruns-showed) · [Tool results](#tool-results) · [Prompt examples](#prompt-examples) · [Reader check](#reader-check)
 
-**Review only.** Each proposal uses the existing picture and addresses the same question. Expand **Before** to compare the original reading text with **After**. The links to the complete pages point to [the baseline](https://github.com/databiker/the-way-we-build/tree/dd8567ed220ac048cc761abcc38661ec256bc62d). The excerpts omit status, navigation and production links. Local links point back to the same files.
+**Review only.** Each proposal uses the existing picture and addresses the same question. Expand **Before** to compare the original reading text with **After**. Inference also keeps the earlier rewrite for comparison. The links to the complete pages point to [the baseline](https://github.com/databiker/the-way-we-build/tree/dd8567ed220ac048cc761abcc38661ec256bc62d). The excerpts omit status, navigation and production links. Local links point back to the same files.
 
 [Work order 270](https://github.com/databiker/the-way-we-build/issues/270) follows the [Worker critique](the-worker-editorial-critique.md). The [token and context experiment](https://github.com/databiker/the-way-we-build/pull/260) tests combining pages. Here we leave the page boundaries alone and try the [editorial references](../editorial-references.md) on three different teaching problems.
 
@@ -29,7 +29,8 @@ Now change the supplied sentence to “The cat sat on the chair.” The same tra
 
 </details>
 
-### After
+<details>
+<summary><strong>Earlier rewrite</strong> · The version that prompted the rerun</summary>
 
 ![Three stages of text inference. A supplied passage, “The cat sat on the mat,” and question, “What did the cat sit on?”, enter a trained model. It estimates possible next tokens; A is selected. The reply grows from A to A mat to A mat. A return arrow includes the generated token in the next step. Weights stay unchanged; token boundaries are illustrative.](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-what-happens-when-a-model-answers.png)
 
@@ -47,13 +48,84 @@ That also explains a limit. The model can continue a mistaken account just as fl
 
 **During training, the weights change. Here, the reply grows while the weights stay the same.**
 
-### What to weigh
+**Earlier editorial assessment**
 
 **What changed.** The original explains the whole loop in a single paragraph. The revision stops at `A`. Following it back along the arrow, as one might follow [a single ring](../editorial-references.md#the-arrow-skips-the-interesting-part), lets the reader identify the new input to the next prediction. The period earns a second look.
 
 **Where it fits.** [Training](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/01-models-and-reasoning/02-how-does-a-model-learn/README.md) already used the cat to explain how weights change. Keeping the cat makes the new question easier to see. What changes during an answer? [Tokens](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md) can then explain why counting words would miss some of those steps.
 
 **Editorial call.** Try the new middle. Keep the original's quicker definition for someone arriving here directly. The extra attention to the period is useful only if readers see it as one possible split.
+
+</details>
+
+### After the rerun
+
+![Three stages of text inference. A supplied passage, “The cat sat on the mat,” and question, “What did the cat sit on?”, enter a trained model. It estimates possible next tokens; A is selected. The reply grows from A to A mat to A mat. A return arrow includes the generated token in the next step. Weights stay unchanged; token boundaries are illustrative.](../../book/01-the-worker/01-models-and-reasoning/03-what-happens-when-a-model-answers/01.13-what-happens-when-a-model-answers.png)
+
+When the reply is just **A**, how much of your message has the model seen?
+
+In the picture, all of it. The app prepares the sentence about the cat, your question and any instructions as small pieces of text called **tokens**. [What goes into a chat model](https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l17/notes.html)
+
+During **inference**, a trained model generates a reply. Its **weights**, the numbers adjusted during training, stay fixed. [How a model uses new information without retraining](https://openai.com/index/language-models-are-few-shot-learners/)
+
+In the middle panel, the model estimates how likely each token is to come next. The generation procedure selects **A**.
+
+Follow the return arrow. The next prediction uses the sentence, the question and now **A**. The reply grows to **A mat** and then **A mat.** Generation can stop at a special end token or a length limit. These steps are illustrative. Token boundaries vary by model. [How text generation works](https://huggingface.co/docs/transformers/en/llm_tutorial)
+
+Suppose you send the model this notice and ask, “Are we still meeting on Friday?”
+
+> See you on Friday.
+>
+> We’ve moved the meeting to Monday.
+
+The reply could start with **No**. Leave out the last line and **Yes** would fit.
+
+Now keep both lines and the same question. Which day fits next?
+
+- “No, it was moved **from** …”
+- “No, it was moved **to** …”
+
+Friday fits after **from**. Monday fits after **to**. Like **A** in the picture, the word just written becomes input for the next prediction.
+
+Checking the notice against your calendar would take a separate step.
+
+**The last line you supply can shape the first word of the reply. The words already in the reply help shape what comes next.**
+
+### What to weigh
+
+**Keep the two questions.** One changes the notice. The other changes just one word in the reply. A reader can predict two different days without changing a single fact. The return arrow explains why.
+
+**What still takes a leap.** Both completions are accurate. The page leaves the reader to work out how an early mistake could shape the rest of an answer. If that is the lesson we want, try this alternative in place of the two completions. This is an editor’s alternative. Neither writer saw it.
+
+> Keep the Monday correction. Suppose the answer begins “Yes” and continues “I’ll see you Friday.” Is that second phrase another reason to believe the meeting is on Friday?
+>
+> The model already had its own “Yes” to continue from. The rest of the sentence can fit that opening even when the opening conflicts with the notice. Check the date in the notice before you put it on your calendar.
+
+I would keep **from** and **to** here. The example builds on [training](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/01-models-and-reasoning/02-how-does-a-model-learn/README.md) and leaves [token boundaries](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md), [selection](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/01-models-and-reasoning/05-why-can-the-same-question-get-different-answers/README.md) and [factual reliability](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/01-models-and-reasoning/06-why-can-a-model-sound-right-and-still-be-wrong/README.md) to their own guides.
+
+### What the reruns showed
+
+Two fresh AI writers worked separately from the [one-sentence assignment](https://github.com/databiker/the-way-we-build/issues/53), the canonical guide, its research, illustration and neighboring pages. Each received the guidance for its run. Neither saw this comparison, the editorial discussion, the example used to test readers or a suggested lesson. The work was limited to prose.
+
+| What the writer saw | What the writer found |
+| --- | --- |
+| [Follow a detail to a consequence](https://github.com/databiker/the-way-we-build/commit/3fc91e3b8bafcaa2529ac1230d3b5325f7dd584a) | Why does the arrow carry both inputs? With just the original input, the model would still be starting the answer. With only “A” it would have no clue what the cat sat on. A useful explanation of the diagram. |
+| [Look for that effect in an ordinary result](https://github.com/databiker/the-way-we-build/commit/8d9e480d29cdf8cac0819f4313ef88e796888083) | The last line of a meeting notice can shape the first word of a reply. The writer also noticed that the first word can shape the rest. |
+
+**What review added.** The writer’s first example showed how changing the notice could turn “No” into “Yes.” The reader could explain that part. We asked the writer to make the other half of its own takeaway just as visible and consider what should stay fixed. The writer chose **from** and **to**. This took a review prompt. The work order stayed the same.
+
+**Before we asked about mistakes**, four independent AI readers saw the same picture, then one version each. We asked what the prose added and invited an example of their own.
+
+| Version | What its reader explained |
+| --- | --- |
+| Earlier rewrite | A model can correctly quote a false claim without checking it. |
+| First rerun | Changing where someone left their keys can change the answer after the same opening words. |
+| Second rerun before review | A Sunday exception at the bottom of an “Open daily” sign can change the first word of an answer. |
+| Second rerun after review | A shop used to open at nine and now opens at ten. With that same notice, “It opens at…” points to ten and “It used to open at…” points to nine. |
+
+**Then we asked about an error.** A train leaves at 8. A generated reminder says it leaves at 9 and proposes arriving at 8:45. All four readers explained how the mistaken 9 could shape the proposed arrival time. All four treated the 15-minute buffer as an assumption. None had spontaneously described an early mistake shaping a later detail. The follow-up produced a tie.
+
+The final reader explained both effects and volunteered a new example of the second. The cat walkthrough still repeats some of the picture. These were AI readings of working drafts, one per version. The two pre-review reruns received light wording edits after the readings. No human readers participated, and the results cannot establish a learning gain.
 
 ## Tool results
 
@@ -179,6 +251,8 @@ You still need to check that the stored names stayed intact. And if the name is 
 **Editorial call.** Try the new opening. It asks for a judgment the reader cannot make from the greeting alone. The original gives more explicit advice about hard-coding the sample. Keep that warning if readers take the sample as the whole task.
 
 ## Reader check
+
+**Original comparison.** The inference revision below is the one under **Earlier rewrite**. See [the rerun evidence](#what-the-reruns-showed) for the later test.
 
 Two independent AI readers each saw one set of three pages with the actual artwork. They received the same questions, with no editorial notes or access to the other version. These are paraphrases of their answers. **No human readers participated.** Each version had one reader, so differences in what they noticed are clues for editing, not evidence of a learning gain.
 
