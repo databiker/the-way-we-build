@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble a guide from the fixed storybook kit and editable SVG teaching content."""
+"""Assemble a guide from the shared design and editable SVG teaching content."""
 
 import argparse
 import base64
@@ -9,7 +9,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT / "design/storybook"
+DESIGN = ROOT / "design"
 SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 
@@ -30,17 +30,17 @@ def assemble(composition):
     data = json.loads(composition.read_text())
     # Fail early if the composition points to a missing canonical guide.
     source(data["guide"]).read_text()
-    tree = ET.parse(KIT / "template.svg")
+    tree = ET.parse(DESIGN / "template.svg")
     root = tree.getroot()
     for node in root.iter():
         if node.text and node.text.startswith("{{"):
             node.text = data[node.text[2:-2]]
         asset = node.attrib.pop("data-asset", None)
         if asset:
-            embed_png(node, KIT / asset)
+            embed_png(node, DESIGN / asset)
     style = root.find(f".//{{{SVG}}}style")
     for weight, name in [(400, "Regular"), (700, "Bold")]:
-        font = (KIT / f"fonts/LiberationSerif-{name}.ttf").read_bytes()
+        font = (DESIGN / f"fonts/LiberationSerif-{name}.ttf").read_bytes()
         style.text += ("@font-face {font-family:Storybook;font-weight:" + str(weight)
                        + ";src:url(data:font/ttf;base64," + base64.b64encode(font).decode()
                        + ") format('truetype');}")

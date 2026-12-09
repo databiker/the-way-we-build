@@ -18,7 +18,7 @@ Inspected the original images under `design/references/` at `b382e35bae99a152deb
 
 ## Rebuild
 
-From the repository root with Inkscape 1.4 and the bundled Liberation Serif fonts installed, assemble the kit. The temporary print file selects the [curious owl](../../../../../design/storybook/variants/curious.md) and [refined background](../../../../../design/storybook/variants/refined-background.md) and maps the font and image links for Inkscape.
+From the repository root with Inkscape 1.4 and the bundled Liberation Serif fonts installed, assemble the page. The temporary print file selects the [curious owl](../../../../../design/characters/owl-shelf-curious.png) and [refined background](../../../../../design/backgrounds/background-refined.png) and maps the font and image links for Inkscape.
 
 ```sh
 guide=book/02-the-work/03-data-structures-and-file-formats/11-what-does-a-transaction-log-tell-us
@@ -30,12 +30,13 @@ from pathlib import Path
 import sys
 
 render = Path(sys.argv[1])
-kit = Path("design/storybook")
+design = Path("design")
 page = (render / "page.svg").read_bytes()
-for old, new in [("owl-shelf", "owl-shelf-curious"), ("background", "background-refined")]:
-    original = b64encode((kit / f"{old}.png").read_bytes())
+for old, new in [("characters/owl-shelf", "characters/owl-shelf-curious"),
+                 ("backgrounds/background", "backgrounds/background-refined")]:
+    original = b64encode((design / f"{old}.png").read_bytes())
     assert page.count(original) == 1
-    page = page.replace(original, b64encode((kit / f"{new}.png").read_bytes()))
+    page = page.replace(original, b64encode((design / f"{new}.png").read_bytes()))
 page = page.replace(b'<svg xmlns=', b'<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns=')
 page = page.replace(b' href=', b' xlink:href=')
 page = page.replace(b'font-family: Storybook, serif', b'font-family: "Liberation Serif", serif')

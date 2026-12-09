@@ -36,11 +36,11 @@ The product is an [illustrated guide](docs/editorial-guide.md#guiding-intent) th
 | [Editorial standards](docs/editorial-guide.md) and [visual standards](docs/visual-guide.md) | What good looks like, including guide completion. |
 | [Skills](.github/skills/) | Procedures for particular kinds of work. |
 | [Templates](docs/templates/) | Guide, research note and topic index formats. |
-| [Design references](design/references/) | Approved visual examples; [Figma workspace](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH). |
+| [Design language](design/) | Shared artwork, meanings, references and template. [Figma workspace](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH). |
 | [Scripts](scripts/) | Deterministic checks and guide lookup. |
 | [GitHub issues](https://github.com/databiker/the-way-we-build/issues) | Work orders and their desired outcomes. |
 
-Open a numbered guide folder to read its `README.md` on GitHub. The guide, `research.md`, finished illustration and any supporting images linked for readers sit at the top level. Put any guide-specific files needed to rebuild the image in `source/`. Create that folder only when there are separate inputs. For an example, open [What is a token?](book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/). Topic indexes list these guides in reading order. Shared practice stays with the topic, and the collection’s reusable visual components live in the [storybook kit](design/storybook/).
+Open a numbered guide folder to read its `README.md` on GitHub. The guide, `research.md`, finished illustration and any supporting images linked for readers sit at the top level. Put any guide-specific files needed to rebuild the image in `source/`. Create that folder only when there are separate inputs. For an example, open [What is a token?](book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/). Topic indexes list these guides in reading order. Shared practice stays with the topic. Reusable artwork lives in [design/](design/).
 
 ### Find and validate
 
