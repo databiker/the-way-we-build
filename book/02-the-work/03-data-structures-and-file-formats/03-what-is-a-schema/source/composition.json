@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/03-data-structures-and-file-formats/03-what-is-a-schema/README.md",
+  "diagram": "book/02-the-work/03-data-structures-and-file-formats/03-what-is-a-schema/source/schema.svg",
+  "eyebrow": "Data structures",
+  "title": "What Is a Schema?",
+  "subtitle": "If the last row disappears, what can a report still know?",
+  "takeaway": "One schema tells you where to find the table. The other tells you what columns to expect.",
+  "description": "The dbo group contains two tables. BusinessCustomers defines three text columns independently of its rows."
+}
