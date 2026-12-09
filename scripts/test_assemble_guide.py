@@ -31,7 +31,7 @@ class StorybookAssemblyTest(unittest.TestCase):
     def test_diagram_embeds_its_local_png(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             directory = Path(tmp)
-            art = ROOT / "design/storybook/takeaway-scroll.png"
+            art = ROOT / "design/objects/takeaway-scroll.png"
             (directory / "art.png").write_bytes(art.read_bytes())
             diagram = directory / "diagram.svg"
             diagram.write_text(f'<svg xmlns="{SVG}"><image href="art.png"/></svg>')
@@ -54,9 +54,11 @@ class StorybookAssemblyTest(unittest.TestCase):
                 surroundings = root.find(f"{{{SVG}}}g[@id='fixed-surroundings']")
                 images = list(surroundings.iter(f"{{{SVG}}}image"))
                 self.assertEqual(3, len(images))
-                for image, filename in zip(images, ["background.png", "owl-shelf.png", "takeaway-scroll.png"]):
+                sources = ["backgrounds/background.png", "characters/owl-shelf.png",
+                           "objects/takeaway-scroll.png"]
+                for image, filename in zip(images, sources):
                     embedded = base64.b64decode(image.attrib["href"].split(",", 1)[1])
-                    self.assertEqual((ROOT / "design/storybook" / filename).read_bytes(), embedded)
+                    self.assertEqual((ROOT / "design" / filename).read_bytes(), embedded)
                 self.assertNotIn(b"{{", first)
                 self.assertNotIn(b"data-asset", first)
 

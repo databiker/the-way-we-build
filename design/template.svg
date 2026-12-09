@@ -18,12 +18,12 @@
     </marker>
   </defs>
   <g id="fixed-surroundings">
-    <image data-asset="background.png" width="1672" height="941"/>
+    <image data-asset="backgrounds/background.png" width="1672" height="941"/>
     <svg x="1312" y="9" width="342" height="229" viewBox="300 0 1370 900">
-      <image data-asset="owl-shelf.png" width="1774" height="887"/>
+      <image data-asset="characters/owl-shelf.png" width="1774" height="887"/>
     </svg>
     <svg x="215" y="787" width="1240" height="137" viewBox="40 155 2090 370" preserveAspectRatio="none">
-      <image data-asset="takeaway-scroll.png" width="2172" height="724"/>
+      <image data-asset="objects/takeaway-scroll.png" width="2172" height="724"/>
     </svg>
   </g>
   <text id="eyebrow" x="85" y="48" font-size="25" font-style="italic">{{eyebrow}}</text>

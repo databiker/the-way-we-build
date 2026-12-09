@@ -20,4 +20,4 @@ Now change the supplied sentence to “The cat sat on the chair.” The same tra
 
 [Topic overview](../README.md) · [Supporting research](research.md) · [Next: What is a token?](../04-what-is-a-token/README.md)
 
-[Editable illustration source](source/01.13-composition.json) · [Shared storybook kit](../../../../design/storybook/README.md)
+[Editable illustration source](source/01.13-composition.json) · [Design language](../../../../design/README.md)

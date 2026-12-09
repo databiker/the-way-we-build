@@ -158,7 +158,7 @@ class Site:
         lines = book.read(guide.source).splitlines()
         body = "\n".join(line for line in lines[1:]
                          if not re.match(r"^\*\*(Guide ID|Status):\*\*", line)
-                         and not re.match(r"^\[(Topic overview|Editable illustration source|Shared storybook kit)\]\(", line))
+                         and not re.match(r"^\[(Topic overview|Editable illustration source)\]\(", line))
         md = markdown.Markdown(extensions=["tables", "fenced_code", "md_in_html"])
         # Fenced code is already stashed (priority 25); HTML is parsed next (20).
         md.preprocessors.register(PracticeDetails(md), "practice_details", 21)
@@ -206,7 +206,7 @@ class Site:
 
     def home(self):
         first = self.guides[0]
-        owl = self.media(ROOT / "design/storybook/owl-shelf.png")
+        owl = self.media(ROOT / "design/characters/owl-shelf.png")
         parts = []
         for part in self.parts:
             available = sum(bool(c.guides) for c in part.chapters)
@@ -314,7 +314,7 @@ class Site:
             raise ValueError("Output must not contain the repository or overlap the book")
         self.out.mkdir(parents=True, exist_ok=True)
         shutil.copytree(ROOT / "site/assets", self.out / "assets", dirs_exist_ok=True)
-        shutil.copytree(ROOT / "design/storybook/fonts", self.out / "assets/fonts", dirs_exist_ok=True)
+        shutil.copytree(ROOT / "design/fonts", self.out / "assets/fonts", dirs_exist_ok=True)
         self.home()
         self.part_pages()
         self.chapter_pages()
