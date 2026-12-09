@@ -2,6 +2,8 @@
 
 ## Changes
 
+<!-- Bird by bird. What problem does this solve today? What could we remove and still meet the acceptance criteria? -->
+
 ## Validation
 
 ## Limitations and follow-up
