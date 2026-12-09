@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.09
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 “How many customers left in May?” Next month someone will ask about June. How much of May’s work can you use again?
 
