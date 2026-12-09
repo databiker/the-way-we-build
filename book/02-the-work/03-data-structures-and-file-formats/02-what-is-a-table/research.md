@@ -2,11 +2,10 @@
 
 [Guide 02.05](README.md)
 
-Verified 2026-12-05 by opening the official sources below. Fabric claims concern the current service documentation, not a pinned tenant build. No live Fabric tenant was used. Practice names, rows and before/after counts are constructed teaching inputs.
+Verified 2026-12-09 against Microsoft Learn. The SQL references use the ver17 documentation view and explicitly include SQL analytics endpoints in Microsoft Fabric.
 
-- **Table structure and physical representation.** The explorer source above supports viewing rows, columns and data types. Delta Lake project, [FAQ](https://docs.delta.io/delta-faq/#what-format-does-delta-lake-use-to-store-data), “What format does Delta Lake use to store data?”: Parquet data plus a transaction log tracking committed changes. Limit: schema/type structure and row counts do not establish business grain, uniqueness or churn; the practice source description explicitly supplies one-row-per-customer meaning. No log manipulation or Delta feature/version compatibility claim is needed.
-- **Exercise design.** `COUNT(*)` over the three supplied rows yields 3; bracketed two-part names use the confirmed endpoint schema and table name. Microsoft, [Reserved keywords (Transact-SQL)](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reserved-keywords-transact-sql?view=sql-server-ver17), introduction and reserved list, applies to Fabric SQL analytics endpoints and lists ROWCOUNT; delimit the alias as `[RowCount]`. This is a proposed introductory read query, not a tenant test. Distinguish a schema namespace (`dbo`) from row structure. Preserve the outline's sample-query, schema inspection, row-count and row-meaning outcomes.
-
-## Shared evidence
-
-- [Find the customer data](../../02-data-storage/06-what-is-a-lakehouse/research.md)
+- [Tables](https://learn.microsoft.com/en-us/sql/relational-databases/tables/tables?view=sql-server-ver17), opening definition and employee example. Rows collect records and columns describe fields. The issuer supplies the one-business-per-row rule. The grid cannot guarantee compliance.
+- [COUNT (Transact-SQL)](https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql?view=sql-server-ver17), Arguments, asterisk. A repeat counts again. [Reserved keywords](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reserved-keywords-transact-sql?view=sql-server-ver17), ROWCOUNT, checked 2026-12-05, explains the delimited alias.
+- [Navigate the Lakehouse explorer](https://learn.microsoft.com/en-us/fabric/data-engineering/navigate-lakehouse-explorer), updated 2026-11-09, table preview and Table overview (preview). The Columns card includes names and types. Availability depends on the current Fabric experience. No tenant was tested.
+- The three text fields and business records are constructed for dbo.BusinessCustomers, separate from the [endpoint example](../../02-data-storage/07-what-is-a-sql-analytics-endpoint/). Two West entries plus one East entry give three rows. Repeating C102 adds one row and no business. A count alone cannot prove completeness or churn.
+- The earlier manuscript’s physical storage detail belongs with [Delta Lake](../10-what-is-delta-lake/). The Delta project [FAQ](https://docs.delta.io/delta-faq/#what-format-does-delta-lake-use-to-store-data), storage format, verified 2026-12-05, describes Parquet and the transaction log. No file inspection is required here.

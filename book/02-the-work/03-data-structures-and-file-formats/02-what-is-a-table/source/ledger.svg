@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="leather" x2="0" y2="1">
+      <stop stop-color="#c68748"/><stop offset=".08" stop-color="#905127"/><stop offset=".55" stop-color="#6a371b"/><stop offset=".96" stop-color="#a06032"/><stop offset="1" stop-color="#592c16"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".08" y2="1">
+      <stop stop-color="#e1b67d"/><stop offset=".04" stop-color="#ffeac0"/><stop offset=".35" stop-color="#fff6dd"/><stop offset=".95" stop-color="#fff0d1"/><stop offset="1" stop-color="#e0ae70"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="4" stitchTiles="stitch"/></filter>
+    <g id="ring">
+      <circle r="13" fill="#633b1f" stroke="#dda760" stroke-width="4"/>
+      <path d="M-47 4 Q-34 -26 -2 -2" fill="none" stroke="#472410" stroke-width="15" stroke-linecap="round"/>
+      <path d="M-47 1 Q-34 -28 -2 -5" fill="none" stroke="#d79a3b" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-46 -1 Q-32 -24 -5 -7" fill="none" stroke="#fff1a6" stroke-width="3"/>
+    </g>
+  </defs>
+  <g transform="translate(95 273)">
+    <rect x="3" y="12" width="1030" height="405" rx="20" fill="#603817" opacity=".23"/>
+    <rect width="1030" height="405" rx="18" fill="url(#leather)" stroke="#512e1d" stroke-width="4"/>
+    <rect x="9" y="9" width="1012" height="387" rx="12" fill="none" stroke="#f8c881" stroke-dasharray="8 5" stroke-width="2"/>
+    <path d="M44 24 L1010 25 1008 385 42 382Z" fill="#ecc589" stroke="#5b321d" stroke-width="3"/>
+    <path d="M36 21 Q233 14 505 21 L740 18 744 21 998 18 1000 113 997 118 1001 371 Q688 378 393 372 L38 374Z" fill="url(#paper)" stroke="#ac743e" stroke-width="3"/>
+    <path d="M79 42 H975 V120 H79Z" fill="#bdd4e1"/>
+    <path d="M732 40 Q839 35 975 43 L974 353 730 351Z" fill="#ffda64" opacity=".79"/>
+    <path d="M76 277 Q275 272 732 275 V351 L77 352Z" fill="#a4d8e4"/>
+    <path d="M76 43 H974 V352 H76Z M76 120 H974 M76 197 H974 M76 274 H974 M334 43 V352 M732 43 V352" stroke="#644a30" stroke-width="2.5" fill="none"/>
+    <rect x="100" y="43" width="828" height="300" filter="url(#grain)" opacity=".15"/>
+    <use href="#ring" x="52" y="80"/><use href="#ring" x="52" y="197"/><use href="#ring" x="52" y="317"/>
+    <g text-anchor="middle" font-size="39">
+      <text y="95" class="heading"><tspan x="205">CustomerId</tspan><tspan x="533">CustomerName</tspan><tspan x="853">Region</tspan></text>
+      <text y="172"><tspan x="205">C101</tspan><tspan x="533">Alder Bikes</tspan><tspan x="853">West</tspan></text>
+      <text y="249"><tspan x="205">C102</tspan><tspan x="533">Harbor Tools</tspan><tspan x="853">West</tspan></text>
+      <text y="326" font-weight="bold"><tspan x="205">C103</tspan><tspan x="533">Summit Coffee</tspan><tspan x="853">East</tspan></text>
+    </g>
+    <path d="M909 289 C874 272 782 278 780 313 S920 356 926 313 Q929 291 886 284" stroke="#9c3419" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g font-size="34">
+    <text x="947" y="228" text-anchor="middle"><tspan class="heading">Column</tspan> · One kind of detail</text>
+    <path d="M948 238 V305" class="storybook-connector"/>
+    <text x="1220" y="519" class="heading">Cell</text>
+    <text x="1220" y="562">One value where</text>
+    <text x="1220" y="603">the two meet</text>
+    <path d="M1202 540 Q1154 578 1029 584" class="storybook-connector"/>
+    <text x="372" y="746" text-anchor="middle"><tspan class="heading">Row</tspan> · One record</text>
+    <path d="M372 711 V613" class="storybook-connector"/>
+  </g>
+</svg>
