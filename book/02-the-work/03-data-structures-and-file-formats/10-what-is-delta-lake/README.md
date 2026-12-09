@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.15
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The shop’s sales total is $90. At closing time, one till sends in a $10 sale, then another sends in a $25 sale. If you check the total between deliveries, will you see $100?
 
