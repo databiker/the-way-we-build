@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.21
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 A customer gives you the ID `01022026`. After an import, the report shows `1022026`. Where did the first zero go?
 
