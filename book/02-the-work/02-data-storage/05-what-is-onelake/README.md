@@ -2,29 +2,22 @@
 
 **Guide ID:** 02.03
 
-**Status:** Draft manuscript
+**Status:** Illustrated draft
 
-Do Fabric workspaces each need their own storage account?
+Where does Fabric keep the original cancellation notices and the table the team prepared? If Sales sets up a second workspace, will it need another data lake?
 
-Fabric provides **OneLake**, a shared organizational data lake. Each Fabric tenant has one OneLake. Within that shared organization, workspaces and data items provide structure and distribute responsibility. OneLake is built on Azure Data Lake Storage Gen2, so the storage foundation we just met sits beneath Fabric's shared lake. We do not need to provision our own Azure storage account to use OneLake. OneLake is not a second workspace we need to create for this exercise. [OneLake — unified data storage](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview#unified-data-storage) · [Fabric overview — OneLake](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)
+![Two piers share one lake in the PracticeCo tenant. The CustomerPractice workspace holds the CustomerData lakehouse, with Files and Tables inside. Across OneLake, the Sales workspace has a lock on its door.](02.03-onelake.png)
 
-Let's extend our practice address just far enough to recognize it:
+Follow the water from one pier to the other. **[OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview#unified-data-storage) is the data lake Fabric provides for the whole tenant.** Fabric supplies it automatically, so the Sales team can use the same lake without setting up a storage account of its own.
 
-| Level | Our example | What to identify |
-| --- | --- | --- |
-| Tenant | `PracticeCo` | The organizational environment containing OneLake. |
-| Workspace | `CustomerPractice` | The container holding our related items. |
-| Data item | `CustomerData` | The lakehouse we are visiting. |
-| Areas within the lakehouse | **Files** and **Tables** | The two areas we will explore next. |
+How would you tell a colleague where to find the notices? “In OneLake” gets them as far as the water. Read the signs on the left to give them the rest of the address.
 
-Open the training lakehouse by selecting its item in the workspace. In the **Lakehouse explorer**, locate **Files** and **Tables**. For now, simply identify them; there is no need to upload a file, run code or inspect a customer record. Both belong to the lakehouse's view of data in OneLake. [Lakehouse explorer](https://learn.microsoft.com/en-us/fabric/data-engineering/navigate-lakehouse-explorer) · [OneLake lakehouse quickstart](https://learn.microsoft.com/en-us/fabric/onelake/create-lakehouse-onelake)
+In our fictional training tenant, **PracticeCo**, open the **CustomerPractice** workspace and choose the **CustomerData** lakehouse. The team kept the notices in **Files** and the prepared table in **Tables**. Those are [two areas of the same lakehouse](https://learn.microsoft.com/en-us/fabric/data-engineering/navigate-lakehouse-explorer). In this example, OneLake stores both.
 
-If the lakehouse will not open, record where you stopped and ask the training organizer to confirm the sandbox and access. If you are following on paper, use the address table to identify the containing workspace and item; the expected pair is `CustomerPractice` and `CustomerData`. Neither route requires changing permissions.
+Now look across at the padlock. Could your colleague read the Sales figures too? You can’t tell from the lake they share. Workspace administrators can [assign different roles](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces), and [permissions can vary by table](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview#security). Directions tell someone where to look. They still need permission to read what’s there.
 
-Finish this sentence using your own confirmed observations, or explicitly label it as the fictional example: “I am using Fabric. The lakehouse ___ belongs to workspace ___. Its Files and Tables are organized within OneLake.” Separately record the assigned capacity and your role, marking unknowns rather than guessing.
+Try giving directions from the picture for someone who wants the prepared table. Only the last step changes. Choose **Tables**.
 
-Shared storage has a limit. Shared storage does not mean everyone may open every record. Seeing an item in a list also does not prove that we can read all its data. Workspace roles and data permissions still matter. [Workspace roles and data access](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces)
-
-We have located a place to investigate. We have not yet established which customer records it exposes or where those records originated. Next we will open the lakehouse more carefully, recognize a table and follow the reference that may lead us to data held elsewhere.
+Once you get there, [how can you tell whether a table lives here or points somewhere else?](../06-what-is-a-lakehouse/)
 
 [Topic overview](../README.md) · [Supporting research](research.md)
