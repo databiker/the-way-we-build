@@ -2,7 +2,7 @@
 
 [Inference](#inference) · [Tool results](#tool-results) · [Prompt examples](#prompt-examples) · [Reader check](#reader-check)
 
-**Review only.** Each proposal uses the existing picture and addresses the same question. Expand **Before** to compare the original reading text with **After**. The links to the complete pages point to [the baseline](https://github.com/databiker/the-way-we-build/tree/dd8567ed220ac048cc761abcc38661ec256bc62d). The excerpts omit status, navigation and production links. Local destinations have been rebased.
+**Review only.** Each proposal uses the existing picture and addresses the same question. Expand **Before** to compare the original reading text with **After**. The links to the complete pages point to [the baseline](https://github.com/databiker/the-way-we-build/tree/dd8567ed220ac048cc761abcc38661ec256bc62d). The excerpts omit status, navigation and production links. Local links point back to the same files.
 
 [Work order 270](https://github.com/databiker/the-way-we-build/issues/270) follows the [Worker critique](the-worker-editorial-critique.md). The [token and context experiment](https://github.com/databiker/the-way-we-build/pull/260) tests combining pages. Here we leave the page boundaries alone and try the [editorial references](../editorial-references.md) on three different teaching problems.
 
@@ -43,7 +43,7 @@ Look closely at the last two lines. The only thing added to `A mat` is a period.
 
 Now replace *mat* with *chair* in the sentence you supply. The same model could answer “A chair.” Its input changed. Its **weights**, the numbers adjusted during training, stayed put. [Using a trained model without updating its weights](https://openai.com/index/language-models-are-few-shot-learners/)
 
-That also explains a limit. The model can continue whatever account you give it, even a mistaken one. Looking up a record or checking it against another source takes a separate step that an application can arrange.
+That also explains a limit. The model can continue a mistaken account just as fluently. Generating the next token doesn’t automatically look up a record or verify a fact. An application can supply a source or arrange a separate check.
 
 **During training, the weights change. Here, the reply grows while the weights stay the same.**
 
@@ -101,7 +101,7 @@ The picture shows three alternatives for one request. Only the ticket on the lef
 
 Now suppose you shorten the note. The old ticket still says 42. **What does it tell you about the edited note?**
 
-It tells you how long the earlier version was. Count the saved `note.txt` again. If the new ticket says 28, the note fits, even though both tickets say `success: true`. For an important check, confirm the file, version and counting rule, then verify the count independently.
+It tells you how long the earlier version was. Count the saved `note.txt` again. If the new ticket says 28, the note fits, even though both tickets say `success: true`. Even a fresh count can be wrong. For an important check, match the ticket to the call for the right file and version, then verify the count independently using the agreed rule.
 
 The tickets are invented for this illustration. Tools can return text or structured values, and the labels vary. [Tool result formats](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#tool-result)
 
@@ -150,7 +150,7 @@ Would you accept `Hello, Maya!`?
 
 ![A rule says to greet using the full saved name. Two illustrated papers contrast Maya Chen becoming Hello, Maya Chen! with a rejected Hello, Maya! that drops Chen. A separate card checks Amina Noor Patel against the expected full greeting. The scroll says: Show the pattern. Check beyond it.](../../book/01-the-worker/04-working-with-an-agent/03-when-should-we-provide-an-example/01.35-provide-example.png)
 
-Look at the saved name on the card with the red cross. It's `Maya Chen`, so the greeting drops `Chen`. If the saved name were simply `Maya`, that very same greeting would be exactly right.
+Look at the saved name on the right-hand card. It's `Maya Chen`, so the greeting drops `Chen`. If the saved name were simply `Maya`, that very same greeting would be exactly right.
 
 **Give an example when two people could read your request and picture different results.** It can settle a question of tone, format or what to do with a particular input. For a greeting, “use the full name” leaves the punctuation open. Pairing a saved name with the greeting shows both the name to keep and the format you want. [Using examples with Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#give-examples)
 
@@ -172,9 +172,9 @@ You still need to check that the stored names stayed intact. And if the name is 
 
 ### What to weigh
 
-**What changed.** The original explains the red cross and later qualifies it. The revision holds `Hello, Maya!` still and changes the saved name, borrowing [Red Blob Games' comparison](../editorial-references.md#either-answer-looks-reasonable). Then it turns the bottom card into a way to catch a program that happens to pass the first example.
+**What changed.** The original explains the red cross and later qualifies it. The revision holds `Hello, Maya!` still and changes the saved name, borrowing [Red Blob Games' comparison](../editorial-references.md#either-answer-looks-reasonable). Both versions use the bottom card. The revision asks the reader to predict the two-word shortcut’s failure before explaining it.
 
-**Where it fits.** [Writing a prompt](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/04-working-with-an-agent/02-what-makes-a-useful-prompt/README.md) leaves open how to communicate an ambiguous detail. The two names make that decision concrete before [Copilot](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/04-working-with-an-agent/04-meet-github-copilot/README.md) introduces the environment where a reader can inspect the work.
+**Where it fits.** [Clear outcomes](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/04-working-with-an-agent/01-what-makes-an-outcome-clear/README.md) already compares Maya and Maya Chen. [Writing a prompt](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/04-working-with-an-agent/02-what-makes-a-useful-prompt/README.md) asks what to do if words still leave room for doubt. This page separates the case you show the agent from the case you save to check its work. [Copilot](https://github.com/databiker/the-way-we-build/blob/dd8567ed220ac048cc761abcc38661ec256bc62d/book/01-the-worker/04-working-with-an-agent/04-meet-github-copilot/README.md) introduces the environment where you can do that.
 
 **Editorial call.** Try the new opening. It asks for a judgment the reader cannot make from the greeting alone. The original gives more explicit advice about hard-coding the sample. Keep that warning if readers take the sample as the whole task.
 
@@ -188,6 +188,6 @@ Two independent AI readers each saw one set of three pages with the actual artwo
 | An old count says 28. After an edit no count comes back. Can you report success? | Only the old note is known to fit. Inspect the call and get a fresh measurement. | Same conclusion. Check completion, output and expected format, then recount the current file. |
 | Is `Hello, Jo!` right? How could you catch a two-word cutoff? | Asked for the saved name. Tried `Jo Ann Lee` and predicted the loss of `Lee`. | Required `Jo` to be the whole name. Tried `Jo Lin Santos`, predicted the loss of `Santos` and proposed checking storage too. |
 
-Both readers could answer all three questions. Both hesitated over the visible digits on the counter above the empty tray. The revised copy now directs attention to what reached the worker. We also clarified the location of the red cross and who stops generation. These edits followed the first reading.
+Both readers could answer all three questions. Both hesitated over the visible digits on the counter above the empty tray. The revised copy now directs attention to what reached the worker. We also clarified where to look on the greeting card, who stops generation and why even a fresh count needs checking. These edits followed the first reading.
 
-**The most useful next comparison** is to show a new reader one version of the greeting page, then ask about a one-word greeting without giving the saved name. See whether they ask for it before deciding. If they already do that with the original, the shorter path is a matter of preference.
+**A useful human check.** Give a reader the greeting page and a new task. Ask which example they would put in the prompt, which one they would keep back and what mistake it might catch. A reader who can repeat the greeting but cannot choose a different test case has missed the point.

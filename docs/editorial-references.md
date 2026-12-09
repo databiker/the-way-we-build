@@ -6,9 +6,9 @@ When the facts are right but the page still feels flat, look for the part the re
 
 [Cosmic Notes](https://azurecosmosdb.github.io/CosmicNotes/) introduces Cosmos DB through drawings. Open [the partitioning drawing](https://azurecosmosdb.github.io/CosmicNotes/images/3.png), then [the one about choosing a key](https://azurecosmosdb.github.io/CosmicNotes/images/4.png). Follow Deborah's green group across both.
 
-The first drawing shows which records belong together. The next keeps those groups and asks whether the arrangement works. Three groups can each hold 100 GB and still get 100, 10 and 10,000 requests per second. A reader who just learned how to divide up the data now has a reason to care where the requests go.
+The first drawing shows which records belong together. The next keeps those groups and asks whether the arrangement works. The drawing gives the three groups equal amounts of data but labels them 100, 10 and 10,000 requests per second. A reader who just learned how to divide up the data now has a reason to care where the requests go.
 
-**Our reading.** Keep the familiar detail if it lets a reader see a new problem. Try covering the second drawing. If knowing the first already settles the second question, reconsider the page boundary. Those traffic figures illustrate a possibility. They set no performance threshold.
+**Our reading.** Keep the familiar detail if it lets a reader see a new problem. Try covering the second drawing. If knowing the first already settles the second question, reconsider the page boundary. The figures illustrate a contrast. They give no product limits or performance thresholds.
 
 ## The reader knows the term but misses the consequence
 
