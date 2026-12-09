@@ -7,7 +7,7 @@ Meet the model, choose a model for the job, and understand the role of reasoning
 1. [What is a large language model?](01-meet-the-language-model/)
 2. [How does a model learn?](02-how-does-a-model-learn/)
 3. [What happens when a model answers?](03-what-happens-when-a-model-answers/)
-4. [What is a token?](04-what-is-a-token/)
+4. [How much should I give it to read?](04-what-is-a-token/)
 5. [Why can the same question get different answers?](05-why-can-the-same-question-get-different-answers/)
 6. [Why can a model sound right and still be wrong?](06-why-can-a-model-sound-right-and-still-be-wrong/)
 7. [What can a model see and produce?](07-what-can-a-model-see-and-produce/)

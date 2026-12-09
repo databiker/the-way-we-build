@@ -1,4 +1,4 @@
-# Research · What is a token?
+# Research · How much should I give it to read?
 
 [Guide 01.14](README.md)
 
@@ -21,3 +21,26 @@ Ran `tiktoken` 0.14.0 with `get_encoding("cl100k_base")`, called `encode` on eac
 ## Worked report comparison
 
 The report and its June delivery details are fictional. The 1,000-token window and the two input totals are illustrative. Both totals include the same question, app instructions and message formatting. Only the pasted report text changes. At that window size, 1,000 − 900 = 100 and 1,000 − 300 = 700. Removing 600 tokens of unrelated material leaves 600 more positions for generated tokens. The guide describes available room. A separate output limit, internal reasoning or an earlier stopping point can reduce the visible answer.
+
+## Combined token/context-budget pilot · 8 December 2026
+
+The combined draft tests P09 from the [Worker editorial critique](../../../../docs/reviews/the-worker-editorial-critique.md). It retains the exact original 01.14 illustration and its 1,000/900/300 arithmetic. No image or composition source was regenerated, edited or re-exported. [Guide 01.23 research](../../02-context-and-memory/06-what-is-a-context-budget/research.md) remains the source for the original budget explanation; its guide and artwork remain unchanged as the comparison baseline.
+
+### Verified foundations
+
+Reopened the following primary sources on 2026-12-08; no model-specific context size or fixed reasoning reserve is taught.
+
+- **Units and full input — 01.14:** OpenAI, [Understanding and counting tokens](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens), “Understand how text becomes tokens” and “Count tokens before sending a request.” Tokenization depends on encoding; complete input can include request structure and app-added information. The original exact string split above is retained, not newly measured. The separate `cat.sleep()` example is omitted from reader copy because the word/piece contrast already establishes the unit; the evidence stays here.
+- **Capacity — 01.14/01.23:** OpenAI, [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window), “Managing the context window” and “Managing context for text generation.” Input and generation share finite capacity; maximum output is distinct. The draft's budgeting term describes an allocation plan, not a product setting. Its small numbers remain hypothetical.
+- **Generation allowance — 01.14/01.23:** OpenAI, [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning#allocating-space-for-reasoning), “Controlling costs” and “Allocating space for reasoning.” Counted generation can include non-visible reasoning, and an output cap can bind before remaining context is exhausted. No universal proportion or reasoning cost is asserted. The API field name and endpoint-specific status handling are omitted from the beginner explanation, not contradicted.
+- **Evidence sufficiency — 01.14/01.23:** Anthropic Engineering, [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents#the-anatomy-of-effective-context), 2025-09-29, “The anatomy of effective context,” especially the distinction between minimal and short. The appendix and changed-question examples are our teaching cases; no source claims that their invented allocations improve accuracy.
+
+### Teaching brief
+
+The reader knows a model generates a reply from supplied information. They need to decide what to include in a long request. The retained cat establishes the counting unit quickly; the two bars explain the capacity tradeoff. The new appendix case tests whether the reader can preserve sufficient evidence rather than memorize “paste less.” Separate output and reasoning limits qualify what the yellow room can support. Retrieval mechanics, compaction, persistent memory, API controls and model rankings can wait.
+
+The original picture answers the capacity decision without illustrating every output-limit detail. The prose supplies those limits; the image's “left for the answer” is an upper bound, not a promise. Its unchanged “What is a token?” title introduces a term inside the broader page question. Assess that fit during the pilot rather than altering accepted artwork to hide it.
+
+### Comparison scope
+
+This is a candidate rewrite of 01.14, with its stable ID and folder preserved. It is not the complete Worker restructuring: 01.23 has not been retired, redirected or removed. If the combined version is accepted, choose final placement and update affected indexes/navigation and the 01.23 compatibility path in a separate scoped restructuring change. Revised copy invalidates previous whole-guide acceptance even though original image bytes are reused.
