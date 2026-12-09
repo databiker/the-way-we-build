@@ -1,0 +1,16 @@
+# Generation prompt · 01.27
+
+Create a NEW complete landscape illustrated teaching page by transforming the supplied original reference pages. The first reference governs visual identity; second governs technical explanation density. Preserve their warm restrained parchment, hand-painted ink-and-watercolor storybook art, dark serif headings, ink-blue supporting copy, softly worn panels, owl/books/lantern shelf upper right, ivy edges, desk lower left, small distant landscape lower right, and generous rolled takeaway scroll. Do not reproduce their original teaching content. No screenshot, dashboard, flat modern vector or photorealistic UI. The CENTER must be richly illustrated storybook teaching objects, as clear and crafted as the reference wooden Parquet diagrams. Text must be large enough at 1000px reading width. Prefer three large central panels and short labels, no dense paragraphs. The precise question is: How does a worker discover available tools? Answer: runtime exposes a session tool catalog; model uses names/descriptions to select a relevant capability, reads its input schema, and runtime separately checks permission for a particular call. An existing capability can be absent from this session. Discovery does not itself run a tool.
+
+Exact title in two lines if needed: "How does a worker discover" / "available tools?"
+Subtitle: "Read the tools offered here. Match the task. Check the inputs and access."
+
+Central composition left to right, numbered 1,2,3 with ink-blue arrows:
+1. "See what is offered". Paint an open wooden card catalog labeled "Runtime's session catalog" with two large visible paper cards: "read_file" / "Read a file's text" and "search_files" / "Find files by name". Both must clearly be tools offered in this session. Beneath, separate small closed drawer with a gray tag "send_email — not offered". Do NOT draw an arrow from this closed drawer to the model.
+2. "Inspect the match". Paint a magnifying glass and a large unfurled tool-description card, with exact clear copy in separate lines: "Name: read_file" / "Purpose: Read a file's text" / "Input schema:" / "path: text, required". Above the card a small task slip: "Task: Read meeting.txt". Below card a short chosen-input slip: "path = meeting.txt". Arrow from this panel toward next labeled "Request a read". This is a tool-selection picture; do not show a file result or meeting time.
+3. "Check this call". Paint a brass-and-wood permission checkpoint with a readable rule ledger labeled "Runtime permissions" and two large rows: "Workspace read: allowed" with green tick; "Outside workspace: blocked" with muted red stop symbol. Beside ledger a small paper note: "A listed tool still has limits". This call can proceed only for an allowed target. No padlock icon on offered tool cards, no implication schema grants access.
+
+Full-width scroll takeaway exact copy: "A tool description says what to request. Permissions decide whether it may run."
+Small caption above scroll: "Simplified example tools; names and rules vary by system."
+
+Maintain original visual hierarchy and open space. Spell all identifiers exactly. There is no actual execution, screenshot, test result, or claim the catalog contains every capability in existence.
