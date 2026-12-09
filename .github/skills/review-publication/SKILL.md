@@ -22,6 +22,8 @@ For an illustrated guide, first establish what answering the assigned question r
 
 For illustrated-guide acceptance, apply the [guide completion standard](../../../docs/editorial-guide.md#guide-completion). Open the actual artwork at the candidate version; a Markdown link, successful structure check, composition brief or polished prose is not proof of illustration quality. Use the [visual acceptance procedure](../../../docs/visual-guide.md#production-and-visual-acceptance) to inspect the actual candidate against the approved originals. Route visual review to an image-capable agent or session; a text-only reviewer may assess technical/editorial content but cannot accept the visual result. Report the visual and technical findings separately. A plan or draft may be reviewed within its own scope, but it does not earn the Reviewed guide status unless the completion standard is met.
 
+When comparing explanations, try the same unfamiliar case against each one. Point to the words or picture detail that support your answer. If both work, say so. The [editorial references](../../../docs/editorial-references.md) can suggest a repair when a step is missing. Resemblance to an example carries no weight in acceptance.
+
 Lead with findings that would mislead or stop a learner. For each, point to the exact passage, page, slide, or frame, explain the effect, and give the smallest useful correction. State which artifacts or claims you verified and which remain open. If nothing material surfaced, say that.
 
 ## Editorial outer-loop review

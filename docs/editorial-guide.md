@@ -59,6 +59,8 @@ Challenge guide boundaries across neighboring pages. Combine explanations whose 
 
 Build editorial taste through comparisons with specific passages and actual artwork. Explain why one example reveals a consequence, another repeats an earlier insight, or a composition obscures a relationship. Preserve what the author has accepted. Keep a small set of reasoned comparisons in the current review record, distinguish author preferences from reviewer recommendations, and revise those judgments when reader evidence disagrees. The approved visual oracles remain authoritative for visual identity.
 
+If the evidence is sound but the explanation stalls, the [editorial references](editorial-references.md) show how four authors handle a difficult step. Borrow a teaching choice when it helps, or keep what already works. The reader's question decides.
+
 Use the [editorial outer loop](../.github/skills/draft-topic/SKILL.md#editorial-outer-loop) for topic, part or collection critique. Revisit it after a meaningful body of guides has changed, when production shows repeated editorial weakness, or when the author requests it. It does not add a whole-book gate to every guide.
 
 ## Make the actors visible
