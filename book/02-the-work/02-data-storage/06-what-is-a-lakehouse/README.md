@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.04
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Inside `CustomerData`, you can open a file of customer records and a table of customers. Both show names in neat columns. How do you tell which one you’re looking at?
 
