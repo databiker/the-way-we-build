@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.12
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The shop’s June shipping file has three lines below the headings. You import it and see only two orders. Did you lose one?
 
