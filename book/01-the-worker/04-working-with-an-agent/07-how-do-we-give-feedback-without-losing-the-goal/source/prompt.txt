@@ -1,0 +1,28 @@
+Use case: illustration-story / scientific-educational.
+Create one complete landscape illustrated teaching page for an AI beginner guide, 01.38: How do we give feedback without losing the goal?
+Input images: reference 1 reasoning-effort original is the master for visual identity. Reference 2 Parquet original governs technical teaching clarity. These are style references, not edit targets. Preserve their original storybook watercolor and fine ink treatment throughout the central teaching objects, warm restrained parchment, dark serif title, ink-blue explanatory labels, worn paper edges, generous space, small recognizable brown owl with gold eyes, modest leafy edge details and bottom takeaway scroll. No screenshots, computer UI, flat vector cards, photorealism, corporate infographic or dense decorative scenery.
+Question: How do we give feedback without losing the goal?
+Evidence-based answer: Keep the original outcome visible; point to the observed mismatch; request a bounded correction and repeat the original checks. If a new requirement changes success, pause for a new decision instead of quietly changing the target. These are constructed examples, not a recorded Copilot conversation.
+Composition: A large pinned original request at upper left-center acts as a visible anchor. A blue cord from it runs along a three-object illustrated workbench sequence: actual output paper under a magnifying glass, a handwritten focused feedback note with a small mending needle/patch beside it, and two unchanged expected name-tags on a check ledger. Make the mismatch and corrective relationship obvious from the objects themselves. At the right edge a smaller parked paper asks for a new feature; show it resting beside a stop hand or closed gate, visibly disconnected from the correction path. This is a separate decision, not part of the correction. Tiny owl on modest shelf upper right. No human character needed. Keep central teaching area dominant.
+Text, verbatim (all legible at reading size, no additional copy):
+Title, two lines if needed: "How do we give feedback\nwithout losing the goal?"
+Subtitle: "Correct the mismatch. Keep success the same."
+Original request heading: "Goal stays"
+Original request text: "Empty last name → no extra space"
+Original request second line: "Keep full names working"
+First object heading: "Show the evidence"
+First output slip: "Expected: \"Ada\""
+Second output slip: "Actual: \"Ada \""
+Put magnifying glass over the visible gap between Ada and its closing quotation mark in the Actual line; mark that trailing space with a red underline, never alter the expected answer.
+Middle note heading: "Focus the correction"
+Middle note copy, three short lines: "Fix the empty-name case."
+"Keep full names."
+"Run both checks again."
+Third ledger heading: "Recheck the same goal"
+Third ledger rows: "\"Ada\"" and "\"Ada Lovelace\""
+Beside those rows use two empty checkboxes (checks requested, not a claim they have passed).
+Small parked feature paper heading: "New requirement?"
+Paper text: "Also add nicknames"
+Small label below: "Pause for a decision"
+Takeaway scroll: "Keep the goal. Correct with evidence. Recheck."
+Arrows: only one clear left-to-right correction path from evidence to focused correction to same-goal checks. Blue cord visually connects original request to correction and checks. Avoid making nicknames part of this path.
