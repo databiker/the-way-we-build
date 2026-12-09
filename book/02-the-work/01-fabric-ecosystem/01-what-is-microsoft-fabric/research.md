@@ -2,13 +2,14 @@
 
 [Guide 02.01](README.md)
 
-## Research · Enter the Fabric world
+## Evidence for 02.01
 
-Verified 2026-12-05 against Microsoft's current Fabric web documentation. These are operational claims about Fabric as a service, not a pinned tenant build. Read the passages below; no live Fabric tenant was used. The named practice environment and item jobs are fictional teaching inputs.
+Checked 2026-12-09 against Microsoft’s Fabric service documentation. No tenant was used.
 
-## 02.01 · What is Microsoft Fabric?
+- Microsoft, [What is Microsoft Fabric?](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview) (updated 2026-03-31), introduction, “Capabilities of Fabric” and “Microsoft Fabric architecture”. The cloud service combines data movement, transformation, analysis and reporting over shared storage and compute. This supports the platform explanation and shared blue card. It does not imply that every tool automatically sees every record.
+- Microsoft, [Microsoft Fabric terminology](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-terminology) (updated 2026-07-08), “Item”, “Lakehouse”, “Notebook”, “Pipeline”, “Semantic model” and “Power BI”. A pipeline can coordinate copying, a lakehouse holds tables and files, notebooks run analysis code and Power BI reports visualize results. The workbench compares roles. A report uses a semantic model, so no direct notebook-to-report connection is drawn.
 
-- **Platform and activities.** Microsoft, [What is Microsoft Fabric?](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview), introduction and “Components of Microsoft Fabric”: integrates ingestion, preparation, analysis and reporting; delivered as a service with OneLake. Supports the platform explanation and the example's pipeline, notebook and report roles. Limit: item names and jobs do not demonstrate a working data flow. Do not imply GitHub Copilot gains Fabric access from the previous local exercise.
+The four names, duplicate and chart are teaching examples. The reader can identify places to investigate without an account. No count, executed connection or access is asserted. The optional live inspection belongs with [workspace navigation](../04-what-is-a-workspace/README.md) and [finding an item](../05-what-is-a-fabric-item/README.md). The revised opening keeps the earlier local verification habit and the practice names, and introduces the tenant next. No downstream name or scope change is required.
 
 ## 02.02 · What is a workspace?
 
@@ -29,9 +30,3 @@ Verified 2026-12-05 against Microsoft's current Fabric web documentation. These 
 **First-pass review (conversation prototype, not an independent factory run):** `02.07-blob-storage.png` resembles the oracle in illustration style, hierarchy of typography, density, support panels and takeaway. Its shelves, however, show the files below the containers rather than visibly inside them; this makes the key account/container/blob containment relationship ambiguous. Revise the illustration so the objects clearly belong to their named containers before treating it as accepted. Preserve the original candidate and fixed oracle set for comparison. The prototype is a flattened raster image; canonical text remains editable in the manuscript. The initial candidate is retained in PR history. Independent review and fresh-run repeatability are pending.
 
 **Revised guide review (2026-12-06):** The rendered replacement depicts the account as a single storehouse enclosing two open containers. The sales container holds `customers.csv` and `events.json`; media holds `photo.jpg`. Each callout points to its intended level. Labels are legible at full slide size and the definition, key traits, analytics connection and takeaway agree with the canonical text and Microsoft evidence above. Compared with the three fixed oracles, the warm parchment, serif typography, restrained blue accents, woodland scene, support panels and scroll remain recognizable; the composition is more tightly filled than the original Data Lake oracle. The publication PNG is a pixel-identical lossless export of the new generated image, not an original-byte copy (see PR #42). This is a same-session review, not evidence of independent or unattended fresh-run acceptance.
-
-## Exercise and alignment limits
-
-- The paper route has complete fictional inputs and expected matches. It checks concept recognition, not live navigation or data access. The live route requires a training organizer to supply an existing workspace and lakehouse with appropriate access. Neither route has been run in a Fabric tenant for this draft.
-- The current guides explain Fabric as an integrated analytics platform, workspaces as item organization and collaboration boundaries, capacity as shared compute resources, and OneLake as shared organizational storage. The earlier town, building and power-supply comparisons are historical examples, not current drafting requirements; they do not establish deployment topology or authorization.
-- Evidence supports the existing 02.01–02.03 brief without changing its scope. The preceding local test's evidence habit carries into locating real items; 02.04–02.06 retain lakehouse/table/shortcut mechanics. No dependent brief or reviewed manuscript requires alteration.

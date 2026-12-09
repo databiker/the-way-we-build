@@ -2,33 +2,31 @@
 
 **Guide ID:** 02.01
 
-**Status:** Draft manuscript
+**Status:** Reviewed
 
-The local test gave us something we could inspect. A business question will need that same habit, across a larger environment.
+“How many customers cancelled last month?”
 
-“Which customers are leaving, and what should we do about it?”
+In your [first assignment](../../../01-the-worker/04-working-with-an-agent/08-your-first-assignment/), you could check a local result for yourself. Now a colleague hands you a chart. Where would you look to check the number behind one bar?
 
-Answering this question requires customer data, processing, analysis and a way to present the result.
+![One workbench shows four jobs in Microsoft Fabric. A pipeline brings in customer records, a lakehouse stores them, a notebook prepares and analyzes them, and a report shows results.](02.01-microsoft-fabric.png)
 
-**Microsoft Fabric** is an integrated cloud analytics platform for ingesting, preparing, analyzing and presenting data. First we will locate our work, then discover the storage it relies on. [Microsoft Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)
+**Microsoft Fabric** is a cloud platform that brings together tools for collecting, storing, preparing, analyzing and reporting on data. Follow the blue customer card across the bench. It turns up in the tray, in the drawer, on the notebook page and beside the chart. Those tools can work with the same data. [Microsoft’s overview of Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)
 
-In Fabric, we work with **items**: named things such as a lakehouse, a notebook, a pipeline or a report. We will learn their details when we need them. For now, notice the different jobs in this fictional practice workspace:
+A team can give each piece of work a name. Fabric calls each named object an **item**. Here are four fictional items our team uses for the cancellation question. [Microsoft’s guide to Fabric terms](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-terminology)
 
-| Item name | Type | Job in our example |
+| Item name | Type | Job in this example |
 | --- | --- | --- |
-| `CustomerLanding` | Pipeline | Bring customer records into the practice environment. |
-| `CustomerData` | Lakehouse | Hold the practice data we will inspect. |
-| `PrepareCustomers` | Notebook | Run code to prepare customer records. |
-| `CustomerOverview` | Report | Present results to the business reader. |
+| `CustomerLanding` | Pipeline | Run a step that copies customer records into Fabric. |
+| `CustomerData` | Lakehouse | Keep the records in a table. |
+| `PrepareCustomers` | Notebook | Run code to check cancellation dates and flag duplicate records. |
+| `CustomerOverview` | Report | Show the number of customers who cancelled each month. |
 
-These are invented names and intended jobs, not records from a running system. Nothing in the list establishes that the items work or that the report answers the leader's question.
+Suppose one customer appears twice in the incoming records. Which two items would you inspect to find both entries and see how the team handled them?
 
-Try matching the leader's needs to the list. Which item would you investigate for bringing records in? Which for preparing them? Which for presenting a result? The intended matches are `CustomerLanding`, `PrepareCustomers` and `CustomerOverview`. We still need somewhere to inspect the data itself: `CustomerData`.
+Start with the table in **CustomerData**. Then check the code in **PrepareCustomers**. Flagging a duplicate still leaves a question for the report. Did that customer count once or twice? You would need to check the calculation behind **CustomerOverview** to find out.
 
-If you have a training environment, sign in at the [Fabric portal](https://app.fabric.microsoft.com/) with the account your training organizer supplied. Ask for an existing sandbox workspace and lakehouse you are allowed to inspect; this exercise does not require creating either. Open **Workspaces**, select that sandbox and look at its item list. Record one actual item name and its type for each of the three jobs, if present. A small sandbox may not contain all three; record “not present” rather than creating an item to fill the gap.
+The bench shows what each item can do. The names alone tell us neither how the team connected the items nor whether the count is right.
 
-Without access, use the fictional list throughout this guide. It lets you practice reading the map; it does not establish that you can navigate a live workspace. The live route below is a proposed exercise, not a walkthrough tested in a Fabric tenant for this draft.
-
-Our first useful observation is a modest one: several kinds of work belong to the same platform. Now we need an address for the items we found.
+Fabric brings these jobs together on one platform. To find our team’s own copy of `CustomerData`, we first need to know [which organization’s Fabric environment we’re in](../02-what-is-a-fabric-tenant/).
 
 [Topic overview](../README.md) · [Supporting research](research.md)
