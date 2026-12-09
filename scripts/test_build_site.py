@@ -211,16 +211,15 @@ class PublicationTests(unittest.TestCase):
                     self.assertIn('href="' + image["src"] + '"', text)
             self.assertIn("Sources and research", text)
             self.assertIn("issues/new?title=Reader%20feedback", text)
-        # Check renderer behavior without requiring a live guide to keep a table.
-        table_body = ("# Table example\n\n| Input | Room left |\n| --- | --- |\n"
-                      "| Relevant section | Up to 700 tokens |\n")
-        with patch("book.read", return_value=table_body):
-            comparison = self.site.render_guide(self.site.guides[0])
+        monitor = (self.site.out / "guides/06.30/index.html").read_text()
+        self.assertIn("(draft on GitHub)", monitor)
+
+    def test_table_fixture_uses_the_guide_renderer(self):
+        fixture = Path(__file__).parent / "fixtures" / "reading-table.md"
+        comparison = self.site.render_guide(Guide(fixture, "00.00", "Reading table", "Test", "Test"))
         self.assertIn("<table>", comparison)
         self.assertIn("table-scroll", comparison)
         self.assertIn("Up to 700 tokens", comparison)
-        monitor = (self.site.out / "guides/06.30/index.html").read_text()
-        self.assertIn("(draft on GitHub)", monitor)
 
     def test_root_hosting_and_invalid_base_path(self):
         self.assertEqual(Site(Path(self.tmp.name) / "root", "").url("guides/01.12/"), "/guides/01.12/")

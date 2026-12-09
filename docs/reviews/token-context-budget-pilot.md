@@ -2,6 +2,16 @@
 
 **8 December 2026 · follow-up to [#257](https://github.com/databiker/the-way-we-build/pull/257)**
 
+## Publication candidate · 9 December 2026
+
+[Read the revised guide](../../book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md). It keeps the original title and cat illustration. The question about how much to paste now opens the guide. The answer turns on one line in the report. Move the explanation of the detour to the appendix and the dates still tell you **when** deliveries were late. To explain **why**, you need that missing sentence.
+
+The example also distinguishes the 700 free positions in the picture from a hypothetical 200-token output cap. A reader can work out what 50 reasoning tokens would leave for the visible reply.
+
+Both existing destinations stay available. Guide 01.14 carries the combined explanation. [Guide 01.23](../../book/01-the-worker/02-context-and-memory/06-what-is-a-context-budget/README.md) keeps the full allocation exercise and its original illustration. Neither ID moves. Any decision to retire that second page is separate.
+
+The comparison below records the earlier pilot. Its six answers apply to the linked versions. The independent review of this revision is recorded on [PR #260](https://github.com/databiker/the-way-we-build/pull/260).
+
 ## Compare the actual guides
 
 | Version | Read it | Teaching shape |
@@ -47,13 +57,13 @@ Both readers supported all six answers from their supplied version plus the nume
 
 The baseline reader found the visual capacity tradeoff clear, but noted that 01.23 repeats its allocation figures in prose. The combined reader also found the bars clear, but called the repeated evidence/space advice at the opening and ending “mildly repetitive.” These are recorded editorial observations, not measured engagement or a numeric taste score.
 
-## Disposition
+## Original pilot disposition
 
 The bounded coverage check supports continuing with this combination for author review: the important budget distinctions fit around the accepted token picture without introducing the second business scenario. It does **not** show that comprehension improved: both AI readers answered the same questions successfully. The reason to prefer the candidate at this stage is editorial coherence and reduced repeated explanation, not a demonstrated learning gain.
 
 Independent publication review found no material technical or visual blocker for this bounded comparison, while noting that the original budget folios make full-input accounting visible and the candidate supplies it in prose. The draft stays at Illustrated draft: comparison readiness is not whole-guide publication acceptance. The review prompted the terminology/accounting clarifications above. Exact candidate-specific re-review and structural/site validation are recorded in [PR #260](https://github.com/databiker/the-way-we-build/pull/260). The final human decision is whether the single question reads better and retains enough depth. If that judgment or a novice trial finds the combined explanation crowded, retain separate guides or revise the boundary; a lower guide count is not acceptance evidence.
 
-## Limits and next decision
+## Limits of the original comparison
 
 This was one AI reader per version, not a human learner study. Citation requirements cannot eliminate a model's prior knowledge. No API call, live token-allocation experiment or measured model-quality improvement was performed. The numbers are illustrative capacity arithmetic. The reader responses are coverage evidence, not proof of audience engagement.
 

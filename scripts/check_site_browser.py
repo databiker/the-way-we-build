@@ -7,7 +7,7 @@ from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
-from build_site import Site
+from build_site import Guide, Site
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -22,7 +22,14 @@ def main():
     parser.add_argument("--chromium", help="Optional path to an installed Chromium executable")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
-    chapters = Site(args.site, args.base_path).chapters
+    site = Site(args.site, args.base_path)
+    chapters = site.chapters
+    # Keep the viewer and navigation checks on adjacent published guides.
+    models = next(c for c in chapters if c.route == "book/the-worker/models-and-reasoning/")
+    viewer, neighbor = models.guides[:2]
+    fixture = Path(__file__).parent / "fixtures" / "reading-table.md"
+    table_body = site.render_guide(Guide(fixture, "00.00", "Reading table", "Test", "Test"))
+    table_page = site.layout("Reading table", "Browser check", f'<article class="reading wrap"><div class="guide-body">{table_body}</div></article>')
     context = next(c for c in chapters if c.route == "book/the-worker/context-and-memory/")
     following = chapters[chapters.index(context) + 1]
     base = args.base_path.strip("/")
@@ -56,7 +63,7 @@ def main():
                             # Images in the viewport must load, and all image URLs must be present.
                             for image in page.locator(".guide-body img").all():
                                 assert image.get_attribute("src"), route
-                            if args.screenshots and width in (390, 1440) and route in ("", "book/the-worker/", "book/the-worker/context-and-memory/", "guides/01.14/", "how-we-build/"):
+                            if args.screenshots and width in (390, 1440) and route in ("", "book/the-worker/", "book/the-worker/context-and-memory/", viewer.route, "how-we-build/"):
                                 args.screenshots.mkdir(parents=True, exist_ok=True)
                                 filename = (route.strip("/").replace("/", "-") or "home") + f"-{width}.png"
                                 page.screenshot(path=str(args.screenshots / filename), full_page=True)
@@ -78,7 +85,7 @@ def main():
                         else:
                             assert page.locator('a[rel="next"]').count() == 0
                             assert f"{following.title}, is being written" in page.locator(".chapter-ending").inner_text()
-                        page.goto(url + "guides/01.14/", wait_until="networkidle")
+                        page.goto(url + viewer.route, wait_until="networkidle")
                         opener = page.locator(".expand-image").first
                         opener.click()
                         assert page.locator("dialog").evaluate("el => el.open")
@@ -94,18 +101,22 @@ def main():
                         opener.click()
                         page.get_by_role("button", name="Close", exact=True).click()
                         assert not page.locator("dialog").evaluate("el => el.open")
-                        table = page.locator(".table-scroll")
-                        if width == 320:
-                            assert table.evaluate("el => el.scrollWidth > el.clientWidth")
                         assert page.get_by_role("link", name="Next guide", exact=False).count() == 1
                         page.locator('a[rel="next"]').click()
-                        assert "/guides/01.15/" in page.url
+                        assert page.url == url + neighbor.route
                         page.locator('a[rel="prev"]').click()
-                        assert "/guides/01.14/" in page.url
+                        assert page.url == url + viewer.route
+                        # Exercise the production renderer and CSS without publishing a fixture.
+                        page.set_content(table_page, wait_until="load")
+                        table = page.locator(".table-scroll")
+                        assert "Up to 700 tokens" in table.inner_text()
+                        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                        if width == 320:
+                            assert table.evaluate("el => el.scrollWidth > el.clientWidth")
                         page.close()
                         print(f"PASS: {width}px — {len(routes)} pages; no page overflow; viewer, Escape/focus, table and reading navigation")
                     no_js = browser.new_page(java_script_enabled=False)
-                    no_js.goto(url + "guides/01.14/", wait_until="networkidle")
+                    no_js.goto(url + viewer.route, wait_until="networkidle")
                     original = no_js.locator(".expand-image").first.get_attribute("href")
                     no_js.locator(".expand-image").first.click()
                     assert no_js.url.endswith(original), "No-JavaScript original-image link"

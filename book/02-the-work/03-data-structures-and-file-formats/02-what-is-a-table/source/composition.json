@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/03-data-structures-and-file-formats/02-what-is-a-table/README.md",
+  "diagram": "book/02-the-work/03-data-structures-and-file-formats/02-what-is-a-table/source/ledger.svg",
+  "eyebrow": "Data structures",
+  "title": "What Is a Table?",
+  "subtitle": "Which region is Summit Coffee in?",
+  "takeaway": "Read across a row for one record and down a column for one kind of detail.",
+  "description": "The Summit Coffee row meets the Region column at the cell containing East."
+}

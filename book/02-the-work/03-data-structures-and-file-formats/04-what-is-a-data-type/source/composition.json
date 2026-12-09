@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/03-data-structures-and-file-formats/04-what-is-a-data-type/README.md",
+  "diagram": "book/02-the-work/03-data-structures-and-file-formats/04-what-is-a-data-type/source/types.svg",
+  "eyebrow": "Data structures",
+  "title": "What Is a Data Type?",
+  "subtitle": "The same eight digits can mean three different things.",
+  "takeaway": "Choose the type by what the value means. A number can lose a leading zero.",
+  "description": "One string of digits read as a customer code, a quantity or a calendar date."
+}

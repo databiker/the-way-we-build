@@ -1,9 +1,7 @@
 # Research · What is a schema?
 
-[Guide 02.20](README.md)
+[Guide 02.20](README.md) · Sources checked 2026-12-09.
 
-## Open question
-
-What is a schema?
-
-Guide-specific verification is pending.
+- **Which table?** Microsoft Learn, [What are lakehouse schemas?](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas), opening and “Create a lakehouse schema” through “Store tables in lakehouse schemas”. In a schema-enabled Fabric lakehouse, dbo is the default named group. The schema.table example identifies one member. A folder here illustrates grouping, with no inference about physical layout.
+- **What survives an empty result?** Microsoft Learn, [Navigate the Lakehouse explorer](https://learn.microsoft.com/en-us/fabric/data-engineering/navigate-lakehouse-explorer#table-overview-preview), “Table overview (preview)”, documents column names and types separately from row counts. Apache Spark, [PySpark 4.3.0, SparkSession.createDataFrame](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.createDataFrame.html), Examples, “Create an empty DataFrame”, demonstrates an explicit schema with zero rows. This illustrates independence from values, without assuming a Fabric runtime version. The example keeps the table definition intact.
+- **What can a query rely on?** Microsoft Learn, [MSSQLSERVER_207](https://learn.microsoft.com/en-us/sql/relational-databases/errors-events/mssqlserver-207-database-engine-error?view=sql-server-ver17#explanation), “Explanation”, identifies a missing column as one cause of invalid-name errors in SQL Server. The rename is a prediction for a direct reference without an alias, with no claim about Fabric error numbers. The synthetic customer list and plain-language type labels continue 02.05. No live report was run.

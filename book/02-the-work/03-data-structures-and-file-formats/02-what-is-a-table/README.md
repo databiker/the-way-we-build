@@ -2,37 +2,35 @@
 
 **Guide ID:** 02.05
 
-**Status:** Draft manuscript
+**Status:** Reviewed
 
-A table has three rows. Does that mean it represents three customers? That depends on what each row represents.
+Summit Coffee needs help. Should you send the request to the East team or the West team?
 
-A **table** organizes records into rows and columns. For this example, the source owner has supplied this description: one row represents one customer, identified by `CustomerId`, with their current name and region. All three columns contain text.
+![A ledger shows three companies. The blue row for C103, Summit Coffee, meets the gold Region column at East. C101, Alder Bikes, and C102, Harbor Tools, both show West.](02.05-table.png)
 
-| CustomerId | CustomerName | Region |
-| --- | --- | --- |
-| C101 | Alder Bikes | West |
-| C102 | Harbor Tools | West |
-| C103 | Summit Coffee | East |
+A **[table](https://learn.microsoft.com/en-us/sql/relational-databases/tables/tables?view=sql-server-ver17)** organizes records in rows and columns. This one is a separate practice list called `dbo.BusinessCustomers`. The earlier `dbo.Customers` list gave us Ava’s name and number. This one tells us which team serves each business.
 
-The table's **schema** also means its structure: column names and data types. We have met the same word in two contexts. `dbo` is the namespace containing the table; the three text columns describe the structure of the rows. A data type tells a tool what kind of value to expect. A customer's identifier stays text here, even though part of it looks numeric.
+Find **Summit Coffee**. Read across the blue **row** to see the details that belong together in one record. The customer number is C103. The last entry says East.
 
-Point to the column that identifies a customer and the value for Harbor Tools' region. You should find `CustomerId` and West. Count the displayed rows: three. The source description establishes what each row represents in this example. A real table might instead contain one row per order or one row per customer per month; the name `Customers` cannot establish that by itself.
+How do you know East means the service region? Look up the gold **column** to its heading, `Region`. Every entry down that column answers the same question for a different business. The circled **cell** is where the row and column meet. Send the request to **East**.
 
-In the training lakehouse, inspect the supplied table's columns and types in its details, and compare them with the organizer's description of a row. Record any uncertainty. Previewed rows are a sample, so use a query to count the table's rows rather than counting only what fits on screen.
+Now try the lookup in reverse. Which company does West serve? There are two answers. Follow each West back across its own row to find Alder Bikes and Harbor Tools.
 
-In the SQL analytics endpoint, open a new SQL query and run this against the supplied table:
+## What would a count tell you?
+
+The person who supplied this list says each row represents one business and all three columns hold text. Imagine asking the SQL analytics endpoint to count the rows in the picture.
 
 ```sql
 SELECT COUNT(*) AS [RowCount]
-FROM [dbo].[Customers];
+FROM dbo.BusinessCustomers;
 ```
 
-`FROM` names the table, `COUNT(*)` counts its rows and `AS [RowCount]` labels the answer. The brackets surround names. Replace `dbo` and `Customers` with the confirmed schema and table names from your endpoint. Do not paste a lakehouse storage path into this query. On paper, the result for the three-row example is `RowCount = 3`. In a sandbox, record the actual count and the time you ran it; three is not a required live result.
+[`COUNT(*)` counts every data row](https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql?view=sql-server-ver17), including repeats. `AS [RowCount]` gives the answer a label. You’d get **3**. The headings describe the columns, so they don’t add a fourth record.
 
-That number counts rows, not necessarily distinct customers. It does not prove uniqueness, completeness or an explanation of churn. Even our fictional customer list lacks the history and agreed definition needed to decide who has left.
+Imagine someone copied the Harbor Tools row into the list a second time. You’d get **4** rows, but West would still serve just two businesses. Knowing what one row should represent lets you spot the extra record.
 
-Behind this grid, **Delta Lake** stores table data in Parquet files, a format designed for column-based storage, together with a transaction log that records committed changes. The table is more than whichever files happen to be visible in a folder: the log helps readers interpret its state. We do not need to inspect or edit those files to read the table. [Delta Lake FAQ — storage format](https://docs.delta.io/delta-faq/#what-format-does-delta-lake-use-to-store-data)
+If you have an approved training lakehouse, compare the names and types in its [table overview](https://learn.microsoft.com/en-us/fabric/data-engineering/navigate-lakehouse-explorer#table-overview-preview) with the supplier’s description. The preview may show only part of the table. Use the read-only query above only if your organizer confirms the table name and your access to it through the Fabric SQL analytics endpoint. Otherwise, stay with the picture. Record the count and time. A live list can change, and there’s nothing to reset.
 
-We can now describe the rows, inspect their structure and count them. But a familiar table name and a plausible count are still not an address for the source.
+What tells a tool to expect text in `CustomerId` before it sees C103? That’s part of the table’s [schema](../03-what-is-a-schema/).
 
 [Topic overview](../README.md) · [Supporting research](research.md)

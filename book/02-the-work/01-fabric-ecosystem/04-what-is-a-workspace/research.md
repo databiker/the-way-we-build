@@ -2,12 +2,12 @@
 
 [Guide 02.02](README.md)
 
-Verified 2026-12-05 against Microsoft's current Fabric web documentation. These are operational claims about Fabric as a service, not a pinned tenant build. Read the passages below; no live Fabric tenant was used. The named practice environment and item jobs are fictional teaching inputs.
+## Evidence
 
-- **Organization and navigation.** Microsoft, [Workspaces in Microsoft Fabric and Power BI](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces), introduction, “Workspace layout” and “Workspace settings”: workspaces collect items; the header and list expose names and types; administrators manage configuration, including capacity assignment. Limit: visible controls depend on role and the service UI. The exercise permits administrator confirmation and explicitly records unconfirmed details.
-- **Roles and data access.** Microsoft, [Roles in workspaces in Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces), introduction, capability table and shortcut footnote: Admin, Member, Contributor and Viewer differ in permitted actions; workspace visibility is not a universal data-read grant. Limit: identity selection and detailed permissions remain Chapter 3's work; no role changes are instructed here.
-- **Capacity and tenant.** Microsoft, [Understand Microsoft Fabric licenses and capacity](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#core-building-blocks), “Tenant,” “Capacity” and “Workspaces”: a tenant contains capacities and workspaces; a capacity supplies compute and can support multiple workspaces. Limit: the power-supply analogy explains resource provision, not pricing, license entitlements or a one-capacity-per-workspace ownership model. No SKU recommendation or capacity purchase is needed for this exercise.
+Checked 2026-12-09 against Microsoft Learn for the Fabric web service. Northwind, the assignments and the duplicate check are fictional. No tenant was accessed.
 
-## Shared evidence
+- Microsoft, [Workspaces in Microsoft Fabric and Power BI](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces#workspace-layout), updated 2026-11-18, introduction, “Workspace layout” and “List view”. A workspace groups items for collaboration. Its header identifies the workspace and the list shows items and folders. The shelf illustrates membership only. It cannot establish connections, storage layout or the cause of a reporting error.
+- Microsoft, [Roles in workspaces in Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces), updated 2026-08-18, capability table rows for reading and writing notebooks and the note on notebook operations. Viewer permits reading a notebook. Contributor also permits writing it. Assume only the stated roles, an enabled workspace and ordinary editable notebook. No conclusion about access to all underlying data or permission to run the code follows from this comparison.
+- Microsoft, [Understand Microsoft Fabric licenses and capacity](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#core-building-blocks), “Tenant”, “Capacity” and “Workspace”. Northwind identifies the environment, capacity supplies compute and the workspace groups the items. See also [02.17](../03-what-is-a-fabric-capacity/research.md).
 
-- [Enter the Fabric world](../01-what-is-microsoft-fabric/research.md)
+The move from the separate PracticeCo exercise to Northwind keeps the scope of 02.02 and carries forward [02.01’s item names](../01-what-is-microsoft-fabric/). The reader can locate the notebook in the illustration without an account. Live item discovery belongs to [02.18](../05-what-is-a-fabric-item/).

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <style>
+    #title { font-size: 72px; }
+    #subtitle { font-size: 34px; font-weight: 700; }
+    #takeaway { font-size: 31px; }
+  </style>
+  <image href="02.22-ledger.png" x="59" y="235" width="1554" height="518"/>
+  <g text-anchor="middle">
+    <g class="heading" font-size="48">
+      <text x="484" y="372" class="heading">Orders</text>
+      <text x="1188" y="372" class="heading">Customers</text>
+    </g>
+    <g transform="translate(0 19)">
+      <g stroke="#815634" stroke-width="2" stroke-opacity=".67" fill="none">
+        <path d="M168 430 H709 M168 494 H709 M168 558 H709 M405 391 V558"/>
+        <path d="M963 430 H1504 M963 494 H1504 M963 558 H1504 M1267 391 V558"/>
+      </g>
+      <g font-size="35" font-weight="700">
+        <text x="287" y="417">Order</text>
+        <text x="557" y="417">Customer ID</text>
+        <text x="1115" y="417">Customer ID</text>
+        <text x="1385" y="417">Name</text>
+      </g>
+      <g fill="#ffdf82" stroke="#b78026" stroke-width="2">
+        <rect x="502" y="436" width="110" height="52" rx="16"/>
+        <rect x="502" y="500" width="110" height="52" rx="16"/>
+        <rect x="1060" y="436" width="110" height="52" rx="16"/>
+      </g>
+      <g font-size="39">
+        <text x="287" y="475" class="heading">41</text>
+        <text x="287" y="539" class="heading">42</text>
+        <text x="557" y="475" class="heading">07</text>
+        <text x="557" y="539" class="heading">07</text>
+        <text x="1115" y="475" class="heading">07</text>
+        <text x="1115" y="539" class="heading">12</text>
+        <text x="1385" y="475" class="heading">Sam Lee</text>
+        <text x="1385" y="539" class="heading">Sam Lee</text>
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#fff4d9" stroke-width="12">
+          <path d="M625 462 C756 462 897 449 1045 454"/>
+          <path d="M625 526 C844 526 886 473 1045 473"/>
+        </g>
+        <g stroke="#174777" stroke-width="6">
+          <path d="M625 462 C756 462 897 449 1045 454 l-16 -10 m16 10 l-16 8"/>
+          <path d="M625 526 C844 526 886 473 1045 473 l-16 -8 m16 8 l-16 11"/>
+        </g>
+      </g>
+    </g>
+    <g font-size="34" transform="translate(0 13)">
+      <text x="442" y="604" class="heading">Foreign key</text>
+      <text x="1230" y="604" class="heading">Primary key</text>
+      <text x="442" y="645">Orders can share a customer ID.</text>
+      <text x="1230" y="645">Every customer needs a different ID.</text>
+    </g>
+  </g>
+</svg>

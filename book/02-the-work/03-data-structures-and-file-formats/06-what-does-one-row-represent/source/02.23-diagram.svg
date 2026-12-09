@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <style>
+    #title { font-size: 69px; }
+    #subtitle { font-size: 34px; font-weight: 700; }
+    #takeaway { font-size: 32px; }
+    .labels { font-size: 34px; font-weight: 700; }
+    .values text { font-size: 37px; font-weight: 700; fill: #2a1d12; }
+  </style>
+  <image href="02.23-shop-records.png" x="47" y="223" width="1578" height="526"/>
+  <g text-anchor="middle">
+    <g font-size="44">
+      <text x="277" y="563" class="heading">1 customer</text>
+      <text x="746" y="402" class="heading">3 orders</text>
+      <text x="1334" y="402" class="heading">2 customer-months</text>
+    </g>
+    <g fill="#f8ca53" fill-opacity=".48">
+      <path d="M503 478 Q502 472 511 472 L970 471 Q979 472 979 480 L978 573 Q978 581 970 581 L512 582 Q502 581 503 573 Z"/>
+      <path d="M1133 468 Q1130 463 1139 462 L1514 463 Q1524 463 1522 470 L1523 532 Q1523 542 1515 542 L1141 542 Q1132 542 1132 534 Z" transform="translate(0 24)"/>
+    </g>
+    <g fill="#86b5c0" fill-opacity=".43">
+      <path d="M503 598 Q503 591 512 591 L971 591 Q979 591 979 600 L979 638 Q979 647 971 647 L512 646 Q502 647 503 638 Z"/>
+      <path d="M1132 593 Q1132 584 1141 584 L1515 584 Q1523 585 1522 593 L1523 637 Q1523 646 1514 646 L1141 646 Q1132 646 1132 637 Z"/>
+    </g>
+    <g stroke="#86572c" fill="none" stroke-width="2" opacity=".75">
+      <path d="M147 626 H407 M503 465 H980 M503 527 H978 M1131 465 H1522"/>
+    </g>
+    <g class="labels">
+      <text x="192" y="614">ID</text><text x="321" y="614">Name</text>
+      <text x="548" y="451">ID</text><text x="650" y="451">Order</text>
+      <text x="784" y="451">Date</text><text x="920" y="451">Value</text>
+      <text x="1184" y="451">ID</text><text x="1325" y="451">Month</text><text x="1466" y="451">Total</text>
+    </g>
+    <g class="values">
+      <text x="192" y="669">07</text><text x="321" y="669">Sam Lee</text>
+      <text x="548" y="512">07</text><text x="650" y="512">41</text>
+      <text x="784" y="512">Jun 4</text><text x="920" y="512">$20</text>
+      <text x="548" y="568">07</text><text x="650" y="568">42</text>
+      <text x="784" y="568">Jun 26</text><text x="920" y="568">$10</text>
+      <text x="548" y="631">07</text><text x="650" y="631">43</text>
+      <text x="784" y="631">Jul 3</text><text x="920" y="631">$40</text>
+      <text x="1184" y="539">07</text><text x="1325" y="539">June</text><text x="1466" y="539">$30</text>
+      <text x="1184" y="631">07</text><text x="1325" y="631">July</text><text x="1466" y="631">$40</text>
+    </g>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M979 499 H994 Q1001 499 1001 506 V548 Q1001 555 994 555 H979 M1001 527 H1122 l-16 -10 m16 10 l-16 10 M979 619 H1122 l-16 -10 m16 10 l-16 10" stroke="#fff4d9" stroke-width="13"/>
+    <path d="M979 499 H994 Q1001 499 1001 506 V548 Q1001 555 994 555 H979 M1001 527 H1122 l-16 -10 m16 10 l-16 10 M979 619 H1122 l-16 -10 m16 10 l-16 10" stroke="#174777" stroke-width="6"/>
+  </g>
+</svg>

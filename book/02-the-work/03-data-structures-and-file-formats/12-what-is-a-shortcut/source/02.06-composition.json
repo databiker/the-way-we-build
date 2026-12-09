@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/03-data-structures-and-file-formats/12-what-is-a-shortcut/README.md",
+  "diagram": "book/02-the-work/03-data-structures-and-file-formats/12-what-is-a-shortcut/source/02.06-diagram.svg",
+  "eyebrow": "The Work  ·  Data structures and file formats",
+  "title": "What Is a Shortcut?",
+  "subtitle": "A OneLake shortcut lets you read a table stored elsewhere without making a second copy.",
+  "description": "The Customers shortcut in CustomerPractice’s CustomerData lakehouse points to Customers in CustomerSource’s SharedCustomerData lakehouse. The source now says Eva for ID 17. An earlier copy still says Ava. Both lists have two rows.",
+  "takeaway": "A shortcut follows the source. A separate copy keeps its own rows."
+}
