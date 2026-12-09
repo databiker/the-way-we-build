@@ -53,7 +53,9 @@ Ask **“So what?”** of each guide and of the assembled reading sequence:
 - **What clicks?** Identify the relationship, mechanism or contrast the reader can now explain. Naming a term alone is insufficient.
 - **What changes?** Say what the reader can now recognize, predict, decide or do. Understanding can be the payoff; an exercise or immediate workplace use is not required.
 
-Bring the payoff into the explanation rather than appending a generic benefits paragraph. Choose a familiar example that reveals the concept without creating another subject to learn. Keep meaningful depth and limits; neither brevity nor excitement substitutes for understanding.
+**Find the consequence in the evidence.** Imagine a reader who knows the definition and can describe the picture. What might still surprise them? Follow one detail through the mechanism until it changes what they would expect, explain or choose. Try varying that detail. If a reader could reach the same conclusion without the mechanism, look for a more revealing moment or keep a simpler explanation that already works.
+
+Let the reader see why the consequence follows. Stay within what the evidence supports and say where the inference ends. A possibility can be useful without being inevitable. Leave the next guide its own question. Use this thinking inside the existing brief and prose. No separate exercise, benefits paragraph or new field is needed.
 
 Challenge guide boundaries across neighboring pages. Combine explanations whose insight only arrives together; reshape definition-led pages around a useful question; split overloaded explanations; move or remove pages whose marginal contribution does not justify interrupting the journey. A combination needs a coherent new explanation, not concatenated prose. Preserve prerequisites and consequential distinctions. Fewer guides is not itself success.
 
