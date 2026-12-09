@@ -18,6 +18,8 @@ The three PNGs were created with built-in image generation from the actual appro
 
 ## Visual-language expansion
 
+The [visual vocabulary pilot](vocabulary/) pairs reusable painted objects with their meaning, limits and example states. Try the desk with and without a retrieved passage, then look for the same file and ledger cues on the shore.
+
 Follow the [visual standard](../../docs/visual-guide.md#variation-within-the-visual-language). The kit includes six owl expressions. Other variations have separate work orders.
 
 | Variation | Use or planned work |
