@@ -1,6 +1,6 @@
 # The Way We Build
 
-This repository contains the illustrated guide collection and reading website (the product), together with the shared engineering workshop used to build and maintain them. Reuse existing workshop capabilities before adding competing ones.
+This repository contains the illustrated guide collection and reading website (the product), together with the shared engineering workshop used to build and maintain them. Apply the README’s **Bird by bird** principle to the workshop itself. Start with the outcome the work order needs today and how you’ll verify it. Reuse what fits. Before adding a tool, rule or abstraction, ask what would fail without it. If the only reason is a possible future use, leave it out. Keep existing safeguards intact.
 
 - Start at the [README](../README.md): find the existing part, topic and guide, then read only the relevant standards and skill. Use the [editorial](../docs/editorial-guide.md) and [visual](../docs/visual-guide.md) standards for acceptance; use skills for procedure.
 - A request to develop an illustrated guide routes to [draft-guide](skills/draft-guide/SKILL.md), including actual artwork unless the assignment explicitly requests only a plan or brief. Do not treat developed prose or a composition brief as a finished illustration.
