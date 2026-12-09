@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <style>
+    #title { font-size: 75px; }
+    #subtitle { font-size: 35px; font-weight: 700; }
+    #takeaway { font-size: 32px; }
+    #order-json text { font-size: 45px; fill: #21170e; font-weight: 700; }
+    #order-json .square { fill: #194980; }
+    #box-rows text { font-size: 45px; fill: #24170b; }
+    .notes text { font-size: 34px; font-style: italic; }
+  </style>
+  <defs>
+    <radialGradient id="kraft" cx=".55" cy=".5" r=".69">
+      <stop stop-color="#fae0a1"/><stop offset=".76" stop-color="#e4ae62"/>
+      <stop offset=".92" stop-color="#c88442"/><stop offset="1" stop-color="#a15c25"/>
+    </radialGradient>
+    <linearGradient id="crease" x2=".04" y2="1">
+      <stop stop-color="#825022"/><stop offset=".5" stop-color="#c7894b"/><stop offset="1" stop-color="#935225"/>
+    </linearGradient>
+    <radialGradient id="vellum" cx=".48" cy=".47" r=".71">
+      <stop stop-color="#fffcf2"/><stop offset=".65" stop-color="#fff5e0"/>
+      <stop offset=".87" stop-color="#fce9c0"/><stop offset="1" stop-color="#e3b271"/>
+    </radialGradient>
+    <linearGradient id="brass" x2=".65" y2="1">
+      <stop stop-color="#582f16"/><stop offset=".33" stop-color="#f6c665"/>
+      <stop offset=".43" stop-color="#fff4ba"/><stop offset=".7" stop-color="#b5702e"/>
+      <stop offset=".88" stop-color="#d89942"/><stop offset="1" stop-color="#87511e"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".2" y2=".95">
+      <stop stop-color="#7cb0c4"/><stop offset=".55" stop-color="#c6e5ed"/><stop offset="1" stop-color="#99c9d9"/>
+    </linearGradient>
+    <linearGradient id="honey" x2=".15" y2="1">
+      <stop stop-color="#efb632"/><stop offset=".35" stop-color="#ffe379"/><stop offset=".65" stop-color="#ffed95"/>
+      <stop offset="1" stop-color="#f5cd56"/>
+    </linearGradient>
+    <filter id="soft" x="-.1" y="-.2" width="1.2" height="1.4">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="flecks" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency=".31" numOctaves="4" seed="17"/>
+      <feColorMatrix values="0 0 0 0 .35   0 0 0 0 .20   0 0 0 0 .06   .22 .23 .16 0 -.236"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <path id="parcel" d="M107 261 Q119 245 142 246 L350 249 Q535 243 683 248 L871 246 L1190 250 L1528 246
+      Q1559 248 1564 258 L1568 365 L1564 514 L1567 672 Q1565 700 1551 705 L1380 707 L1204 705
+      L934 709 L700 706 L538 709 L262 706 L117 710 Q104 708 101 688 L104 512 L100 342 Z"/>
+    <path id="slip" d="M157 222 L224 220 L362 222 Q422 217 506 221 L568 220 L702 223 L778 220
+      Q784 242 781 273 L784 392 L781 435 L783 582 L780 655 Q778 689 786 714
+      L693 716 L596 713 L456 717 L320 713 Q226 717 145 715 Q160 679 153 631
+      L156 528 L152 471 L155 365 L151 287 Q148 247 157 222 Z"/>
+    <path id="tag" d="M884 379 Q912 345 989 286 L1173 287 L1310 284 L1528 286 Q1540 287 1540 302
+      L1538 489 L1541 648 Q1539 665 1524 665 L1358 662 L1221 666 L989 664 Q925 614 882 566 Z"/>
+    <path id="lash" d="M836 246 Q833 365 838 470 Q843 600 839 707 M104 477 Q404 469 839 472 Q1258 473 1564 466"/>
+    <path id="loops" d="M842 468 C788 398 809 370 833 393 C851 412 858 445 840 472
+      C865 487 921 469 933 479 M838 475 C789 515 800 559 827 535 C847 517 849 495 842 470
+      Q869 460 927 470 M839 473 C857 445 853 408 875 398 M836 479 Q869 508 866 564"/>
+    <path id="knot" d="M829 460 Q856 480 850 483 M825 468 Q852 490 849 492 M828 483 Q842 458 851 459"/>
+    <path id="swatch" d="M0 0 Q37 -4 98 -1 L159 -3 L155 3 L161 6 L158 46 Q118 50 81 47 L0 50
+      L3 45 L-3 41 L0 31 L-2 17 L2 11 L-2 6 Z"/>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- A single parcel and its wrapping folds. -->
+    <use href="#parcel" fill="#6b3914" opacity=".39" transform="translate(3 16)" filter="url(#soft)"/>
+    <use href="#parcel" transform="translate(0 8)" fill="url(#crease)" stroke="#5c2e15" stroke-width="3.1"/>
+    <use href="#parcel" fill="url(#kraft)" stroke="#804318" stroke-width="3"/>
+    <path d="M109 260 L284 466 L104 698 Q111 595 105 480 Z M1559 258 L1384 466 L1561 697 Z"
+      fill="#a3652d" opacity=".39"/>
+    <path d="M112 259 L219 361 M103 691 L237 553 M1556 257 L1450 387 M1560 693 L1459 576 M114 488 L1559 477"
+      stroke="#80471d" stroke-width="3" fill="none"/>
+    <path d="M106 612 L110 488 M106 451 L108 317 M803 254 L884 252 L1054 255 M1072 255 L1158 256
+      M1210 256 L1534 252 L1548 257 M864 697 L1122 699 M1215 697 L1506 698 M1558 311 L1561 432"
+      fill="none" stroke="#ffd991" stroke-width="3.6" opacity=".9"/>
+    <path d="M115 275 L139 298 M114 287 L144 327 M113 674 L146 634 M117 680 L138 661
+      M1561 277 L1536 308 M1555 638 L1554 678 L1546 663 M914 251 L890 263 M951 251 L942 258
+      M1350 704 L1385 684 M1392 703 L1409 694 M1508 276 L1534 267 M866 676 L881 689 L880 705
+      M894 691 L927 681 M941 692 L992 690 M1538 680 L1547 691 M1490 698 L1513 694"
+      stroke="#8e4e1e" stroke-width="2.3" fill="none" opacity=".62"/>
+    <use href="#parcel" filter="url(#flecks)"/>
+    <g fill="none">
+      <use href="#lash" stroke="#794315" stroke-width="16" opacity=".4" transform="translate(2 4)"/>
+      <use href="#lash" stroke="#553517" stroke-width="13"/>
+      <use href="#lash" stroke="#dca459" stroke-width="9"/>
+      <use href="#lash" stroke="#fff0b4" stroke-width="4" stroke-dasharray="3 7"/>
+    </g>
+    <!-- Ragged packing slip and the punched label tied to the wrapping. -->
+    <g fill="#5d2f10" opacity=".46" transform="translate(4 8)" filter="url(#soft)">
+      <use href="#slip"/><use href="#tag"/>
+    </g>
+    <g fill="url(#vellum)" stroke="#814b24" stroke-width="3.2">
+      <use href="#slip"/><use href="#tag"/>
+    </g>
+    <path d="M161 246 Q157 269 163 321 M165 383 L163 477 M165 550 Q167 650 158 697 M183 230 L365 232
+      M421 229 Q504 233 662 230 M681 232 L765 230 M772 242 L774 315 M771 494 Q775 607 770 676
+      M165 706 L267 703 M311 705 Q467 707 519 704 M556 704 L760 705 M164 690 l16 -19 m-16 27 l19 -22 m-7 22 l12 -14
+      M749 242 l8 -9 m2 15 l9 -9 M165 249 l10 -14 m-8 21 l18 -18 M754 699 l10 -14 m-21 13 l8 -11"
+      fill="none" stroke="#b9793b" stroke-width="2" opacity=".5"/>
+    <path d="M898 387 Q919 359 996 300 L1169 301 L1320 298 L1526 301 L1524 495 L1527 649
+      L1396 648 L1176 651 L997 650 Q933 603 896 559 Z" fill="none" stroke="#b47737" stroke-width="2.5"
+      stroke-dasharray="10 6" opacity=".8"/>
+    <circle cx="932" cy="475" r="32" fill="#b97c37" opacity=".34"/>
+    <circle cx="932" cy="475" r="26" fill="url(#brass)" stroke="#5c341a" stroke-width="2.6"/>
+    <circle cx="932" cy="475" r="15" fill="#5a3012" stroke="#ffd988" stroke-width="2"/>
+    <g fill="none">
+      <use href="#loops" stroke="#5e3212" stroke-width="16" opacity=".37" transform="translate(2 4)"/>
+      <use href="#loops" stroke="#503215" stroke-width="12"/>
+      <use href="#loops" stroke="#d79a4e" stroke-width="8.6"/>
+      <use href="#loops" stroke="#fff2c0" stroke-width="3.4" stroke-dasharray="4 6"/>
+      <use href="#knot" stroke="#45230c" stroke-width="14"/>
+      <use href="#knot" stroke="#d89b4d" stroke-width="10"/>
+      <use href="#knot" stroke="#ffdf93" stroke-width="4" stroke-dasharray="3 6"/>
+    </g>
+    <!-- Color follows each kind of ID from its object to its column. -->
+    <use href="#swatch" x="237" y="352" fill="url(#sky)"/>
+    <use href="#swatch" x="325" y="469" fill="url(#honey)"/>
+    <use href="#swatch" x="325" y="532" fill="url(#honey)"/>
+    <path d="M982 446 L1182 445 L1182 584 L982 585 Z" fill="url(#sky)"/>
+    <path d="M1182 445 L1363 446 L1362 585 L1182 584 Z" fill="url(#honey)"/>
+    <use href="#tag" filter="url(#flecks)" opacity=".76"/>
+    <use href="#slip" filter="url(#flecks)" opacity=".76"/>
+    <text x="465" y="277" class="heading" font-size="47" text-anchor="middle">One order object</text>
+    <path d="M191 296 Q466 295 741 297" stroke="#b48c54" stroke-width="2.5" fill="none"/>
+    <g id="order-json">
+      <text x="192" y="340">{</text>
+      <text x="242" y="392">"id": 42,</text>
+      <text x="242" y="450">"boxes": <tspan class="square">[</tspan></text>
+      <text x="293" y="510">{ "id": 81, "kg": 2 },</text>
+      <text x="293" y="573">{ "id": 67, "kg": 5 }</text>
+      <text x="242" y="628"><tspan class="square">]</tspan></text>
+      <text x="192" y="680">}</text>
+    </g>
+    <g class="notes">
+      <text x="540" y="388">Order ID</text>
+      <text x="526" y="448">Array of boxes</text>
+    </g>
+    <path d="M518 378 Q467 372 429 380 l16 -11 M429 380 l17 8 M508 437 Q486 432 454 438 l15 -10 M454 438 l17 8"
+      fill="none" stroke="#1a4d80" stroke-width="4"/>
+    <text x="1244" y="356" class="heading" font-size="47" text-anchor="middle">One row per box</text>
+    <g fill="none" stroke="#634326" stroke-width="2.4">
+      <path d="M982 379 Q1234 381 1503 378 L1504 585 Q1327 582 982 585 Z"/>
+      <path d="M982 445 Q1256 448 1504 445 M982 515 L1504 516 M1182 381 Q1180 467 1182 583 M1363 381 L1362 583"/>
+    </g>
+    <g text-anchor="middle" font-weight="700" font-size="37">
+      <text x="1082" y="425">Order ID</text><text x="1272" y="425">Box ID</text><text x="1434" y="425">kg</text>
+    </g>
+    <g id="box-rows" text-anchor="middle" font-weight="700">
+      <text x="1082" y="496">42</text><text x="1272" y="496">81</text><text x="1434" y="496">2</text>
+      <text x="1082" y="565">42</text><text x="1272" y="565">67</text><text x="1434" y="565">5</text>
+    </g>
+    <text x="1244" y="632" text-anchor="middle" font-size="33" font-style="italic">Both boxes belong to order 42.</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/03-data-structures-and-file-formats/08-what-is-json/README.md",
+  "diagram": "book/02-the-work/03-data-structures-and-file-formats/08-what-is-json/source/02.13-diagram.svg",
+  "eyebrow": "The Work  ·  Data structures and file formats",
+  "title": "What Is JSON?",
+  "subtitle": "JSON stores data as text. Which ID belongs to the 5 kg box?",
+  "description": "One order object contains an array of two box objects. The order ID is 42. Box 81 weighs 2 kg and box 67 weighs 5 kg. The table gives each box a row and repeats the order ID.",
+  "takeaway": "In JSON, each object has its own fields, even when the names repeat."
+}
