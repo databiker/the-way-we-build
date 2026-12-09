@@ -4,7 +4,7 @@
 
 **Status:** Illustrated draft
 
-The shop’s shipping file has three lines below the headings. You import it and see only two orders. Did you lose one?
+The shop’s June shipping file has three lines below the headings. You import it and see only two orders. Did you lose one?
 
 ![Four lines of text in orders.csv become a header and two order rows. Order 41 has one box for the front desk. The quoted label for order 42 starts with Lee, Sam on line 3 and continues with Room 5 on line 4. Both lines fit in one cell, with 2 in the Boxes column.](02.12-csv.png)
 
