@@ -60,7 +60,8 @@ Open a numbered guide folder to read its `README.md` on GitHub. The guide, `rese
 | Plan or reshape editorial coverage and progression | [Draft a topic](.github/skills/draft-topic/SKILL.md) |
 | Critique a topic, part or collection for payoff, repetition and guide boundaries | [Editorial outer loop](.github/skills/draft-topic/SKILL.md#editorial-outer-loop) |
 | Verify technical foundations | [Research a guide](.github/skills/research-guide/SKILL.md) |
-| Create artwork | [Design an illustration](.github/skills/design-illustration/SKILL.md) |
+| Create a reusable character, object or place | [Create a design element](.github/skills/create-design-element/SKILL.md) |
+| Illustrate a full guide | [Design an illustration](.github/skills/design-illustration/SKILL.md) |
 | Preserve original image bytes | [Transfer an image asset](.github/skills/transfer-image-asset/SKILL.md) |
 | Review a deliverable | [Review a publication](.github/skills/review-publication/SKILL.md) |
 | Adapt a guide or topic for a live session | [Adapt a live session](.github/skills/adapt-live-session/SKILL.md) |

@@ -9,9 +9,9 @@ Use ChatGPT Work as the controller. Reuse [draft-guide](../draft-guide/SKILL.md)
 
 ## Reusable design assets
 
-“Execute #218” runs its listed asset issues in order. For an asset parent, use its child checklist as the bounded queue and the [design procedure](../../../design/README.md#add-an-asset) as the producer's instructions. Each child names one variation and its intended use. Check the existing artwork, issue claims and existing PRs before dispatch.
+“Execute #218” runs its listed asset issues in order. For an asset parent, use its child checklist as the bounded queue and [create-design-element](../create-design-element/SKILL.md) for each standalone element. Each child names one variation and its intended use. Check the existing artwork, issue claims and existing PRs before dispatch.
 
-Apply the same claim, fresh producer, separate image-capable reviewer, repair limit, one-PR-per-issue and resume rules below. For the unaided reading, ask what the picture communicates without explanation. Then compare the exact source and preview to the original references and the child's acceptance criteria. Record the reviewed commit, original asset hash, independent verdict and checks in the child PR. A pose needs a reusable transparent image and an in-context preview. A placement needs editable settings and a preview assembled with the existing art.
+Apply the same claim, fresh producer, separate image-capable reviewer, repair limit, one-PR-per-issue and resume rules below. Review each standalone element on its own. A placement request needs editable settings and a preview assembled with the existing art.
 
 Advance when the child PR has passed review or the child has a recorded blocker independent of the next item. Keep the parent checkpoint current. Human approval and the accepted variations appearing in `design/` on main complete an asset batch. Book indexes, guide research and Pages publication apply to guide deliverables.
 

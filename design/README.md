@@ -4,30 +4,41 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 ## Choose the artwork
 
-| What you want to show | Use | What to preserve |
-| --- | --- | --- |
-| The AI worker | [Robot](characters/robot.png) | The whole robot represents the agent. Keep its cream enamel, blue cap, brass eyes and gold flower recognizable when the task changes. |
-| The large language model (LLM) | [Clockwork brain](objects/model.png) | Show the model inside the robot or in a close-up. To compare models, swap this part and keep the task, apron and desk fixed. The gears are a metaphor for the model's role in choosing what to say or request next. |
-| The harness | [Apron](objects/apron.png) | The apron identifies the software that coordinates model requests, tool calls and results. Show it separately to compare harnesses. Keep the pockets empty. |
-| What the agent can retrieve | [Filing cabinet](objects/cabinet.png) | A folder holds source material. The drawer stays full when a passage is copied. The owl is part of this painting. |
-| What fits in one model request | [Desk](objects/desk.png) | The green surface has an edge. Its size represents the context window. Its contents represent the current context. |
-| How much room text takes | [Token tile](objects/token.png) | Repeat one tile per token on the green desk. Set the text separately. In [guide 01.14](../book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/research.md#exact-splits-used-in-the-guide), “The cat naps.” takes five tiles. Use the chosen tokenizer's split, including spaces and punctuation. |
-| What is already present | [Tied notes](objects/notes.png) | The task and selected chat take up room. Show exact token counts separately. |
-| What retrieval adds | [Loose page](objects/passage.png) | Match the gold flower to the folder. Including the text gives the model a chance to use it, without guaranteeing it follows the rule. |
-| Reasoning effort | [Hourglass](references/reasoning-effort-slide.webp) | Keep the same model, desk and inputs. The hourglass stands for extra computation, with no guarantee of a better answer. |
-| How an agent acts | [Model, tools and results](../book/01-the-worker/03-tools-and-agent-loop/05-from-model-to-agent/01.08-model-to-agent.png) | Follow the request and result in this earlier guide. It draws the model as a person. In new scenes the clockwork brain plays that role. The harness checks permission, coordinates the tool call and returns the result to the desk. |
-| What someone asked for | [Work order](references/workshop-and-factory.webp) | Azure DevOps (ADO) is the project office. Azure Boards tracks the work item. When drawing a handoff, follow one numbered card from board to worker. Give it an outcome, limits and a check. |
-| Where files and tables belong | [Lake, lakehouse and warehouse](places/lake-lakehouse-warehouse.png) | Follow the mountain picture from the lake to the lakehouse. Both buildings have an open ledger because both support table queries. The shore compares choices, with no required order. |
+This table records the visual decisions for new illustrations. A linked element has reusable artwork. Plain text names a design we can draw when needed. Links marked “example” show how an idea has been used.
 
-Use the transparent objects when one thing changes independently. Keep the whole shoreline together when the relationship between places matters. Use a literal diagram when it makes the idea clearer.
+| Concept | Element | What to preserve |
+| --- | --- | --- |
+| Agent | [Robot](characters/robot.png) | The whole robot is the AI worker. Keep the cream enamel, navy cap, brass eyes and gold flower. |
+| Large language model (LLM) | [Clockwork brain](objects/model.png) | The mechanism inside the robot represents the model that generates a reply or requests an action. |
+| Different models | Interchangeable clockwork brains | Change the internal mechanism to show a different capability. Keep the same connector, robot, apron, desk, task and effort setting. |
+| Reasoning effort | Hourglass ([example](references/reasoning-effort-slide.webp)) | Keep the same brain and inputs. More sand represents more computation available for reasoning. It adds no facts and predicts neither elapsed time nor correctness. |
+| Harness | [Leather apron](objects/apron.png) | The software prepares context, checks permissions and coordinates tool calls and results. To compare harnesses, change the apron and keep the brain fixed. Leave the pockets empty. |
+| Session | Personal journal with a ribbon bookmark | The bookmark tracks where the worker left off. Only selected passages reach the desk for a particular request. |
+| Context window | [Desk](objects/desk.png) | The edge of the green writing surface sets the capacity. A larger desk can hold more without adding any information. |
+| Context | Materials on the desk | Show what the model receives for this request. [Tied notes](objects/notes.png) hold the task and selected conversation. The model can still miss a detail on the desk. |
+| Tokens | [Blank tile](objects/token.png) | Place one tile per token on the desk. Typeset the pieces separately using the chosen tokenizer, including spaces and punctuation. [“The cat naps.” takes five tiles in this example.](../book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/research.md#exact-splits-used-in-the-guide) |
+| Retrieval | [Filing cabinet](objects/cabinet.png) and [loose page](objects/passage.png) | The cabinet holds retrievable sources. Match the page's flower to its folder. A copy can reach the desk while the source stays in the drawer. The cabinet includes an owl. |
+| Instructions | Posted workshop rules | Show guidance that applies across tasks. A sign can tell the worker to ask before opening a drawer. |
+| Skill | Illustrated procedure handbook | Show how to do one repeatable job in steps. Open the book when needed. For example, it can explain how to take a night photograph. |
+| Tool | A working instrument | Choose the instrument that performs the action. The camera takes the photo. |
+| Permission | Key and matching lock | The lock controls access. Change who holds the key while the posted rule stays the same. |
+| Standard | Approved pattern or specification | Show what a satisfactory result must match. |
+| Template | Reusable stencil | Show the starting shape the worker can copy. |
+| Validation and evidence | Measuring instrument and inspection record | The instrument performs the check. The record preserves what it found. |
+| Work order | Numbered card ([example](references/workshop-and-factory.webp)) | Follow the outcome, limits and acceptance check from the board to the worker. Azure DevOps (ADO) is the project office and Azure Boards tracks the work item. |
+| Data lake, lakehouse and warehouse | [Shoreline](places/lake-lakehouse-warehouse.png) | Follow the mountain picture from the lake to the lakehouse. Both buildings have an open ledger because both support table queries. The shore compares choices, with no required order. |
+
+The [earlier agent loop](../book/01-the-worker/03-tools-and-agent-loop/05-from-model-to-agent/01.08-model-to-agent.png) uses a person for the model. In new illustrations keep the robot for the agent and the brain for the model. Use a literal diagram when it explains the relationship more clearly.
 
 ## Where does an edit land?
 
 ![Two drafting boards flank a shared archive. Both show the same doorway. Only the left drawing has a gold lantern. Measuring tools and a checklist hang above the open album.](places/workshop.png)
 
-The **workshop** is the whole room. It gives a worker files to edit, tools, instructions, permission to act and ways to check the result. Keep the green desk for what the model sees in one request.
+The **worker** builds the **product** inside the **workshop**. The whole room equips the worker. The green desk shows what the model sees in one request.
 
-Each **[Git worktree](https://git-scm.com/docs/git-worktree)** is a drafting board with its own working files and staging area. The **repository** is the shared archive. The open album shows details from committed versions. A commit records the snapshot you staged.
+Each **[Git worktree](https://git-scm.com/docs/git-worktree)** is a drafting board with its own files and staging area. It can hold both the product and part of the workshop. Here the guide files, instructions, procedures and check scripts travel together. The installed tools, connected services and permission to publish come from outside the checkout.
+
+The **repository** is the shared archive. The open album shows details from committed versions. A commit records the snapshot you staged.
 
 Ask where the lantern appears after one agent draws it. Only the left board changes. Even after a commit adds it to the album, the right board keeps its drawing. Give parallel agents separate worktrees for independent edits. They can still share a database or a deployment target.
 
@@ -41,8 +52,6 @@ Ask where the lantern appears after one agent draws it. Only the left board chan
 
 ## Add an asset
 
-1. Check whether an existing image already serves the idea. Keep the finished page beside its guide and one-off inputs in that guide’s `source/` folder. Store each shared original here once.
-2. Start with the actual reference images. Keep the recognizable detail, preserve original bytes and show the new artwork in context. For a recurring idea, show what changes when one detail changes.
-3. Follow the [visual review procedure](../docs/visual-guide.md#production-and-visual-acceptance). Record the source revisions, example and independent reading in the PR. Keep experiments and review renders there. Update this page with the asset’s use and limits. Get human approval before replacing shared art.
+Use [Create a design element](../.github/skills/create-design-element/SKILL.md) for standalone artwork. Keep one-off inputs in the relevant guide’s `source/` folder. When a visual decision changes, update its row here so the next session can recover it.
 
-[Original assets](https://github.com/databiker/the-way-we-build/pull/163) · [Owl poses](https://github.com/databiker/the-way-we-build/issues/218) · [Pen correction](https://github.com/databiker/the-way-we-build/pull/241) · [Study and shore](https://github.com/databiker/the-way-we-build/pull/282)
+[Original assets](https://github.com/databiker/the-way-we-build/pull/163) · [Owl poses](https://github.com/databiker/the-way-we-build/issues/218) · [Pen correction](https://github.com/databiker/the-way-we-build/pull/241) · [Study and shore](https://github.com/databiker/the-way-we-build/pull/282) · [Robot and parts](https://github.com/databiker/the-way-we-build/pull/284)
