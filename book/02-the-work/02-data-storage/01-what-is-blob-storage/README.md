@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.07
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Leo found the notebook that checks for duplicate customers. How does a storage service keep the file the notebook needs? Take a look at how Azure stores a file called `customers.csv`.
 
