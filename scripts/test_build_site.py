@@ -211,12 +211,14 @@ class PublicationTests(unittest.TestCase):
                     self.assertIn('href="' + image["src"] + '"', text)
             self.assertIn("Sources and research", text)
             self.assertIn("issues/new?title=Reader%20feedback", text)
-        # Exercise table rendering even while this source awaits renewed acceptance.
-        token_source = ROOT / "book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md"
-        token = self.site.render_guide(Guide(token_source, "01.14", "What is a token?", "The Worker", "Models and reasoning"))
-        self.assertIn("<table>", token)
-        self.assertIn("table-scroll", token)
-        self.assertIn("Up to 700 tokens", token)
+        # Check renderer behavior without requiring a live guide to keep a table.
+        table_body = ("# Table example\n\n| Input | Room left |\n| --- | --- |\n"
+                      "| Relevant section | Up to 700 tokens |\n")
+        with patch("book.read", return_value=table_body):
+            comparison = self.site.render_guide(self.site.guides[0])
+        self.assertIn("<table>", comparison)
+        self.assertIn("table-scroll", comparison)
+        self.assertIn("Up to 700 tokens", comparison)
         monitor = (self.site.out / "guides/06.30/index.html").read_text()
         self.assertIn("(draft on GitHub)", monitor)
 
