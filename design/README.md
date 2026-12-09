@@ -6,12 +6,16 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 | What you want to show | Use | What to preserve |
 | --- | --- | --- |
+| The AI worker | [Robot](characters/robot.png) | The whole robot represents the agent. Keep its cream enamel, blue cap, brass eyes and gold flower recognizable when the task changes. |
+| The large language model (LLM) | [Clockwork brain](objects/model.png) | Show the model inside the robot or in a close-up. To compare models, swap this part and keep the task, apron and desk fixed. The gears are a metaphor for the model's role in choosing what to say or request next. |
+| The harness | [Apron](objects/apron.png) | The apron identifies the software that coordinates model requests, tool calls and results. Show it separately to compare harnesses. Keep the pockets empty. |
 | What the agent can retrieve | [Filing cabinet](objects/cabinet.png) | A folder holds source material. The drawer stays full when a passage is copied. The owl is part of this painting. |
 | What fits in one model request | [Desk](objects/desk.png) | The green surface has an edge. Its size represents the context window. Its contents represent the current context. |
+| How much room text takes | [Token tile](objects/token.png) | Repeat one tile per token on the green desk. Set the text separately. In [guide 01.14](../book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/research.md#exact-splits-used-in-the-guide), “The cat naps.” takes five tiles. Use the chosen tokenizer's split, including spaces and punctuation. |
 | What is already present | [Tied notes](objects/notes.png) | The task and selected chat take up room. Show exact token counts separately. |
 | What retrieval adds | [Loose page](objects/passage.png) | Match the gold flower to the folder. Including the text gives the model a chance to use it, without guaranteeing it follows the rule. |
-| Model choice and reasoning effort | [Worker at the desk](references/reasoning-effort-slide.webp) | The writer represents a large language model (LLM). Change the worker to show different capabilities. For more effort, keep the worker, desk and inputs fixed. The hourglass stands for extra computation, with no guarantee of a better answer. |
-| How an agent acts | [Model, tools and results](../book/01-the-worker/03-tools-and-agent-loop/05-from-model-to-agent/01.08-model-to-agent.png) | Widen the view. The model requests an action, software checks permission and runs the tool if allowed, and the result returns to the desk for the next decision. |
+| Reasoning effort | [Hourglass](references/reasoning-effort-slide.webp) | Keep the same model, desk and inputs. The hourglass stands for extra computation, with no guarantee of a better answer. |
+| How an agent acts | [Model, tools and results](../book/01-the-worker/03-tools-and-agent-loop/05-from-model-to-agent/01.08-model-to-agent.png) | Follow the request and result in this earlier guide. It draws the model as a person. In new scenes the clockwork brain plays that role. The harness checks permission, coordinates the tool call and returns the result to the desk. |
 | What someone asked for | [Work order](references/workshop-and-factory.webp) | Azure DevOps (ADO) is the project office. Azure Boards tracks the work item. When drawing a handoff, follow one numbered card from board to worker. Give it an outcome, limits and a check. |
 | Where files and tables belong | [Lake, lakehouse and warehouse](places/lake-lakehouse-warehouse.png) | Follow the mountain picture from the lake to the lakehouse. Both buildings have an open ledger because both support table queries. The shore compares choices, with no required order. |
 
