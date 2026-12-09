@@ -2,30 +2,24 @@
 
 **Guide ID:** 02.02
 
-**Status:** Draft manuscript
+**Status:** Reviewed
 
-A lakehouse called `CustomerData` can exist in more than one workspace.
+Maya spots a possible mistake in the cancellation count. Where can she find the notebook that checks for duplicate customers? Can she fix it herself?
 
-A Fabric **workspace** organizes related items and supports collaboration. Its item list tells us what is there; workspace roles help determine what people can do. The standard roles are Admin, Member, Contributor and Viewer. We will examine access properly in the identity and permissions topic. Here we only identify the assigned role. [Workspaces](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces) · [Workspace roles](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces)
+![The Customers workspace groups the CustomerOverview report, CustomerData lakehouse and PrepareCustomers notebook. Maya is a Viewer who can read the notebook. Leo is a Contributor who can edit it.](02.02-workspace.png)
 
-A **capacity** is a pool of computing resources used to run Fabric work. It is distinct from the workspace that organizes the items. Several workspaces can use the same capacity. More computing power does not, by itself, give someone permission to use the data. [Licenses and capacity — core building blocks](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#core-building-blocks)
+A **workspace** is a place in Fabric where colleagues organize and work on related items. Look at the brass plate above the shelf. It names the whole workspace, **Customers**. Each label below it names just one item and gives its type in blue. In Fabric, the [workspace header and list view](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces#workspace-layout) make the same distinction.
 
-Here is the rest of our fictional training record:
+Start at the chart on the left. That’s the report where Maya noticed the count. The drawer in the middle represents the lakehouse that holds the records. On the right, **PrepareCustomers** is the notebook where the team wrote the code that checks for duplicates. Seeing all three together tells Maya where to look. She still needs to check which code and records the report actually used.
 
-| Detail | Practice value |
-| --- | --- |
-| Organization's Fabric tenant | `PracticeCo` |
-| Workspace | `CustomerPractice` |
-| Lakehouse item | `CustomerData` |
-| Learner's assigned workspace role | Contributor |
-| Capacity assigned to the workspace | `LearningCapacity` |
+Now look at the two name tags. Maya and Leo work in the same workspace but have different **workspace roles**. A role gives someone a set of permissions. With just the Viewer role, Maya can read the notebook and point out a mistake. Leo’s Contributor role lets him edit the code. [Microsoft’s workspace roles table](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces)
 
-A **tenant** is the organization's environment in which Fabric runs. For this example, `PracticeCo` is that outer organizational boundary. The capacity belongs to the tenant too; it is a resource assignment, not another folder between the workspace and its items. [Licenses and capacity — tenant and capacity](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#tenant)
+Suppose Leo asks Maya to send him the location of the code. Would “Northwind” be enough?
 
-Point to the value that answers each question: Where are the items organized? What role was assigned to the learner? Which resource pool runs the work? You should find `CustomerPractice`, Contributor and `LearningCapacity`. Swapping the last two would confuse permission with computing resources.
+That identifies the [tenant](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#tenant), the organization’s Fabric environment. Naming the [capacity](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#capacity) would tell Leo what supplies the computing power. Maya can be more specific.
 
-In a live sandbox, record the workspace name from its header and two item names and types from its list. Confirm your assigned role and the assigned capacity with the workspace administrator, or inspect the relevant access and workspace settings if your permissions allow. Administrators manage workspace configuration; those controls may be unavailable to you. Record “unconfirmed” for anything you cannot verify. Keep all settings unchanged. [Workspace layout and settings](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces#workspace-settings)
+> In Northwind, open the Customers workspace. Look for the notebook called PrepareCustomers.
 
-We can now give our teammate a better answer: “The `CustomerData` lakehouse in the `CustomerPractice` workspace.” That tells them where we looked. It still leaves a question about the storage behind that address.
+“Notebook” gives Leo a type. “PrepareCustomers” gives him a name. How do they help him pick out [one Fabric item](../05-what-is-a-fabric-item/)?
 
 [Topic overview](../README.md) · [Supporting research](research.md)
