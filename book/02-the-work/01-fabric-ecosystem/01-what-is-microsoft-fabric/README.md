@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.01
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 “How many customers cancelled last month?”
 
