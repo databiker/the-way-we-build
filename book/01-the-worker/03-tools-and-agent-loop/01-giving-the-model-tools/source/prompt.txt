@@ -1,0 +1,19 @@
+Use case: scientific-educational / illustration-story.
+Create one complete landscape illustrated teaching page, approximately the landscape aspect ratio of the supplied original references. This is an original page for an illustrated book, not a screenshot or mockup.
+Image 1 is the fixed master visual identity reference. Image 2 is the fixed technical composition/style reference. Preserve their sophisticated hand-painted ink and watercolor storybook style throughout the CENTRAL TEACHING ARTWORK, not merely the borders. Use warm restrained parchment with open cream space, dark serif headings, ink-blue text, softly worn panel edges. Keep ivy at upper left and right, recurring owl with lantern/books on shelf at upper right, small desk/books at lower left, distant landscape at lower right, bottom parchment takeaway scroll. Match the master owl identity and restrained decoration. Central teaching illustration is dominant, rich and readable but not crowded.
+
+Title at top, large dark serif: "Giving the model tools"
+Subtitle in ink blue: "How can a model read a file?"
+Small example label above the central diagram: "Example: a permitted file read"
+Small parchment user-request slip at upper center: "When is the meeting? Read meeting.txt."
+
+Central illustration: three substantial illustrated parchment stations in a row, with clear right-pointing blue arrows between them:
+LEFT station heading "Model". A beautifully drawn blue brain motif above a parchment request slip. Text "Requests a read" and the slip text "Read meeting.txt". Do not show the model touching or reading the actual file.
+CENTER station heading "Runtime". An illustrated small brass coordination mechanism beside a permission checklist, not a person. Short text "Checks permission" and "Runs the tool".
+RIGHT station heading "File-reading tool". Draw an illustrated open paper document, visibly labelled "meeting.txt" with file content "Tuesday, 10:00". Short text "Reads the file".
+
+Below these three stations, a clear return flow goes FROM THE FILE-READING TOOL LEFTWARD THROUGH RUNTIME BACK TO MODEL. Use two left-pointing blue arrows with a small centered result parchment reading "Tuesday, 10:00"; place the label "Result returns as context" above this return flow. Make clear the runtime passes the output back. Near the left model station's bottom, a small answer slip with "Answer: Tuesday, 10:00". No arrow from model directly to tool, no request made into a completed action, no human runtime, no additional actors. These are software responsibilities, not physical machines. No full agent loop or repeated repair sequence is needed.
+
+Bottom takeaway scroll, serif label "Key takeaway" and blue copy:
+"The model requests. The runtime coordinates. The tool acts."
+Ensure exact text, excellent readability at GitHub reading size, no tiny copy, no extra words, labels or symbols, no faux app UI, no computer screenshots, no modern flat vector cards. Keep teaching objects fully illustrated with ink outlines, watercolor detail and soft shadows like the approved originals.
