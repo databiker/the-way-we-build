@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/03-data-structures-and-file-formats/11-what-does-a-transaction-log-tell-us/README.md",
+  "diagram": "book/02-the-work/03-data-structures-and-file-formats/11-what-does-a-transaction-log-tell-us/source/02.24-diagram.svg",
+  "eyebrow": "The Work  ·  Data structures and file formats",
+  "title": "What Does a Transaction Log Tell Us?",
+  "subtitle": "In Delta Lake, follow the log’s additions and removals to find each version’s Parquet files.",
+  "description": "The shop’s Delta table starts with A. Adding B and C brings sales to $125. A new file D replaces B and C with the same two sales. Reading all four files counts those sales twice.",
+  "takeaway": "A file can leave the table long before it leaves the folder."
+}
