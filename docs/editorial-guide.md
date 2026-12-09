@@ -14,7 +14,7 @@ Each illustrated guide answers one recognizable question and delivers a satisfyi
 
 The primary reader is an analyst or analytics engineer who understands tables, reports and a business question, but may be new to VS Code, Git, programming, Fabric engineering and coding agents. Leaders and other readers can follow the illustrated concepts without performing every exercise; the optional practical path uses supplied examples to apply and verify the ideas. Introduce code by reading and changing a small working example before asking the reader to create a larger one.
 
-The Worker stands on its own for readers new to AI. Explain models and agents through familiar tasks such as reading a file, finding an instruction or fixing a small program. Introduce AI terms as needed, and keep data engineering, analytics and Fabric prerequisites in The Work and later parts.
+The Worker stands on its own for readers new to AI. When a task helps, choose something familiar such as reading a file or finding an instruction. Introduce AI terms as needed, and keep data engineering, analytics and Fabric prerequisites in The Work and later parts.
 
 Across the collection, the reader should understand the following capabilities. The practical path demonstrates them through concrete work:
 
@@ -53,9 +53,11 @@ Ask **“So what?”** of each guide and of the assembled reading sequence:
 - **What clicks?** Identify the relationship, mechanism or contrast the reader can now explain. Naming a term alone is insufficient.
 - **What changes?** Say what the reader can now recognize, predict, decide or do. Understanding can be the payoff; an exercise or immediate workplace use is not required.
 
-**Find the consequence in the evidence.** Imagine a reader who knows the definition and can describe the picture. What might still surprise them? Follow one detail through the mechanism. Then look past the picture. Where might the reader meet the effect of that detail in an ordinary result? Try changing or removing it, then trace what else could change downstream. Can the reader now explain something puzzling, spot a misleading conclusion or make a better choice? If they could do that just as well without this explanation, look for a more revealing moment or keep the simpler version.
+**For a foundational question, show what belongs to the concept, how the parts work together and where the boundary lies.** A reader who can explain what changes when you swap one part and what stays the same has learned something useful. Stop there if that answers the question. Save applications and troubleshooting for the guides that ask about them.
 
-Let the reader see why the consequence follows. Stay within what the evidence supports and say where the inference ends. A possibility can be useful without being inevitable. Leave the next guide its own question. Use this thinking inside the existing brief and prose. No separate exercise, benefits paragraph or new field is needed.
+**When the question is about an outcome, trace it back to the evidence.** Follow one detail through the mechanism. Change or remove it. What result might surprise someone who knows the definition? Show why it follows and what the reader can now predict or decide.
+
+Keep the explanation as simple as the question allows. Stay within what the evidence supports and say where the inference ends. A possibility can be useful without being inevitable. Leave the next guide its own question. Use this thinking inside the existing brief and prose. No separate exercise, benefits paragraph or new field is needed.
 
 Challenge guide boundaries across neighboring pages. Combine explanations whose insight only arrives together; reshape definition-led pages around a useful question; split overloaded explanations; move or remove pages whose marginal contribution does not justify interrupting the journey. A combination needs a coherent new explanation, not concatenated prose. Preserve prerequisites and consequential distinctions. Fewer guides is not itself success.
 
