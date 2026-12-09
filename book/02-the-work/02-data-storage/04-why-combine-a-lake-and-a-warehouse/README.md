@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.10
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Three cancellation notices arrived in May. The [warehouse report](../03-what-is-a-data-warehouse/) says two customers left. Did someone lose a notice?
 
