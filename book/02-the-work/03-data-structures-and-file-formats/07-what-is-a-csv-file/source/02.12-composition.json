@@ -1,0 +1,9 @@
+{
+  "guide": "book/02-the-work/03-data-structures-and-file-formats/07-what-is-a-csv-file/README.md",
+  "diagram": "book/02-the-work/03-data-structures-and-file-formats/07-what-is-a-csv-file/source/02.12-diagram.svg",
+  "eyebrow": "The Work  ·  Data structures and file formats",
+  "title": "What Is a CSV File?",
+  "subtitle": "CSV means comma-separated values. How many orders are in these four lines?",
+  "description": "The file orders.csv begins with a header. Order 41 uses one line. Order 42 uses two because the shipping label contains a line break. The CSV reader puts the whole label in one cell.",
+  "takeaway": "Count records after reading the CSV. One record can span several lines."
+}
