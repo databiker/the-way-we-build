@@ -1,0 +1,21 @@
+Use case: illustration-story / educational comparison.
+Create one complete landscape illustrated book page for AI beginners. The supplied first image (Giving the Model Time to Think) is the master visual identity reference; the second (What Is a Parquet File?) governs technical comparison clarity. These are reference images, not edit targets. Match their warm pale parchment, dark serif headings, ink-blue explanatory text, watercolor and ink objects, softly worn paper edges, restrained ivy and distant landscape. Keep the entire main teaching area richly illustrated in the same storybook style. No screenshots, application chrome, modern dashboard, flat vector cards, or photorealism.
+
+Question and exact title, large at top, wrapping naturally if needed: "How do we know the result is correct?"
+Subtitle: "Compare the result with answers chosen from the request."
+
+The main teaching picture is an open, broad paper comparison ledger laid on a quiet illustrated writing desk. It occupies most of the page, with big readable text. A small curious owl sits near the lower left desk edge, looking toward the comparison; keep owl recognizable from references. Do not repeat the master’s three-column composition.
+
+At the top of the teaching area a request strip reads exactly: "No extra space when the last name is empty. Keep full names."
+Above the ledger: "Before the repair"
+The ledger has four clear column headings: "Case", "Expected", "Actual", "Match?".
+First row: Case "Full name"; Expected "Ada Lovelace"; Actual "Ada Lovelace"; Match? a green check and word "Yes".
+Second row: Case "Empty last name"; Expected "Ada"; Actual "Ada " (include one actual visible-width trailing space before the closing quote); Match? a restrained red cross and word "No".
+Use visible quotation marks around every Expected and Actual name so the trailing space is bounded. At the second row’s actual value draw a small hand magnifier enlarging the end of the text: Ada then a pale shaded single empty character cell then closing quote, with an arrow caption "Extra space" pointing to this empty cell. This cell represents a space, not a square character returned by the code.
+
+Beside the ledger, a smaller separate paper slip with a green check reads "1 test passed" and "Full name only". A fine ink connector from this slip points only to the first ledger row; the second row has no green coverage connector. The big red mismatch in the second row must remain visually obvious even though the small slip is green. Keep all objects readable and uncluttered.
+
+A single short note below the ledger reads: "After a repair, run both checks again on the saved files."
+A rolled takeaway scroll along the bottom reads: "Choose expected answers first. Check the requested case and what must stay."
+
+No extra invented text, no claim that a live agent session was run, no fix code, no tests for unrelated cases. All names, numbers, labels and connections above are semantically exact. Preserve ample whitespace and contrast; readable at normal GitHub page width. The central relationship is that a passing full-name check leaves the empty-last-name problem undetected until that case is compared with its independently chosen expectation.
