@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.17
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Maya can’t open Payroll. Could a busy morning in Payroll still slow down her Customers report?
 
