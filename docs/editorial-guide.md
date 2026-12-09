@@ -53,7 +53,7 @@ Ask **“So what?”** of each guide and of the assembled reading sequence:
 - **What clicks?** Identify the relationship, mechanism or contrast the reader can now explain. Naming a term alone is insufficient.
 - **What changes?** Say what the reader can now recognize, predict, decide or do. Understanding can be the payoff; an exercise or immediate workplace use is not required.
 
-**Find the consequence in the evidence.** Imagine a reader who knows the definition and can describe the picture. What might still surprise them? Follow one detail through the mechanism until it changes what they would expect, explain or choose. Try varying that detail. If a reader could reach the same conclusion without the mechanism, look for a more revealing moment or keep a simpler explanation that already works.
+**Find the consequence in the evidence.** Imagine a reader who knows the definition and can describe the picture. What might still surprise them? Follow one detail through the mechanism. Then look past the picture. Where might the reader meet the effect of that detail in an ordinary result? Try changing or removing it, then trace what else could change downstream. Can the reader now explain something puzzling, spot a misleading conclusion or make a better choice? If they could do that just as well without this explanation, look for a more revealing moment or keep the simpler version.
 
 Let the reader see why the consequence follows. Stay within what the evidence supports and say where the inference ends. A possibility can be useful without being inevitable. Leave the next guide its own question. Use this thinking inside the existing brief and prose. No separate exercise, benefits paragraph or new field is needed.
 
