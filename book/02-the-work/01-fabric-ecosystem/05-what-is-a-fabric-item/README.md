@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.18
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Maya wants Leo to check the code that looks for duplicate customers. She tells him to look in the Customers workspace. Which of these five things should he open?
 
