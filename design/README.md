@@ -8,11 +8,11 @@ This table records the visual decisions for new illustrations. A linked element 
 
 | Concept | Element | What to preserve |
 | --- | --- | --- |
-| Agent | [Robot](characters/robot.png) | The whole robot is the AI worker. Keep the cream enamel, navy cap, brass eyes and gold flower. |
+| Agent | [Robot](characters/robot.png) · [Open head](characters/robot-open.png) | The whole robot is the AI worker. Open the cap to show where the model fits. Keep the cream enamel, navy cap, brass eyes and gold flower. |
 | Large language model (LLM) | [Clockwork brain](objects/model.png) | The mechanism inside the robot represents the model that generates a reply or requests an action. |
-| Different models | Interchangeable clockwork brains | Change the internal mechanism to show a different capability. Keep the same connector, robot, apron, desk, task and effort setting. |
-| Reasoning effort | Hourglass ([example](references/reasoning-effort-slide.webp)) | Keep the same brain and inputs. More sand represents more computation available for reasoning. It adds no facts and predicts neither elapsed time nor correctness. |
-| Harness | [Leather apron](objects/apron.png) | The software prepares context, checks permissions and coordinates tool calls and results. To compare harnesses, change the apron and keep the brain fixed. Leave the pockets empty. |
+| Different models | [Ivory](objects/model.png) and [jade](objects/model-jade.png) clockwork brains | Swap the mechanism, keeping the connector, worker, harness, task and effort setting fixed. Label the difference the reader should notice. Color and gear count carry no ranking. |
+| Reasoning effort | [Brass dial](objects/effort-dial.png) on the brain | Keep the brain, harness and inputs fixed. Add an editable pointer and ticks. Turn the pointer to show how much computation the model can use for reasoning. The dial predicts neither time nor correctness. |
+| Harness | [Brown](objects/apron.png) and [blue](objects/apron-blue.png) aprons | The software prepares context, applies permissions, coordinates tool calls and returns results. Keep the brain fixed and show a real difference between harnesses. Leave pockets empty. Colors identify alternatives on the page only. |
 | Session | Personal journal with a ribbon bookmark | The bookmark tracks where the worker left off. Only selected passages reach the desk for a particular request. |
 | Context window | [Desk](objects/desk.png) | The edge of the green writing surface sets the capacity. A larger desk can hold more without adding any information. |
 | Context | Materials on the desk | Show what the model receives for this request. [Tied notes](objects/notes.png) hold the task and selected conversation. The model can still miss a detail on the desk. |
