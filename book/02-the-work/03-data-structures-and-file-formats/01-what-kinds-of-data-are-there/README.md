@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.11
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Ava sends a photo of her cancellation note. You can see her customer number, 17, at a glance. Why can’t you look it up in the photo the same way you found it in the customer table?
 
