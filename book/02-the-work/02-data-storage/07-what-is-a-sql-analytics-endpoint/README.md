@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.19
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 A cancellation notice gives you customer number 17. Whose name goes with it? In the `CustomerPractice` workspace, two entries say `CustomerData`. One is the lakehouse. The other is its SQL analytics endpoint. Which one takes your question?
 
