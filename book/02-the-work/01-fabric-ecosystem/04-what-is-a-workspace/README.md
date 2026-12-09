@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.02
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Maya spots a possible mistake in the cancellation count. Where can she find the notebook that checks for duplicate customers? Can she fix it herself?
 
