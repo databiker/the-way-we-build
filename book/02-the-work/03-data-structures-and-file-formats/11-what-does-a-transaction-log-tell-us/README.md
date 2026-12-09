@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.24
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The shop has closed. The tills say $125. A colleague adds up the sales in every Parquet data file in the shop’s folder and gets **$160**. Where did the extra $35 come from?
 
