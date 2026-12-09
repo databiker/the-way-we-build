@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.16
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Maya can open the Customers workspace at Northwind. Why can’t she open Payroll with the same account?
 
