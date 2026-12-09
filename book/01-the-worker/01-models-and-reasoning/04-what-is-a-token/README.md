@@ -24,11 +24,11 @@ Planning how to share that space is a **context budget**. The model or app can a
 
 ## What did you leave out?
 
-Look under the lower bar. June’s section includes both the dates and the bridge closure. The report says the closure forced the northbound trucks to detour. You can leave out eleven months and still explain the delay.
+Look beside the lower bar. June’s section includes both the dates and the bridge closure. The report says the closure forced the northbound trucks to detour. You can leave out eleven months and still explain the delay.
 
 Now imagine the dispatcher put that one sentence in the appendix. The June log still lists every late delivery. It can answer **when**. Can it answer **why**?
 
-Even with 700 tokens free, the model has no evidence for the detour. Send the dates **and the dispatcher’s note**. If they won’t fit, trim another part of the request or split the task.
+All that extra room for a reply can’t tell the model about the detour. Send the dates **and the dispatcher’s note**. If they won’t fit, trim another part of the request or split the task.
 
 Before you cut a passage, ask **“Could I still explain the delay from what’s left?”**
 
