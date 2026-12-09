@@ -28,9 +28,11 @@ Look beside the lower bar. June’s section includes both the dates and the brid
 
 Now imagine the dispatcher put that one sentence in the appendix. The June log still lists every late delivery. It can answer **when**. Can it answer **why**?
 
-All that extra room for a reply can’t tell the model about the detour. Send the dates **and the dispatcher’s note**. If they won’t fit, trim another part of the request or split the task.
+Suppose the log and your question, including the app’s instructions, come to 300 tokens. Adding the dispatcher’s note costs another 100. That leaves 600 tokens free instead of 700. With the same 200-token output limit, how much room for the reply did you give up?
 
-Before you cut a passage, ask **“Could I still explain the delay from what’s left?”**
+**None.** Either way, the model can generate up to 200 tokens. Only one version gives it the reason for the delay.
+
+Keep the dates and the note. If they won’t fit, trim something else or split the task. Before you cut a passage, ask **“Could I still answer the question from what’s left?”**
 
 [Topic overview](../README.md) · [Supporting research](research.md) · [Next guide](../05-why-can-the-same-question-get-different-answers/README.md)
 

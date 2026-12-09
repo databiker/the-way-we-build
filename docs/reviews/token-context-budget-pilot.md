@@ -6,7 +6,7 @@
 
 [Read the revised guide](../../book/01-the-worker/01-models-and-reasoning/04-what-is-a-token/README.md). It keeps the original title and cat illustration. The question about how much to paste now opens the guide. The answer turns on one line in the report. Move the explanation of the detour to the appendix and the dates still tell you **when** deliveries were late. To explain **why**, you need that missing sentence.
 
-The example also distinguishes the 700 free positions in the picture from a hypothetical 200-token output cap. A reader can work out what 50 reasoning tokens would leave for the visible reply.
+The example also distinguishes the 700 free positions in the picture from a hypothetical 200-token output cap. With 50 reasoning tokens, that leaves at most 150 visible tokens. Adding the 100-token note still leaves 600 positions, so the same cap applies. This second comparison grew out of a reviewer’s example of an outage log and a repair note.
 
 Both existing destinations stay available. Guide 01.14 carries the combined explanation. [Guide 01.23](../../book/01-the-worker/02-context-and-memory/06-what-is-a-context-budget/README.md) keeps the full allocation exercise and its original illustration. Neither ID moves. Any decision to retire that second page is separate.
 
