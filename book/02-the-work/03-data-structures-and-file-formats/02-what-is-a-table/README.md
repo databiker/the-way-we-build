@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.05
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Summit Coffee needs help. Should you send the request to the East team or the West team?
 
