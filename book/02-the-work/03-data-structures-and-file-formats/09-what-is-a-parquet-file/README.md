@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.14
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 The shop’s sales report shows just one number. A colleague offers to send you a file with just the **Sales** column. Is that enough?
 
