@@ -53,11 +53,15 @@ Ask **“So what?”** of each guide and of the assembled reading sequence:
 - **What clicks?** Identify the relationship, mechanism or contrast the reader can now explain. Naming a term alone is insufficient.
 - **What changes?** Say what the reader can now recognize, predict, decide or do. Understanding can be the payoff; an exercise or immediate workplace use is not required.
 
-Bring the payoff into the explanation rather than appending a generic benefits paragraph. Choose a familiar example that reveals the concept without creating another subject to learn. Keep meaningful depth and limits; neither brevity nor excitement substitutes for understanding.
+**Find the consequence in the evidence.** Imagine a reader who knows the definition and can describe the picture. What might still surprise them? Follow one detail through the mechanism. Then look past the picture. Where might the reader meet the effect of that detail in an ordinary result? Try changing or removing it, then trace what else could change downstream. Can the reader now explain something puzzling, spot a misleading conclusion or make a better choice? If they could do that just as well without this explanation, look for a more revealing moment or keep the simpler version.
+
+Let the reader see why the consequence follows. Stay within what the evidence supports and say where the inference ends. A possibility can be useful without being inevitable. Leave the next guide its own question. Use this thinking inside the existing brief and prose. No separate exercise, benefits paragraph or new field is needed.
 
 Challenge guide boundaries across neighboring pages. Combine explanations whose insight only arrives together; reshape definition-led pages around a useful question; split overloaded explanations; move or remove pages whose marginal contribution does not justify interrupting the journey. A combination needs a coherent new explanation, not concatenated prose. Preserve prerequisites and consequential distinctions. Fewer guides is not itself success.
 
 Build editorial taste through comparisons with specific passages and actual artwork. Explain why one example reveals a consequence, another repeats an earlier insight, or a composition obscures a relationship. Preserve what the author has accepted. Keep a small set of reasoned comparisons in the current review record, distinguish author preferences from reviewer recommendations, and revise those judgments when reader evidence disagrees. The approved visual oracles remain authoritative for visual identity.
+
+If the evidence is sound but the explanation stalls, the [editorial references](editorial-references.md) show how four authors handle a difficult step. Borrow a teaching choice when it helps, or keep what already works. The reader's question decides.
 
 Use the [editorial outer loop](../.github/skills/draft-topic/SKILL.md#editorial-outer-loop) for topic, part or collection critique. Revisit it after a meaningful body of guides has changed, when production shows repeated editorial weakness, or when the author requests it. It does not add a whole-book gate to every guide.
 
