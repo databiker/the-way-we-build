@@ -8,7 +8,7 @@ Demystify modern data and analytics engineering in an agentic world. The four co
 
 **Teach the real concept first.** Ground the explanation in authoritative evidence, name the technology in plain language, and make its actual behavior visible through a concrete example or illustration. Use a metaphor only when it improves understanding; it must never substitute for the mechanism or dictate the content. Teaching characters and scenic metaphors are optional. The recurring owl and shared page surroundings follow the visual standard. The four-part story connects the concepts, not a fictional setting that every guide must inhabit.
 
-Each illustrated guide answers one recognizable question. Topics build increasingly sophisticated understanding. An overview introduces adjacent ideas; consequential mechanisms receive their own guides. A reader can follow the collection in order or consult a guide using its stated or established prerequisites. Approachability does not mean shallowness. Choose examples that clarify the concept and retain practical verification where it helps.
+Each illustrated guide answers one recognizable question and delivers a satisfying insight. Several related concepts can belong in that explanation; a technical term does not automatically need its own guide. Give a consequential mechanism its own guide when it needs room to become clear. Topics build increasingly sophisticated understanding. A reader can follow the collection in order or consult a guide using its stated or established prerequisites. Approachability does not mean shallowness. Choose examples that clarify the concept and retain practical verification where it helps.
 
 ## Reader and destination
 
@@ -45,6 +45,22 @@ Fabric capacity, tenant enablement, source-specific identity support, approved M
 
 Give the reader something they can now understand and a reason to read on. The Worker ends with a small local agent assignment. The Work introduces the data engineering setting and follows data to an analytical experience. The Workshop returns to how another worker can reliably perform the work, and the Factory shows how many such jobs are coordinated. Revisit an idea when it has a new purpose; carry learning across the parts while choosing examples for the concept at hand.
 
+## Earn the reader's attention
+
+Ask **“So what?”** of each guide and of the assembled reading sequence:
+
+- **Why care?** Name a recognizable puzzle, consequence or curiosity that makes the question worth attention.
+- **What clicks?** Identify the relationship, mechanism or contrast the reader can now explain. Naming a term alone is insufficient.
+- **What changes?** Say what the reader can now recognize, predict, decide or do. Understanding can be the payoff; an exercise or immediate workplace use is not required.
+
+Bring the payoff into the explanation rather than appending a generic benefits paragraph. Choose a familiar example that reveals the concept without creating another subject to learn. Keep meaningful depth and limits; neither brevity nor excitement substitutes for understanding.
+
+Challenge guide boundaries across neighboring pages. Combine explanations whose insight only arrives together; reshape definition-led pages around a useful question; split overloaded explanations; move or remove pages whose marginal contribution does not justify interrupting the journey. A combination needs a coherent new explanation, not concatenated prose. Preserve prerequisites and consequential distinctions. Fewer guides is not itself success.
+
+Build editorial taste through comparisons with specific passages and actual artwork. Explain why one example reveals a consequence, another repeats an earlier insight, or a composition obscures a relationship. Preserve what the author has accepted. Keep a small set of reasoned comparisons in the current review record, distinguish author preferences from reviewer recommendations, and revise those judgments when reader evidence disagrees. The approved visual oracles remain authoritative for visual identity.
+
+Use the [editorial outer loop](../.github/skills/draft-topic/SKILL.md#editorial-outer-loop) for topic, part or collection critique. Revisit it after a meaningful body of guides has changed, when production shows repeated editorial weakness, or when the author requests it. It does not add a whole-book gate to every guide.
+
 ## Make the actors visible
 
 Distinguish the learner, model, agent runtime, tools and services. Describe what actually happens: the model proposes a call, the runtime invokes an available tool, and the learner can inspect its result. If an analogy helps, make its mapping and limits clear without repeating it throughout the guide.
@@ -59,7 +75,7 @@ Keep citations close to the claims they support. Record findings and open questi
 
 ## Brief each guide once
 
-Before drafting, answer four short questions. What does the reader already understand? What new idea do they need now? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/09-giving-the-model-time-to-think/README.md).
+Before drafting, answer four short questions. What does the reader already understand? What new insight do they need now, and why will it matter to them? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/09-giving-the-model-time-to-think/README.md).
 
 | Field | Example for guide 01.03 |
 | --- | --- |
@@ -76,7 +92,7 @@ In guide 01.14, the sleeping cat introduces tokens. The reader then needs to dec
 
 Give each concept a numbered folder, `NN-slug/`. Its `README.md` opens with a plain title, stable guide ID and status. The folder prefix gives the reading position within its topic. When inserting or moving a guide, renumber the affected folders and index entries. Preserve existing guide IDs and choose an unused ID for a new concept. Move rather than duplicate files, update affected links, and reconcile any in-flight guide work. Use `python3 scripts/book.py --guide NN.NN` to resolve an existing work order by stable ID when its historical file link has moved. Embed the finished image from beside the README. Keep its guide-specific rebuild files in the optional `source/` directory. An outline can start with just the README and a research question.
 
-Compose the explanation and artwork together. Use the supporting prose to help a first-time reader answer the title question in their own words. Repeat a key idea when that helps. Preserve useful evidence and exercises without requiring an exercise for every guide. A guide should answer one central question; split consequential ideas when the explanation otherwise becomes too broad. Use the brief questions internally, not as repeated lesson-plan fields.
+Compose the explanation and artwork together. Use the supporting prose to help a first-time reader answer the title question in their own words. Repeat a key idea when that helps. Preserve useful evidence and exercises without requiring an exercise for every guide. A guide should answer one central question with a satisfying payoff; combine related ideas when they explain that answer together, and split when the explanation becomes too broad. Use the brief questions internally, not as repeated lesson-plan fields.
 
 For a live-session adaptation, link directly to the canonical guide file and stable ID. Slide numbers may differ from book order; reconcile by ID and title. Keep delivery notes in the session rather than creating a second explanation.
 
