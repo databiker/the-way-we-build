@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.14
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 You want to know why June’s deliveries were late. You have a year’s worth of reports. How much should you give the model to read?
 
