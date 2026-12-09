@@ -53,7 +53,9 @@ Ask **“So what?”** of each guide and of the assembled reading sequence:
 - **What clicks?** Identify the relationship, mechanism or contrast the reader can now explain. Naming a term alone is insufficient.
 - **What changes?** Say what the reader can now recognize, predict, decide or do. Understanding can be the payoff; an exercise or immediate workplace use is not required.
 
-**For a foundational question, show what belongs to the concept, how the parts work together and where the boundary lies.** A reader who can explain what changes when you swap one part and what stays the same has learned something useful. Stop there if that answers the question. Save applications and troubleshooting for the guides that ask about them.
+**For a foundational question, show how the parts work together and where the boundary lies.** Give the whole picture a clear first reading. Use the details to reward a closer look. When alternatives matter, hold the rest steady and show what changes in practice, including a benefit and a limit where the evidence supports them. A different color alone tells the reader very little.
+
+For example, two aprons show that an agent can change harnesses. Show which project rules each harness passes to the same model and the reader can explain why the model might receive different instructions. That answers the original question without adding a troubleshooting exercise.
 
 **When the question is about an outcome, trace it back to the evidence.** Follow one detail through the mechanism. Change or remove it. What result might surprise someone who knows the definition? Show why it follows and what the reader can now predict or decide.
 
