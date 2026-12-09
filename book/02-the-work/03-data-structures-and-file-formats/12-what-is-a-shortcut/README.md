@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.06
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Remember [customer 17](../../02-data-storage/07-what-is-a-sql-analytics-endpoint/)? The team corrected her name from **Ava** to **Eva**. Your lookup now says Eva. A freshly printed envelope still says Ava. Did someone miss the correction?
 
