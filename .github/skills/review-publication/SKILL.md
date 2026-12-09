@@ -24,6 +24,14 @@ For illustrated-guide acceptance, apply the [guide completion standard](../../..
 
 Lead with findings that would mislead or stop a learner. For each, point to the exact passage, page, slide, or frame, explain the effect, and give the smallest useful correction. State which artifacts or claims you verified and which remain open. If nothing material surfaced, say that.
 
+## Editorial outer-loop review
+
+For a topic, part or collection critique, also apply the [reader-payoff standard](../../../docs/editorial-guide.md#earn-the-readers-attention) and the [outer-loop procedure](../draft-topic/SKILL.md#editorial-outer-loop). Independently read the source material rather than treating existing guide statuses as evidence that the assembled experience works.
+
+Check that every in-scope guide has a supported disposition and a contribution beyond its neighbors. Challenge both thin standalone pages and overstuffed combinations. Ask where essential mechanisms, prerequisites, useful examples and author-accepted artwork survive. Check the proposed sequence, deferred material and the boundary between a review snapshot and canonical reading order. A proposal should identify a bounded test that could show the change made understanding worse.
+
+Return specific comparative judgments: which passage or visible relationship creates an insight, which repeats one, and what a proposed combination gains or risks. Treat interestingness as a reasoned editorial judgment until reader evidence supports it. Do not equate short copy, attractive decoration or fewer guides with better teaching. A critique-only PR may be ready for the author's decision while drafting and reader trials remain pending; it does not renew guide acceptance.
+
 ## Fresh-context review
 
 For a book-plan or a guide, topic or whole-book development handoff, follow the author's self-check with review by a separate agent or session that has not inherited the authoring conversation. Keep it within the same work order. Give the reviewer the goal and scope, exact candidate commit or file snapshot, and access to the repository. Have it reconstruct the requirements and teaching context from the work order, guiding intent, derived learner outcomes, visual reference, topic scope, guides, evidence and surrounding content. For illustrated guides, provide the exact candidate and approved oracle revisions and access to their actual images (the comparison board may be used). Do not supply the author's rationale, self-review verdict or conversation history; a reviewer persona in the authoring thread does not meet this requirement.

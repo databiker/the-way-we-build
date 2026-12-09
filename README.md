@@ -12,7 +12,7 @@ The book and reading website are the product; the surrounding engineering guidan
 
 **The factory.** Coordinate repeatable discovery, planning, execution and optimization. Improve the process with evidence and feedback; people remain accountable for outcomes.
 
-Each illustrated guide makes one concept intuitive. Read the story in order or return to an individual guide when you need it. The same collection supports a book, presentations and reference.
+Each illustrated guide answers a useful question and makes its connected ideas intuitive. Read the story in order or return to an individual guide when you need it. The same collection supports a book, presentations and reference.
 
 ## Read the book
 
@@ -27,7 +27,7 @@ Follow a part to its ordered topics, then directly to the individual illustrated
 
 The [reading website](site/README.md) publishes reviewed guides from this collection to GitHub Pages. Its layout, local preview and publication setup live in `site/`; the book folders remain the content source.
 
-The product is one [illustrated guide](docs/editorial-guide.md#guiding-intent) per concept, not a chapter manuscript or a lesson plan. Find it through the book index or its stable ID.
+The product is an [illustrated guide](docs/editorial-guide.md#guiding-intent) that delivers a satisfying insight. Related concepts can share one guide; definitions do not automatically become separate pages. Find it through the book index or its stable ID.
 
 | Location | Owns |
 | --- | --- |
@@ -58,6 +58,7 @@ Open a numbered guide folder to read its `README.md` on GitHub. The guide, `rese
 | Develop one illustrated guide | [Draft a guide](.github/skills/draft-guide/SKILL.md) |
 | Run a batch, topic or part parent work order in ChatGPT | [Run a guide batch](.github/skills/run-guide-batch/SKILL.md) |
 | Plan or reshape editorial coverage and progression | [Draft a topic](.github/skills/draft-topic/SKILL.md) |
+| Critique a topic, part or collection for payoff, repetition and guide boundaries | [Editorial outer loop](.github/skills/draft-topic/SKILL.md#editorial-outer-loop) |
 | Verify technical foundations | [Research a guide](.github/skills/research-guide/SKILL.md) |
 | Create artwork | [Design an illustration](.github/skills/design-illustration/SKILL.md) |
 | Preserve original image bytes | [Transfer an image asset](.github/skills/transfer-image-asset/SKILL.md) |
