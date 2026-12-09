@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.22
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Sam Lee wants to return order 42. You look up the name and find two customers. Whose account should get the refund?
 
