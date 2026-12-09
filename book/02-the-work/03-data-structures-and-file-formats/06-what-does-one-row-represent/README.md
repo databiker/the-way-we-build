@@ -2,7 +2,7 @@
 
 **Guide ID:** 02.23
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Sam placed three orders worth $70 in all. The shop’s report lists exactly those three orders, each against the right customer. Why does it show **$100**?
 
