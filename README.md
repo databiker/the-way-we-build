@@ -4,6 +4,10 @@ We’re building an illustrated field guide to data and analytics engineering wi
 
 The book and reading website are the product; the surrounding engineering guidance, reusable skills and tooling form the shared workshop. This repository is also where we test the way of working the guides teach. We give an agent a work order, review what a reader can learn from the finished guide, and use that feedback to improve the instructions and examples for the next one.
 
+**Our engineering principle is “Bird by bird.”** Know where we’re going. Solve the problem in front of us with the simplest change that works. Prove it works, leave room to change it, and let what we learn guide the next step.
+
+If one guide needs a new illustration, make it for that guide. When another guide needs the same drawing, we’ll know what belongs in the shared kit.
+
 **The worker.** Understand models, reasoning, context, memory, tools and agents. No data or Fabric background is needed.
 
 **The work.** Follow data from a business question through storage, processing, architecture, semantics and consumption.
