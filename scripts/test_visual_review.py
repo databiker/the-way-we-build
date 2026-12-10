@@ -20,10 +20,9 @@ class ReviewPacketTest(unittest.TestCase):
             shutil.copyfile(Path(__file__).with_name("visual_review.py"), script)
             # Distinct binary transport fixtures; the helper does not decode images.
             originals = {
-                "topic/parquet-slide.png": b"candidate\x00\xff",
-                "design/references/parquet-slide.png": b"oracle\x00\xfe",
-                "design/references/reasoning-effort-slide.webp": b"master\x00\xfd",
-                "design/references/data-lake-slide.webp": b"scenic\x00\xfc",
+                "topic/workshop-and-factory.webp": b"candidate\x00\xff",
+                "design/references/workshop-and-factory.webp": b"oracle\x00\xfe",
+                "design/references/anatomy-of-an-agent.webp": b"master\x00\xfd",
             }
             for name, raw in originals.items():
                 path = repo / name
@@ -41,7 +40,7 @@ class ReviewPacketTest(unittest.TestCase):
             commit = git("rev-parse", "HEAD").decode().strip()
             board = root / "review.html"
             command = ["python3", str(script), "--candidate", commit,
-                       "--oracles", commit, "--asset", "topic/parquet-slide.png",
+                       "--oracles", commit, "--asset", "topic/workshop-and-factory.webp",
                        "--out", str(board)]
             # Preserve the original board-only interface.
             subprocess.run(command, check=True, capture_output=True)
@@ -51,9 +50,9 @@ class ReviewPacketTest(unittest.TestCase):
                            check=True, capture_output=True)
             request = board.with_suffix(".md").read_text()
             links = re.findall(r"\]\((review-images/[^)]+)\)", request)
-            self.assertEqual(4, len(links))
-            self.assertEqual(4, len(set(links)))
-            self.assertEqual(4, len(list((root / "review-images").iterdir())))
+            self.assertEqual(3, len(links))
+            self.assertEqual(3, len(set(links)))
+            self.assertEqual(3, len(list((root / "review-images").iterdir())))
             for name, raw in originals.items():
                 blob = git("rev-parse", f"{commit}:{name}").decode().strip()
                 row = next(line for line in request.splitlines()

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 STATUS = re.compile(rb"^\*\*Status:\*\*[ \t]*(Draft outline|Draft manuscript|Illustrated draft|Reviewed)[ \t]*\r?$", re.M)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
-ORACLES = ("design/references/reasoning-effort-slide.webp", "design/references/parquet-slide.png", "design/references/data-lake-slide.webp")
+ORACLES = ("design/references/anatomy-of-an-agent.webp", "design/references/workshop-and-factory.webp")
 
 
 def git(*args):

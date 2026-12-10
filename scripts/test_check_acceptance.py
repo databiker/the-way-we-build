@@ -224,9 +224,9 @@ class AcceptanceTest(unittest.TestCase):
             acceptance.snapshot(duplicate, self.guide)
 
     def test_missing_oracles_fail(self):
-        self.write("design/references/parquet-slide.png", b"different")
+        self.write("design/references/workshop-and-factory.webp", b"different")
         changed = self.commit("new reference")
-        self.git("rm", "design/references/parquet-slide.png")
+        self.git("rm", "design/references/workshop-and-factory.webp")
         missing = self.commit("missing reference")
         self.assertTrue(self.errors([dict(self.receipt, oracles=missing)], head=self.head))
 

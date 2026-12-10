@@ -2,7 +2,7 @@
 
 Understand how models and agents work, then try a small local assignment and check the result. No prior AI, data engineering or Fabric knowledge is required.
 
-The [original illustrated slides](../../design/references/chapter-01-original-slides.png) are historical design context; the [fixed visual oracles](../../docs/visual-guide.md#canonical-oracle-set) govern new artwork. Existing vector compositions are draft prototypes.
+See the [design language](../../design/README.md#draw-the-page) for illustration examples. Existing vector compositions are draft prototypes.
 
 ## Topics
 

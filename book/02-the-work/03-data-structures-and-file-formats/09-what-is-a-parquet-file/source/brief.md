@@ -8,7 +8,7 @@ Can the shop keep just the column behind the one number on its sales report? Rea
 
 ## Original whole page
 
-Use the approved [Parquet comparison](../../../../../design/references/parquet-slide.png) intact. Each wooden tray holds the same three sales. The horizontal strips on the left become separate Customer, Region and Sales stacks on the right. The “Total sales?” arrow picks out the one stack needed for that question. The right panel also names compression and stored structure. The owl, lettering, paper, shelves and takeaway are part of this original flattened illustration.
+Use the approved Parquet comparison intact. Each wooden tray holds the same three sales. The horizontal strips on the left become separate Customer, Region and Sales stacks on the right. The “Total sales?” arrow picks out the one stack needed for that question. The right panel also names compression and stored structure. The owl, lettering, paper, shelves and takeaway are part of this original flattened illustration.
 
 Inspected these original images in `design/references/` at `b382e35bae99a152deb06e8bfc47c1db1fa2b6e5`.
 
