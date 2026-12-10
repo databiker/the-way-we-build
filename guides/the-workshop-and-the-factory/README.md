@@ -1,34 +1,31 @@
 # The Workshop and the Factory
 
-You’ve just finished the Orders shortcut. Tomorrow someone asks for a shortcut to Invoices. What will happen again without you having to explain it?
+A work order asks for a shortcut to the Orders table. What if someone has already built it? The worker can take a shorter route through the same factory.
 
-![The workshop gives one agent instructions, skills, tools and checks. In the factory, the same worker takes queued orders, builds and checks each change, and sends failures back for revision.](the-workshop-and-the-factory.png)
+![A close-up of the build workshop opens onto a factory containing discovery, planning, build and validation rooms. A new shortcut visits all four. An existing shortcut can go from discovery to validation.](the-workshop-and-the-factory.png)
 
-**The workshop is the environment where the agent works.** The noticeboard holds project rules. The manuals explain how to carry out a task. The tools let the agent inspect and change files. The brass press represents a check the agent can run.
+**A workshop** equips a worker for a particular job. Look for the green desk in the lower-left room. The worker has the plans, tools and project rules needed to make a change.
 
-**The factory is the repeatable process that uses that environment.** It defines what starts the work, which checks run, where failures go and what the next person receives. One agent can run the whole loop.
+**A factory** connects specialized workshops so they can deliver an outcome together. The rooms share a work order. Each passes along something the next room can use. One agent can do the work in several rooms.
 
-## Follow the inspection press
+**A workflow** is the route through the factory. What the worker discovers determines where the order goes next.
 
-Suppose your team wants to prevent duplicate shortcuts in a lakehouse. You write a test that compares the proposed target with existing targets, even when their display names differ. You’ve added a capability to the workshop.
+## Follow the Orders request
 
-Now decide when to run it and what to do with the result. Here’s one way to build that part of the factory.
+| Workshop | Question | What leaves the room |
+| --- | --- | --- |
+| Discovery | Does a shortcut already point to the requested table, even under another name? | The matching definition or a record of what was searched. |
+| Planning | If a new shortcut is needed, where does it belong and what access does it require? | A target, destination and list of prerequisites. |
+| Build | What needs to change? | A proposed shortcut definition ready for review. |
+| Validation | Does the existing or proposed definition meet the request? | Evidence of a match or a specific problem to resolve. |
 
-| When this happens | The process does this |
-| --- | --- |
-| A work order names a source and destination | Look for an existing shortcut before preparing a change. |
-| The target already exists | Return the existing path for review. A new file may be unnecessary. |
-| A pull request proposes a change | Run the duplicate test and record the result as a required check. |
-| The check finds a duplicate | Block the merge, report the conflicting paths and rerun the check after revision. |
-| The check passes | Hand the change and test results to a reviewer. |
+If an existing shortcut checks out, return its location. If the team needs a new one, pass the proposed change and validation results to the reviewer. If access prevents discovery, pause and identify the missing permission. An incomplete search leaves the question open.
 
-The picture shows one route through the factory. If the agent lacks access to the source, repeating the same search won’t help. Pause the order and tell the owner which access is missing.
+## Where would you fix a mistake?
 
-## Where should you make a fix?
+Suppose a duplicate slips through. If the search only compared names, improve the discovery workshop so it checks targets too. If discovery found the match but the order went to Build anyway, fix the routing decision. The same symptom can point to two different repairs.
 
-If the test runs and misses a duplicate, improve the test in the **workshop**. If the test catches duplicates but some changes skip it, fix the **factory** by changing when the test runs and what it gates.
-
-[Follow the Orders work order through the agent loop.](../what-happens-after-i-give-an-ai-agent-a-work-order/README.md)
+[Follow a work order through the agent loop.](../what-happens-after-i-give-an-ai-agent-a-work-order/README.md)
 
 ## Further reading
 
@@ -36,4 +33,3 @@ Workshop and factory are the book’s metaphors. These sources describe the mech
 
 - [Anthropic on building effective agents](https://www.anthropic.com/research/building-effective-agents) explains how workflows can coordinate model calls and tools.
 - [GitHub Actions workflows](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) explains how events trigger jobs.
-- [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) describes how required status checks govern merging.

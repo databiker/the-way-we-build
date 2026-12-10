@@ -12,11 +12,11 @@ The noticeboard holds standing instructions. The manuals contain skills and docu
 
 ## The factory
 
-![Work orders travel between green desks and a brass inspection press. Checked packets leave on the right while a worker revises a sheet marked with a red X.](places/factory.png)
+![A cutaway of one timber building with four specialized workshops around a shared stairway and dispatch desk.](places/factory.png)
 
-Use the factory to show how the workshop handles one work order after another. Follow the gold seal from the queue to the inspection press. A green check sends the work onward. A red X brings it back for revision and another check.
+The factory brings specialized workshops together to deliver an outcome. The workflow is the route a work order takes through those rooms. Show what each room contributes and what passes between them. One worker can move from room to room.
 
-One worker can run the whole loop. Vary the number of workers, the stations and the route to suit the explanation.
+In this cutaway, the drawers belong to discovery, the drafting table to planning, the green workbench to building and the inspection press to validation. Choose the rooms and connections that suit the subject. Zoom in on a handoff or pull back to show different routes through the same building.
 
 ## Choose the artwork
 
