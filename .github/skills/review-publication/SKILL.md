@@ -9,6 +9,8 @@ Identify the requested artifact or review scope, audience and related canonical 
 
 For an illustrated guide, establish what the original question requires from the work order, scope and research before reading the author's rationale. Inspect the actual artwork first and then the whole guide. Does it give a coherent, rich explanation of the subject? What can a reader understand from the visible details, relationships, alternatives and trade-offs? Identify essential omissions, inaccuracies, needless detours and unexplained dependencies. Do not reward a narrow answer simply because it satisfies an intermediate brief, or penalize a useful connected concept simply because another guide discusses it.
 
+For a broad question, [try a different example](../../../docs/editorial-guide.md#can-the-reader-explain-a-different-example) using only the finished illustration. Point to the visible evidence that lets a reader explain the new case. If the answer depends on a central relationship found only in the prose or your own knowledge, flag a material omission before marking the guide Reviewed. Name the missing relationship and what the reader cannot infer. Additional labels or panels alone do not resolve it.
+
 Apply the [visual standard](../../../docs/visual-guide.md#production-and-visual-acceptance) to actual teaching artwork, legibility and identity. Inspect genuine product captures separately. Neither compliance with exact assets nor a passing structural check establishes teaching quality. Allow different visual treatments within the approved language. Report what you could not verify.
 
 | When reviewing | What to examine |
