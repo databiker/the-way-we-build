@@ -6,6 +6,8 @@ Before sketching, research the subject using authoritative primary sources. Look
 
 **Discover the architecture before choosing the explanation.** Explore the subject as a whole. Identify its major subsystems, their responsibilities, their internal mechanisms, how they interact and where the system meets its surrounding environment. Investigate what different implementations have in common and where they differ.
 
+**Look beyond the finished result.** Investigate the system that produces it. What must exist beforehand? Who makes each decision, and what information do they use? What changes over time? What persists? Where can information be lost or distorted? Let the engineering choices that shape the outcome guide the illustration.
+
 Balance breadth and depth. A single workflow may demonstrate how a system operates while leaving much of its architecture undiscovered. Let the subject determine what deserves attention.
 
 Illustrate the subject itself. Show its parts, how they relate, and how they work together.
