@@ -2,6 +2,14 @@
 
 Give readers a place they recognize and a detail they can follow. A gold flower on a folder and a loose page tells them where the passage came from. If the page disappears, they can see what the model lost even though the source is still available.
 
+## The workshop
+
+![The worker reads a work order at the green desk. The owl watches from the filing cabinet, with the noticeboard, manuals, tools and inspection press within reach.](places/workshop.png)
+
+The workshop shows how our characters, objects and surroundings fit together. Keep their meanings familiar and choose the perspective, scale, composition and level of detail that best explain the subject. A single open drawer can fill the page. Introduce new objects and places when they help readers understand something new.
+
+The noticeboard holds standing instructions. The manuals contain skills and documentation. The rack holds available tools, and the inspection press checks the work.
+
 ## Choose the artwork
 
 | What you want to show | Use | What to preserve |
@@ -14,9 +22,8 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 | How much room text takes | [Token tile](objects/token.png) | Repeat one tile per token on the green desk. Set the text separately. |
 | What is already present | [Tied notes](objects/notes.png) | The task and selected chat take up room. Show exact token counts separately. |
 | What retrieval adds | [Loose page](objects/passage.png) | Match the gold flower to the folder. Including the text gives the model a chance to use it, without guaranteeing it follows the rule. |
-| Where files and tables belong | [Lake, lakehouse and warehouse](places/lake-lakehouse-warehouse.png) | Follow the mountain picture from the lake to the lakehouse. Both buildings have an open ledger because both support table queries. The shore compares choices, with no required order. |
 
-Use the transparent objects when one thing changes independently. Keep the whole shoreline together when the relationship between places matters. Use a literal diagram when it makes the idea clearer.
+Use the transparent objects when one thing changes independently. Use a literal diagram when it makes the idea clearer.
 
 ## Draw the page
 
@@ -38,4 +45,4 @@ Choose a layout that suits the question. Use these references to judge what dese
 2. Start with the actual reference images. Keep the recognizable detail, preserve original bytes and show the new artwork in context. For a recurring idea, show what changes when one detail changes.
 3. Follow the [visual review procedure](../docs/visual-guide.md#production-and-visual-acceptance). Record the source revisions, example and independent reading in the PR. Keep experiments and review renders there. Update this page with the asset’s use and limits. Get human approval before replacing shared art.
 
-[Original assets](https://github.com/databiker/the-way-we-build/pull/163) · [Owl poses](https://github.com/databiker/the-way-we-build/issues/218) · [Pen correction](https://github.com/databiker/the-way-we-build/pull/241) · [Study and shore](https://github.com/databiker/the-way-we-build/pull/282)
+[Original assets](https://github.com/databiker/the-way-we-build/pull/163) · [Owl poses](https://github.com/databiker/the-way-we-build/issues/218) · [Pen correction](https://github.com/databiker/the-way-we-build/pull/241)
