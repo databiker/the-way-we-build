@@ -16,15 +16,15 @@ Treat each page as three cooperating layers:
 | Composition | The arrangement, hierarchy, scale and relationships that make the answer visible. Choose for the question, not for a rigid template. |
 | Teaching artwork | Original concept-specific illustration, in the same watercolor/ink visual language. |
 
-Choose the route that serves the reader:
+Choose the route that serves the reader, not a required production sequence. Start with whole-page generation when a cohesive explanation is possible; choose assembly when there is a real reason to control particular assets, labels or geometry:
 
 | Route | When it helps | How to produce it |
 | --- | --- | --- |
 | Whole-page illustration | An integrated page or scenic arrangement where the complete image is the clearest way to tell the story. | Generate against the actual approved originals; review recurring character and identity as well as the central scene. |
-| Hybrid illustration | A connected scene or relationship diagram that benefits from preserving the approved recurring assets exactly. Prefer this route when identity drift is a known risk and the concept can be composed around those assets. | Generate the central scene as one original teaching layer using the actual references. Compose it with approved surroundings and editable text or connectors as useful. |
+| Hybrid illustration | A connected scene or relationship diagram that benefits from preserving the approved recurring assets exactly. | Generate the central scene as one original teaching layer using the actual references. Compose it with approved surroundings and editable text or connectors as useful. |
 | Precise editable assembly | Exact labels, diagrams, scale, or layout need controlled geometry or editability. | Use the [template and shared assets](../design/) with editable labels and geometry. |
 
-Choose the composition for the question. A sequence shows what changed between steps. An annotated object keeps labels close to the details they explain. A relationship scene makes roles and connections visible. Compare neighboring pages so repeated objects help recognition while the layouts can vary. [Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726) and [layout examples](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749) are optional.
+Composition, density, copy and layout are creative teaching decisions. Use the design language for visual identity and recurring meanings; do not require a scene, template, takeaway scroll, fixed number of panels or verbatim labels for every concept unless an approved identity standard or the work itself calls for them. A detailed technical plate can be just as approachable as an airy storybook scene. Let the question and evidence decide. [Figma elements](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=34-1726) and [layout examples](https://www.figma.com/design/EXFW9KAMeTpotZJ1BU3pIH?node-id=26-1749) are optional.
 
 Keep the canonical text in Markdown. Preserve original image bytes and distinguish a finished painting from a layered composition. If an editable deliverable is needed, keep text, art and meaningful connectors separate and verify the actual file.
 
@@ -40,7 +40,7 @@ Place supporting captures below the main illustration, beside the relevant guide
 
 ## Production and visual acceptance
 
-Produce a complete illustrated page using the selected [production route](#production-routes). This applies to procedural guides as well as concept guides: explain the sequence through illustrated teaching objects and relationships. Preserve the storybook treatment throughout the teaching area; parchment, an owl and a scroll around screenshots do not meet this requirement. Keep genuine screenshots as supporting material below the main illustration. The [Silver ledger brief](../book/02-the-work/07-medallion-and-data-products/10-silver-conform-for-reuse/source/brief.md) shows how verified rows, exact copy and a reader question can guide one image.
+Produce a complete illustrated page using the selected [production route](#production-routes). This applies to procedural guides as well as concept guides: explain the sequence through illustrated teaching objects and relationships. Preserve the storybook treatment throughout the teaching area; parchment, an owl and a scroll around screenshots do not meet this requirement. Keep genuine screenshots as supporting material below the main illustration. Exact copy and geometry are useful when the answer depends on them; they are not prerequisites for a rich concept illustration.
 
 At GitHub reading size, inspect the picture before reading the guide prose. Answer the guide’s question and point to the visual evidence. Look at the teaching area on its own: compare its illustration quality, hierarchy and legibility with the approved originals. Verify every rendered label, connection and number against the evidence. Assess identity and composition separately. Exact reuse of the owl, background and scroll (where promised) is evidence of identity consistency, not evidence of good illustration. Reject disconnected crops, repetitive cards or mechanical assembly when they obscure a relationship that should be visible in one connected scene. A precise panel comparison or diagram is appropriate when it serves the question. Revise the affected layer if the reader needs the prose to see the central relationship, the styling lives only at the edges, or the rendered facts are wrong.
 

@@ -14,7 +14,7 @@ Each illustrated guide answers one recognizable question and delivers a satisfyi
 
 The primary reader is an analyst or analytics engineer who understands tables, reports and a business question, but may be new to VS Code, Git, programming, Fabric engineering and coding agents. Leaders and other readers can follow the illustrated concepts without performing every exercise; the optional practical path uses supplied examples to apply and verify the ideas. Introduce code by reading and changing a small working example before asking the reader to create a larger one.
 
-The Worker stands on its own for readers new to AI. Explain models and agents through familiar tasks such as reading a file, finding an instruction or fixing a small program. Introduce AI terms as needed, and keep data engineering, analytics and Fabric prerequisites in The Work and later parts.
+The Worker stands on its own for readers new to AI. When a task helps, choose something familiar such as reading a file or finding an instruction. Introduce AI terms as needed, and keep data engineering, analytics and Fabric prerequisites in The Work and later parts.
 
 Across the collection, the reader should understand the following capabilities. The practical path demonstrates them through concrete work:
 
@@ -47,23 +47,13 @@ Give the reader something they can now understand and a reason to read on. The W
 
 ## Earn the reader's attention
 
-Ask **“So what?”** of each guide and of the assembled reading sequence:
+**Teach the subject, not a checklist of definitions.** Start with the actual question and explore what is interesting about it. A strong guide gives a reader a coherent understanding at a glance and rewards a closer look with meaningful details. Understanding how something is built is a worthwhile payoff in its own right; do not invent a problem, exercise or business scenario to justify a foundational concept.
 
-- **Why care?** Name a recognizable puzzle, consequence or curiosity that makes the question worth attention.
-- **What clicks?** Identify the relationship, mechanism or contrast the reader can now explain. Naming a term alone is insufficient.
-- **What changes?** Say what the reader can now recognize, predict, decide or do. Understanding can be the payoff; an exercise or immediate workplace use is not required.
+Show the parts and how they work together. Where useful, compare alternatives, explain what changes and give the benefits, limitations or consequences supported by evidence. For a causal question, trace the mechanism to the outcome. Use a concrete example when it makes the idea clearer, not as a compulsory format. A central question may connect many concepts; approachability is not shallowness. An overview may introduce a concept that a later guide explores in greater depth.
 
-**Find the consequence in the evidence.** Imagine a reader who knows the definition and can describe the picture. What might still surprise them? Follow one detail through the mechanism. Then look past the picture. Where might the reader meet the effect of that detail in an ordinary result? Try changing or removing it, then trace what else could change downstream. Can the reader now explain something puzzling, spot a misleading conclusion or make a better choice? If they could do that just as well without this explanation, look for a more revealing moment or keep the simpler version.
+Ask whether the whole guide is interesting, understandable, technically sound and worth the reader's time. A guide that covers only a small part of its question is incomplete even if its example is correct. Choose detail for explanatory value rather than word count or a requirement to fit a particular layout. Avoid unrelated detours, and make significant changes to the collection's scope or reading order reviewable.
 
-Let the reader see why the consequence follows. Stay within what the evidence supports and say where the inference ends. A possibility can be useful without being inevitable. Leave the next guide its own question. Use this thinking inside the existing brief and prose. No separate exercise, benefits paragraph or new field is needed.
-
-Challenge guide boundaries across neighboring pages. Combine explanations whose insight only arrives together; reshape definition-led pages around a useful question; split overloaded explanations; move or remove pages whose marginal contribution does not justify interrupting the journey. A combination needs a coherent new explanation, not concatenated prose. Preserve prerequisites and consequential distinctions. Fewer guides is not itself success.
-
-Build editorial taste through comparisons with specific passages and actual artwork. Explain why one example reveals a consequence, another repeats an earlier insight, or a composition obscures a relationship. Preserve what the author has accepted. Keep a small set of reasoned comparisons in the current review record, distinguish author preferences from reviewer recommendations, and revise those judgments when reader evidence disagrees. The approved visual oracles remain authoritative for visual identity.
-
-If the evidence is sound but the explanation stalls, the [editorial references](editorial-references.md) show how four authors handle a difficult step. Borrow a teaching choice when it helps, or keep what already works. The reader's question decides.
-
-Use the [editorial outer loop](../.github/skills/draft-topic/SKILL.md#editorial-outer-loop) for topic, part or collection critique. Revisit it after a meaningful body of guides has changed, when production shows repeated editorial weakness, or when the author requests it. It does not add a whole-book gate to every guide.
+Use [editorial references](editorial-references.md) when they help. Build taste by comparing actual candidate artwork and explanations with strong examples and learning from specific reader and author feedback. Do not turn the layout, copy or subject-specific choices of one successful guide into general rules. Use the [editorial outer loop](../.github/skills/draft-topic/SKILL.md#editorial-outer-loop) when adjacent guides would teach better together or the collection needs a new shape.
 
 ## Make the actors visible
 
@@ -79,24 +69,17 @@ Keep citations close to the claims they support. Record findings and open questi
 
 ## Brief each guide once
 
-Before drafting, answer four short questions. What does the reader already understand? What new insight do they need now, and why will it matter to them? What actual behavior, example or relationship should the illustration make visible? Which idea can wait? For a worked brief, see [guide 01.03](../book/01-the-worker/01-models-and-reasoning/09-giving-the-model-time-to-think/README.md).
+The work order supplies the question, not the answer or design. Use research to understand the subject deeply before settling the explanation. Explore the most useful relationships, contrasts, examples and limitations; allow the findings to change the concept.
 
-| Field | Example for guide 01.03 |
-| --- | --- |
-| What the learner knows | They have chosen a model for a task. |
-| What the reader can explain, predict or decide | When a model lacks a project detail, the reader can explain why giving it more time to think will still leave that detail missing. |
-| Picture and supporting words | Compare reasoning effort on the same model and task; distinguish more computation from more information. No controlled experiment is required to explain this concept. |
-| What waits | Context comes next. Tools and the agent loop follow. |
+A brief is working context for creation, not a gate or contract for the illustration. A few lines may suffice: the audience, question, important evidence and applicable design references. Add exact labels, geometry, example data or detailed plans when there is a genuine need for them. Do not freeze the teaching content or layout before the creative work. Develop the picture and supporting prose together, and judge the finished result against the question. Retain relevant notes and rebuild inputs, not a duplicate manuscript or a lesson-planning form.
 
-Before drawing, answer the guide's assigned question plainly from the research. Choose an illustrated explanation of the concept, mechanism, comparison or sequence. Preserve the original storybook style in the main teaching picture; interface screenshots support it below the illustration. A worked scenario is optional; the reader's question may already supply a concrete task. If the reader needs to recognize a control, trace a connection or interpret a run in the product, follow the [product capture guidance](visual-guide.md#product-captures). A familiar image can introduce a term in one line. Use words the reader already knows, or explain them where they first appear. If the guide invites the reader to try something, check that they have what they need to do it.
-
-In guide 01.14, the sleeping cat introduces tokens. The reader then needs to decide how much of a report to paste. The whole report and the June section contain the evidence for the same question. The picture shows 100 tokens left for the answer in one case and 700 in the other. That gives the reader a reason to choose the June section. [See the worked illustration](https://github.com/databiker/the-way-we-build/blob/938687576d2fdda4288a326095b3b8e7665a5362/book/01-the-worker/01-models-and-reasoning/assets/01.14-what-is-a-token.png).
+Use the [visual language](../design/README.md#draw-the-page) consistently. Keep the real technology clear, explain unfamiliar terms where they appear, and place genuine interface captures below the teaching picture when needed.
 
 ## Develop guides in place
 
 Give each concept a numbered folder, `NN-slug/`. Its `README.md` opens with a plain title, stable guide ID and status. The folder prefix gives the reading position within its topic. When inserting or moving a guide, renumber the affected folders and index entries. Preserve existing guide IDs and choose an unused ID for a new concept. Move rather than duplicate files, update affected links, and reconcile any in-flight guide work. Use `python3 scripts/book.py --guide NN.NN` to resolve an existing work order by stable ID when its historical file link has moved. Embed the finished image from beside the README. Keep its guide-specific rebuild files in the optional `source/` directory. An outline can start with just the README and a research question.
 
-Compose the explanation and artwork together. Use the supporting prose to help a first-time reader answer the title question in their own words. Repeat a key idea when that helps. Preserve useful evidence and exercises without requiring an exercise for every guide. A guide should answer one central question with a satisfying payoff; combine related ideas when they explain that answer together, and split when the explanation becomes too broad. Use the brief questions internally, not as repeated lesson-plan fields.
+Compose the explanation and artwork together. Use the supporting prose to help a first-time reader answer the title question in their own words. Repeat a key idea when that helps. Preserve useful evidence and exercises without requiring an exercise for every guide. A guide should answer its central question with satisfying depth; include related ideas when they illuminate the answer, and split only when the explanation loses coherence. Do not force every guide into the same form.
 
 For a live-session adaptation, link directly to the canonical guide file and stable ID. Slide numbers may differ from book order; reconcile by ID and title. Keep delivery notes in the session rather than creating a second explanation.
 
