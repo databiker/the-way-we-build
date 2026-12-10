@@ -1,28 +1,30 @@
 # Agent? Agent? Agent?
 
-If you save three agent files and start one review, how many agents are working?
+“I built an agent.” “I use an agent.” “I asked another agent to review.”
 
-![A reviewer profile loads into a coding system. Two runs use that profile at separate desks. One has found a missing login test while the other is still checking exports.](agent-agent-agent.png)
+Your teammate might be pointing to a file, the software running in VS Code, or a second worker. The quickest way to clear up the last claim is to ask **where the review happened**.
 
-**One review is running**, unless the system starts additional work. The word *agent* can point to three different things. Here’s how to tell which one someone means.
+![A Reviewer card and the Copilot tool loop above two alternatives. On the left, one worker changes roles at the same desk. On the right, a main agent passes a task to a reviewer at another desk and receives findings.](agent-agent-agent.png)
 
-| When someone says… | Ask to see… | What you can learn |
-| --- | --- | --- |
-| “I wrote an agent.” | The **profile** | Which instructions and tools the author selected. The card in the drawing summarizes these settings in plain English. |
-| “I use a coding agent.” | The **system** | How the model proposes actions, how the surrounding software checks access and calls tools, and how results reach the model. |
-| “Two agents reviewed this.” | The **runs** | Which tasks actually started, what each reviewer saw and what each returned. |
+## Follow the Reviewer card
 
-## Did a second reviewer actually check the work?
+Save a [custom agent](https://code.visualstudio.com/docs/copilot/customization/custom-agents) in `.github/agents/reviewer.agent.md`. Its Markdown describes the review criteria. Its header can select tools and a model. The card in the drawing paraphrases those settings. Saving it starts zero reviews.
 
-Look for a second task launch and follow its activity through to a result. A single run can switch roles, call the model many times and search several files. Even two searches happening at once could come from one reviewer.
+Now imagine your team agreed in chat that an empty export should still include column headers. The code changed. Does the reviewer know about that agreement?
 
-In the picture, the login reviewer has evidence of a missing test. The export reviewer is still looking. If you need both checks before merging, wait for the export finding. A launch record alone tells you only that the review started.
+- **Switch roles in the same chat.** Select Reviewer and ask it to check the change. The earlier agreement can still be available in that conversation. A new role name alone gives you no evidence of a second review.
+- **Delegate a review.** The main agent gives a [subagent](https://code.visualstudio.com/docs/copilot/agents/subagents) a task and context. The reviewer can search the tests, inspect the implementation and return findings. It may never see the agreement unless you pass it along.
 
-Separate runs can keep long searches out of the main conversation. The trade-off is that a summary can omit the evidence you need. Ask each reviewer to return the file, the behavior it checked and any gaps. Two runs can still share files, assumptions and blind spots.
+Try making the requirement explicit in the request.
 
-## Sources and further reading
+> Use the Reviewer subagent to check whether an empty export still includes column headers. Find the test that proves it, or identify the missing assertion. Return the file and test name. Leave the code unchanged.
 
-- [GitHub’s custom agents guide](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-custom-agents) explains how a Markdown profile stores a custom agent’s instructions and tool choices.
-- [Simon Willison’s practitioner definition](https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering/) emphasizes the tool loop. [Anthropic’s architecture guide](https://www.anthropic.com/research/building-effective-agents) asks who decides the next step. A fixed workflow can call tools too.
-- [Claude Code’s subagent documentation](https://code.claude.com/docs/en/sub-agents) describes delegation into a separate context and the result returned to the parent. The two desks illustrate that pattern. Other systems can share context.
-- [Measuring Agents in Production](https://arxiv.org/abs/2512.04123) reports that 68% of surveyed production agents take at most ten steps before human intervention. Even a short, supervised run can involve model-directed decisions.
+In VS Code, look for the subagent activity in the main chat. Open it where available and compare the task it received with the evidence it returned. A second context can keep a long investigation out of your chat. It also costs extra model calls, and both workers may still be reading or editing the same files.
+
+## Who chose the next step?
+
+That’s a different question from how many workers ran. A developer can prescribe the sequence “build, then review” while the reviewer decides which tests to inspect. Inside that review, the model proposes a tool call, the surrounding software checks access and returns the result, and the model uses that evidence to choose the next move. One worker can do this many times.
+
+[Anthropic’s architecture guide](https://www.anthropic.com/research/building-effective-agents) draws the distinction between predefined paths and model-directed decisions. [Simon Willison’s definition](https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering/) emphasizes the tool loop. [Anthropic’s multi-agent research report](https://www.anthropic.com/engineering/multi-agent-research-system) describes what delegation adds, including the cost of coordinating work and combining results.
+
+For a reusable review standard, write the profile. For a separate investigation, delegate a clear question. For a requirement that must survive either path, put it in a test both workers can find.
