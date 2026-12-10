@@ -1,16 +1,11 @@
----
-name: draft-guide
-description: Develop or revise one canonical illustrated concept guide, including research, actual artwork, review and handoff.
----
-
 # Draft a guide
+
+Inactive on the minimal-workshop experiment. Use the simple assignment and [repository instructions](../../copilot-instructions.md). The original procedure remains on main.
 
 ## Select the next guide
 
-For an outcome-only assignment to develop the next guide, use `python3 scripts/book.py --next` (or follow the indexed reading order and statuses if the script is unavailable). Check open guide-specific work orders and PRs before committing to a candidate. Resume compatible in-flight guide work first, reusing its existing artifacts and PR; a broad topic or collection issue alone is not a guide claim. If existing work is blocked, report the blocker rather than duplicate it. Proceed to the first unclaimed unfinished guide only when the assignment permits independent work. Explicitly assigned guide work remains scoped to its target. If an older work-order link has moved, resolve the stable guide ID with `python3 scripts/book.py --guide NN.NN`. The script reads canonical files; it does not reserve work or query GitHub. Record the selected guide ID and any existing issue/PR in the current handoff before generating artwork.
+See the note above.
 
 ## Develop the selected guide
 
-1. **Understand the subject.** Open the target, topic, existing evidence and relevant neighbors. Use [research-guide](../research-guide/SKILL.md) to build a rich, accurate understanding of the question, not merely to confirm a proposed explanation. Discover the parts, relationships, meaningful alternatives, trade-offs and limits that make the subject interesting. Use the [editorial standard](../../../docs/editorial-guide.md#earn-the-readers-attention). Respect the assigned outcome; include connected ideas that make it understandable, even when a later guide explores one in depth. Raise material changes to book boundaries through the existing [editorial outer loop](../draft-topic/SKILL.md#editorial-outer-loop).
-2. **Create the guide.** Before choosing a scene, [test the explanation against a different example](../../../docs/editorial-guide.md#can-the-reader-explain-a-different-example). Pass the illustrator the relationships that explain both cases and a change the reader could predict. Leave the visual invention to the illustrator. Only the most useful example needs to appear. Explore how the subject could become an engaging, self-contained visual explanation; use the [illustration skill](../design-illustration/SKILL.md), evidence and actual design references. Make the artwork and prose work together, iterating freely. Prefer a clear whole picture with rewarding details to a bare definition or an unrelated troubleshooting exercise. A scenario, exact composition, fixed labels and a detailed brief are not prerequisites. Use them when they actually help. Follow the [guide template](../../../docs/templates/guide.md); preserve original artwork and source evidence.
-3. **Check the result and hand off.** Inspect the actual integrated guide against the original question, research and visual language, not just its own brief. Apply the [alignment rule](../../copilot-instructions.md#maintain-alignment), run `python3 scripts/book.py --check`, and use the [completion standard](../../../docs/editorial-guide.md#guide-completion). Obtain [fresh-context review](../review-publication/SKILL.md#fresh-context-review), repair material findings, and re-review. Mark Reviewed only when acceptance is demonstrated; otherwise retain the appropriate draft status and report the blocker. Re-run structural checks after status changes. Record the exact candidate, artwork verification, checks, findings and limitations in the existing [handoff](../../pull_request_template.md). Topic/collection work returns to its enclosing loop; a [batch work order](../run-guide-batch/SKILL.md) retains one PR per guide for independent review. Human merge approval remains separate.
+See the note above.
