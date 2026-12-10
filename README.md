@@ -1,42 +1,5 @@
 # The Way We Build
 
-We’re building an illustrated field guide to data and analytics engineering with AI agents.
+Create an illustrated guide from a question. Use the [design language](design/README.md) and [visual guide](docs/visual-guide.md) to keep the artwork recognizable. Choose the explanation and composition that best teach the idea.
 
-The book and reading website are the product; the surrounding engineering guidance, reusable skills and tooling form the shared workshop. This repository is also where we test the way of working the guides teach. We give an agent a work order, review what a reader can learn from the finished guide, and use that feedback to improve the instructions and examples for the next one.
-
-**The worker.** Understand models, reasoning, context, memory, tools and agents. No data or Fabric background is needed.
-
-**The work.** Follow data from a business question through storage, processing, architecture, semantics and consumption.
-
-**The workshop.** Equip the engineering environment with repositories, work orders, instructions, tools, skills, permissions and safeguards.
-
-**The factory.** Coordinate repeatable discovery, planning, execution and optimization. Improve the process with evidence and feedback; people remain accountable for outcomes.
-
-Each illustrated guide answers a useful question and makes its connected ideas intuitive. Read the story in order or return to an individual guide when you need it. The same collection supports a book, presentations and reference.
-
-## Read the book
-
-- [I · The Worker](book/01-the-worker/README.md) — Who is doing the work?
-- [II · The Work](book/02-the-work/README.md) — What are we building?
-- [III · The Workshop](book/03-the-workshop/README.md) — How do we equip the worker to succeed?
-- [IV · The Factory](book/04-the-factory/README.md) — How do we make good work repeatable at scale?
-
-Follow a part to its ordered topics, then directly to the individual illustrated guides. Directory order, the numbered topic indexes and production order agree. Each guide retains a stable work-tracking ID separately from its numbered folder. An outline is planned coverage, not a completed illustrated guide.
-
-## Work on the book
-
-Create an interesting, accurate illustrated guide from a question or work order.
-
-- [Book](book/) — content, indexes, research and finished illustrations.
-- [Design language](design/) — actual approved visual references and vocabulary.
-- [Visual standard](docs/visual-guide.md) — visual identity, not a prescribed composition.
-- [Image transfer](.github/skills/transfer-image-asset/SKILL.md) — preserve original image bytes.
-- [Reading website](site/README.md) — existing publication tooling.
-
-Keep the existing stable guide ID, folder, research, reader-facing Markdown and finished illustration. Put rebuild inputs in `source/` only when needed.
-
-### Find and validate
-
-- `python3 scripts/book.py --guide NN.NN` — find a guide.
-- `python3 scripts/book.py --list` — find reading order.
-- `python3 scripts/book.py --check` — validate structure and links.
+[Transfer the original image](.github/skills/transfer-image-asset/SKILL.md) without changing its bytes.

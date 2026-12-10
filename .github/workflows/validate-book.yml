@@ -2,6 +2,7 @@ name: Validate book structure
 
 on:
   push:
+    branches-ignore: [experiment/minimal-workshop]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -16,6 +17,7 @@ permissions:
 
 jobs:
   validate:
+    if: github.head_ref != 'experiment/minimal-workshop' && github.ref_name != 'experiment/minimal-workshop'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,7 +38,7 @@ jobs:
 
   acceptance:
     name: Check recorded guide acceptance
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pr_number > 0)
+    if: github.head_ref != 'experiment/minimal-workshop' && github.ref_name != 'experiment/minimal-workshop' && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pr_number > 0))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

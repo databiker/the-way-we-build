@@ -1,9 +1,0 @@
-{
-  "guide": "book/02-the-work/03-data-structures-and-file-formats/06-what-does-one-row-represent/README.md",
-  "diagram": "book/02-the-work/03-data-structures-and-file-formats/06-what-does-one-row-represent/source/02.23-diagram.svg",
-  "eyebrow": "The Work  ·  Data structures and file formats",
-  "title": "What Does One Row Represent?",
-  "subtitle": "Why do Sam’s three orders take up only two rows in the monthly table?",
-  "description": "Sam Lee, customer 07, placed two orders in June and one in July. The two June orders contribute to a single June total.",
-  "takeaway": "A table’s grain tells you what you’re counting when you count its rows."
-}
