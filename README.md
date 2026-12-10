@@ -12,6 +12,6 @@ Balance breadth and depth. A single workflow may demonstrate how a system operat
 
 Illustrate the subject itself. Show its parts, how they relate, and how they work together.
 
-Use the [design language](design/README.md) and [visual guide](docs/visual-guide.md) to keep the artwork recognizable. Choose the explanation and composition that best teach the idea.
+Send the [five reference images](design/README.md#draw-the-page) with the research and creative instruction. Follow the [visual guide](docs/visual-guide.md). Choose the explanation and composition that best teach the idea.
 
 [Transfer the original image](.github/skills/transfer-image-asset/SKILL.md) without changing its bytes.

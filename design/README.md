@@ -35,7 +35,9 @@ Use the transparent objects when one thing changes independently. Use a literal 
 
 ## Draw the page
 
-Choose a layout that suits the question. Use these references to judge what deserves space on the page.
+Send the research, creative instruction and all five images below to the image generator. Choose a layout that suits the question.
+
+- [The World of The Way We Build](references/the-world-of-the-way-we-build.png) establishes the recurring characters, objects and their meanings. Follow the gold flower from the work order to the desk, then see how specialized workshops share work under one factory roof.
 
 - [Anatomy of an Agent](references/anatomy-of-an-agent.webp) shows how the model, harness and tools fit together in the whole agent.
 - [Anatomy of an Agent Harness](references/anatomy-of-an-agent-harness.png) opens up one of those parts. The apron takes center stage, the callouts reveal its mechanisms, and the comparison shows where the harness meets the project. The execution loop fits in a small strip below.

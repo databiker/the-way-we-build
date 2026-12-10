@@ -2,7 +2,7 @@
 
 ## Canonical oracle set
 
-Use the actual approved reference images and relevant visual vocabulary in [design/](../design/README.md#draw-the-page) as generation inputs, not merely textual descriptions. Keep the recognizable watercolor/ink storybook world, recurring characters and objects, and their meanings. Invent freely within it. Use relevant references selectively. If the generation tool cannot receive the originals, disclose that limitation rather than claiming consistency.
+Attach the [five reference images](../design/README.md#draw-the-page) to each new guide request. Keep the watercolor and ink style and the meanings of recurring objects. Invent the composition freely. If the generation tool cannot receive the originals, disclose that limitation rather than claiming consistency.
 
 ## Show how the system works
 
