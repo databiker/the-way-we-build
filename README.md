@@ -30,7 +30,6 @@ Create an interesting, accurate illustrated guide from a question or work order.
 - [Book](book/) — content, indexes, research and finished illustrations.
 - [Design language](design/) — actual approved visual references and vocabulary.
 - [Visual standard](docs/visual-guide.md) — visual identity, not a prescribed composition.
-- [Editorial standard](docs/editorial-guide.md) — quality of the outcome.
 - [Image transfer](.github/skills/transfer-image-asset/SKILL.md) — preserve original image bytes.
 - [Reading website](site/README.md) — existing publication tooling.
 

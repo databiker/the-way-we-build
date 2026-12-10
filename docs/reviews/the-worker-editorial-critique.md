@@ -125,7 +125,7 @@ Each row refers to actual current text, then gives its marginal contribution and
 
 ## Taste calibration for this run
 
-These are editorial reference choices and reasons, not new visual oracles or claims of reader-tested preference. The token comparison is recorded as feedback-driven accepted work in [merged PR #164](https://github.com/databiker/the-way-we-build/pull/164) and is the [editorial standard's worked example](../editorial-guide.md#brief-each-guide-once); preserve that useful explanation. The other selections are this reviewer's proposals for calibration. Read the source examples alongside these judgments before writing the next guide. A future accepted/rejected comparison should update this rationale rather than add a vague “be engaging” rule.
+These are editorial reference choices and reasons, not new visual oracles or claims of reader-tested preference. The token comparison is recorded as feedback-driven accepted work in [merged PR #164](https://github.com/databiker/the-way-we-build/pull/164). Preserve that useful explanation. The other selections are this reviewer's proposals for calibration. Read the source examples alongside these judgments before writing the next guide. A future accepted/rejected comparison should update this rationale rather than add a vague “be engaging” rule.
 
 | Reference | What to learn from it | What not to generalize |
 | --- | --- | --- |
