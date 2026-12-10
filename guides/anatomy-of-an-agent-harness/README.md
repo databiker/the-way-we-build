@@ -14,11 +14,21 @@ The **harness** is the software around the model that coordinates a run. The apr
 
 **What happens after an interruption?** A checkpoint records where to resume. A trace helps explain which calls ran and how long they took. If a write succeeded just before the connection dropped, the checkpoint may lag behind the file. Inspect the file before repeating the write.
 
-## Where the harness meets the workshop
+## Who controls the harness?
 
-The workshop is the project environment, including its instructions, tools and tests. In the arrangement pictured here, the harness fires a hook when work appears complete. The project supplies the check. If the check fails, the harness can return the failure to the model for another attempt.
+![GitHub maintains the Copilot cloud agent runtime behind glass. A panel connects it to skills, a test script and a tool server on the team's workbench.](anatomy-of-an-agent-harness-ownership.png)
 
-That checks one result. To evaluate the harness itself, run the same tasks with two configurations, hold the model fixed and compare the resulting files and test outcomes. Use traces to investigate why they differ.
+GitHub is the provider. The harness is the software GitHub maintains to run Copilot cloud agent. Your workshop includes the instructions, tools and tests you connect to it. The panel shows where your team can change the agent’s behavior through interfaces GitHub exposes.
+
+- **Skills.** You write the description and steps in the same `SKILL.md` file. The description helps Copilot decide when to load the steps.
+- **Hooks.** GitHub defines when `postToolUse` fires. You choose a command to run at that point and write the check. A tool can finish while the overall task is still underway.
+- **Model Context Protocol (MCP).** GitHub supplies the client. A repository administrator can connect an existing server or one your team builds and select which tools to expose.
+
+Suppose a check misses a broken link. Your team can change the script that checks links. If you need an event the runtime doesn’t expose, editing the script won’t create that event.
+
+### How do you know a change helped?
+
+A project check tells you about one result. To evaluate the harness itself, run the same tasks with two configurations, hold the model fixed and compare the resulting files and test outcomes. Use traces to investigate why they differ.
 
 ## A closer look at one tool call
 
@@ -50,6 +60,8 @@ The harness records the outcome in the session and includes the result in the ne
 A tool result tells you what the tool reports doing. The diff shows what changed. Tests help you judge whether the change works.
 
 ## Sources
+
+- GitHub documents [skill discovery](https://docs.github.com/en/copilot/reference/customization-cheat-sheet), [hook events](https://docs.github.com/en/copilot/concepts/customizations/hooks) and [MCP server configuration](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers) for the ownership illustration.
 
 - [OpenAI, *Unrolling the Codex agent loop*](https://openai.com/index/unrolling-the-codex-agent-loop/) explains how the harness builds a request and feeds tool outputs back to the model.
 - [Anthropic, *How Claude Code works*](https://code.claude.com/docs/en/how-claude-code-works) describes how tools, permissions and session context shape what an agent can do.
