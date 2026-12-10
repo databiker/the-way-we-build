@@ -1,4 +1,4 @@
-# Research · What is a context window?
+# Research · What is context?
 
 [Guide 01.04](README.md)
 
@@ -46,3 +46,9 @@ No chapter brief, lesson IDs, adjacent lesson sequencing or publication status n
 The current guides explain context limits, relevance and durable project knowledge directly. Guide 01.04 retains the desk comparison as optional support; 01.05 uses a hypothetical approved customer-churn definition and 01.06 explains saving decisions for later retrieval. The earlier R2/R3 refrigerator approvals and their proposed experiments are historical examples, not current drafting requirements. Multi-condition model experiments, instruction-file installation and repeated fresh-session trials are outside its required reading; their evidence above remains authoring background. No empirical effectiveness figure or universal context-ordering rule is taught.
 
 Reopened Microsoft's [context documentation](https://code.visualstudio.com/docs/agents/concepts/context), “How VS Code assembles context” and “Context window and compaction,” on 2026-12-06. It supports assembled per-request context, limits, and possible detail loss in summaries. The linked [workspace context reference](https://code.visualstudio.com/docs/agents/reference/workspace-context) supports discovering files with available tools; live retrieval remains untested. The current manuscript avoids treating a saved record as automatically included or reliably used.
+
+## Work order #288 · 2026-12-09
+
+- **01.04 — Context versus training and available sources.** Microsoft, [Understand context in AI agents](https://code.visualstudio.com/docs/agents/concepts/context#context-knowledge-and-memory), accessed 2026-12-09, “Context, knowledge, and memory” and “How VS Code assembles context.” Current context is information included in a particular model request; the harness selects inputs such as instructions, user message, history, references and tool outputs. Project files and persistent memory are distinct sources. Adding context does not itself train the model. The description of VS Code's exact assembly is product-specific; not all runtimes select or retain the same inputs.
+- **01.04 — Context can change across requests.** OpenAI, [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state#manually-manage-conversation-state), accessed 2026-12-09, “Manually manage conversation state” and “Managing the context window.” Requests can include previous messages or conversation state; the context window counts tokens, including input, output and reasoning in OpenAI's documented accounting. This is not a claim that all history is included or all models allocate capacity identically.
+- **Teaching choice.** The ambiguity of “make it lighter” and the lamp/manual are invented examples, not observed model outputs. The point is that context conditions interpretation, not that any exact response is guaranteed. Preserve the prior context-window explanation within the broader guide instead of duplicating the first topic's lesson.
