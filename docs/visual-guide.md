@@ -22,6 +22,8 @@ Use real screenshots as supporting evidence when relevant, not as a substitute f
 
 **What interesting machinery is still hidden behind a label or an arrow?**
 
+**Could a reader explain how this system is built after studying the illustration?** Look for labels that conceal mechanisms, arrows that conceal transformations and components that deserve a closer look. Prefer showing the machinery over describing its purpose.
+
 Look at the actual artwork at reading size. Is it accurate, interesting, clear, visually consistent and worth exploring? Compare its recurring objects and style to the actual approved references. Distinguish consistency of identity from sameness of composition. Do not mark a guide reviewed if evidence or image inspection is missing.
 
 ## One guide on paper and on screen
