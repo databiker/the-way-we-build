@@ -6,11 +6,11 @@ Use the actual approved reference images and relevant visual vocabulary in [desi
 
 ## Show how the system works
 
-When teaching a mechanism, create a rich, readable illustrated architecture infographic. Show the parts, relationships and what happens. Use the space and composition that teach the question best. Simpler ideas may need only one scene. No fixed panel count, layout, background placement, or prescribed metaphor.
+When teaching a mechanism, create a rich, readable illustrated architecture infographic. Show the parts, relationships and what happens. Use the space and composition that teach the question best. Simpler ideas may need only one scene.
 
 ## Production routes
 
-Choose whole-page generation, hybrid artwork or precise assembly when useful. No mandatory brief, route or creative sequence. Create the actual illustration, and preserve the original bytes using [image transfer](../.github/skills/transfer-image-asset/SKILL.md) where needed.
+Choose whole-page generation, hybrid artwork or precise assembly when useful. Create the actual illustration, and preserve the original bytes using [image transfer](../.github/skills/transfer-image-asset/SKILL.md) where needed.
 
 ## Product captures
 
@@ -18,7 +18,7 @@ Use real screenshots as supporting evidence when relevant, not as a substitute f
 
 ## Production and visual acceptance
 
-Look at the actual artwork at reading size. Is it accurate, interesting, clear, visually consistent and worth exploring? Compare its recurring objects and style to the actual approved references. Distinguish consistency of identity from sameness of composition. Do not mark a guide reviewed if evidence or image inspection is missing. Existing visual comparison tools are available when useful, not mandatory creative steps.
+Look at the actual artwork at reading size. Is it accurate, interesting, clear, visually consistent and worth exploring? Compare its recurring objects and style to the actual approved references. Distinguish consistency of identity from sameness of composition. Do not mark a guide reviewed if evidence or image inspection is missing.
 
 ## One guide on paper and on screen
 

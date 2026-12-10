@@ -65,7 +65,6 @@ def handoff(candidate, oracles, asset, guide, work_order, board, image_dir):
         f"Comparison board: [{board.name}]({board.name})\n\n"
         "| Image | Commit | Repository path | Blob | Local original |\n"
         "| --- | --- | --- | --- | --- |\n" + "\n".join(rows) + "\n\n"
-        "Use the repository's `.github/skills/review-publication/SKILL.md`. "
         "Reconstruct the requirements from the work order, candidate guide, topic, "
         "adjacent guides, research and editorial/visual standards at the candidate commit. "
         "Do not read the author's conversation, rationale or self-review verdict.\n\n"

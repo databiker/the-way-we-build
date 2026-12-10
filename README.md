@@ -25,7 +25,7 @@ Follow a part to its ordered topics, then directly to the individual illustrated
 
 ## Work on the book
 
-This branch is an experiment in minimal production guidance. Use a fresh session and a simple question or work order. Read the existing guide and its neighbors as needed; find reliable sources, develop an interesting explanation, and produce the actual finished artwork. No required creative sequence, specialist agent, brief, or batch controller.
+Create an interesting, accurate illustrated guide from a question or work order.
 
 - [Book](book/) — content, indexes, research and finished illustrations.
 - [Design language](design/) — actual approved visual references and vocabulary.
@@ -34,14 +34,10 @@ This branch is an experiment in minimal production guidance. Use a fresh session
 - [Image transfer](.github/skills/transfer-image-asset/SKILL.md) — preserve original image bytes.
 - [Reading website](site/README.md) — existing publication tooling.
 
-Keep the existing stable guide ID, folder, research, reader-facing Markdown and finished illustration. Put rebuild inputs in `source/` only when needed. Do not change the product structure just to run this experiment.
+Keep the existing stable guide ID, folder, research, reader-facing Markdown and finished illustration. Put rebuild inputs in `source/` only when needed.
 
 ### Find and validate
 
 - `python3 scripts/book.py --guide NN.NN` — find a guide.
 - `python3 scripts/book.py --list` — find reading order.
 - `python3 scripts/book.py --check` — validate structure and links.
-
-### Choose the procedure
-
-No prescribed production procedure. Use the [image-transfer skill](.github/skills/transfer-image-asset/SKILL.md) when required and follow the [repository instructions](.github/copilot-instructions.md) for safe delivery. Compare the result against the same assignment on main and the simple conversational baseline. Keep the model, tools, reference access and revision budget comparable; record outcomes rather than assuming this branch improves them.

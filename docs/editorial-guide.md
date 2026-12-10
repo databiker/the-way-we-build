@@ -2,7 +2,7 @@
 
 ## Guiding intent
 
-Make a reader understand something interesting and useful. Answer the real question, show how the parts work together, and let the explanation and illustration complement each other. Use clear, approachable language without flattening the subject. Do not impose a fixed length, lesson structure or scenario.
+Make a reader understand something interesting and useful. Answer the real question, show how the parts work together, and let the explanation and illustration complement each other. Use clear, approachable language without flattening the subject.
 
 ## Reader and destination
 
@@ -31,10 +31,6 @@ Distinguish models, harnesses, tools, environments and human decisions when rele
 ## Research before writing
 
 Verify material claims with reliable evidence and retain sources in research.md. How you investigate and create is up to you.
-
-## Brief each guide once
-
-No required brief. Use one if useful.
 
 ## Develop guides in place
 
