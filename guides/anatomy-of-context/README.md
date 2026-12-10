@@ -1,40 +1,46 @@
 # Anatomy of Context
 
-“Are we on target?” is four words. Where did the model get **May**, **sales**, and **$8,000 below**?
+**Context** is the information a model receives for one response. The green desk shows the difference between three things that are easy to confuse. Its surface has a fixed size, its contents can change with every request, and the cabinet can hold far more than the desk.
 
-![Four inputs help the model ask for May sales. A tool returns $92,000 in sales against a $100,000 target. A second request includes those figures so the model can report the shortfall.](anatomy-of-context.png)
+![A robot studies five objects on a green desk. A gold flower traces a passage back to the filing cabinet. Below, a ruler shows capacity, a bundle shrinks into a summary, and a tool result loops back into the next request.](anatomy-of-context.png)
 
-## One question, two requests
+## What the model receives
 
-**Context** is the information the model receives for a particular response. In this fictional example, the first response is a request to use a tool. The second is the answer you see.
+The **harness** is the software around the model. It assembles the request. Your message is one part of what it can put on the desk.
 
-| What the app supplies | What it contributes |
+| On the desk | Role in the request |
 | --- | --- |
-| Your prompt | “Are we on target?” asks for a comparison. |
-| Selected chat history | “We’re reviewing May sales” identifies the month and metric. |
-| Instructions | “Show the gap in dollars” explains why the answer gives a dollar amount even though “no” would technically answer the question. |
-| Tool description | The model learns that it can request sales and targets by month. The figures are still in the reporting system. |
-| Tool call and result | The model asks for May. The app runs the lookup and includes the call and its result in the next request. Now the model can compare $92,000 with $100,000. |
+| Sealed scroll · Instructions | Set priorities, constraints and expectations for the response. |
+| Note and quill · User message | State the current goal and supply any material included with it. |
+| Tied bundle · History | Carry earlier messages, decisions and summaries forward. |
+| Blueprint · Tool definitions | Describe available actions and the arguments each accepts. |
+| Flowered page · Evidence | Supply material the model can examine, including passages, images and tool results. |
 
-Follow the gold flower from the filing cabinet to the desk. The app can access an entire reporting system, yet two figures and their labels are enough to answer this question.
+## From storage to context
 
-## The math checks out. Does the answer?
+The blueprint describes a tool. The harness can run it. The page shows what came back. **Those are three separate pieces of the architecture.** A model can request a search before it has seen any search results.
 
-Suppose the lookup quietly defaulted to April and returned the same two numbers. The subtraction would still be correct. The claim about May would be unsupported.
+Follow the gold flower. The folder stays in the cabinet while a copy of a passage reaches the desk. In **retrieval-augmented generation (RAG)**, retrieved material becomes part of the input the model uses to generate a response. The application can search before the first request, or the model can ask it to search during a later step.
 
-If you build the tool, **return the month alongside the numbers**. If you use the assistant, ask it to show the month, sales and target from the source. Check that the month appears in the result itself. The word “May” in the chat tells you what you asked for, not what the lookup returned.
+Saved memory works across the same boundary. A stored note can outlive a conversation. For the model to use that note directly, the application must include it or a representation of it in the request.
 
-That small change to the tool is **context engineering**. You improved the evidence available to the model without changing the four words you typed.
+## What changes between requests
 
-## Why leave anything out?
+The model can answer directly or request a tool. When it requests a tool, the harness checks permissions, runs the allowed action and carries the result into the next request. That return arrow is where the desk changes.
 
-The **context window** limits how many tokens a request can use. Tokens are small units the model processes. On the reasoning models shown schematically in the illustration, input, internal reasoning and the visible answer share that capacity. The gauge shows categories, not fixed proportions.
+The harness can also change what stays on the desk. **Retrieval** brings information in. **Compaction** can replace a long exchange with a short summary. A summary may preserve a decision while dropping the exact wording that led to it. Keeping a reference to the original lets the agent retrieve that detail again.
 
-Even when a full year of reports fits, finding the relevant figures can be harder. In long-document experiments, researchers found that several models performed worse when the needed information appeared in the middle. For a May comparison, start with the May record. If the question changes to “Is this a trend?”, bring in earlier months.
+## Capacity and attention
+
+The **context window** is the limit for a single request, measured in tokens. Tokens are units of data the model processes, such as pieces of words. Input and generated output share space, including internal reasoning tokens on models that count them toward the window. The ruler illustrates capacity, with no fixed split.
+
+What fits and what the model uses well are separate questions. In *Lost in the Middle*, researchers moved relevant information within long inputs. Several models performed worse when the evidence appeared in the middle, even though the evidence was present throughout the experiment.
+
+**Context engineering** means deciding what to put on the desk, what to keep within reach and what to carry forward as the work changes.
 
 ## Sources
 
-- [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) explains how applications select information as an agent works.
-- [OpenAI · Function calling](https://developers.openai.com/api/docs/guides/function-calling) describes the exchange between the model and the application.
-- [OpenAI · Conversation state](https://developers.openai.com/api/docs/guides/conversation-state) explains how the context window accounts for tokens.
-- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172) tests how the position of evidence affects retrieval and question answering.
+- [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) covers retrieval, compaction and persistent notes.
+- [OpenAI · Function calling](https://developers.openai.com/api/docs/guides/function-calling) distinguishes tool definitions, calls and results.
+- [OpenAI · Conversation state](https://developers.openai.com/api/docs/guides/conversation-state) explains token limits across requests.
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172) reports the experiments on evidence placement.
