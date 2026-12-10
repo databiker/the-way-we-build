@@ -53,6 +53,16 @@ Show the parts and how they work together. Where useful, compare alternatives, e
 
 Ask whether the whole guide is interesting, understandable, technically sound and worth the reader's time. A guide that covers only a small part of its question is incomplete even if its example is correct. Choose detail for explanatory value rather than word count or a requirement to fit a particular layout. Avoid unrelated detours, and make significant changes to the collection's scope or reading order reviewable.
 
+### Can the reader explain a different example?
+
+For a broad question, imagine changing the example while keeping the question. Which relationships would the reader need to explain both cases? Give those relationships the most visual weight. An inventive scene can carry the whole lesson when the reader can use what it shows elsewhere.
+
+Consider *What is context?* A reader who sees a filename and then a red scarf learns why seeing the picture matters. Now ask why a model might miss a preference saved yesterday. The picture alone leaves that unexplained.
+
+A richer illustration could show how the harness combines instructions, the current request, selected conversation history and tool results for one model call. It could distinguish what the model learned during training, what the application stores for later and what actually reaches the model now. Show how limited space affects selection. Hold the question fixed and change one included item so the reader can see why the answer might change. The owl can bring one of those relationships to life.
+
+Use this example to judge depth. Let the subject suggest its own visual form. A narrow question about a missing image may need only the owl.
+
 Use [editorial references](editorial-references.md) when they help. Build taste by comparing actual candidate artwork and explanations with strong examples and learning from specific reader and author feedback. Do not turn the layout, copy or subject-specific choices of one successful guide into general rules. Use the [editorial outer loop](../.github/skills/draft-topic/SKILL.md#editorial-outer-loop) when adjacent guides would teach better together or the collection needs a new shape.
 
 ## Make the actors visible
