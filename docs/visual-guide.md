@@ -20,6 +20,8 @@ Use real screenshots as supporting evidence when relevant, not as a substitute f
 
 ## Production and visual acceptance
 
+**What interesting machinery is still hidden behind a label or an arrow?**
+
 Look at the actual artwork at reading size. Is it accurate, interesting, clear, visually consistent and worth exploring? Compare its recurring objects and style to the actual approved references. Distinguish consistency of identity from sameness of composition. Do not mark a guide reviewed if evidence or image inspection is missing.
 
 ## One guide on paper and on screen
