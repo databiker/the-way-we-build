@@ -2,7 +2,17 @@
 
 **What happens between “I’ll edit the file” and “I changed one line”?** Follow the number 7 from the request to the receipt.
 
-![A robot wears the harness as an apron. The model requests an edit to README.md. The harness pauses for approval, runs the tool and returns the matching result.](anatomy-of-an-agent-harness.png)
+![The harness selects context from a session ledger, routes a response, validates a tool call, checks permission and includes the matching result in the next request.](anatomy-of-an-agent-harness-cutaway.png)
+
+## What survives between calls?
+
+The ledger and the green desk hold different things. In this design the ledger keeps the conversation. The desk holds what fits in one model request. If an early instruction survives only in the ledger, the model can miss it even when the session saved it correctly. To investigate, compare the original instruction with the exact input the model received.
+
+The switch routes a final answer back to the user. A tool call takes a different path. Read the illustrated checklist as two checks. The harness reads the tool name and call ID from the request, then checks the **arguments** against that tool’s schema. The ticket abbreviates the edit to its path. A real edit also needs the proposed change.
+
+Permission determines whether the harness can dispatch the call. If review is required, a checkpoint preserves the pending operation. On approval, the harness can look up the implementation registered under `edit_file` and invoke it. On refusal, it can return the decision without touching the file.
+
+[Compare the original illustration of the approval sequence](anatomy-of-an-agent-harness.png)
 
 The whole robot is the agent. Its clockwork brain is the model. The apron represents the **harness**, the software that assembles each model request, handles tool calls and carries results into the next turn.
 
@@ -23,6 +33,8 @@ When you inspect a run, look for the last thing you can confirm. A request shows
 [Back to the overview and troubleshooting table](../README.md)
 
 ## Sources
+
+- [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) describes how checkpoints preserve the state of a run.
 
 - [OpenAI · Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/) covers request assembly and feedback.
 - [OpenAI · Function calling](https://developers.openai.com/api/docs/guides/function-calling) shows how call IDs connect outputs to requests.
