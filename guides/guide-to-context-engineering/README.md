@@ -1,27 +1,32 @@
 # Guide to Context Engineering
 
-A search can succeed and the model can still miss the answer. Between the search and the next model call, software decides which parts of the result to send. Follow the gold flower to see what crosses that boundary.
+Search can find the right page and the model can still miss the answer. Follow the gold flower from a source file to the green desk. At each step, ask what survived the trip.
 
-![A filing cabinet holds the sources. A robot at a green desk sees a file path on the first call and a selected passage on the second. Below, three ways of managing a long task show what each can lose.](guide-to-context-engineering.png)
+![A library prepares keyword and vector indexes. Both searches feed a reranker. The harness combines selected evidence with instructions, history, tool definitions and live results. The model can answer or request another tool call.](guide-to-context-engineering.png)
 
-## Who sets the desk?
+**Context engineering** is designing what the model sees on each call and how that changes as work progresses. **Retrieval-augmented generation (RAG)** uses information fetched from outside the model to help it generate an answer. In the illustration, RAG spans the search, the inclusion of selected passages in the request and the model’s use of them at the desk.
 
-The **context window** is the size of the desk. The **context** is what the model has in front of it for one call. The **harness** is the software that runs the agent. It assembles the request, runs permitted tools and decides how to present their results. **Context engineering** is designing those choices across calls.
+## 1. Prepare the library
 
-The prompt supplies part of the request. Instructions, conversation history, tool descriptions and evidence all compete for space. Leave room for the response, too. Even when everything fits, a single exception can be hard to find among repeated results.
+In this design, an indexing process splits documents into passages before anyone asks a question. Each passage keeps a link to its source, its section and the information needed to enforce access rules. A keyword index records terms. An embedding model turns each passage into a list of numbers, called a vector, so search can compare passages by meaning.
 
-## Follow one passage through two calls
+Where you cut matters. If a paragraph describes a rule and the next one gives an exception, indexing them separately can make the rule easier to find and harder to interpret. One option is to search short passages, then fetch the surrounding section for the strongest matches.
 
-The small desks show just the part that changes. The path in the illustration is an example.
+## 2. Retrieve evidence
 
-1. **Call 1.** The model sees a path and a description of a search tool. That description tells it how to ask for a search. The file contents are still in the cabinet.
-2. **Execution.** The harness runs the search. The tool can examine a whole file even if the model receives only a paragraph.
-3. **Selection.** A filter chooses what to return. A matching sentence is cheap to send. Its heading and the next sentence may be essential if they define where the rule applies. Include a source location so the agent can reopen the passage.
-4. **Call 2.** The harness supplies the result alongside the tool request and relevant earlier context. The model can now use the wording, request more surrounding text or answer.
+Keyword search is useful for an exact identifier. Vector search can connect a question to different wording. Hybrid search combines the two ranked lists. A reranker can then compare the leading passages against the question more closely. Enforce access restrictions when retrieving content, including any surrounding text.
 
-The order can change. If every task needs a short rule, include it up front. If the relevant source depends on the question, the application can search before the first call. Letting the model choose what to fetch works well when each discovery shapes the next search, at the cost of extra calls and the chance it skips a lookup.
+**Who decides when to look?** A short standing instruction can go straight into every request. An application can search before the first model call when the question already identifies the subject. When the first result determines the next question, the model can request further searches through the tool loop. A known file path may need only a direct read. The two indexes in the picture are one design choice.
 
-## Decide what has to survive
+## 3. Assemble one model call
+
+The **harness** is the software running the agent. Search ranks passages against a query. The harness has a wider decision to make. How much of the model’s limited context window should go to those passages once the task, instructions, conversation, tool descriptions and live results are included?
+
+Three highly ranked passages might repeat the same rule. Keeping one could free enough room for a lower-ranked exception. The blue and gold bar illustrates a trade-off. Its proportions are illustrative, and output limits vary by model.
+
+Follow the bottom arrows from right to left. The model can request a tool. The harness checks and runs the request, then assembles a new call with the result. A tool description tells the model what it can ask for. Only the returned evidence tells it what the tool found.
+
+## 4. Decide what has to survive
 
 | Technique | What crosses into the next request | What to check |
 | --- | --- | --- |
@@ -42,3 +47,6 @@ Compare the source, raw search result, selected excerpt and actual model request
 - Anthropic’s [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) explores up-front and on-demand retrieval, compaction, notes and separate contexts.
 - [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) illustrates how code can filter tool output before it reaches the model.
 - [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) shows how the tool definitions themselves can be retrieved on demand.
+- Lewis and colleagues’ [original RAG paper](https://arxiv.org/abs/2005.11401) explains how retrieval and generation work together.
+- [Azure AI Search’s RAG overview](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) compares classic retrieval with model-directed query planning.
+- Anthropic’s [Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) explores preserving document context when indexing passages and reranking results.
