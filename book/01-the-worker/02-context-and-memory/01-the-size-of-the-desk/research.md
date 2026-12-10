@@ -1,6 +1,10 @@
-# Research · What is a context window?
+# Research · What is context?
 
 [Guide 01.04](README.md)
+
+## Illustrated example
+
+The weather report and meeting plan are fictional. The reader sees the whole scene. The model in the example receives only the supplied text. The three notes illustrate assembled input and the desk edge represents capacity. The source notes below document the underlying distinction.
 
 ## Production verification · 2026-12-08 · work order #62
 

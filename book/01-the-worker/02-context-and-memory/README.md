@@ -4,7 +4,7 @@ Understand context windows, context budgets, retrieval and durable knowledge bef
 
 ## Guides
 
-1. [What is a context window?](01-the-size-of-the-desk/)
+1. [What is context?](01-the-size-of-the-desk/)
 2. [What are instructions and messages?](02-what-are-instructions-and-messages/)
 3. [How is context assembled?](03-how-does-context-get-onto-the-desk/)
 4. [What context does a model need?](04-what-belongs-on-the-desk/)
