@@ -1,6 +1,6 @@
 # The Workshop
 
-Equip a shared engineering environment so a fresh worker can discover what to do, do it safely and leave evidence others can trust.
+Equip a shared engineering environment so a fresh worker can discover what to do, do it safely and leave evidence others can trust. Start with the simplest safe workshop, observe real work, and let evidence determine what to add or remove. Complexity must earn its place.
 
 ## Topics
 
