@@ -1,37 +1,40 @@
 # What Makes a Good Skill?
 
-![A robot consults the image transfer manual. Two sunflowers look alike but their file IDs differ. An inspection press checks for a match.](what-makes-a-good-skill.png)
+![A field manual separates the description, instructions and optional resources. Several trails climb to a lookout, while a single bridge crosses a gorge. Two tests check selection and performance.](what-makes-a-good-skill.png)
 
-You ask an agent to put an illustration in Git. You open the page and it looks perfect. Did the agent save the original?
+**If you took the skill away, which decision would the agent get wrong?**
 
-A preview can look just as good. Even saving the same pixels again can change the file. That’s the bit worth teaching in a [transfer skill](../../.github/skills/transfer-image-asset/SKILL.md).
+Try the work without it. Watch where an experienced person would pause, check an assumption or choose a different approach. That decision is a good place to start writing.
 
-## Start with the correction you keep making
+## Capture the judgment behind a step
 
-Think back to the last time you had to step in. What did you know that the agent missed? Put that knowledge where it can change the decision.
+“Check the data carefully” gives the agent little to act on. “Before joining two tables, check whether the key is unique on the side you expect to have one row per key. If it repeats, investigate before trusting the totals” passes on a reason to pause. A join can succeed and still inflate a total.
 
-| When the agent… | Change this part | Try this wording |
-| --- | --- | --- |
-| Opens the manual for every image request | Description | Use when the original image must reach Git byte for byte. |
-| Accepts a preview as the source | Instructions | If you can only access a preview, stop and report that the original is missing. |
-| Insists on a temporary upload even when it has the file | Default path | If the original is in the workspace, commit it directly. |
-| Declares success after a visual check | Verification | Compare the original’s full Git blob ID with the ID at the requested path in the new commit. |
+The [Agent Skills community guide](https://agentskills.io/skill-creation/best-practices) recommends drawing on real work and existing expertise. The [Claude Code team](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/) suggests collecting recurring mistakes as you observe them. Each time you correct the agent, ask what clue would have helped it catch the problem earlier.
 
-A blob ID is Git’s fingerprint for file contents. The picture uses short examples. Check the full IDs in practice. Check the path separately because the same file has the same fingerprint wherever you put it.
+## Put the guidance where it can help
 
-## Give the skill two tests
+| Decision | What to write |
+| --- | --- |
+| Does this skill apply? | In the description, name the job and the cues a user might give. Include a boundary if two skills are easy to confuse. |
+| What should I do next? | In the body of `SKILL.md`, give a default approach, the conditions that change it and a way to check the result. |
+| Do I need more detail? | Point to a worked example for a judgment call, a reference for unfamiliar facts or a script for a repeatable operation. Say when to use each. |
 
-**Will the agent choose it?** Start fresh each time and leave the skill’s name out of the request. Try “Put the untouched PNG beside the guide” and “Make a small preview for the index.” Only the first calls for the transfer manual. If you have to name the skill to get it picked, check that the agent can see it, then revisit the description.
+This is [progressive disclosure](https://agentskills.io/specification#progressive-disclosure). The agent can identify a promising skill before reading the full procedure.
 
-**Does it improve the work?** Run the same requests several times with and without the skill. Keep the model, tools and starting files the same. Count exact copies at the requested path. Then take away the original and leave only a preview. This time, success means explaining what’s missing without committing a substitute.
+## Where should the rules end?
 
-If both versions do equally well, compare how often you had to intervene. If the skill still buys you nothing, try removing it. Save the tricky requests so you can repeat the test when the model changes.
+[Anthropic’s authoring guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) compares an open field with a narrow bridge. A single skill can contain both.
+
+In a code review, let the agent decide where to investigate first. Give it criteria for a useful finding, such as an affected behavior and evidence of the problem. If it reports that a required test passed, insist on the actual test result. One part rewards judgment. The other needs proof.
+
+## Test two different claims
+
+1. **The agent recognizes the job.** Try several natural phrasings without naming the skill. Include similar requests that fall outside its scope. Record when it activates and when it stays out of the way. [OpenAI’s evaluation walkthrough](https://developers.openai.com/blog/eval-skills) shows how to turn those cases into repeatable tests.
+2. **The skill improves the result.** Decide what counts as success before you run the comparison. Repeat the same tasks with and without the skill, keeping the model, tools and starting conditions fixed. Score both sets the same way. Save a few unfamiliar cases for the final check. See the [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills).
+
+[SkillsBench v1](https://arxiv.org/html/2602.12670v1) found that curated skills helped on average, yet performance fell on 16 of 84 evaluated tasks. That count describes this benchmark. It doesn’t predict how often your skill will fail.
+
+If the agent opens the right manual and does worse, try removing a rule before adding another. Rerun the cases that prompted the rule in the first place.
 
 [Previous guide · Anatomy of an Agent Skill](../anatomy-of-an-agent-skill/)
-
-## Further reading
-
-- [Agent Skills authoring practices](https://agentskills.io/skill-creation/best-practices) explains how to decide which details belong in a skill.
-- [Testing descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) covers requests near the boundary between jobs.
-- [Evaluating skill outputs](https://agentskills.io/skill-creation/evaluating-skills) explains how to compare results against a baseline.
-- [Git hash-object](https://git-scm.com/docs/git-hash-object) documents how to compute the original file’s ID with `--no-filters`.
