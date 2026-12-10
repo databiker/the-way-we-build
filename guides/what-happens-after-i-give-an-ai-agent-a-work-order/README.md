@@ -4,7 +4,17 @@
 
 The first useful action might be a search. If the project already has a shortcut pointing to the right table, the agent could save you a duplicate and a code review.
 
-![A work order enters a project. The harness builds context, the model requests a search, a tool runs, and the result returns to the next model call. Later turns edit the lakehouse definition, verify the change and open a pull request.](what-happens-after-i-give-an-ai-agent-a-work-order.png)
+![GitHub Copilot cloud agent works through a Bronze shortcut request. Repository and path instructions, skills and retrieved files surround the model and tool loop. A required check can block a duplicate at merge time.](what-happens-after-i-give-an-ai-agent-a-work-order-copilot.png)
+
+[Compare the original agent loop illustration](what-happens-after-i-give-an-ai-agent-a-work-order.png)
+
+## Where does “check for duplicates” belong?
+
+Put guidance that applies across the repository in `.github/copilot-instructions.md`. For a rule specific to lakehouse files, use an instruction file under `.github/instructions/` with an `applyTo` pattern matching those files. A skill can describe how to compare targets. The agent can then use tools to read the definitions it needs.
+
+The diagram shows how these resources contribute to the work. The numbered loop illustrates a tool request. It does not specify when Copilot rereads files or how it constructs every internal model call.
+
+If duplicates must block a merge, have a test compare the shortcut targets and configure its status check as required on the target branch. An instruction alone cannot enforce that rule.
 
 ## Follow the result back to the desk
 
@@ -32,3 +42,7 @@ For a Fabric lakehouse with shortcut tracking enabled, the reviewer can inspect 
 
 - [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works) describes one implementation of the agent loop, tools and permissions.
 - [Microsoft Fabric lakehouse Git integration and deployment pipelines](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-git-deployment-pipelines) explains how lakehouse shortcuts are tracked and edited.
+
+- [GitHub Copilot custom instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions) explains repository and file scope.
+- [Agent skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) describes how Copilot loads relevant procedures.
+- [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) explains required status checks.
