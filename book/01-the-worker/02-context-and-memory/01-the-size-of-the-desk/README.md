@@ -24,6 +24,10 @@ The agent may ask a tool to find the manual. When the harness returns the releva
 
 The desk has an edge. That is the **context window**: the model's finite capacity, measured in [tokens](../../01-models-and-reasoning/04-what-is-a-token/README.md). Context is what is supplied; the window is how much can fit. Generation needs room too: for example, OpenAI's API counts input, output and reasoning tokens toward this limit. Exact accounting depends on the model and runtime. [OpenAI: managing the context window](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window)
 
+> **Previous illustration, retained for comparison:** the original context-window page depicts a different example. It is not the new artwork for #288.
+
+![Previous illustration of the bounded desk, including the current input and space for generation; available files remain outside the request.](01.04-context-window.png)
+
 More space can accommodate more material, but information being included does not guarantee the model will interpret it correctly. A saved preference or earlier discussion can inform later work if it is brought into the relevant request; it is not the same as the model having a permanent memory of everything you said.
 
 When an agent gives an answer that misses the point, consider the desk before blaming the brain: did it receive the goal, the relevant facts and the constraints that make this situation different? Sometimes the missing piece is not a better model or more reasoning. It is the right information.
