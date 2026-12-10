@@ -2,7 +2,7 @@
 
 **Guide ID:** 01.04
 
-**Status:** Illustrated draft
+**Status:** Reviewed
 
 Imagine asking someone to "make it lighter." Are you talking about a heavy bag, a dark paint color, or a dim lamp? The words are the same. What surrounds them changes their meaning.
 
