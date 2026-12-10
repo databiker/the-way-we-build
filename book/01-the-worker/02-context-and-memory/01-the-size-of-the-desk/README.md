@@ -2,11 +2,15 @@
 
 **Guide ID:** 01.04
 
-**Status:** Draft manuscript
+**Status:** Illustrated draft
 
 Imagine asking someone to "make it lighter." Are you talking about a heavy bag, a dark paint color, or a dim lamp? The words are the same. What surrounds them changes their meaning.
 
 For a language model, **context is the information supplied for the current model request**. It gives the model the material it can use to interpret a question and decide what to say or do next. Your message is one piece; the rest may include instructions, selected conversation history, images, file excerpts and tool results. The agent's harness (the software coordinating the model and its tools) assembles that information. [Microsoft: understand context in AI agents](https://code.visualstudio.com/docs/agents/concepts/context#how-vs-code-assembles-context)
+
+![A robot’s apron represents the software that assembles instructions, selected history, a message and a tool result on a bounded green desk. “Make it lighter” can mean reducing pack weight, mixing a paler paint or brightening a room. A file reaches the model only when its content enters the request.](01.04-context.png)
+
+On the desk, “We’re packing for a hike” and a packing list make weight the likely meaning of “lighter.” Swap those clues for a dark paint sample and the same words suggest a paler shade. The model can interpret the request differently even though its training and your message stayed the same.
 
 ## The worker, the desk and the cabinet
 
@@ -24,14 +28,10 @@ The agent may ask a tool to find the manual. When the harness returns the releva
 
 The desk has an edge. That is the **context window**: the model's finite capacity, measured in [tokens](../../01-models-and-reasoning/04-what-is-a-token/README.md). Context is what is supplied; the window is how much can fit. Generation needs room too: for example, OpenAI's API counts input, output and reasoning tokens toward this limit. Exact accounting depends on the model and runtime. [OpenAI: managing the context window](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window)
 
-> **Previous illustration, retained for comparison:** the original context-window page depicts a different example. It is not the new artwork for #288.
-
-![Previous illustration of the bounded desk, including the current input and space for generation; available files remain outside the request.](01.04-context-window.png)
-
 More space can accommodate more material, but information being included does not guarantee the model will interpret it correctly. A saved preference or earlier discussion can inform later work if it is brought into the relevant request; it is not the same as the model having a permanent memory of everything you said.
 
-When an agent gives an answer that misses the point, consider the desk before blaming the brain: did it receive the goal, the relevant facts and the constraints that make this situation different? Sometimes the missing piece is not a better model or more reasoning. It is the right information.
+Suppose you saved a preference for metric units yesterday. Today the agent gives you the pack weight in pounds. Did the software include your preference in this request? If it did, the model may have missed it. If it stayed in storage, the model had no instruction from that note to follow.
 
-**The prompt is what you ask. Context is what the model has to work with. The context window is the limit on how much can fit.**
+**When an answer misses the point, check what reached the model.**
 
 [Topic overview](../README.md) · [Supporting research](research.md)

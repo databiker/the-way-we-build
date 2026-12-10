@@ -8,6 +8,20 @@ Create freely within our established world. Before generation, use the [visual v
 
 Use the guide’s research for technical evidence. Preserve the meaning of a recurring object as carefully as its appearance. Ask what the picture might lead someone to believe that the evidence does not support.
 
+## Show how the system works
+
+For a system or process, default to an illustrated architecture infographic. Give the reader a quick answer in the title and subtitle, a picture they can explore and a path they can follow. Use the storybook artwork to explain the mechanism. Give the most space to the relationships that matter.
+
+In *Anatomy of an Agent*, the open robot locates the model inside the worker. Nearby callouts explain what the harness coordinates. A shelf of interchangeable brains shows what can vary while the worker stays the same. A separate strip follows a tool request through permission checks and shows where the result enters the next model request. Each view answers a different question.
+
+- **Orient the reader.** Choose a central object, cutaway or map. Place short labels beside the parts they explain. Use numbered headings when reading order matters.
+- **Reward a closer look.** Add a comparison, boundary or decision that changes what the reader would do. Use the space a portrait page offers when the subject needs it. Keep labels readable by trimming scenery and repeated copy first.
+- **Show the parts in action.** Follow one item across the picture. Label what moves or changes. Draw a return arrow only when the process repeats, and show where it can stop.
+
+For *What is context?*, put the green desk at the center. Show instructions, the question and selected history on it. Keep the source folder in the cabinet. Trace how the harness fetches an image and includes it in the next request. The filename and the picture make a useful comparison. The desk edge explains capacity. A reader should be able to predict what the model can see if the fetch succeeds but the image stays off the desk.
+
+Choose the views that teach this subject. A single scene can carry a simpler idea. Keep the layouts varied and the recurring objects familiar.
+
 ## Production routes
 
 Treat each page as three cooperating layers:
@@ -22,7 +36,7 @@ Choose the route that serves the reader, not a required production sequence. Sta
 
 | Route | When it helps | How to produce it |
 | --- | --- | --- |
-| Whole-page illustration | An integrated page or scenic arrangement where the complete image is the clearest way to tell the story. | Generate against the actual approved originals; review recurring character and identity as well as the central scene. |
+| Whole-page illustration | An annotated system, process or scene where the complete image is the clearest way to tell the story. | Generate against the actual approved originals; review recurring character and identity as well as the central scene. |
 | Hybrid illustration | A connected scene or relationship diagram that benefits from preserving the approved recurring assets exactly. | Generate the central scene as one original teaching layer using the actual references. Compose it with approved surroundings and editable text or connectors as useful. |
 | Precise editable assembly | Exact labels, diagrams, scale, or layout need controlled geometry or editability. | Use the [template and shared assets](../design/) with editable labels and geometry. |
 
