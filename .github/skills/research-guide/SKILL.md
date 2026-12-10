@@ -5,7 +5,7 @@ description: Discover and verify the technical foundations of a guide or topic o
 
 # Research a guide
 
-Research discovers how the real system works and what evidence supports an engineering practice. It may change the proposed explanation.
+Research builds a rich understanding of how the real system works, why its parts and alternatives matter, and what evidence supports an explanation or engineering practice. Explore before settling the teaching idea; the findings may change it.
 
 ## Inputs
 
@@ -13,7 +13,7 @@ A guide or topic, its intended learner outcome, existing content and any supplie
 
 ## Process
 
-1. Identify the technical questions and substantive claims that the reader must be able to trust. Start with the actual mechanism, not a proposed metaphor.
+1. Explore the reader's question and actual system. Discover important parts, mechanisms, variations, relationships, trade-offs and limits; then identify the claims the reader must be able to trust. Do not limit discovery to verifying a prewritten brief or metaphor.
 2. Find the best original evidence for each question. Prefer original research papers and technical reports for empirical or foundational claims; official documentation, specifications and versioned implementation sources for current product behavior; original engineering write-ups, conference talks and demonstrations for practices and design decisions. A credible secondary source can orient the search, but use the original source where possible. Do not require an arbitrary source count or use a paper merely because it is academic.
 3. Establish currency. Match the freshness of evidence to the rate at which the claim can change; do not confuse historical authority with current validity or recency with quality.
    - **Foundational:** retain older research where the underlying principle still holds. Check for material changes to the mechanism or assumptions.
@@ -22,7 +22,7 @@ A guide or topic, its intended learner outcome, existing content and any supplie
    - Record the verification date and relevant versions for changeable claims. If contemporary evidence is unavailable, narrow the claim to its supported scope or leave it unresolved. Do not impose a fixed age cutoff or repeat research unnecessarily.
 4. Open the actual source. Read the relevant passage, methods or results; for a talk, inspect the transcript or relevant segment. Record the title, author or organization, publication date or version when available, stable URL and relevant section, page or timestamp. Search snippets, generated summaries and inaccessible sources are not verified evidence. Respect supplied source boundaries and label additional research.
 5. Synthesize the findings, including contrary evidence and important limitations. Distinguish documented behavior, measured findings, an author's experience, local observations and our proposed engineering design. Check that current product claims still apply to the relevant version, configuration and permissions. An empirical finding does not establish universal behavior. A proposed exercise is not a completed experiment.
-6. Map the verified findings back to the learner's question. State the mechanism and its limits. If a comparison is useful, identify where it stops applying. Recommend changes to the outline, examples or exercises when the evidence requires them. Do not expand the scope just because a source raises an interesting adjacent topic.
+6. Synthesize findings around the learner's question. Include connected ideas that illuminate the subject, distinguishing useful depth from unrelated detours. Give the creator the mechanism, important contrasts and limits, not a mandated visual treatment. Recommend scope changes separately when the evidence calls for them.
 
 ## Output and handoff
 
