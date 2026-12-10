@@ -13,3 +13,5 @@ Visual vocabulary identified and originals inspected at main: robot `0a702463942
 At main 486df6d the producer received the reasoning-effort and parquet originals, robot PNG, a contact sheet of robot, model, desk, cabinet, notes and passage from the same design library, and the author’s Anatomy of an Agent example for composition. The data lake original was inspected separately. Original PNG Git blob 2d2b3caabb8c77ad8de0910509485a9fcca617a8.
 
 The earlier single scarf example left the assembly process implicit. This version follows the pack list into a request and varies the clues around the same words. The drawer holds available material. Only the green surface represents current input. The diagram is schematic and shows no fixed allocation of tokens.
+
+Independent review identified an ambiguous caption and character drift. The correction used the preceding PNG, model and robot originals plus reasoning effort and parquet references. It restores the geared model, empty apron and single owl and clarifies whose words the model interprets. Corrected original Git blob 8856cd8b9e9b07f2531bc5934627c07bf3c88ddb.
