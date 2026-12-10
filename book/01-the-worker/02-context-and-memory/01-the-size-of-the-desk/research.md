@@ -4,7 +4,7 @@
 
 ## Illustrated example
 
-The weather report and meeting plan are fictional. The reader sees the whole scene. The model in the example receives only the supplied text. The three notes illustrate assembled input and the desk edge represents capacity. The source notes below document the underlying distinction.
+The Pine Hill railway is fictional. Each request in the illustration retains the earlier facts. The ticket supplies the destination, the route update identifies the service, and the timetable supplies the departure time. The example illustrates what the evidence supports. A model could still guess or overlook a detail.
 
 ## Production verification · 2026-12-08 · work order #62
 
@@ -12,7 +12,6 @@ Reopened the actual sources below for the illustrated draft. The earlier cross-g
 
 - **01.04 — Finite per-request context and assembled inputs.** Microsoft, [Understand context in AI agents](https://code.visualstudio.com/docs/agents/concepts/context), accessed 2026-12-08, sections “Context, knowledge, and memory,” “How VS Code assembles context” and “Context window and compaction.” The window limits one request; software combines instructions, messages, selected history, references and tool results. Files available through the workspace are separate from included content. Adding context does not itself retrain the model. Documented VS Code behavior; assembly details vary by runtime. This supports the desk/cabinet relationship, not a literal memory surface.
 - **01.04 — Capacity includes generation.** OpenAI, [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window), accessed 2026-12-08, “Managing the context window” and “Managing context for text generation.” The API's window includes input, output and reasoning tokens for reasoning models; a separate output limit can also apply. The guide attributes this accounting to OpenAI, gives no product capacity number and explicitly leaves exact limits to the selected model and software. The picture's response area is schematic and includes generation capacity; it is not a recommended fraction or a claim about a universal fixed reservation.
-- **01.04 — Hypothetical example and analogy limits.** “30 days inactive” is an invented project decision for teaching inclusion, not a recommended churn definition, a live tool trace or an observed agent answer. The cabinet shows potentially retrievable files, not training; the desk shows request capacity, not guaranteed attention or correctness. No live exercise is claimed. Detailed budget arithmetic, assembly, retrieval, compaction and memory remain with neighboring guides.
 
 The current illustration does not depend on empirical performance rates. Earlier benchmark findings below do not establish current model behavior and are not promoted into the reader-facing explanation.
 
@@ -45,7 +44,7 @@ No chapter brief, lesson IDs, adjacent lesson sequencing or publication status n
 
 
 
-## Current narrative alignment · 2026-12-06
+## Historical narrative alignment · 2026-12-06
 
 The current guides explain context limits, relevance and durable project knowledge directly. Guide 01.04 retains the desk comparison as optional support; 01.05 uses a hypothetical approved customer-churn definition and 01.06 explains saving decisions for later retrieval. The earlier R2/R3 refrigerator approvals and their proposed experiments are historical examples, not current drafting requirements. Multi-condition model experiments, instruction-file installation and repeated fresh-session trials are outside its required reading; their evidence above remains authoring background. No empirical effectiveness figure or universal context-ordering rule is taught.
 
