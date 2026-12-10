@@ -8,6 +8,8 @@ Use the actual approved reference images and relevant visual vocabulary in [desi
 
 When teaching a mechanism, create a rich, readable illustrated architecture infographic. Show the parts, relationships and what happens. Use the space and composition that teach the question best. Simpler ideas may need only one scene.
 
+Use visual hierarchy, cutaways, annotations, comparisons and connected diagrams to make complex systems understandable. Give readers something to discover beyond their first glance.
+
 ## Production routes
 
 Choose whole-page generation, hybrid artwork or precise assembly when useful. Create the actual illustration, and preserve the original bytes using [image transfer](../.github/skills/transfer-image-asset/SKILL.md) where needed.
