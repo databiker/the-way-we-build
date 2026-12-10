@@ -4,6 +4,16 @@ A search can find the right page and the model can still miss the answer. Follow
 
 ![Anatomy of Context Engineering. Six inputs share a desk with room for output. A gold flower marks the passage as it moves from an index through search and reranking into the request. A tool result or a shorter history changes what fits next time.](anatomy-of-context-engineering.png)
 
+## How the system rebuilds context
+
+![A document becomes searchable passages. Retrieval and memory feed a shared token budget. The model can answer or request a tool, and selected results feed the next call.](anatomy-of-context-engineering-architecture.png)
+
+Read the drawing from the cabinet to the desk. The cabinet persists across calls. The desk shows one call. The software can rebuild the desk many times without rebuilding the cabinet.
+
+In this design, each section keeps its source and access rules. The keyword index uses its words. The vector index uses an embedding, a list of numbers that represents meaning. Hybrid search combines both sets of matches. A query plan guides the search. The selected text supplies the evidence.
+
+A second desk is optional. A subagent can explore many documents in its own context and send back a short finding with citations. That saves space on the first desk but gives the handoff a chance to lose a qualification. Keep the source link so the receiving agent can check the original wording.
+
 ## What gets a place on the desk?
 
 The **context window** is the desk’s capacity. **Context** is what’s on it for this call. The **harness** is the software around the model that assembles the request, handles tool calls and decides what to carry forward. Context engineering means designing those choices.
@@ -40,3 +50,5 @@ Compare the search results with the **actual input to the call that produced the
 - Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) covers loading information on demand, compaction and persistent notes.
 - Anthropic, [Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) explains how passages lose context when split and how hybrid search and reranking work.
 - OpenAI, [Function calling](https://developers.openai.com/api/docs/guides/function-calling) walks through the handoff from model request to application execution and returned output.
+
+- Microsoft, [Retrieval-augmented generation in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) compares single-query retrieval with planning multiple searches.
