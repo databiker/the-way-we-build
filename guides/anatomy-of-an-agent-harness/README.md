@@ -4,6 +4,8 @@ A model can describe a perfect edit and leave the file untouched. What turns tha
 
 ![An apron represents the harness. Six callouts explain its parts. Below, a file edit travels from the model through a permission check to a tool and back.](anatomy-of-an-agent-harness.png)
 
+**[Illustrated close-up · Follow call #7](call-7/README.md)** — See what the harness saves during approval and why a timeout can make a second edit risky.
+
 ## Follow the edit
 
 The **harness** is the software that runs the loop between the model and its tools. In the illustration, the whole robot is the agent, the clockwork brain is the model, and the leather apron is the harness.
