@@ -14,6 +14,12 @@ The book and reading website are the product; the surrounding engineering guidan
 
 Each illustrated guide answers a useful question and makes its connected ideas intuitive. Read the story in order or return to an individual guide when you need it. The same collection supports a book, presentations and reference.
 
+## How we build — bird by bird
+
+Solve the problem in front of us. Know the direction, but start with the simplest safe approach that can deliver the outcome. Be curious: give the worker real work, inspect what it produces, and learn where it succeeds or struggles before adding another instruction, skill, tool or layer of orchestration.
+
+**Complexity must earn its place.** Test changes against the same acceptance criteria across representative runs. Keep what improves the result, revise or remove what does not, and preserve necessary safeguards. Different execution paths can be valid; what matters is the quality of the outcome. Then solve the next problem.
+
 ## Read the book
 
 - [I · The Worker](book/01-the-worker/README.md) — Who is doing the work?
