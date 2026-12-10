@@ -10,6 +10,14 @@ The workshop shows how our characters, objects and surroundings fit together. Ke
 
 The noticeboard holds standing instructions. The manuals contain skills and documentation. The rack holds available tools, and the inspection press checks the work.
 
+## The factory
+
+![Work orders travel between green desks and a brass inspection press. Checked packets leave on the right while a worker revises a sheet marked with a red X.](places/factory.png)
+
+Use the factory to show how the workshop handles one work order after another. Follow the gold seal from the queue to the inspection press. A green check sends the work onward. A red X brings it back for revision and another check.
+
+One worker can run the whole loop. Vary the number of workers, the stations and the route to suit the explanation.
+
 ## Choose the artwork
 
 | What you want to show | Use | What to preserve |
