@@ -33,6 +33,8 @@ Ask where the lantern appears after one agent draws it. Only the left board chan
 
 ## Draw the page
 
+For infographic inspiration, see how [Anatomy of an Agent](references/anatomy-of-an-agent.webp) connects parts to a working loop and [Workshop and Factory](references/workshop-and-factory.webp) traces a handoff, then choose a layout that suits your question.
+
 - **References.** Match the [original identity](references/reasoning-effort-slide.webp), [technical comparison](references/parquet-slide.png) and [scenic illustration](references/data-lake-slide.webp). The [workshop and factory](references/workshop-and-factory.webp) illustrates flow. The [early slides](references/chapter-01-original-slides.png) are historical context. Only the first three set the visual standard.
 - **Finish.** Compare the main teaching objects with the owl at reading size. Give them the same care in ink contours, watercolor, lighting and texture. Use warm parchment, dark serif titles and ink-blue text. Keep labels, quantities and connectors editable when assembling a page.
 - **Backgrounds.** The [refined background](backgrounds/background-refined.png) has a corrected pen on the desk. The [original](backgrounds/background.png) remains the template default for reproducible builds.
