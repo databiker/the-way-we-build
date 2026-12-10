@@ -15,14 +15,13 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 | What is already present | [Tied notes](objects/notes.png) | The task and selected chat take up room. Show exact token counts separately. |
 | What retrieval adds | [Loose page](objects/passage.png) | Match the gold flower to the folder. Including the text gives the model a chance to use it, without guaranteeing it follows the rule. |
 | How an agent acts | [Model, tools and results](../book/01-the-worker/03-tools-and-agent-loop/05-from-model-to-agent/01.08-model-to-agent.png) | Follow the request and result in this earlier guide. It draws the model as a person. In new scenes the clockwork brain plays that role. The harness checks permission, coordinates the tool call and returns the result to the desk. |
-| What someone asked for | [Work order](references/workshop-and-factory.webp) | Azure DevOps (ADO) is the project office. Azure Boards tracks the work item. When drawing a handoff, follow one numbered card from board to worker. Give it an outcome, limits and a check. |
 | Where files and tables belong | [Lake, lakehouse and warehouse](places/lake-lakehouse-warehouse.png) | Follow the mountain picture from the lake to the lakehouse. Both buildings have an open ledger because both support table queries. The shore compares choices, with no required order. |
 
 Use the transparent objects when one thing changes independently. Keep the whole shoreline together when the relationship between places matters. Use a literal diagram when it makes the idea clearer.
 
 ## Draw the page
 
-For infographic inspiration, see how [Anatomy of an Agent](references/anatomy-of-an-agent.webp) connects parts to a working loop and [Workshop and Factory](references/workshop-and-factory.webp) traces a handoff, then choose a layout that suits your question.
+Use [Anatomy of an Agent](references/anatomy-of-an-agent.webp) for inspiration. Choose a layout that suits the question.
 
 - **Finish.** Compare the main teaching objects with the owl at reading size. Give them the same care in ink contours, watercolor, lighting and texture. Use warm parchment, dark serif titles and ink-blue text. Keep labels, quantities and connectors editable when assembling a page.
 - **Backgrounds.** The [refined background](backgrounds/background-refined.png) has a corrected pen on the desk. The [original](backgrounds/background.png) remains the template default for reproducible builds.

@@ -14,7 +14,6 @@ IMAGE_MIME = {
 }
 ORACLES = (
     ("Anatomy of an Agent", "design/references/anatomy-of-an-agent.webp"),
-    ("Workshop and Factory", "design/references/workshop-and-factory.webp"),
 )
 
 
@@ -67,10 +66,10 @@ def handoff(candidate, oracles, asset, guide, work_order, board, image_dir):
         "Reconstruct the requirements from the work order, candidate guide, topic, "
         "adjacent guides, research and editorial/visual standards at the candidate commit. "
         "Do not read the author's conversation, rationale or self-review verdict.\n\n"
-        "First open all three local originals with your image-viewing tool (or inspect "
+        "First open both local originals with your image-viewing tool (or inspect "
         "the board in an image-capable browser). Identify the files you actually saw "
         "and demonstrate image access by describing a visible feature of the candidate "
-        "and infographic references. If any image cannot be inspected, return VISUAL BLOCKED "
+        "and the infographic reference. If any image cannot be inspected, return VISUAL BLOCKED "
         "with the missing capability; do not infer visual acceptance from alt text, "
         "a file listing, hashes, a screenshot's existence or a text-only review.\n\n"
         "Review teaching accuracy, clarity, reading-size legibility and visual identity "
