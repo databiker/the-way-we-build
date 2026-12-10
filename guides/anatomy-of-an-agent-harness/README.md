@@ -1,5 +1,27 @@
 # Anatomy of an Agent Harness
 
+Why can the same model suggest a change in one environment and carry it through to a tested patch in another? Look inside the apron.
+
+![A robot opens its apron to reveal model routing, context assembly, state and memory, control flow, tracing, extensions, tool registration, permissions, sandboxing and recovery. Below, a skill loader, tool runner and verification hook meet their project counterparts.](anatomy-of-an-agent-harness-architecture.png)
+
+The **harness** is the software around the model that coordinates a run. The apron shows one possible design. A small harness might use a single model and keep state only until the run ends. A larger one might delegate execution to a separate sandbox service.
+
+## Read across the apron
+
+**What can the model see?** A skill loader can advertise a skill by name and description. When the skill becomes relevant, the harness can fetch its full instructions and make room for them in the next request. A file can sit in the project for months without the model ever seeing its contents.
+
+**What can the agent do?** The registry connects a tool name to code. Policy decides whether a particular call may proceed. The sandbox limits what the running code can reach. Even an approved test run can fail if a dependency is outside the sandbox.
+
+**What happens after an interruption?** A checkpoint records where to resume. A trace helps explain which calls ran and how long they took. If a write succeeded just before the connection dropped, the checkpoint may lag behind the file. Inspect the file before repeating the write.
+
+## Where the harness meets the workshop
+
+The workshop is the project environment, including its instructions, tools and tests. In the arrangement pictured here, the harness fires a hook when work appears complete. The project supplies the check. If the check fails, the harness can return the failure to the model for another attempt.
+
+That checks one result. To evaluate the harness itself, run the same tasks with two configurations, hold the model fixed and compare the resulting files and test outcomes. Use traces to investigate why they differ.
+
+## A closer look at one tool call
+
 A model can describe a perfect edit and leave the file untouched. What turns that suggestion into a change?
 
 ![An apron represents the harness. Six callouts explain its parts. Below, a file edit travels from the model through a permission check to a tool and back.](anatomy-of-an-agent-harness.png)
@@ -31,3 +53,10 @@ A tool result tells you what the tool reports doing. The diff shows what changed
 
 - [OpenAI, *Unrolling the Codex agent loop*](https://openai.com/index/unrolling-the-codex-agent-loop/) explains how the harness builds a request and feeds tool outputs back to the model.
 - [Anthropic, *How Claude Code works*](https://code.claude.com/docs/en/how-claude-code-works) describes how tools, permissions and session context shape what an agent can do.
+
+- [LangChain, *Agents*](https://docs.langchain.com/oss/python/langchain/agents) covers model selection, middleware and tool execution.
+- [LangChain, *Deep Agents*](https://docs.langchain.com/oss/python/deepagents/overview) describes planning, delegation and context management.
+- [LangGraph, *Persistence*](https://docs.langchain.com/oss/python/langgraph/persistence) distinguishes checkpoints from cross-session storage.
+- [Claude Code, *Hooks reference*](https://code.claude.com/docs/en/hooks) documents lifecycle events and project-defined checks.
+- [OpenAI Agents SDK, *Tracing*](https://openai.github.io/openai-agents-python/tracing/) explains how a trace groups events from one run.
+- [Anthropic, *Demystifying evals for AI agents*](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) distinguishes the agent harness from the system used to evaluate it.
