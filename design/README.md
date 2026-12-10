@@ -20,7 +20,10 @@ Use the transparent objects when one thing changes independently. Keep the whole
 
 ## Draw the page
 
-Use [Anatomy of an Agent](references/anatomy-of-an-agent.webp) for inspiration. Choose a layout that suits the question.
+Choose a layout that suits the question. Use these references to judge what deserves space on the page.
+
+- [Anatomy of an Agent](references/anatomy-of-an-agent.webp) shows how the model, harness and tools fit together in the whole agent.
+- [Anatomy of an Agent Harness](references/anatomy-of-an-agent-harness.png) opens up one of those parts. The apron takes center stage, the callouts reveal its mechanisms, and the comparison shows where the harness meets the project. The execution loop fits in a small strip below.
 
 - **Finish.** Compare the main teaching objects with the owl at reading size. Give them the same care in ink contours, watercolor, lighting and texture. Use warm parchment, dark serif titles and ink-blue text. Keep labels, quantities and connectors editable when assembling a page.
 - **Backgrounds.** The [refined background](backgrounds/background-refined.png) has a corrected pen on the desk. The [original](backgrounds/background.png) remains the template default for reproducible builds.

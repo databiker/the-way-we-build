@@ -8,7 +8,7 @@ Use the actual approved reference images and relevant visual vocabulary in [desi
 
 When teaching a mechanism, create a rich, readable illustrated architecture infographic. Show the parts, relationships and what happens. Use the space and composition that teach the question best. Simpler ideas may need only one scene.
 
-Use visual hierarchy, cutaways, annotations, comparisons and connected diagrams to make complex systems understandable. Give readers something to discover beyond their first glance.
+**Make the subject itself the visual centerpiece.** Use cutaways, exploded views, connected mechanisms, comparisons and supporting diagrams to reveal its architecture. Give the most visual space to the thing being taught.
 
 ## Production routes
 
@@ -19,6 +19,8 @@ Choose whole-page generation, hybrid artwork or precise assembly when useful. Cr
 Use real screenshots as supporting evidence when relevant, not as a substitute for an illustration. Do not invent product UI evidence.
 
 ## Production and visual acceptance
+
+Ask what a knowledgeable practitioner would immediately notice is missing. Consider whether the illustration explains the whole subject or only one way of using it.
 
 **What interesting machinery is still hidden behind a label or an arrow?**
 

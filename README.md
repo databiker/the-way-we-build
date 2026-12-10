@@ -4,7 +4,9 @@ Create an illustrated guide from a question.
 
 Before sketching, research the subject using authoritative primary sources. Look for how it works, surprising relationships, trade-offs and practical consequences. Ask what the reader could do or understand differently afterward. Let that answer shape the illustration, and cite the sources in the guide.
 
-**Reveal the architecture.** Identify the major components, then explore how each works internally. Follow what travels between them, what changes, what persists and what decisions are made. If a component could itself be the subject of an illustrated guide, consider how much of its internal architecture belongs on this page. Make the complexity approachable through illustration.
+**Discover the architecture before choosing the explanation.** Explore the subject as a whole. Identify its major subsystems, their responsibilities, their internal mechanisms, how they interact and where the system meets its surrounding environment. Investigate what different implementations have in common and where they differ.
+
+Balance breadth and depth. A single workflow may demonstrate how a system operates while leaving much of its architecture undiscovered. Let the subject determine what deserves attention.
 
 Illustrate the subject itself. Show its parts, how they relate, and how they work together.
 
