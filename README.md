@@ -8,6 +8,8 @@ Before sketching, research the subject using authoritative primary sources. Look
 
 Let the research determine what is worth teaching. Treat this repository as the source of our visual language and production conventions. Use its implementations as subject-matter examples only when explicitly relevant to the question.
 
+**Ground the explanation in the reader’s environment.** Our primary audience is engineers working with GitHub Copilot and VS Code. Research the subject broadly across the industry, then investigate how it manifests in these products. Where relevant, distinguish the underlying concept from the product’s terminology, implementation and configuration options. Help readers recognize what they can actually use, build, configure or change in their own environment.
+
 **Discover the architecture before choosing the explanation.** Explore the subject as a whole. Identify its major subsystems, their responsibilities, their internal mechanisms, how they interact and where the system meets its surrounding environment. Investigate what different implementations have in common and where they differ.
 
 **Look beyond the finished result.** Investigate the system that produces it. What must exist beforehand? Who makes each decision, and what information do they use? What changes over time? What persists? Where can information be lost or distorted? Let the engineering choices that shape the outcome guide the illustration.
