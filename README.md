@@ -8,7 +8,7 @@ Before sketching, research the subject using authoritative primary sources. Look
 
 Let the research determine what is worth teaching. Treat this repository as the source of our visual language and production conventions. Use its implementations as subject-matter examples only when explicitly relevant to the question.
 
-**Ground the explanation in the reader’s environment.** Our primary audience is engineers working with GitHub Copilot and VS Code. Research the subject broadly across the industry, then investigate how it manifests in these products. Where relevant, distinguish the underlying concept from the product’s terminology, implementation and configuration options. Help readers recognize what they can actually use, build, configure or change in their own environment.
+**Write for people who want to understand how AI-assisted work gets done.** Assume curiosity and everyday experience using software. Introduce engineering terms through concrete examples, and show enough of the mechanism that practitioners can recognize and use it. Where relevant, show how it works in GitHub Copilot or VS Code and explain what the reader can use, configure or change.
 
 **Discover the architecture before choosing the explanation.** Explore the subject as a whole. Identify its major subsystems, their responsibilities, their internal mechanisms, how they interact and where the system meets its surrounding environment. Investigate what different implementations have in common and where they differ.
 

@@ -20,6 +20,8 @@ Use real screenshots as supporting evidence when relevant, not as a substitute f
 
 ## Production and visual acceptance
 
+Start with the exported picture at reading size. Before giving the reader the intended takeaway or asking a technical question, ask: **“What did the picture help you understand that you didn’t know before?”** Listen for what they can explain in their own words and where they had to guess.
+
 Ask what a knowledgeable practitioner would immediately notice is missing. Consider whether the illustration explains the whole subject or only one way of using it.
 
 **What interesting machinery is still hidden behind a label or an arrow?**
