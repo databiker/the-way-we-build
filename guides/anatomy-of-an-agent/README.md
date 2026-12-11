@@ -10,11 +10,13 @@ In a Copilot session, inspect the tool call and its result. Which file did it re
 
 ## How does an LLM become an agent?
 
-![The same model first answers alone, then requests a report-status tool through a harness and uses its returned status in a second model call.](anatomy-of-an-agent-webcomic.png)
+![The clockwork brain sits under the worker’s cap. The Copilot harness offers built-in tools and routes an added report-status request to a team service.](anatomy-of-an-agent-webcomic.png)
 
-Keep the question and model fixed. With only “Is the report ready?” the model has no observation of the report. In the agent system, the harness describes an available status tool. The model requests the read, the harness checks permission, and the tool returns the current status. The harness includes that observation in the next model call. Now the model has evidence to answer, can choose another action, or can ask for help. The running system is the agent.
+In Copilot the runtime already assembles context, tracks the session, applies approval rules, routes tool calls and returns observations to the next model call. Built-in tools can read files or search code. An enabled external tool gives the same model another operation to request. In this example a team connects a report service via the Model Context Protocol (MCP). Its tool describes the lookup and its report ID input. The harness routes an allowed request; the service checks access and supplies the actual status. Only then does the next model call receive “R7 · draft.”
 
 ## Sources
+
+- [VS Code: Add and use MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
 
 - [VS Code: Understand agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses)
 - [VS Code: Understand tools in AI agents](https://code.visualstudio.com/docs/agents/concepts/tools)
