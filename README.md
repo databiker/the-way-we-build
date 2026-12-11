@@ -18,7 +18,7 @@ Balance breadth and depth. A single workflow may demonstrate how a system operat
 
 Illustrate the subject itself. Show its parts, how they relate, and how they work together.
 
-Send the [five reference images](design/README.md#draw-the-page) with the research and creative instruction. Follow the [visual guide](docs/visual-guide.md). Choose the explanation and composition that best teach the idea.
+Send the [five reference images](design/README.md#draw-the-page) with the research. Follow the [visual guide](docs/visual-guide.md). When the reader needs to trace a relationship, give the illustrator one sentence describing what to follow and leave the layout open.
 
 ## Deliver the guide
 
