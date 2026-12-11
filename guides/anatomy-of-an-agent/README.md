@@ -8,11 +8,11 @@ The **model** decides what to say or which tool to request. **Context** is what 
 
 In a Copilot session, inspect the tool call and its result. Which file did it read, what came back, and does the answer follow from that evidence? If access failed, the header is still unknown.
 
-## The same file check as a webcomic
+## How does an LLM become an agent?
 
-![The robot requests a file header, gets permission, reads order_id and amount, then pauses because customer_id is missing. The owl points to the returned header.](anatomy-of-an-agent-webcomic.png)
+![The same model first answers alone, then requests a report-status tool through a harness and uses its returned status in a second model call.](anatomy-of-an-agent-webcomic.png)
 
-The overview names the parts so you can look them up. In the comic, follow the slip from the robot’s hand to the permission stamp and compare the returned header with the work order. Context is visible in those two pieces of paper, though the comic leaves the term implicit.
+Keep the question and model fixed. With only “Is the report ready?” the model has no observation of the report. In the agent system, the harness describes an available status tool. The model requests the read, the harness checks permission, and the tool returns the current status. The harness includes that observation in the next model call. Now the model has evidence to answer, can choose another action, or can ask for help. The running system is the agent.
 
 ## Sources
 
