@@ -1,8 +1,8 @@
 # Illustrating The Way We Build
 
-## Canonical oracle set
+## Choose references
 
-Attach the [five reference images](../design/README.md#draw-the-page) to each new guide request. Keep the watercolor and ink style and the meanings of recurring objects. Invent the composition freely. If the generation tool cannot receive the originals, disclose that limitation rather than claiming consistency.
+Choose from the [design menu](../design/README.md) when an asset, finished guide or technique helps explain the subject. Keep the watercolor and ink style and the meanings of recurring objects. Invent the composition freely. If the generation tool cannot receive the originals, disclose that limitation rather than claiming consistency.
 
 ## Show how the system works
 
@@ -27,6 +27,8 @@ Ask what a knowledgeable practitioner would immediately notice is missing. Consi
 **Could a reader explain how this system is built after studying the illustration?** Look for labels that conceal mechanisms, arrows that conceal transformations and components that deserve a closer look. Prefer showing the machinery over describing its purpose.
 
 Look at the actual artwork at reading size. Is it accurate, interesting, clear, visually consistent and worth exploring? Compare its recurring objects and style to the actual approved references. Distinguish consistency of identity from sameness of composition. Do not mark a guide reviewed if evidence or image inspection is missing.
+
+**Did this guide invent something we’d want another guide to reuse?** If so, point to the detail in the guide PR and finish the sentence “Use this when a reader needs to see ___.” A candidate might be an individual asset, a finished guide or a technique illustrated by a particular panel. Once approved in the PR, it can join the menu as an optional reference.
 
 ## One guide on paper and on screen
 

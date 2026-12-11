@@ -35,7 +35,7 @@ Use the transparent objects when one thing changes independently. Use a literal 
 
 ## Draw the page
 
-Send the research, creative instruction and all five images below to the image generator. Choose a layout that suits the question.
+The finished guides and design sheet below are optional references. Send any selected images with the research and creative instruction. Choose a layout that suits the question.
 
 - [The World of The Way We Build](references/the-world-of-the-way-we-build.png) establishes the recurring characters, objects and their meanings. Follow the gold flower from the work order to the desk, then see how specialized workshops share work under one factory roof.
 
