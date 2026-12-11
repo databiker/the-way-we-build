@@ -6,6 +6,8 @@ Imagine asking an assistant to open one ticket. It opens ticket #1, then stops b
 
 In our local test, we gave the worker the same work order twice. One ticket system opened a new ticket for every request. The other kept one ticket per work-order number. **WO-324** was the number on both attempts. Engineers call a stable identifier used this way an *idempotency key*.
 
+Before enabling retries, try the owl’s test. Stop the worker after ticket #1 opens and before it checks Done. Start it again with the same work-order number. Check the ticket system: does that number still lead to ticket #1 alone?
+
 ## What happened in the test
 
 We started each run with an empty local issue tracker. The first worker committed issue #1 for WO-324, then exited before updating the completion ledger. A fresh worker received the same work order.
