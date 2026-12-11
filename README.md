@@ -20,12 +20,12 @@ Illustrate the subject itself. Show its parts, how they relate, and how they wor
 
 Send the [five reference images](design/README.md#draw-the-page) with the research. Follow the [visual guide](docs/visual-guide.md). When the reader needs to trace a relationship, give the illustrator one sentence describing what to follow and leave the layout open.
 
-Compose the finished guide on a 1122 × 1402 px portrait canvas. Immediately after generation or export, run `python3 scripts/check_guide_canvas.py <guide.png>` on the original PNG. If the dimensions differ, give the actual and required sizes to the illustrator, recompose the page, and check the new export before transfer.
+Compose for a 1122 × 1402 px portrait canvas. After generation, run `python3 scripts/export_guide_canvas.py <original.png> <guide.png>` with Pillow installed and a separate output path. The exporter fits the whole illustration proportionally, centers it on parchment, and checks the finished PNG. Review the export at reading size. Request recomposition if the text or teaching detail is hard to follow.
 
 ## Deliver the guide
 
 Use the existing work-order branch when one exists. Otherwise, create a guide branch from current `main`. Honor any branch specified in the request.
 
-1. Follow the [image transfer skill](.github/skills/transfer-image-asset/SKILL.md) to commit the original illustration beside the guide’s README in `guides/<guide-id>/`. Link the image from that README and include the sources used.
-2. Verify that the committed image’s Git blob SHA matches the original file’s Git blob SHA.
+1. Follow the [image transfer skill](.github/skills/transfer-image-asset/SKILL.md) to commit the verified publication PNG beside the guide’s README in `guides/<guide-id>/`. Link the image from that README and include the sources used.
+2. Verify that the committed image’s Git blob SHA matches the reviewed publication PNG’s Git blob SHA.
 3. Open a pull request against `main` (or the requested base), or update the existing PR for the guide. Show the finished illustration and return the PR link in the same response.
