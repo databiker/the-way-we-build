@@ -1,10 +1,19 @@
-# When does matching code belong together?
+# Why does Peli use both a scanner and an agent?
 
-![A scanner flags a 30-day limit. A worker checks the refund and exchange policies and finds that each team can change its own deadline.](when-does-matching-code-belong-together.png)
+![A golden ticket credits Peli’s Agent Factory. Serena’s tools locate two pieces of parser code. The agent skips routine matches and files an issue about duplicated error handling.](./when-does-matching-code-belong-together.png)
 
-A duplicate-code check can search recent changes the same way every time. Comparing the structure of the code can surface a match even when someone renamed a variable. Deciding whether two pieces should share an implementation takes another kind of evidence. Read the rule each piece implements and check who relies on it.
+In GitHub Next’s Duplicate Code Detector, the agent uses Serena’s code tools to inspect recently changed files, find function definitions and compare related code elsewhere in the repository. The magnifying glass stands for those lookups. They give the agent concrete code and locations it can revisit, even when two functions use different names.
 
-## A three-pair trial
+A location alone does not tell a maintainer what deserves a fix. The agent examines how the code is used, skips routine repetition and describes the maintenance risk of a significant match. The workflow can file up to three issues, each with locations, impact and a suggested change. A later review decides whether to change the code.
+
+The parser names and line numbers on the page are illustrative. Repeated imports can be ordinary. Two copies of the same error-handling rule can deserve an issue because a future fix could reach just one copy.
+
+## Sources
+
+- [Don Syme, Peli de Halleux and Mara Kiefer · Meet the Workflows: Continuous Simplicity](https://github.github.com/gh-aw/blog/2026-01-13-meet-the-workflows-continuous-simplicity/)
+- [GitHub Next · Duplicate Code Detector workflow and reporting criteria](https://github.com/githubnext/agentics/blob/main/workflows/duplicate-code-detector.md)
+
+## Supporting trial
 
 We compared the literal text of three pairs of Python function bodies, then parsed each body with Python’s `ast` module and compared the trees after replacing variable names with a common name. These tiny examples isolate what each check can see. The recommendations come from reading the stated requirements.
 
@@ -14,12 +23,4 @@ We compared the literal text of three pairs of Python function bodies, then pars
 | Two ticket forms use `return title.strip()` and `return heading.strip()` under one title rule | Miss | Match | Propose the same cleanup for both forms. |
 | Refunds and exchanges both use `return days <= 30` under independently owned policies | Match | Match | Keep the decisions separate. A refund deadline change should leave the exchange deadline alone. |
 
-A structural match earns a closer look. The agent can gather the calling code, policy and ownership evidence, then explain a recommendation for a person to review. Ask what should happen to the second use if the first rule changes tomorrow.
-
-## Sources
-
-GitHub Next’s factory tour describes its Duplicate Code Detector using Serena to inspect recent changes and file a bounded number of findings. The Python trial above is a small illustration of candidate selection. It uses a different implementation.
-
-- [GitHub Agentic Workflows · Meet the Workflows: Continuous Simplicity](https://github.github.com/gh-aw/blog/2026-01-13-meet-the-workflows-continuous-simplicity/)
-- [GitHub Next · Duplicate Code Detector workflow](https://github.com/githubnext/agentics/blob/main/workflows/duplicate-code-detector.md)
-- [Python · Abstract syntax trees](https://docs.python.org/3/library/ast.html)
+This local trial illustrates one kind of structural comparison. The factory uses Serena’s code tools. [Python abstract syntax trees](https://docs.python.org/3/library/ast.html)
