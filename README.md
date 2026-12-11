@@ -8,7 +8,7 @@ Before sketching, research the subject using authoritative primary sources. Look
 
 Let the research determine what is worth teaching. Treat this repository as the source of our visual language and production conventions. Use its implementations as subject-matter examples only when explicitly relevant to the question.
 
-**Write for people who want to understand how AI-assisted work gets done.** Assume curiosity and everyday experience using software. Introduce engineering terms through concrete examples, and show enough of the mechanism that practitioners can recognize and use it. Where relevant, show how it works in GitHub Copilot or VS Code and explain what the reader can use, configure or change.
+**Write for people who build, shape, or rely on AI-assisted workflows and want to understand how they work.** A reader may know the work well and be meeting the engineering concept for the first time. Start with a question they might face. Show enough of the mechanism for them to predict what happens next or decide what to change. Give the concept its technical name once the reader has something concrete to attach it to. Where useful, show what this looks like in GitHub Copilot or VS Code.
 
 **Discover the architecture before choosing the explanation.** Explore the subject as a whole. Identify its major subsystems, their responsibilities, their internal mechanisms, how they interact and where the system meets its surrounding environment. Investigate what different implementations have in common and where they differ.
 
