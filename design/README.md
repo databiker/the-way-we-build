@@ -49,6 +49,12 @@ The finished guides and design sheet below are optional references. Send any sel
 - **Characters.** Choose the [default owl](characters/owl-shelf.png), [curious](characters/owl-shelf-curious.png) for a question, [alert](characters/owl-shelf-alert.png) for a detail, [excited](characters/owl-shelf-excited.png) for a discovery, [sleepy](characters/owl-shelf-sleepy.png) for reflection or [playful](characters/owl-shelf-playful.png) for an aside. All use the shelf viewport. The excited owl needs `transform="translate(127 40) scale(.91)"` for wing clearance. The cabinet already includes an owl, so omit the shelf when using it.
 - **Assembly.** The [template](template.svg) positions the background, shelf and [takeaway scroll](objects/takeaway-scroll.png). It defines the paper panel, connector and arrowhead. The [assembler](../scripts/assemble_guide.py) embeds the [fonts](fonts/), template assets and PNGs referenced relative to a guide’s SVG.
 
+## Credit a factory example
+
+When a guide teaches a specific workflow from Peli’s Agent Factory, give readers the source on the illustration itself. Use a scalloped golden factory-tour ticket reading **From Peli’s Agent Factory**, with **GitHub Next** and the workflow name underneath. Keep the wording legible at reading size. Label invented examples separately and link the original workflow and factory account in the guide. Reserve this ticket for guides built around a documented example from that factory. The ticket is our editorial credit.
+
+[See the ticket on the Duplicate Code Detector guide](../guides/when-does-matching-code-belong-together/when-does-matching-code-belong-together.png)
+
 ## Add an asset
 
 1. Check whether an existing image already serves the idea. Keep the finished page beside its guide and one-off inputs in that guide’s `source/` folder. Store each shared original here once.
