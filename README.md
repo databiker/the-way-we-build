@@ -24,7 +24,7 @@ Compose for a 1122 × 1402 px portrait canvas. After generation, run `python3 sc
 
 When the owl has a practical insight to offer, let it close the guide with something the reader can use.
 
-Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” Let them answer before sharing the intended takeaway. Compare their reading with what the guide set out to teach. If they missed a connection, revise the detail that led them astray and check the new export. When the intended idea comes through, the guide is ready without another variation.
+Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. When the reader’s main takeaway answers the original question, the guide is ready without another variation.
 
 If visual review surfaces something worth reusing, flag it in the guide PR and explain when another guide would use it. Add it to the menu only after approval in the PR.
 
