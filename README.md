@@ -20,6 +20,8 @@ Illustrate the subject itself. Show its parts, how they relate, and how they wor
 
 Send the [five reference images](design/README.md#draw-the-page) with the research. Follow the [visual guide](docs/visual-guide.md). When the reader needs to trace a relationship, give the illustrator one sentence describing what to follow and leave the layout open.
 
+Compose the finished guide on a 1122 × 1402 px portrait canvas. Immediately after generation or export, run `python3 scripts/check_guide_canvas.py <guide.png>` on the original PNG. If the dimensions differ, give the actual and required sizes to the illustrator, recompose the page, and check the new export before transfer.
+
 ## Deliver the guide
 
 Use the existing work-order branch when one exists. Otherwise, create a guide branch from current `main`. Honor any branch specified in the request.
