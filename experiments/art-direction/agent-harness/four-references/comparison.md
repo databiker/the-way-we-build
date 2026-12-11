@@ -23,3 +23,15 @@ Create an original finished portrait illustrated guide for The Way We Build titl
 ## Added only in the directed condition
 
 Creative direction for this guide: Open up the worker’s apron as a cutaway. Trace one gold-flower test ticket through the permission gate to the terminal, then trace the returned failing assertion into the next model request. Use the edge of the cutaway to show where one project-owned hook plugs into the provider-owned runtime. Let the reader follow the mechanism with a finger.
+
+## One sentence of art direction
+
+![The terminal assertion reappears as evidence in the next request](./one-sentence.png)
+
+This third run used the same four originals and shared prompt. Its entire added direction was:
+
+> trace the failing assertion from the terminal into the next model request.
+
+The red connector links “expected 4 to equal 5” in the terminal to the same words under “Selected result (evidence)” inside the next model request. The undirected example moves from failure to the next edit. The fully directed example inserts a next-request step, but describes the assertion there instead of repeating its content. The one-sentence version makes it possible to identify exactly what crossed the boundary, using a worked example below an intact robot. It gives up the fully directed version’s visible project-hook socket.
+
+The final speech bubble assumes that changing the implementation to return 5 is the right fix. The assertion alone cannot establish that. One independent render per condition shows what this instruction achieved here. It does not establish repeatability.
