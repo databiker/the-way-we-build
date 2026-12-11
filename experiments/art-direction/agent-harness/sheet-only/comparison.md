@@ -1,0 +1,12 @@
+# One reference versus four
+
+| Four references | Design sheet only |
+|---|---|
+| ![Four references](../four-references/one-sentence.png) | ![Design sheet only](one-sentence.png) |
+
+The sole reference in the new run was The World of The Way We Build. The research, task, art direction and style wording were identical except for the reference count and grammar. One independent render per condition with no fixed seed. Both carry the same assertion from terminal to request within each image. The new image preserves the recognizable robot, owl and page design, but identifies a freestanding backpack as the harness. The four-reference image identifies the worn apron. Both examples jump to fixing the code; the new example makes the problem clear by suggesting a fix to add when 2 + 2 returns 4. Inspect the test expectation first.
+
+## Exact prompt
+
+Create an original finished portrait illustrated guide for The Way We Build titled “Anatomy of an Agent Harness”. Use the attached design for visual language, recognizable objects, warm parchment, watercolor and ink, dark serif headings, blue lettering. Choose a readable composition that teaches the subject itself. Audience: engineers using GitHub Copilot in VS Code. Research: the model chooses a reply or requests a tool with arguments. The harness runs the session: it assembles each model request from relevant instructions, conversation state, available tool descriptions and selected results; the model sees what fits in that request. The harness tracks history and may summarize older rounds as the window fills. A tool being listed makes it selectable; the harness checks whether a requested call may execute, and obtains approval if required. An allowed tool runs in its execution environment. Its output or error is recorded and can become evidence in the next model request. The loop continues or finishes; cancellation and limits can end a run. Copilot supplies the runtime, loop and extension points. A project team can supply instructions, skills, hook scripts and external tools via MCP subject to user or organization settings. Concrete case: the model requests a test run, the terminal returns a failing assertion, and the model can use it to choose the next edit. Sources: VS Code, Understand agent harnesses; Use tools with agents; The Coding Harness Behind GitHub Copilot in VS Code. Use accurate, economical labels and no fictional UI.
+trace the failing assertion from the terminal into the next model request.
