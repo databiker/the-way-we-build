@@ -1,6 +1,6 @@
 # The Way We Build
 
-Create an illustrated guide from a question.
+A request to create a guide includes delivering it through a pull request.
 
 Before sketching, research the subject using authoritative primary sources. Look for how it works, surprising relationships, trade-offs and practical consequences. Ask what the reader could do or understand differently afterward. Let that answer shape the illustration, and cite the sources in the guide.
 
@@ -20,4 +20,10 @@ Illustrate the subject itself. Show its parts, how they relate, and how they wor
 
 Send the [five reference images](design/README.md#draw-the-page) with the research and creative instruction. Follow the [visual guide](docs/visual-guide.md). Choose the explanation and composition that best teach the idea.
 
-[Transfer the original image](.github/skills/transfer-image-asset/SKILL.md) without changing its bytes.
+## Deliver the guide
+
+Use the existing work-order branch when one exists. Otherwise, create a guide branch from current `main`. Honor any branch specified in the request.
+
+1. Follow the [image transfer skill](.github/skills/transfer-image-asset/SKILL.md) to commit the original illustration beside the guide’s README in `guides/<guide-id>/`. Link the image from that README and include the sources used.
+2. Verify that the committed image’s Git blob SHA matches the original file’s Git blob SHA.
+3. Open a pull request against `main` (or the requested base), or update the existing PR for the guide. Show the finished illustration and return the PR link in the same response.
