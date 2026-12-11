@@ -24,3 +24,13 @@ trace the failing assertion from the terminal into the next model request.
 | ![Asset menu](menu.png) | ![Asset menu plus one finished guide](menu-plus-guide.png) |
 
 The prompt was identical. The single added reference was design/references/anatomy-of-context-engineering.png at the same reference revision. One independent render per condition. The robot now works at a bench with a physical surface and a visible faceplate. A red connector links a specific assertion in the terminal to its copy in the next model request. Most of the architecture still takes the form of boxes and repeated captions. The apron is visible, while the workbench carries the harness label. The opening paragraph misattributes tool choice to the harness, and the proposed change to return 5 is unsupported by the failure alone. This experiment remains a draft.
+
+## Choosing a finished guide for the cutaway
+
+| Anatomy of Context Engineering reference | Who Controls the Harness? reference |
+|---|---|
+| ![Workbench and evidence trace](menu-plus-guide.png) | ![Robot and leather harness cutaway](menu-selected-guide.png) |
+
+The creative selection kept the robot for the agent, the apron for the harness, and the alert shelf owl for identity. Who Controls the Harness? uses a cutaway to show the runtime. Only the finished reference changed. The prompt above, including the final sentence, was reused verbatim. One independent render for each selection, with no fixed seed.
+
+The new page opens a leather harness beside the worker. Inputs visibly converge on the model, a clearer visual explanation of request assembly than the previous bench and caption strip. The top still resembles a backpack. The shelf owl is recognizable. The assertion and file location repeat in the next request, but the new page mixes the observed failure with an instruction to return 4. The previous context-engineering version visually isolated the returned evidence with a red connector. A failed assertion alone cannot justify a specific edit.
