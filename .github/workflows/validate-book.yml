@@ -17,5 +17,14 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check titles, local links and artwork
         run: python3 scripts/workshop_site.py
+      - name: Check changed guide PNG dimensions
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --no-renames --name-only --diff-filter=AMT -z "$BASE_SHA...$HEAD_SHA" -- ':(glob,icase)guides/*/*.png' > "$RUNNER_TEMP/guide-pngs"
+          xargs -0 -r python3 scripts/check_guide_canvas.py -- < "$RUNNER_TEMP/guide-pngs"
