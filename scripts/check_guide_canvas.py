@@ -17,7 +17,7 @@ def check_canvas(path):
         raise ValueError("invalid PNG header")
     width, height = struct.unpack(">II", header[16:24])
     if (width, height) != CANVAS:
-        raise ValueError(f"{width} × {height} px; recompose at {CANVAS[0]} × {CANVAS[1]} px")
+        raise ValueError(f"{width} × {height} px; expected {CANVAS[0]} × {CANVAS[1]} px")
     print(f"{path}: {width} × {height} px")
 
 
