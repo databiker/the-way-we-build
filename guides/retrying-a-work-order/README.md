@@ -1,8 +1,10 @@
-# How do retries repeat a job without repeating its effects?
+# Why did trying again make two tickets?
 
-![WO-324 through a crash and a retry. Blind creation leaves issues 1 and 2. Keyed creation leaves issue 1 alone. Both ledgers record one completion.](retrying-a-work-order.png)
+![The worker opens ticket #1 and stops before checking Done. Trying again can create ticket #2 or reuse #1.](retrying-a-work-order.png)
 
-A worker can successfully create an issue and then stop before the queue records completion. On a retry, the queue knows which work order to dispatch. Its missing completion record cannot tell the worker whether the issue already exists.
+Imagine asking an assistant to open one ticket. It opens ticket #1, then stops before checking **Done**. When it restarts, that empty box tells it something about its checklist. The ticket box could already contain the ticket.
+
+In our local test, we gave the worker the same work order twice. One ticket system opened a new ticket for every request. The other kept one ticket per work-order number. **WO-324** was the number on both attempts. Engineers call a stable identifier used this way an *idempotency key*.
 
 ## What happened in the test
 
@@ -17,6 +19,6 @@ Run `python3 source/retry_test.py` from this guide directory to reproduce both h
 
 ## Where this applies
 
-In the experimental GitHub Agentic Workflows v1.4.8 work queue, a work item gets one attempt by default. When retries are enabled, a worker may repeat an effect applied before completion was recorded. The replay command answers a different question: given a captured activation snapshot, what dispatch would the queue predict? It starts no worker. See the [v1.4.8 work queue release notes](https://github.github.com/gh-aw/blog/2026-12-05-release-notes-v1-4-8/#migrate-an-existing-ledger-and-check-retry-behavior).
+In the experimental GitHub Agentic Workflows v1.4.8 work queue, a work item gets one attempt by default. When retries are enabled, a worker may repeat an effect applied before completion was recorded. Replay shows which job the queue would send from a saved snapshot. Retry sends the worker to do the job again. See the [v1.4.8 work queue release notes](https://github.github.com/gh-aw/blog/2026-12-05-release-notes-v1-4-8/#migrate-an-existing-ledger-and-check-retry-behavior).
 
 For the service design behind stable request identifiers and atomic handling of retries, see the [Amazon Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
