@@ -8,7 +8,7 @@ Before sketching, research the subject using authoritative primary sources. Look
 
 Let the research determine what is worth teaching. Treat this repository as the source of our visual language and production conventions. Use its implementations as subject-matter examples only when explicitly relevant to the question.
 
-**Ground the explanation in the reader’s environment.** Our primary audience is engineers working with GitHub Copilot and VS Code. Research the subject broadly across the industry, then investigate how it manifests in these products. Where relevant, distinguish the underlying concept from the product’s terminology, implementation and configuration options. Help readers recognize what they can actually use, build, configure or change in their own environment.
+**Ground the explanation in the reader’s environment.** Write for curious people who work with AI, including those who use it every day and have never studied computer science. Introduce technical terms through something the reader can recognize. GitHub Copilot and VS Code are familiar settings for examples. Research the subject broadly across the industry, then investigate how it manifests in these products. Where relevant, distinguish the underlying concept from the product’s terminology, implementation and configuration options. Help readers recognize what they can actually use, build, configure or change in their own environment.
 
 **Discover the architecture before choosing the explanation.** Explore the subject as a whole. Identify its major subsystems, their responsibilities, their internal mechanisms, how they interact and where the system meets its surrounding environment. Investigate what different implementations have in common and where they differ.
 
@@ -18,9 +18,13 @@ Balance breadth and depth. A single workflow may demonstrate how a system operat
 
 Illustrate the subject itself. Show its parts, how they relate, and how they work together.
 
-Choose any references that help teach this guide from the [design menu](design/README.md). Menu references are optional. Send the selected artwork with the research. Follow the [visual guide](docs/visual-guide.md). When the reader needs to trace a relationship, give the illustrator one sentence describing what to follow and leave the layout open.
+Choose any references that help teach this guide from the [design menu](design/README.md). Menu references are optional. An individual piece can anchor a character’s identity. A finished guide can show the illustrator how expressive the page can be. Send the selected artwork with the research. Follow the [visual guide](docs/visual-guide.md). When the reader needs to trace a relationship, give the illustrator one sentence describing what to follow and leave the layout open.
 
 Compose for a 1122 × 1402 px portrait canvas. After generation, run `python3 scripts/export_guide_canvas.py <original.png> <guide.png>` with Pillow installed and a separate output path. The exporter fits the whole illustration proportionally, centers it on parchment, and checks the finished PNG. Review the export at reading size. Request recomposition if the text or teaching detail is hard to follow.
+
+When the owl has a practical insight to offer, let it close the guide with something the reader can use.
+
+Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” Let them answer before sharing the intended takeaway. Compare their reading with what the guide set out to teach. If they missed a connection, revise the detail that led them astray and check the new export. When the intended idea comes through, the guide is ready without another variation.
 
 If visual review surfaces something worth reusing, flag it in the guide PR and explain when another guide would use it. Add it to the menu only after approval in the PR.
 
