@@ -13,9 +13,7 @@ IMAGE_MIME = {
     ".webp": "image/webp", ".svg": "image/svg+xml", ".gif": "image/gif",
 }
 ORACLES = (
-    ("Master visual identity", "design/references/reasoning-effort-slide.webp"),
-    ("Technical composition", "design/references/parquet-slide.png"),
-    ("Scenic composition", "design/references/data-lake-slide.webp"),
+    ("Anatomy of an Agent", "design/references/anatomy-of-an-agent.webp"),
 )
 
 
@@ -65,14 +63,13 @@ def handoff(candidate, oracles, asset, guide, work_order, board, image_dir):
         f"Comparison board: [{board.name}]({board.name})\n\n"
         "| Image | Commit | Repository path | Blob | Local original |\n"
         "| --- | --- | --- | --- | --- |\n" + "\n".join(rows) + "\n\n"
-        "Use the repository's `.github/skills/review-publication/SKILL.md`. "
         "Reconstruct the requirements from the work order, candidate guide, topic, "
         "adjacent guides, research and editorial/visual standards at the candidate commit. "
         "Do not read the author's conversation, rationale or self-review verdict.\n\n"
-        "First open all four local originals with your image-viewing tool (or inspect "
+        "First open both local originals with your image-viewing tool (or inspect "
         "the board in an image-capable browser). Identify the files you actually saw "
         "and demonstrate image access by describing a visible feature of the candidate "
-        "and master oracle. If any image cannot be inspected, return VISUAL BLOCKED "
+        "and the infographic reference. If any image cannot be inspected, return VISUAL BLOCKED "
         "with the missing capability; do not infer visual acceptance from alt text, "
         "a file listing, hashes, a screenshot's existence or a text-only review.\n\n"
         "Review teaching accuracy, clarity, reading-size legibility and visual identity "
@@ -89,7 +86,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", required=True, help="Candidate commit or ref")
     parser.add_argument("--asset", required=True, help="Repository-relative candidate artwork path")
-    parser.add_argument("--oracles", required=True, help="Approved oracle commit/ref (normally origin/main)")
+    parser.add_argument("--oracles", required=True, help="Approved oracle commit/ref")
     parser.add_argument("--out", required=True, type=Path, help="HTML output outside the repository")
     parser.add_argument("--handoff", action="store_true", help="Also export a neutral review request and original images beside the board")
     parser.add_argument("--guide", help="Repository-relative canonical guide path (required with --handoff)")

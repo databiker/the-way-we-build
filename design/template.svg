@@ -18,7 +18,7 @@
     </marker>
   </defs>
   <g id="fixed-surroundings">
-    <image data-asset="backgrounds/background.png" width="1672" height="941"/>
+    <image data-asset="backgrounds/background-refined.png" width="1672" height="941"/>
     <svg x="1312" y="9" width="342" height="229" viewBox="300 0 1370 900">
       <image data-asset="characters/owl-shelf.png" width="1774" height="887"/>
     </svg>

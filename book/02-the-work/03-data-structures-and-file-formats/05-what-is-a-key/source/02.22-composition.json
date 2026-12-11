@@ -1,9 +1,0 @@
-{
-  "guide": "book/02-the-work/03-data-structures-and-file-formats/05-what-is-a-key/README.md",
-  "diagram": "book/02-the-work/03-data-structures-and-file-formats/05-what-is-a-key/source/02.22-diagram.svg",
-  "eyebrow": "The Work  ·  Data structures and file formats",
-  "title": "What Is a Key?",
-  "subtitle": "Two customers share a name. Which one placed both orders?",
-  "description": "Orders 41 and 42 both point to customer 07. Customers 07 and 12 are both named Sam Lee.",
-  "takeaway": "A primary key identifies one row. A foreign key lets other rows point to it."
-}

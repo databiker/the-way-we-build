@@ -1,4 +1,0 @@
-event_id,customer_id,month,status,region,seats,region_clean,seats_int,batch_id
-e1,C101,2026-01,active, west ,10,WEST,10,2026-01
-e2,C102,2026-01,active,West,8,WEST,8,2026-01
-e3,C103,2026-01,active,east,5,EAST,5,2026-01

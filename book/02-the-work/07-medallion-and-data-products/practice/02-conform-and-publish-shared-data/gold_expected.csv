@@ -1,7 +1,0 @@
-customer_id,month,region,status,seats,eligible,lost
-C101,2026-01,WEST,active,10,0,0
-C102,2026-01,WEST,active,8,0,0
-C103,2026-01,EAST,active,5,0,0
-C101,2026-02,WEST,active,11,1,0
-C102,2026-02,WEST,inactive,0,1,1
-C103,2026-02,EAST,inactive,0,1,1

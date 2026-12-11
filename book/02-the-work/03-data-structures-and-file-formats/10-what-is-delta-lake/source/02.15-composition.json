@@ -1,9 +1,0 @@
-{
-  "guide": "book/02-the-work/03-data-structures-and-file-formats/10-what-is-delta-lake/README.md",
-  "diagram": "book/02-the-work/03-data-structures-and-file-formats/10-what-is-delta-lake/source/02.15-diagram.svg",
-  "eyebrow": "The Work  ·  Data structures and file formats",
-  "title": "What Is Delta Lake?",
-  "subtitle": "Delta Lake is a table format that uses a transaction log to track Parquet files.",
-  "description": "Three Parquet files hold sales worth $90, $10 and $25. One commit adds the last two files together. The sales report goes from $90 straight to $125.",
-  "takeaway": "Files can arrive one by one. A single commit can add them to the table together."
-}

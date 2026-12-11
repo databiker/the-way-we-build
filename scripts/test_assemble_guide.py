@@ -54,7 +54,7 @@ class StorybookAssemblyTest(unittest.TestCase):
                 surroundings = root.find(f"{{{SVG}}}g[@id='fixed-surroundings']")
                 images = list(surroundings.iter(f"{{{SVG}}}image"))
                 self.assertEqual(3, len(images))
-                sources = ["backgrounds/background.png", "characters/owl-shelf.png",
+                sources = ["backgrounds/background-refined.png", "characters/owl-shelf.png",
                            "objects/takeaway-scroll.png"]
                 for image, filename in zip(images, sources):
                     embedded = base64.b64decode(image.attrib["href"].split(",", 1)[1])

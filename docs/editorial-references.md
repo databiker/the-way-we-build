@@ -33,5 +33,3 @@ In [Introduction to the A* Algorithm](https://www.redblobgames.com/pathfinding/a
 ## When to leave it alone
 
 If a reader can already follow the decisive step, an extra puzzle may just slow them down. Ask what the new version lets them explain that the old one made hard. Keep a useful definition, a direct answer or a quiet page when it earns its place. These are editorial judgments, with no claim that any one approach improves learning for everyone.
-
-[Return to the editorial guide](editorial-guide.md#earn-the-readers-attention)
