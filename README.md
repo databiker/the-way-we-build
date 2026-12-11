@@ -18,9 +18,11 @@ Balance breadth and depth. A single workflow may demonstrate how a system operat
 
 Illustrate the subject itself. Show its parts, how they relate, and how they work together.
 
-Send the [five reference images](design/README.md#draw-the-page) with the research. Follow the [visual guide](docs/visual-guide.md). When the reader needs to trace a relationship, give the illustrator one sentence describing what to follow and leave the layout open.
+Choose any references that help teach this guide from the [design menu](design/README.md). Menu references are optional. Send the selected artwork with the research. Follow the [visual guide](docs/visual-guide.md). When the reader needs to trace a relationship, give the illustrator one sentence describing what to follow and leave the layout open.
 
 Compose for a 1122 × 1402 px portrait canvas. After generation, run `python3 scripts/export_guide_canvas.py <original.png> <guide.png>` with Pillow installed and a separate output path. The exporter fits the whole illustration proportionally, centers it on parchment, and checks the finished PNG. Review the export at reading size. Request recomposition if the text or teaching detail is hard to follow.
+
+If visual review surfaces something worth reusing, flag it in the guide PR and explain when another guide would use it. Add it to the menu only after approval in the PR.
 
 ## Deliver the guide
 
