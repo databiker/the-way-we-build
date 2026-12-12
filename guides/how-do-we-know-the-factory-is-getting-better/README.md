@@ -10,7 +10,7 @@ Take three consecutive guide issues, #293–295, and follow their linked product
 
 | Guide request | Linked PR | Opened Dec 10, Pacific | Age at noon Dec 11 |
 | --- | --- | --- | ---: |
-| [#293](https://github.com/databiker/the-way-we-build/issues/293) | [#306](https://github.com/databiker/the-way-we-build/pull/306) | 5:50 p.m. | 18 h 10 min |
+| [#293](https://github.com/databiker/the-way-we-build/issues/293) | [#306](https://github.com/databiker/the-way-we-build/pull/306) | 5:50 p.m. | 18 h 9 min |
 | [#294](https://github.com/databiker/the-way-we-build/issues/294) | [#307](https://github.com/databiker/the-way-we-build/pull/307) | 6:36 p.m. | 17 h 23 min |
 | [#295](https://github.com/databiker/the-way-we-build/issues/295) | [#309](https://github.com/databiker/the-way-we-build/pull/309) | 7:36 p.m. | 16 h 24 min |
 
