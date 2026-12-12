@@ -71,9 +71,8 @@ def contents(guides):
                   "anatomy-of-an-agent-harness/call-7": " · Call 7"}.get(slug, "")
         titles[slug] = title + suffix
 
-    introduction = "the-operators-field-guide"
-    locations = {introduction: ("start-here", "Field guide")}
-    sequence = [introduction]
+    sequence = ["what-does-the-engineer-do", "the-operators-field-guide"]
+    locations = {slug: ("start-here", "Field guide") for slug in sequence}
     sections = []
 
     def guide_link(slug, prefix=""):
