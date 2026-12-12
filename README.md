@@ -4,11 +4,17 @@ Illustrated guides for people who use AI and want to understand how it works. Yo
 
 ## Request a guide
 
-Open an issue with the question you want answered. A question on its own is enough.
+Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use three fields in the body.
+
+**Link** — [Meet the Workflows: Issue Triage](https://github.github.com/gh-aw/blog/2026-01-13-meet-the-workflows/)
+
+**Question** — What goes into one agentic workflow?
+
+**Note** — I’m particularly interested in where agent judgment ends and deterministic execution begins.
 
 ## Create a guide
 
-Research the question independently using reliable primary sources. Show how the subject works and why it matters to the reader. Cite your sources in the guide.
+Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and why it matters to the reader. Cite your sources in the guide.
 
 Follow the [visual guide](docs/visual-guide.md). Send the research and selected [reference artwork](design/README.md) to the illustrator.
 
