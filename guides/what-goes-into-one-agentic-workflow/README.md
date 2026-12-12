@@ -15,11 +15,12 @@ Suppose a reporter asks for a feature and leaves its intended use unclear. The i
 | Follow the issue | Who makes the decision? | Where to look |
 | --- | --- | --- |
 | An issue opens | GitHub matches the event to the workflow. The event supplies the issue number. | The trigger in both files |
+| The event passes the access check | The compiled workflow checks the event actor against its configured roles (admin, maintainer or write). An issue from someone outside those roles can open without starting agent triage. | The membership step in `pre_activation` and the downstream activation condition |
 | The report reaches Copilot | The agent weighs the report, discussion and related issues. It chooses a suitable existing label and drafts a question to clarify the use case. | The Markdown instructions and the compiled `agent` job |
 | The agent proposes a change | The agent job runs on an Ubuntu runner with read permissions. It records requested actions as structured output. | `permissions` and `GH_AW_SAFE_OUTPUTS` in the agent job |
 | The proposal reaches the issue | A separate `safe_outputs` job depends on the agent and a successful detection check. It has issue-write permission and handles configured actions, including a comment and up to five labels. | The job’s `needs`, condition and permissions, then the issue timeline |
 
-The installed version tells the agent to choose from repository labels and caps label additions at five. It does not hard-code five label names. That distinction matters when a reasonable recommendation fails to appear on the issue. First inspect what the agent proposed, then whether the output job ran and could apply it. [Compiled jobs](https://github.com/taosdata/TDengine/blob/95a2f98e229bbbcc6f61e7d025908be9093573c9/.github/workflows/issue-triage.lock.yml) · [Output configuration](https://github.com/taosdata/TDengine/blob/95a2f98e229bbbcc6f61e7d025908be9093573c9/.github/workflows/issue-triage.md)
+The installed version tells the agent to choose from repository labels and caps label additions at five. It does not hard-code five label names. That distinction matters when a reasonable recommendation fails to appear on the issue. First check whether the run activated. If it did, inspect what the agent proposed, then whether the output job ran and could apply it. [Compiled jobs](https://github.com/taosdata/TDengine/blob/95a2f98e229bbbcc6f61e7d025908be9093573c9/.github/workflows/issue-triage.lock.yml) · [Output configuration](https://github.com/taosdata/TDengine/blob/95a2f98e229bbbcc6f61e7d025908be9093573c9/.github/workflows/issue-triage.md)
 
 ## Find the host before looking for the run
 
