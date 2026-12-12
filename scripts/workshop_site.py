@@ -5,6 +5,7 @@ import re
 import shutil
 from html import escape
 from pathlib import Path
+from string import Template
 from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,13 @@ body{margin:auto;max-width:72rem;background:#fffaf0;color:#322215;padding:4vw;fo
 a{color:#164677;text-underline-offset:.18em}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,5vw,3.7rem)}
 nav,footer{border-block:1px solid #cdac72;padding:1em 0;margin:1em auto;font:600 1rem system-ui}
 main{max-width:48rem;margin:auto;overflow-wrap:anywhere}img{width:100%;height:auto}
-.contents{max-width:58rem}.chapters{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.contents{max-width:58rem}
+.opening{max-width:42rem}.example{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:2rem;margin:2rem 0}
+.example figure{margin:0;text-align:center}.example figure img{display:block;max-width:21rem;margin:auto}
+.case-chapters{display:grid;grid-template-columns:max-content 1fr;gap:.8rem 1.5rem}
+.case-chapters dt{font-weight:bold}.case-chapters dd{margin:0}
+@media(max-width:38rem){.example,.case-chapters{display:block}.case-chapters dd{margin:.2rem 0 1rem}.example figure{margin:1.25rem 0}.example figure img{max-width:15rem}}
+
 .chapter{border-top:1px solid #cdac72;padding:2rem 0;display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:2rem}
 .chapter img{display:block;box-shadow:0 4px 14px #55371022}.chapter h2{margin-top:0}
 .chapter li{margin:.45rem 0}.chapter ul,.chapter ol{padding-left:1.6rem}
@@ -67,7 +74,6 @@ def contents(guides):
     locations = {}
     sequence = []
     sections = []
-    jumps = []
 
     def guide_link(slug, prefix=""):
         return f'<a href="{prefix}guides/{quote(slug)}/">{escape(titles[slug])}</a>'
@@ -81,7 +87,6 @@ def contents(guides):
                 raise ValueError(f"Missing or repeated guide in reading order: {slug}")
             locations[slug] = anchor, title
         sequence.extend(order)
-        jumps.append(f'<a href="#{anchor}">{escape(title)}</a>')
         first = order[0]
         cover = guides[GUIDES / first / "README.md"][2][0].relative_to(ROOT)
         steps = "".join(f"<li>{guide_link(slug)}</li>" for slug in order)
@@ -110,15 +115,12 @@ def contents(guides):
                 links.append("Next · " + guide_link(sequence[i + 1], home))
         navigation[slug] = '<nav class="reading-links" aria-label="Reading order">' + " ".join(links) + '</nav>'
 
-    body = (
-        '<main class="contents"><h1>The Way We Build</h1>'
-        '<p>Follow an AI agent from its first answer to a factory that produces illustrated guides. '
-        'Read the four chapters in order, or open the one that answers your question.</p>'
-        f'<p><strong>Start reading:</strong> {guide_link(sequence[0])} '
-        f' · <a href="{REPO}#request-a-guide">Make your first guide</a></p>'
-        '<nav class="chapters" aria-label="Chapters">' + " ".join(jumps) + '</nav>'
-        + "".join(sections) + '</main>'
+    restart_guide = GUIDES / "what-survives-a-vs-code-restart" / "README.md"
+    artwork = guides[restart_guide][2][0].relative_to(ROOT)
+    opening = Template((ROOT / "site/start-here.html").read_text()).substitute(
+        repo=REPO, artwork=quote(artwork.as_posix()), first_guide=f"guides/{quote(sequence[0])}/",
     )
+    body = '<main class="contents">' + opening + "".join(sections) + '</main>'
     return body, navigation
 
 
