@@ -1,0 +1,27 @@
+<header class="opening">
+  <h1>The Way We Build</h1>
+  <p>An illustrated field guide to working with AI agents. Follow one real job from the question someone asked to the page they could use.</p>
+</header>
+<section class="example" aria-labelledby="restart-question">
+  <div>
+    <p><a href="$repo/issues/295">The original question · issue #295</a></p>
+    <h2 id="restart-question">What survives when VS Code restarts halfway through an agent task?</h2>
+    <p>Imagine asking an agent to add one row to a file. Your editor restarts. Before you ask it to try again, how can you tell whether it already wrote the row?</p>
+    <p>The finished illustration shows three places to look: the chat, the file, and the tool’s receipt. A missing receipt leaves the outcome uncertain. Open the file before repeating the edit.</p>
+    <a href="guides/how-did-one-issue-become-an-illustrated-guide/">Follow this case from question to guide →</a>
+  </div>
+  <figure>
+    <a href="guides/what-survives-a-vs-code-restart/"><img src="$artwork" width="1122" height="1402" alt="The finished restart guide shows an active session, a pending approval, and the evidence of a completed file edit."></a>
+    <figcaption><a href="guides/what-survives-a-vs-code-restart/">Read the finished restart guide</a></figcaption>
+  </figure>
+</section>
+<section aria-labelledby="four-chapters">
+  <h2 id="four-chapters">How would you build a guide like this?</h2>
+  <dl class="case-chapters">
+    <dt><a href="#the-worker">The Worker</a></dt><dd>What did the agent need to know? The VS Code release notes explain which sessions resume and which still need your approval.</dd>
+    <dt><a href="#the-work">The Work</a></dt><dd>What would count as finished? A reader looking at the picture should know where to check before asking the agent to write the row again.</dd>
+    <dt><a href="#the-workshop">The Workshop</a></dt><dd>What was ready before this job began? The producer had reference artwork to draw from and a place in the repository for the illustration and its sources.</dd>
+    <dt><a href="#the-factory">The Factory</a></dt><dd>Who checked the result? The producer opened a pull request and GitHub checked the files and built the site. Its automated reviewer couldn’t see the illustration. Someone still had to open it and judge what it taught.</dd>
+  </dl>
+  <nav class="reading-links" aria-label="Get started"><span><a href="$first_guide">Read the field guide</a> from chapter one</span><a href="$repo#request-a-guide">Request a guide</a></nav>
+</section>
