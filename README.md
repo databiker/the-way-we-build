@@ -2,6 +2,8 @@
 
 These illustrated guides help you understand how AI works so you can decide when to use it, what to build with it and how to give agents the tools and safeguards they need. You don’t need a computer science background to follow along.
 
+[Read the illustrated field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
+
 ## Request a guide
 
 Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use three fields in the body.

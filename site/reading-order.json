@@ -1,0 +1,65 @@
+[
+  {
+    "title": "The Worker",
+    "question": "What does an agent have in front of it when it answers?",
+    "sequence": [
+      "agent-agent-agent",
+      "what-is-context",
+      "how-does-an-ai-agent-read-a-file"
+    ],
+    "related": [
+      "what-makes-a-good-agent",
+      "anatomy-of-context",
+      "anatomy-of-context-ferry",
+      "how-do-embeddings-work",
+      "debugger-snapshots"
+    ]
+  },
+  {
+    "title": "The Work",
+    "question": "Follow one request from the work order to the evidence that it’s finished.",
+    "sequence": [
+      "what-happens-after-i-give-an-ai-agent-a-work-order",
+      "how-did-one-issue-become-an-illustrated-guide",
+      "what-proves-an-agent-finished-a-github-issue"
+    ],
+    "related": [
+      "what-survives-a-vs-code-restart",
+      "retrying-a-work-order"
+    ]
+  },
+  {
+    "title": "The Workshop",
+    "question": "Which decisions can you build into the environment before the agent starts?",
+    "sequence": [
+      "anatomy-of-an-agent-harness",
+      "anatomy-of-an-agent-skill",
+      "how-does-the-workshop-know-where-to-work"
+    ],
+    "related": [
+      "anatomy-of-an-agent-harness/call-7",
+      "what-makes-a-good-custom-agent",
+      "what-makes-a-good-skill",
+      "guide-to-context-engineering",
+      "anatomy-of-context-engineering",
+      "retiring-a-rule",
+      "fabric-data-agent-query-templates"
+    ]
+  },
+  {
+    "title": "The Factory",
+    "question": "Trace how work gets selected, handed off, checked, and improved across runs.",
+    "sequence": [
+      "the-workshop-and-the-factory",
+      "who-decides-what-the-factory-builds-next",
+      "what-goes-into-one-agentic-workflow",
+      "how-does-a-second-workflow-pick-up-where-the-first-stopped",
+      "how-do-we-know-the-factory-is-getting-better"
+    ],
+    "related": [
+      "what-should-the-factory-let-a-worker-change",
+      "when-does-matching-code-belong-together",
+      "when-is-a-job-big-enough-to-need-several-workflows"
+    ]
+  }
+]

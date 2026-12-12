@@ -1,5 +1,6 @@
 """Check the workshop guides and optionally build their illustrated reading site."""
 import argparse
+import json
 import re
 import shutil
 from html import escape
@@ -14,10 +15,13 @@ body{margin:auto;max-width:72rem;background:#fffaf0;color:#322215;padding:4vw;fo
 a{color:#164677;text-underline-offset:.18em}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,5vw,3.7rem)}
 nav,footer{border-block:1px solid #cdac72;padding:1em 0;margin:1em auto;font:600 1rem system-ui}
 main{max-width:48rem;margin:auto;overflow-wrap:anywhere}img{width:100%;height:auto}
-.grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
-.grid a{text-decoration:none;font-size:1.35rem;line-height:1.25;font-weight:bold}
-.grid img{aspect-ratio:4/3;object-fit:cover;object-position:top;border:1px solid #cdac72;margin-bottom:.5rem}
-.grid a:hover{text-decoration:underline}pre{overflow:auto}table{display:block;overflow:auto}
+.contents{max-width:58rem}.chapters{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.chapter{border-top:1px solid #cdac72;padding:2rem 0;display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:2rem}
+.chapter img{display:block;box-shadow:0 4px 14px #55371022}.chapter h2{margin-top:0}
+.chapter li{margin:.45rem 0}.chapter ul,.chapter ol{padding-left:1.6rem}
+details summary{cursor:pointer;color:#164677}.reading-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+@media(max-width:38rem){.chapter{display:block}.chapter>a{display:block;float:right;width:5.3rem;margin:0 0 .75rem .75rem}.chapter details{clear:both}}
+pre{overflow:auto}table{display:block;overflow:auto}
 """
 
 def page(title, body, home):
@@ -51,6 +55,73 @@ def check(source):
         raise ValueError(f"No local artwork in {source}")
     return title[2:].strip(), text, images
 
+def contents(guides):
+    chapters = json.loads((ROOT / "site/reading-order.json").read_text())
+    titles = {}
+    for source, (title, _, _) in guides.items():
+        slug = source.parent.relative_to(GUIDES).as_posix()
+        suffix = {"anatomy-of-context-ferry": " · Ferry example",
+                  "anatomy-of-an-agent-harness/call-7": " · Call 7"}.get(slug, "")
+        titles[slug] = title + suffix
+
+    locations = {}
+    sequence = []
+    sections = []
+    jumps = []
+
+    def guide_link(slug, prefix=""):
+        return f'<a href="{prefix}guides/{quote(slug)}/">{escape(titles[slug])}</a>'
+
+    for chapter in chapters:
+        title = chapter["title"]
+        anchor = title.lower().replace(" ", "-")
+        order, related = chapter["sequence"], chapter["related"]
+        for slug in order + related:
+            if slug not in titles or slug in locations:
+                raise ValueError(f"Missing or repeated guide in reading order: {slug}")
+            locations[slug] = anchor, title
+        sequence.extend(order)
+        jumps.append(f'<a href="#{anchor}">{escape(title)}</a>')
+        first = order[0]
+        cover = guides[GUIDES / first / "README.md"][2][0].relative_to(ROOT)
+        steps = "".join(f"<li>{guide_link(slug)}</li>" for slug in order)
+        more = "".join(f"<li>{guide_link(slug)}</li>" for slug in related)
+        sections.append(
+            f'<section class="chapter" id="{anchor}"><a href="guides/{quote(first)}/">'
+            f'<img loading="lazy" src="{quote(cover.as_posix())}" alt="{escape(titles[first], quote=True)}"></a>'
+            f'<div><h2>{escape(title)}</h2><p>{escape(chapter["question"])}</p><ol>{steps}</ol>'
+            f'<details><summary>Explore more in this chapter ({len(related)})</summary><ul>{more}</ul>'
+            '</details></div></section>'
+        )
+    extra = [slug for slug in titles if slug not in locations]
+    if extra:
+        items = "".join(f"<li>{guide_link(slug)}</li>" for slug in extra)
+        sections.append(f'<section id="new-guides"><h2>New guides</h2><ul>{items}</ul></section>')
+
+    navigation = {}
+    for slug, (anchor, title) in locations.items():
+        home = "../" * (len(Path(slug).parts) + 1)
+        links = [f'<a href="{home}#{anchor}">{escape(title)} contents</a>']
+        if slug in sequence:
+            i = sequence.index(slug)
+            if i:
+                links.append("Previous · " + guide_link(sequence[i - 1], home))
+            if i + 1 < len(sequence):
+                links.append("Next · " + guide_link(sequence[i + 1], home))
+        navigation[slug] = '<nav class="reading-links" aria-label="Reading order">' + " ".join(links) + '</nav>'
+
+    body = (
+        '<main class="contents"><h1>The Way We Build</h1>'
+        '<p>Follow an AI agent from its first answer to a factory that produces illustrated guides. '
+        'Read the four chapters in order, or open the one that answers your question.</p>'
+        f'<p><strong>Start reading:</strong> {guide_link(sequence[0])} '
+        f' · <a href="{REPO}#request-a-guide">Make your first guide</a></p>'
+        '<nav class="chapters" aria-label="Chapters">' + " ".join(jumps) + '</nav>'
+        + "".join(sections) + '</main>'
+    )
+    return body, navigation
+
+
 def build(out=None):
     sources = sorted(p for p in GUIDES.rglob("README.md")
                      if "source" not in p.relative_to(GUIDES).parts and p.parent != GUIDES)
@@ -58,11 +129,11 @@ def build(out=None):
         raise ValueError("No guides found")
     guides = {p: check(p) for p in sources}
     print(f"Validated {len(guides)} guides")
+    body, navigation = contents(guides)
     if out is None:
         return
     import markdown
     out.mkdir()
-    cards = []
     for source, (title, text, images) in guides.items():
         folder = source.parent.relative_to(ROOT)
         home = "../" * len(folder.parts)
@@ -92,11 +163,9 @@ def build(out=None):
         html = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
         html = re.sub(r'href="([^"]+)"', link, html)
         html = re.sub(r'<img ([^>]*?)src="([^"]+)"([^>]*)>', r'<a href="\2"><img \1src="\2"\3></a>', html)
-        (dest / "index.html").write_text(page(title, f"<main>{html}</main>", home))
-        label = {"anatomy-of-context-ferry": " · Ferry example", "call-7": " · Call 7"}.get(folder.name, "")
-        cover = quote(str(images[0].relative_to(ROOT)))
-        cards.append(f'<a href="{quote(str(folder))}/"><img loading="lazy" src="{cover}" alt="">{escape(title + label)}</a>')
-    body = '<h1>The Way We Build</h1><div class="grid">' + "\n".join(cards) + '</div>'
+        slug = source.parent.relative_to(GUIDES).as_posix()
+        reading_links = navigation.get(slug, "")
+        (dest / "index.html").write_text(page(title, f"<main>{html}{reading_links}</main>", home))
     (out / "index.html").write_text(page("Illustrated guides", body, "./"))
 
 if __name__ == "__main__":
