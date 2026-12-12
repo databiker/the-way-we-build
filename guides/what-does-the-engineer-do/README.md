@@ -1,23 +1,31 @@
 # When an AI agent does the work, what does the engineer do?
 
-Two people ask for the same data under different names. An agent could fulfill both requests and leave the team with two tables to maintain. Who decides how requests like these should be handled in the first place?
+An agent can change a button’s code. How does it find out whether clicking the button now does what was intended? Someone has to decide how the agent can observe the consequence of its own action. In this book, the person who takes responsibility for those choices is the **operator**.
 
-![An engineer sets a rule for checking whether requested data already exists. At the green desk an agent applies it to two differently named entries that point to the same table, then returns its location.](what-does-the-engineer-do.png)
+![An engineer gives each proposed change its own running copy of an application and equips an agent to inspect the page. Evidence of what happened returns to the agent.](what-does-the-engineer-do.png)
 
-The engineer makes a choice before either request arrives. Give the worker access to the catalog. Have it compare what the entries point to. If there’s a match, return the location. If the search establishes that the table is missing, propose creating it. If the worker can’t see enough to tell, have it bring back the open question. A search that stops at a locked drawer can’t settle whether the table exists.
+## A change in what the worker could see
 
-Now look at the worker’s desk. The names on the two cards differ. The matching flowers stand for a shared source the agent can verify. **The agent decides whether today’s request matches an existing table. The engineer decided which evidence should govern that choice and what the agent may do with the answer.**
+In OpenAI’s account of building a product with Codex, human quality assurance became a bottleneck. Engineers made the application runnable in a separate working copy for each proposed change. They connected browser controls so Codex could drive that copy, inspect the page structure, and capture screenshots. The agent could now reproduce a reported problem and investigate a fix. The two benches in the illustration represent those separate copies. [OpenAI’s engineering account, “Increasing application legibility”](https://openai.com/index/harness-engineering/)
+
+Consider the button again. Reading its code gives the agent one kind of evidence. Clicking it in the changed application and seeing the resulting page gives it another. An engineer had to recognize which observation was missing and make it available **at the point where the worker makes its next decision**. That is engineering work even when an agent writes every line of the tooling. Whether the button solves a useful problem for its user is a separate product question.
+
+## Which judgment should the worker have?
+
+Anthropic draws a useful architectural distinction. A workflow can prescribe the route through a task. An agent can choose its next steps and tools as it learns what happened. The more predictable the job, the stronger the case for a fixed path. Giving a model more discretion has costs in time and money and needs a reason. That’s practitioner guidance drawn from implementations, including Anthropic’s customers. [Anthropic, *Building effective agents*](https://www.anthropic.com/research/building-effective-agents)
+
+Try that distinction on the button. A fixed check could verify that clicking **Save** opens a confirmation. Investigating *why* it sometimes opens the wrong record may require following several clues. You can give the worker freedom to investigate while keeping the release decision separate. GitHub Agentic Workflows makes a similar separation tangible: its agent step is read-only by default, and a workflow author can specify which proposed changes a later step may apply. [GitHub Agentic Workflows FAQ](https://github.github.io/gh-aw/reference/faq/)
+
+## Who can take over when the system is wrong?
+
+Lisanne Bainbridge identified a problem with industrial automation in 1983. When automation handles routine operation, the person expected to recover from a failure may have had little opportunity to follow the system’s current state or practice intervening. Giving someone responsibility for exceptions creates a design obligation. What will they know when the exception arrives, and what can they actually do? [Bainbridge, *Ironies of Automation*](https://doi.org/10.1016/0005-1098(83)90046-8)
+
+In our example, “please review” gives the next person very little. The exact working copy, the action the agent tried, and the page it observed give that person somewhere to start. They can reproduce the behavior, correct a mistaken assumption, or hold the change. This handoff is an application of Bainbridge’s insight to our example.
 
 ## Am I the operator?
 
-In this book, *operator* names the person who takes responsibility for how the work gets done. You can do that within your current job, for a single assignment. If you chose what the worker could decide, what it would need to know, and when it should bring a decision back to you, you were doing that engineering. You might also be the person who handles the request tomorrow.
+You can recognize the responsibility before any finished product exists. If you decided which uncertainty to delegate, equipped the worker to investigate it, and made a consequential mistake recoverable, you helped engineer the way the work gets done. One person can do this for one assignment. A team can share it across a service.
 
-People have always designed ways of working. An AI agent makes one part of that responsibility especially visible: you can delegate a judgment along with a task. Here the worker gets to recognize a match. You still own the decision to trust that match, the conditions under which it counts, and what to change if the rule proves too weak.
-
-Whether the returned table helps the requester answer their question is a further question about the product. You can ask both questions. The first helps you recognize your role even before there’s a product to inspect.
+**Operator is this book’s name for that responsibility.** Bainbridge distinguishes the designer from the person operating the running system. OpenAI describes engineers working on a harness. Anthropic describes developers making architectural choices. These sources give us a history and concrete practices; they don’t establish a new profession or a standard title. Our choice of term puts you, the reader making those decisions, inside the workshop. [The book’s operator premise](https://github.com/databiker/the-way-we-build/pull/360)
 
 [Next: the three decisions in the operator’s field guide.](../the-operators-field-guide/README.md)
-
-## Sources
-
-The role is this book’s vocabulary. The example adapts the project’s existing work order about checking for a shared data asset before proposing another. [Operator premise](https://github.com/databiker/the-way-we-build/pull/360) · [Follow a work order through the workshop](../the-workshop-and-the-factory/README.md)
