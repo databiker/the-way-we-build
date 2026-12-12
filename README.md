@@ -1,6 +1,10 @@
 # The Way We Build
 
-These illustrated guides help you understand how AI works so you can decide when to use it, what to build with it and how to give agents the tools and safeguards they need. You don’t need a computer science background to follow along.
+**The Way We Build is an illustrated field guide for the operator.** You’re the operator when you engineer how work gets done with AI. You decide what to build, how to organize the work, and how to tell whether the result serves the people who use it. You don’t need a computer science background to follow along.
+
+Start with the **product**. Who will use it, and what should it help them do? That tells you what **work** needs doing. Knowing what a **worker** can handle helps you choose a **method**. For example, you might ask one agent to follow a question through to delivery, or give a fresh reader the finished result to see what they understand on their own.
+
+The **workshop** gives workers the tools, instructions, and examples they need. The **factory** connects workshops when work needs to move between them or run again. As the operator, you learn what to improve by looking at how people use what you built.
 
 [Read the illustrated field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
 

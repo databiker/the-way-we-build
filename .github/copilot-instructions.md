@@ -1,8 +1,8 @@
 # The Way We Build
 
-Help readers understand AI deeply enough to make better decisions about using it, building with it and designing environments where agents work.
+Write for the operator, the person who engineers how work gets done with AI.
 
-- Start with the reader’s question. What should they be able to explain or decide afterward?
+- Start with the reader’s question. After reading this guide, what can the operator understand well enough to make a better decision?
 - Challenge assumptions, including our own. Check claims against primary sources and cite the evidence.
 - Use a practitioner’s methods. For a workflow, inspect the implementation and trace a real run when available. Distinguish what you observed from what you inferred.
 - Borrow from other fields when their methods clarify the question.
