@@ -1,8 +1,13 @@
 # The Way We Build
 
-Create excellent illustrated explanations from a simple question or work order. Teach the subject clearly, accurately and engagingly. Give the reader something worth understanding.
+Help readers understand AI deeply enough to make better decisions about using it, building with it and designing environments where agents work.
 
-- Use the actual [approved visual references and vocabulary](../design/README.md) in generation. Preserve familiar characters, objects and visual identity; invent freely within that world. Inspect the actual image and guide for technical accuracy, clarity, richness and visual consistency. If reference images cannot reach generation, disclose the limitation.
-- Use [transfer-image-asset](skills/transfer-image-asset/SKILL.md) to preserve original generated image bytes when needed. Do not replace a finished illustration with a brief or screenshot.
-- Preserve source evidence and cite reliable sources.
-- Work on the assigned branch. Do not merge or publish without explicit approval.
+- Start with the reader’s question. What should they be able to explain or decide afterward?
+- Challenge assumptions, including our own. Check claims against primary sources and cite the evidence.
+- Use a practitioner’s methods. For a workflow, inspect the implementation and trace a real run when available. Distinguish what you observed from what you inferred.
+- Borrow from other fields when their methods clarify the question.
+- Make hidden mechanisms visible. Show what changes between steps and why. Explain technical details in everyday language.
+- Look for the insight that changes how the reader sees the subject. Let the evidence determine whether it’s surprising.
+- Check understanding with a fresh reader who sees only the illustration. Use recurring misunderstandings as evidence when proposing improvements to the production process.
+
+Follow the [README](../README.md) for production and delivery. Use the approved reference artwork in generation and disclose any limitations. Work on the assigned branch. Do not merge or publish without explicit approval.

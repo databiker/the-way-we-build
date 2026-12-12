@@ -1,6 +1,6 @@
 # The Way We Build
 
-Illustrated guides for people who use AI and want to understand how it works. You don’t need a computer science background to follow along.
+These illustrated guides help you understand how AI works so you can decide when to use it, what to build with it and how to give agents the tools and safeguards they need. You don’t need a computer science background to follow along.
 
 ## Request a guide
 
@@ -14,7 +14,7 @@ Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use th
 
 ## Create a guide
 
-Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and why it matters to the reader. Cite your sources in the guide.
+Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
 Follow the [visual guide](docs/visual-guide.md). Send the research and selected [reference artwork](design/README.md) to the illustrator.
 
