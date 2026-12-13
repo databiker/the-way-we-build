@@ -47,7 +47,7 @@ The lesson has three places where a picture can reveal a relationship that reade
 ## What stays in the text
 
 - The opening project story gives readers a reason to ask the question. A scene of someone receiving an outdated answer would repeat it.
-- The updated, older and missing document cases already appear in a compact table. Keep it. It changes **which evidence arrives**. The third illustration changes **where the same evidence appears**.
+- The table compares what search returned with what the application sent. Keep the two identical requests side by side with their different search results. It changes **which evidence arrives**. The third illustration changes **where the same evidence appears**.
 - The three diagnostic questions already work as a checklist. Keep them together so readers can return to them without decoding a diagram.
 - End with the transition to context engineering. It opens the next lesson.
 

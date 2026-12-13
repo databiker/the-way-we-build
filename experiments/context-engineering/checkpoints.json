@@ -16,13 +16,13 @@
     "README.md": "692ee73f065628750a911eb5bf67cc1439ffacf6fa705b2be9d698e92b5d4f10"
   },
   "plan": {
-    "lesson-plan.md": "2f22691b1a19e04672947c0e660b3c62032936c5ed5a9d418c1494e05f13fe7e"
+    "lesson-plan.md": "60ba69fe97c310d46fc2ff8c9ba6adeb2891dccf7766f182bcb627da69d4bcb8"
   },
   "lesson": {
-    "../context-illustration-comparison/section.md": "4567c1d248637495b69819badee581e61f5a9be739cb874570839e6c249d2bc3"
+    "../context-illustration-comparison/section.md": "7197ae1f6c44ca31d1c531accd05a288ee435ef69eaf629175b2ca693a694b27"
   },
   "visuals": {
-    "../context-illustration-comparison/visual-plan.md": "019845a62f51a42e2dc8b52f18005b99d3dfe553faf82ffbb98145dd3daf8044",
+    "../context-illustration-comparison/visual-plan.md": "a8d6e685f0c3ce1f5aa2497c3f67886f06d80e1cad1aad6db0f5d73f3e113ca6",
     "../context-illustration-comparison/placement.json": "30b09f0fd3d50fc24c3e520d37c1c055a816a6ce58ee39e06f11139bb1a56d1c"
   }
 }

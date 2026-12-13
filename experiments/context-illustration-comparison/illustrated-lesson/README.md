@@ -1,16 +1,12 @@
 # What does a language model know right now?
 
-Imagine asking an AI assistant a question about a project you've been working on for several months.
+Yesterday you changed a booking rule. A reservation can now include at most three guests. Today your AI assistant still lets you book for four.
 
-Yesterday, you discussed a change to the project. You updated the documentation, revised the requirements, and agreed on a new direction.
+You check the search results. The assistant found the new rule. How could it miss a sentence it just found?
 
-Today, you ask the assistant to continue where you left off.
+A language model draws on what it learned during training and what it receives each time the application asks it to respond. The application can find a document and leave out the very sentence you care about.
 
-It confidently starts working toward the old requirements.
-
-What happened? Did it forget? Did it misunderstand you? Did it read the wrong document?
-
-Before you can answer those questions, you need to understand what a language model knows at the moment you ask it to do something.
+To find out what happened, follow that sentence from the search result to the answer.
 
 ## Two ways a language model gets information
 
@@ -20,7 +16,7 @@ A language model draws on two broad sources of information when it generates a r
 
 During training, a language model processes large amounts of information and learns patterns in language, relationships between concepts, and ways of solving problems.
 
-These patterns are encoded in the model's parameters.
+The model stores these patterns in numbers called **parameters**.
 
 This is why you can ask a language model to explain photosynthesis, write a SQL query, or describe how a bicycle works without first providing it with a textbook.
 
@@ -66,51 +62,37 @@ During that invocation, the model generates its response using its learned param
 
 An AI assistant may make several model invocations while completing a single task. Each invocation can receive a different collection of information.
 
+In the picture below, read “Tool finds requirements” as the name of a tool the model can request. In Call 1 the model knows how to ask. Only after the application runs the tool can Call 2 include what it found.
+
 ![Call 1 includes a booking question and a description of the lookup tool. The model requests a lookup. The application runs the tool and adds the revised requirements to the question for Call 2.](02-one-message-two-calls.png)
 
 *On the first call, the model gets a description of the tool. The three-guest rule reaches the model on the second call, when the application includes the lookup result.*
 
 ## Having access to information is different from seeing it
 
-Suppose an AI assistant has access to your company's entire documentation library.
+In the illustration, the lookup succeeds and the application passes the three-guest limit along. Now imagine reading the records of three different attempts. In each one, the current rule is in the library and the assistant has permission to read it.
 
-The library contains thousands of documents, including the updated requirements for your project.
-
-Does the model know about the change?
-
-That depends on what happens between your request and the model invocation.
-
-Consider three different situations.
-
-| Situation | What the model receives |
+| What the lookup returned | What the application sent in Call 2 |
 |---|---|
-| The application retrieves the updated requirements. | The current requirements. |
-| The application retrieves an older version. | The previous requirements. |
-| The application retrieves neither document. | Whatever other information is available in its context. |
+| Only the heading “Booking rules” | Only the heading |
+| The heading and the three-guest limit | Only the heading |
+| The heading and the three-guest limit | The heading and the three-guest limit |
 
-The same model, responding to the same question, can produce very different answers in each situation.
+**In the first two attempts, the application sends the same text in Call 2. Would you fix them the same way?**
 
-The documentation library hasn't changed. Your permissions haven't changed. The model hasn't changed.
+In the first attempt, check why the search returned only the heading. In the second, search already found the limit. Follow the step that selected which parts of the result to send. A better search could still leave you with just the heading.
 
-The information supplied to the model has.
+Even the outgoing request has a limit as evidence. Some services can [remove earlier tool results](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) before running the model. If you can only see what the application sent, say where you last saw the rule and what you still need to check.
 
 ## Seeing information doesn't guarantee the model will use it
 
-There is another complication.
+Suppose you confirm that the model received the three-guest limit. It might still allow a fourth guest.
 
-Even when the application supplies the correct information, the model may fail to use it.
+In [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/), researchers gave models a question and a set of documents. One contained the answer. They moved that document within the set and measured how often the models answered correctly.
 
-In a study called [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/), researchers investigated how language models use information within long inputs.
+Several models answered more accurately when the relevant document appeared near the beginning or end than when it appeared in the middle. Results varied by model and task. The study gives you a reason to test placement. It cannot tell you why a particular booking went wrong.
 
-They gave models a question and a collection of documents containing the answer. They then changed the position of the relevant document.
-
-Several of the models performed better when the relevant information appeared near the beginning or end of the input. Their performance declined when that same information appeared in the middle.
-
-The information was available in every case.
-
-Its position influenced how effectively the model used it.
-
-The results varied across models and tasks, but they illustrate an important distinction. Supplying information and successfully reasoning with that information are separate problems.
+The illustration uses five cards to make the change easy to follow. The researchers tested sets of 10, 20 and 30 documents.
 
 ![The same supporting page appears first, in the middle and last among five documents. The question and the order of the other four pages stay fixed. Several models performed worse in the middle, with variation by task and model.](03-evidence-position.png)
 
@@ -121,18 +103,14 @@ When an AI assistant produces an unexpected answer, it can be helpful to disting
 | Question | What you're investigating |
 |---|---|
 | **What could the system access?** | The information available through its files, databases, tools, memory and permissions. |
-| **What did the model actually receive?** | The information assembled for this particular invocation. |
-| **What did the model successfully use?** | The information reflected in its reasoning and resulting behavior, to the extent you can establish that through observation and testing. |
+| **What did the model actually receive?** | Which version the lookup returned, which words the application sent, and what survived into the call that produced the answer. |
+| **What did the model successfully use?** | Whether the answer followed the rule and whether it changes when you change the rule. |
 
-Each question leads you toward a different part of the system.
+If the rule was missing, compare the search result with the outgoing request before deciding what to fix. If you know the rule reached the model, check for conflicting instructions.
 
-If the updated requirements were inaccessible, you might investigate permissions.
+You can also try a small experiment. Keep the request for four guests the same. Change only the limit from three to five. The answer should change from “no” to “yes.” A request for two should still get a “yes” in both cases.
 
-If they were accessible but never supplied, you might investigate retrieval.
-
-If they were supplied but overlooked, you might investigate how the information was organized, what other instructions were present, or whether the model could perform the task reliably.
-
-The answer alone rarely tells you which problem occurred.
+A consistent change across repeated trials is evidence that the rule matters. A single correct answer could be a lucky guess.
 
 ## Why this matters
 
