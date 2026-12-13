@@ -1,0 +1,21 @@
+email,expected deadlines,prompt version,actual answer,pass or fail,reason
+File Tuesday.,Tue,current,Tue,pass,Filing identified
+File Tuesday.,Tue,current,empty,fail,Missing filing
+File Tuesday.,Tue,current,Tue,pass,Filing identified
+File Tuesday.,Tue,current,empty,fail,Missing filing
+File Tuesday.,Tue,current,Tue,pass,Filing identified
+File Tuesday.,Tue,revised,Tue,pass,Filing identified
+File Tuesday.,Tue,revised,Tue,pass,Filing identified
+File Tuesday.,Tue,revised,empty,fail,Missing filing
+File Tuesday.,Tue,revised,Tue,pass,Filing identified
+File Tuesday.,Tue,revised,Tue,pass,Filing identified
+Wednesday is the filing deadline.,Wed,current,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,current,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,current,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,current,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,current,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,revised,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,revised,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,revised,Wed,pass,Filing identified
+Wednesday is the filing deadline.,Wed,revised,empty,fail,Missing filing
+Wednesday is the filing deadline.,Wed,revised,Wed,pass,Filing identified
