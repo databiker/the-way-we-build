@@ -9,6 +9,8 @@ Answer the original question in the opening lines. Explain as you would in conve
 
 Combine overlapping evidence, distinguish claims from inferences and explain consequential disagreements. Link primary sources where readers can check them. Keep general principles distinct from product behavior. Explain why outcomes change, when advice fails, and what a reader can reasonably conclude. Check the text against the map. Avoid converting an introduction into a recipe. Give procedures concrete checks and troubleshooting steps when requested.
 
+For subject introductions, open and close with the subject. Explain what different uses have in common and where their behavior diverges. Test your explanation outside the first setting. Remove the longest example mentally. Can a reader still explain the subject, predict a different outcome and say why? Restore missing reasoning before adding examples. A glossary or more scenarios cannot substitute for that connection.
+
 Freeze the complete text before learner review. Correct the first unsupported connection rather than adding a generic FAQ. Save the revision and leave private tests and run notes out of the explanation.
 
 ## Only after the text checkpoint

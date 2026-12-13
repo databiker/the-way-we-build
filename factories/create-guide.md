@@ -12,6 +12,8 @@ Use a research service that can read and cite sources. Record the route and limi
 
 Investigate the assigned question. Read original evidence beyond snippets. Trace a significant claim to the actual experiment, documentation or implementation. Return concise findings with direct links, limits and uncertainty. Surface conflicts with reasons. Audit citations before handoff, and distinguish observed behavior from proposals. Identify anything important the evidence leaves open.
 
+Before drafting a broad introduction, compare the incoming evidence. What different questions did the investigations actually answer? If both only deepen one application, request missing evidence. Keep the map and evidence in the run record, including how they changed scope. In blind trials exclude prior outputs, their outlines, source lists and examples from every production packet.
+
 ## Write and test the explanation
 
 Use [teaching](../.github/skills/teaching/SKILL.md) to write the full answer in `subjects/<slug>/README.md`. Freeze the first draft. Use separate source and curious-reader sessions from [assessment](../.github/skills/assessment/SKILL.md). Investigate blockers, revise, and retry. Test the frozen result independently. Record exact inputs, sources, findings, revisions and unresolved questions in the PR.

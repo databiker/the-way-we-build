@@ -7,11 +7,11 @@ description: Review accuracy, investigate learner questions and independently te
 
 ## Assessor
 
-Before production reserve questions aligned with the request and a variation that changes the answer. Use a credible misconception and a successful control to check the grader. Keep answers, prompts and rubric out of production. For a subject, distinguish conceptual meaning, relationships, causes and limits from practical application. For a procedure, check attempted use. Choose relevant dimensions, not a single overall grade.
+Before production reserve questions aligned with the request and a variation that changes the answer. Use a credible misconception and a successful control to check the grader. Keep answers, prompts and rubric out of production. For a subject, reserve a question that crosses uses and cannot be answered by merely following one example. Distinguish conceptual meaning, relationships, causes and limits from practical application. For a procedure, check attempted use. Choose relevant dimensions, not a single overall grade.
 
 ## Source reviewer
 
-Reopen the decisive primary evidence. Challenge claims, omissions and misleading examples. Compare coverage with the subject map. Report the smallest material gap, its consequence, the evidence and how to retest. For a visual plan, inspect prerequisites, dead ends and missing connections before rendering. Keep this reviewer separate from the learner.
+Reopen the decisive primary evidence. Challenge claims, omissions and misleading examples. Check whether the map itself narrowed the question. Identify a consequence the text explains outside its dominant setting, and point to the reasoning that supports it. If that fails, reopen exploration before editing prose. Report the smallest material gap, its consequence, the evidence and how to retest. For a visual plan, inspect prerequisites, dead ends and missing connections before rendering. Keep this reviewer separate from the learner.
 
 ## Curious learner
 
