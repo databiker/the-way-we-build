@@ -22,3 +22,7 @@ Use a fresh session with only the question and first draft. Collect what the rea
 Give a new reader only the frozen artifact. Record their unaided understanding before revealing reserved questions. Ask what they supplied from prior knowledge. Use the same test with separate readers for comparisons. Grade each criterion with evidence, marking partial or untested outcomes. Do not infer learning from fluent recall or a single simulated reader. For images, show only the export first. Compare the whole sequence against the written baseline as well as the original question. Route failures to the earliest responsible stage.
 
 Adapted methods from [fresh reader testing](https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md), [blind comparison](https://github.com/anthropics/skills/blob/main/skills/skill-creator/agents/comparator.md) and [exercise review](https://github.com/skills/exercise-creator/blob/main/.github/skills/review-exercise/SKILL.md).
+
+## Visual comparison
+
+After the unaided reading, use a separate reviewer for the [two-reference comparison](../../../docs/decisions/illustration.md). Record any point the reader supplied themselves. Keep visual judgment and transfer results separate. A pass on one cannot cancel a failure on the other.

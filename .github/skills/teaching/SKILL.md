@@ -15,6 +15,6 @@ Freeze the complete text before learner review. Correct the first unsupported co
 
 ## Only after the text checkpoint
 
-When visual production is authorized, decide whether the reviewed material benefits from division. Use prerequisites and reader questions to order it. Reuse existing coverage outside blind trials. Account for each essential connection, qualification and intentional omission. Send the reviewed explanation, evidence and precise facts to the illustrator. Request an independent sequence review before rendering.
+When visual production is authorized, decide whether the reviewed material benefits from division. Use prerequisites and reader questions to order it. Reuse existing coverage outside blind trials. Account for each essential connection, qualification and intentional omission. Keep the plan private. Route complete research through the [illustration decision](../../../docs/decisions/illustration.md). Review a multi-page sequence independently before rendering.
 
 Methods adapted from [knowledge synthesis](https://github.com/anthropics/knowledge-work-plugins/blob/main/enterprise-search/skills/knowledge-synthesis/SKILL.md) and [exercise planning](https://github.com/skills/exercise-creator/blob/main/.github/skills/create-exercise-outline/SKILL.md).

@@ -22,7 +22,7 @@ Use [teaching](../.github/skills/teaching/SKILL.md) to write the full answer in 
 
 ## Visual production
 
-Only when requested, use the teaching skill to plan from the reviewed text. Review the sequence before [illustration](../.github/skills/illustration/SKILL.md). Run the [export and reading checks](../README.md#create-a-guide) on each page, then assess the sequence against the written explanation. Preserve original and exported hashes.
+When requested, follow the [illustration decision](../docs/decisions/illustration.md) and [illustration procedure](../.github/skills/illustration/SKILL.md). Keep sequencing and assessment private. For a direct visual request, the complete reviewed research can serve as the explanation. Run the [export and reading checks](../README.md#create-a-guide), compare against both benchmarks and record original and export hashes. A trial may end with a rejected candidate.
 
 ## Deliver or resume
 

@@ -26,7 +26,7 @@ Run the [guide workflow](factories/create-guide.md) for a new question, [improve
 
 Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
-Follow the [visual guide](docs/visual-guide.md). Send the research and selected [reference artwork](design/README.md) to the illustrator.
+For images, [build the illustration request and check for regression](docs/decisions/illustration.md). Use the [visual guide](docs/visual-guide.md) to assess the result. Record the comparison before recommending adoption, even if the reader passed.
 
 Compose for a 1122 × 1402 px portrait canvas. With Pillow installed, export to a separate file and inspect it at reading size.
 

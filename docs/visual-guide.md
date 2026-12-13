@@ -2,7 +2,7 @@
 
 ## Choose references
 
-Choose from the [design menu](../design/README.md) when an asset, finished guide or technique helps explain the subject. Keep the watercolor and ink style and the meanings of recurring objects. Invent the composition freely. If the generation tool cannot receive the originals, disclose that limitation rather than claiming consistency.
+Use the [illustration decision](decisions/illustration.md) for the actual handoff. The following are questions for reviewers after rendering. Keep them out of the creative request.
 
 ## Show how the system works
 
