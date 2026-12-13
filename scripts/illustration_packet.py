@@ -4,6 +4,9 @@ import hashlib
 import json
 from pathlib import Path
 
+IDENTITY = "design/references/visual-identity.png"
+IDENTITY_SHA = "bac12cf54bbd08f2bfb4791d481b7a0a8597d14a"
+
 REVIEW_ONLY = {
     "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
     "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5",
@@ -17,9 +20,12 @@ def blob(data):
 def build(request, research, assets, limit=5):
     if not request.strip() or not research.strip():
         raise ValueError("Original request and complete research required")
-    if not 1 <= len(assets) <= limit:
-        raise ValueError("Choose at least one design image within available capacity")
-    images = {}
+    if not 1 <= len(assets) < limit <= 5:
+        raise ValueError("Reserve one slot for visual identity and choose one to four other assets")
+    identity = Path(IDENTITY)
+    if identity.resolve() != Path.cwd() / identity or blob(identity.read_bytes()) != IDENTITY_SHA:
+        raise ValueError("Missing or changed visual identity reference")
+    images = {IDENTITY: IDENTITY_SHA}
     allowed = {"characters", "objects", "places", "backgrounds"}
     sheet = "design/references/the-world-of-the-way-we-build.png"
     for path in assets:
@@ -37,6 +43,10 @@ def build(request, research, assets, limit=5):
             "images": images}
 
 
+def matches(actual, packet):
+    return actual == packet and list(actual["images"]) == list(packet["images"])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request")
@@ -49,7 +59,7 @@ if __name__ == "__main__":
         packet = build(args.request, args.research.read_bytes().decode(), args.assets, args.limit)
         if args.check:
             actual = json.loads(args.check.read_text(encoding="utf-8"))
-            if actual != packet or list(actual["images"]) != list(packet["images"]):
+            if not matches(actual, packet):
                 raise ValueError("Handoff drift. Compare prompt, images and order with original inputs")
         else:
             print(json.dumps(packet, ensure_ascii=False, indent=2))

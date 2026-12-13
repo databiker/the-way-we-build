@@ -1,0 +1,6 @@
+{
+  "request": "Create a concise 4:5 portrait illustrated guide for reading on a phone. How does prompt caching work?",
+  "research_question": "What is reused between model requests, what determines whether it can be reused, and what changes for the person building an agent?",
+  "source_check": "Independent reviewer reopened OpenAI, Anthropic and vLLM primary documentation. Added the explicit end-of-manual breakpoint and limited partial read claims. Documentation-based, no live inference benchmark.",
+  "original_request": "How does prompt caching work?"
+}

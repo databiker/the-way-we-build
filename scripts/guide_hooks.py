@@ -7,7 +7,7 @@ import sys
 from contextlib import redirect_stdout
 
 from check_guide_canvas import check_canvas
-from illustration_packet import build, blob, REVIEW_ONLY
+from illustration_packet import build, blob, REVIEW_ONLY, IDENTITY, matches
 
 DEFAULTS = list(REVIEW_ONLY)
 SHEET = "design/references/the-world-of-the-way-we-build.png"
@@ -43,8 +43,8 @@ def check(stage, folder):
     research = read(src / "research.md").decode()
     require("https://" in research, "Include primary evidence in research.md")
     actual = load(src / "actual.json")
-    expected = build(job["request"], research, list(actual["images"]))
-    require(actual == expected, "Unexpected prompt, artwork change or missing research")
+    expected = build(job["request"], research, [p for p in actual["images"] if p != IDENTITY])
+    require(matches(actual, expected), "Unexpected prompt, artwork change or missing research")
     fields(job, "source_check")
     if stage == "illustrate":
         return expected
@@ -73,7 +73,7 @@ def check(stage, folder):
         require(p.suffix.lower() in {".png", ".webp", ".jpg"} and
                 (p.parent == Path("design/references") or
                  (len(p.parts) == 3 and p.parts[0] == "guides" and p.stem == p.parent.name))
-                and ref != SHEET and p.resolve() == Path.cwd() / ref, "Expected a finished page")
+                and ref not in {SHEET, IDENTITY} and p.resolve() == Path.cwd() / ref, "Expected a finished page")
         sha = blob(read(p))
         require(sha not in [digest, packet["original"], *earlier.values(), *actual["images"].values()],
                 "Candidate, earlier pages and generation inputs must be distinct")

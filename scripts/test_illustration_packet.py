@@ -9,7 +9,7 @@ import unittest
 import zlib
 
 from guide_hooks import check, changed, DEFAULTS, SHEET
-from illustration_packet import build
+from illustration_packet import build, IDENTITY, IDENTITY_SHA, blob
 
 
 def write(path, value):
@@ -26,10 +26,13 @@ def git(*args):
 
 class Hooks(unittest.TestCase):
     def setUp(self):
+        identity = Path(IDENTITY).read_bytes()
+        self.assertEqual(blob(identity), IDENTITY_SHA)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.addCleanup(os.chdir, Path.cwd())
         os.chdir(temp.name)
+        write(IDENTITY, identity)
         git("init", "-q")
         git("-c", "user.name=Fixture", "-c", "user.email=test@example.org",
             "commit", "--allow-empty", "-m", "Empty base")
@@ -68,13 +71,33 @@ class Hooks(unittest.TestCase):
     def test_free_choice_and_exact_prompt(self):
         self.run_stage("research")
         self.assertEqual(self.run_stage("illustrate")["prompt"], "Teach me\n\n<research>\n" + self.notes + "\n</research>")
-        self.assertEqual(list(build("x", "y", [SHEET])["images"]), [SHEET])
+        self.assertEqual(list(build("x", "y", [SHEET])["images"]), [IDENTITY, SHEET])
         for assets in [[], DEFAULTS, [self.asset] * 2, ["../x.png"], [self.asset] * 6]:
             with self.assertRaises(ValueError):
                 build("x", "y", assets)
         write(self.src / "actual.json", dict(self.actual, prompt="Force a cutaway"))
         with self.assertRaises(ValueError):
             self.run_stage("illustrate")
+
+    def test_identity_required_first(self):
+        for order in [[self.asset], [self.asset, IDENTITY]]:
+            wrong = {path: self.actual["images"][path] for path in order}
+            write(self.src / "actual.json", dict(self.actual, images=wrong))
+            with self.assertRaises(ValueError):
+                self.run_stage("illustrate")
+        write(IDENTITY, "changed")
+        with self.assertRaises(ValueError):
+            build("x", "y", [self.asset])
+
+    def test_capacity(self):
+        choices = [f"design/objects/item{i}.png" for i in range(5)]
+        for path in choices:
+            write(path, path)
+        self.assertEqual(list(build("x", "y", choices[:4])["images"]), [IDENTITY, *choices[:4]])
+        with self.assertRaises(ValueError):
+            build("x", "y", choices)
+        with self.assertRaises(ValueError):
+            build("x", "y", [IDENTITY])
 
     def test_missing_and_changed(self):
         with self.assertRaises(FileNotFoundError):

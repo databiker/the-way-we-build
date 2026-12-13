@@ -10,4 +10,4 @@ Write for the operator, the person who engineers how work gets done with AI.
 - Look for the insight that changes how the reader sees the subject. Let the evidence determine whether it’s surprising.
 - Check understanding with a fresh reader who sees only the artifact under review. Use recurring misunderstandings as evidence when proposing improvements to the production process.
 
-Follow the [README](../README.md) for production and delivery. For illustrated work [run the lifecycle checks](../docs/decisions/illustration.md). Use freely selected design assets for creation. Keep earlier guides for evaluation only. Work on the assigned branch. Do not merge or publish without explicit approval.
+Follow the [README](../README.md) for production and delivery. For illustrated work [run the lifecycle checks](../docs/decisions/illustration.md). Use the automatic visual identity specimen plus freely selected design assets for creation. Keep earlier guides for evaluation only. Work on the assigned branch. Do not merge or publish without explicit approval.

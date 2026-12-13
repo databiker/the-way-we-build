@@ -1,8 +1,16 @@
 # Illustration decisions and regression record
 
+## 004 · Separate the book’s style from page composition
+
+Active on the experiment branch. Decision 003 still governs separate evaluations. The fixed first image is the [visual identity specimen](../../design/references/visual-identity.png). Its paper, ink, colors, lettering and materials belong to the series. Its placement of objects, example lettering and ornaments carry no requirements for a new composition. The world overview describes recurring subjects and remains optional.
+
+The builder verifies the original specimen and reserves the first of five image slots. Choose the remaining artwork for the question. Never add the specimen manually or append design instructions to the request. A replacement specimen requires a reviewed change to its pinned Git blob and a comparison against the old version. Assess family resemblance independently of visual explanation, legibility and reader transfer.
+
+[See the controlled inputs and results](../../experiments/visual-identity/README.md). This is an owner-directed trial. The matching prompt and research allow comparison, but replacing a single asset and resampling cannot establish a general effect.
+
 ## 003 · Give earlier work to the evaluator
 
-Active on the experiment branch. Supersedes the fixed illustrator references in 001. Choose the visual language that fits the question. The illustrator receives the original request, complete reviewed research and their choice of design assets. Keep finished pages, scores, reviewer notes and layout directions out of that handoff. A design overview is optional. No character or composition is mandatory.
+Supersedes the fixed illustrator references in 001. Choose the visual language that fits the question. The illustrator receives the original request, complete reviewed research and their choice of design assets. Keep finished pages, scores, reviewer notes and layout directions out of that handoff. A design overview is optional. No character or composition is mandatory.
 
 The unaided reader gets one export. A separate visual evaluator gets the new image and at least two earlier pages. Compare what the pictures explain. A novel composition can win. Do not grade similarity to a template.
 
@@ -16,7 +24,7 @@ Save the verbatim `request` and the question the research should resolve as `res
 
 ### Before illustration
 
-Select one to five original images from characters, objects, places or backgrounds. The [design overview](../../design/references/the-world-of-the-way-we-build.png) is also eligible. Use separate originals when available. A blind trial uses only individual originals. Choose freely within the tool’s capacity.
+In addition to the automatic specimen, select one to four original images from characters, objects, places or backgrounds. The [design overview](../../design/references/the-world-of-the-way-we-build.png) is also eligible. Use separate originals when available. A blind trial uses the specimen and individual originals. Choose freely within the tool’s capacity.
 
 ```sh
 request=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["request"])' "$s/request.json")
