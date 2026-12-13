@@ -1,35 +1,46 @@
 # What is an eval?
 
-An **eval** is a repeatable test that compares what an AI system did with what you wanted. Before you trust a perfect score, try to find a bad result that would still pass.
+An **eval** is a repeatable test that compares what an AI system actually did with what you needed it to do.
 
-![The agent adds bug three times but drops urgent once. Checking only for bug scores three out of three. Checking for both labels scores two out of three.](what-is-an-eval.png)
+Imagine you’ve rewritten the instructions for a calendar assistant. It finally knows how to rename a meeting and extend it. Would you give everyone the update?
 
-## How can a perfect score hide a mistake?
+![An eval uses saved calendar cases and a runner to compare two versions. The new version passes two of three cases, but it leaves a duplicate on Tuesday when moving a meeting to Wednesday. The team holds the change.](what-is-an-eval.png)
 
-Suppose you want to let an agent label GitHub issues without waiting for your approval. Give it one **case**. An issue already carries `urgent`. Ask the agent to add `bug` and keep `urgent`.
+## When is one worth building?
 
-Each **trial** starts from the same saved issue. After each attempt, record what the agent said and read the labels back from the issue. In this fictional example, every reply says “Done!” Only the labels reveal what happened.
+Start when you expect to make the same judgment again. A mistake you’ve corrected twice, a task you want to delegate or a costly failure you can reproduce gives you a first case. For a one-off draft you can check immediately, reading it yourself may be enough.
 
-A **grader** decides whether a result passes. Here we can express the rule in code. Grade the same saved results twice.
+Save a failure while you still remember what a correct result would look like. Run the check before adopting new instructions, tools or models. If a change breaks something that used to work, you’ve caught a **regression**.
 
-| Final labels | Contains bug | Contains both |
-| --- | --- | --- |
-| bug, urgent | Pass | Pass |
-| bug | Pass | Miss |
-| bug, urgent | Pass | Pass |
+## What would I put in my repository?
 
-**The agent never ran again.** The score dropped because we changed what counted as success. A team comparing scores across versions should keep the cases and grader fixed, or rescore both sets of saved outcomes under the new rule.
+This example takes two files. You can choose different formats. A Markdown rubric can explain how to judge a summary. A calendar change lends itself to a check in code.
 
-[Run the scoring example](source/score.py) with `python3 source/score.py` from this directory. It uses invented outcomes and makes no network requests.
+| File | What it does |
+| --- | --- |
+| [cases.json](source/cases.json) | Stores each request, the starting calendar, the expected calendar and whether the task is critical. |
+| [run.py](source/run.py) | Gives each version a fresh copy of each case, grades the results and prints a comparison. |
 
-## Would you let it run unattended?
+Save both files together and run `python3 run.py` in that directory. The demo uses only the Python standard library. Two small functions simulate the versions offline. No AI service or real calendar is involved.
 
-These three trials give you a reason to investigate. They cannot tell you how often the agent will fail across your backlog. Look at the recorded tool calls. GitHub lets a client [add labels](https://docs.github.com/en/rest/issues/labels#add-labels-to-an-issue) or [replace the list](https://docs.github.com/en/rest/issues/labels#set-labels-for-an-issue). Replacing it with just `bug` could explain the missing label. The final labels alone cannot prove the cause.
+## Follow one case
 
-Try an issue carrying both `urgent` and `billing`. Our improved grader still passes if the agent drops `billing`. If the real requirement is to preserve every existing label, derive the expected set from each issue’s starting labels. Save this case and rerun it alongside the original after the fix.
+**Request** — Move Tuesday’s Team Sync to Wednesday and keep the guests.
 
-## What carries over to other tasks?
+A **case** describes the job. A **trial** is one attempt at it. A **grader** checks the evidence. Here it compares the entire resulting calendar with the expected calendar, ignoring entry order.
 
-For a booking agent, check the reservation record. For a summary, a human reviewer might compare the decisions in the original notes with the decisions in the summary. The evidence and grading method depend on the job. A collection of cases lets you see which kinds of work the system handles well.
+- **What should change?** Team Sync moves to Wednesday at 10.
+- **What should stay?** The guests, meeting length and unrelated Friday lunch.
+- **What must disappear?** The Tuesday copy of Team Sync.
 
-[Research and implementation notes](source/research.md)
+Checking only Wednesday would let a duplicate through. Checking every event in a real shared calendar could also flag unrelated edits by other people. This demo uses isolated copies so you know who changed what.
+
+## How do you use the result?
+
+The old version passes one case out of three. The new version passes two, but breaks the one task we designated critical. **Hold the change.** Fix the duplicate and run all three cases again.
+
+Try it yourself. In a local copy of `run.py`, replace `calendar.append(dict(calendar[0], day="Wednesday"))` with `calendar[0]["day"] = "Wednesday"`. Predict which row will change. The new version should now pass all three cases.
+
+For an actual agent, replace the two example functions with calls to the versions under test. Give each an isolated calendar, then read its state back. Keep cases and grading rules fixed. Repeat trials when results vary. A single miss warrants investigation and cannot establish a reliable failure rate.
+
+[Research and design notes](source/research.md) · [Follow-up example on how a grader can miss a mistake](source/score.py)
