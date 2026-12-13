@@ -2,6 +2,18 @@
 
 Give readers a place they recognize and a detail they can follow. A gold flower on a folder and a loose page tells them where the passage came from. If the page disappears, they can see what the model lost even though the source is still available.
 
+## Brief the illustrator
+
+Choose the individual images that carry this lesson. Send those originals with the research and explain what each represents. For example, a guide about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
+
+The reader is the operator. Let them see the evidence and make the decision. A pencil marking a work order or two records laid side by side can put them at the bench. Introduce a person only when the lesson needs that particular role.
+
+When the reader needs to follow a relationship, give the illustrator one sentence of visual direction and leave the layout open. For example, “Follow two possible replies through the same grading rule so the reader can see why a true answer can still miss the lesson.”
+
+When the owl has a practical insight, let it speak directly to the reader at the close. Choose a pose that fits the thought and make it clear who is speaking. A question like “What did you notice that the agent should check next time?” gives the reader something to try.
+
+At review, compare the recurring details with the individual originals. Follow the [image-only reading procedure](../README.md#create-a-guide) before calling the page ready. Record the images actually sent and their revisions in the pull request alongside the independent reading.
+
 ## The workshop
 
 ![The worker reads a work order at the green desk. The owl watches from the filing cabinet, with the noticeboard, manuals, tools and inspection press within reach.](places/workshop.png)
