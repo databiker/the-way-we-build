@@ -1,0 +1,8 @@
+{
+  "export": "6f6ef8ad93c1b1788a8e9dbd358a9e1a655219fc",
+  "unaided": "Two coding agents sharing a folder can overwrite unfinished edits or stage each other’s files. Giving each agent a separate Git worktree and branch lets them edit, stage, and commit independently while sharing the same repository.\n\nThe example shows where that independence ends. Both agents change the same line, so someone still has to resolve the conflict when the branches merge. Worktrees also provide no security isolation or exclusive access to resources like server ports.",
+  "probe": "A stages a new test in its worktree. Before A commits, B starts its own test suite in a second worktree on the same machine. Will it run A's new test? What if both suites require the same fixed port? Separate anything you supplied from prior knowledge.",
+  "application": "B won’t run A’s staged test under ordinary circumstances. Each worktree has separate files and a separate staging area. Both suites can still compete for the same fixed port.",
+  "inferred": "If both suites try to bind the same address and port simultaneously, the second will typically fail with an “address already in use” error. Use separate ports or run the suites sequentially.",
+  "verdict": "pass"
+}

@@ -28,7 +28,7 @@ Follow the [editorial principles](.github/copilot-instructions.md). Start with t
 
 For illustrated work, [run the factory hooks](docs/decisions/illustration.md) starting before research. The builder attaches the [visual identity specimen](design/references/visual-identity.png) first. The illustrator chooses up to four other design assets. Give the export alone to the reader and the export plus earlier examples to a separate evaluator. Record both judgments.
 
-Compose for a 1122 × 1402 px portrait canvas. With Pillow installed, export to a separate file and inspect it at reading size.
+Install Pillow 10 or newer for image checks. The builder adds the 4:5 portrait requirement. Export to a separate file. If the original misses the aspect ratio by more than 2%, regenerate it. The finished PNG must be exactly 1122 × 1402 px. The comparison hook generates a 390 px preview for the evaluator.
 
 ```sh
 python3 scripts/export_guide_canvas.py original.png guide.png

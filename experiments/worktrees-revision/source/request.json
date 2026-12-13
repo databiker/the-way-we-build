@@ -1,0 +1,5 @@
+{
+  "request": "Create an illustrated guide called “Why give each coding agent its own Git worktree?” Make the difference between sharing a folder and sharing a repository unmistakable. Tell the story in pictures and at most 55 words of large phone-readable lettering. Show how conflicting edits can still meet at merge without printing code or conflict markers.",
+  "research_question": "What does a separate worktree isolate, what stays shared, and what can still collide?",
+  "source_check": "Checked Git worktree documentation and reproduced independent staging, shared branch visibility and a merge conflict in a temporary repository with Git 2.56.1."
+}

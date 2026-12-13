@@ -2,11 +2,11 @@
 import json
 import os
 from pathlib import Path
-import struct
+from PIL import Image
 import subprocess
 import tempfile
 import unittest
-import zlib
+from export_guide_canvas import export
 
 from guide_hooks import check, changed, DEFAULTS, SHEET
 from illustration_packet import build, IDENTITY, IDENTITY_SHA, blob
@@ -49,8 +49,7 @@ class Hooks(unittest.TestCase):
         write(self.src / "research.md", self.notes)
         self.actual = build("Teach me", self.notes, [self.asset])
         write(self.src / "actual.json", self.actual)
-        header = b"IHDR" + struct.pack(">IIBBBBB", 1122, 1402, 8, 2, 0, 0, 0)
-        write(self.image, b"\x89PNG\r\n\x1a\n\0\0\0\r" + header + struct.pack(">I", zlib.crc32(header)))
+        Image.new("RGB", (1122, 1402)).save(self.image)
         write(self.folder / "README.md", "![test](case.png) [research](source/research.md)")
 
     def run_stage(self, stage):
@@ -70,7 +69,7 @@ class Hooks(unittest.TestCase):
 
     def test_free_choice_and_exact_prompt(self):
         self.run_stage("research")
-        self.assertEqual(self.run_stage("illustrate")["prompt"], "Teach me\n\n<research>\n" + self.notes + "\n</research>")
+        self.assertEqual(self.run_stage("illustrate")["prompt"], "Teach me\n\nCompose a full-page 4:5 portrait illustration for a 1122 × 1402 px canvas. Keep essential text readable at phone width.\n\n<research>\n" + self.notes + "\n</research>")
         self.assertEqual(list(build("x", "y", [SHEET])["images"]), [IDENTITY, SHEET])
         for assets in [[], DEFAULTS, [self.asset] * 2, ["../x.png"], [self.asset] * 6]:
             with self.assertRaises(ValueError):
@@ -88,6 +87,30 @@ class Hooks(unittest.TestCase):
         write(IDENTITY, "changed")
         with self.assertRaises(ValueError):
             build("x", "y", [self.asset])
+
+    def test_original_before_export_and_review(self):
+        original = self.src / "case-original.png"
+        for size in [(1536, 1024), (900, 900), (1024, 1536), (821, 1000)]:
+            Image.new("RGB", size).save(original)
+            with self.assertRaisesRegex(ValueError, "4:5"):
+                export(original, self.folder / "bad.png")
+            self.assertFalse((self.folder / "bad.png").exists())
+            with self.assertRaisesRegex(ValueError, "4:5"):
+                self.run_stage("reader")
+        Image.new("RGB", (801, 1000)).save(original)
+        export(original, self.image)
+        self.review()
+        self.run_stage("pr")
+
+    def test_phone_preview(self):
+        self.review()
+        preview = self.src / "phone.png"
+        with Image.open(preview) as phone:
+            self.assertEqual(phone.size, (390, 487))
+        self.assertNotIn("phone", self.run_stage("reader"))
+        Image.new("RGB", (390, 487), "red").save(preview)
+        with self.assertRaisesRegex(ValueError, "stale"):
+            self.run_stage("pr")
 
     def test_capacity(self):
         choices = [f"design/objects/item{i}.png" for i in range(5)]

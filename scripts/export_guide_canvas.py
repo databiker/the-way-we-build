@@ -6,13 +6,14 @@ from tempfile import NamedTemporaryFile
 
 from PIL import Image, ImageOps
 
-from check_guide_canvas import CANVAS, check_canvas
+from check_guide_canvas import CANVAS, check_canvas, check_composition
 
 
 def export(source, destination):
     if source.resolve() == destination.resolve():
         raise ValueError("Choose a separate output path to preserve the source PNG.")
     with Image.open(source, formats=["PNG"]) as image:
+        check_composition(image.size)
         image.load()
         with NamedTemporaryFile(dir=destination.parent, delete=False) as temp:
             pending = Path(temp.name)

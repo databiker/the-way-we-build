@@ -1,5 +1,11 @@
 # Illustration decisions and regression record
 
+## 005 · Check the source before fitting it to the page
+
+Owner-directed change to 004. The builder adds the publication format to every request while leaving the composition open. The [first caching render](../../experiments/prompt-caching/first/original.png) was 1536 × 1024. Fitting it to the right canvas hid the failure. Reject sources whose width divided by height differs from 0.8 by more than 2% before export and on review of retained originals. This allowance accommodates small renderer rounding differences. The final export still requires exactly 1122 × 1402. Geometry alone cannot detect blank bands painted inside an image or establish legibility.
+
+[Worktree trial](../../experiments/git-worktrees/README.md) · One new topic tests the workflow. It cannot establish a general improvement in quality.
+
 ## 004 · Separate the book’s style from page composition
 
 Active on the experiment branch. Decision 003 still governs separate evaluations. The fixed first image is the [visual identity specimen](../../design/references/visual-identity.png). Its paper, ink, colors, lettering and materials belong to the series. Its placement of objects, example lettering and ornaments carry no requirements for a new composition. The world overview describes recurring subjects and remains optional.
@@ -36,10 +42,10 @@ Replace the example asset with the illustrator’s selections. Use the returned 
 
 ### After illustration
 
-Save the publication export as `$g/<guide-id>.png` and the distinct original as `$s/<guide-id>-original.png`. When identical, one file suffices.
+With Pillow 10 or newer run `python3 scripts/export_guide_canvas.py original.png "$g/$(basename "$g").png"`. Regenerate on aspect failure. Save the publication export as `$g/<guide-id>.png` and the distinct original as `$s/<guide-id>-original.png`. When identical, one file suffices.
 
 1. Run `python3 scripts/guide_hooks.py reader "$g"`. Open the actual image in a fresh session with the returned question only. Capture the unaided answer before asking the reserved probe. Save `reader.json` under source with the export hash in `export`, the answer in `unaided`, then `probe`, `application`, `inferred` and an independently assessed `verdict` of pass or hold.
-2. Run `python3 scripts/guide_hooks.py compare "$g" > "$s/packet.json"`. The evaluator opens the actual candidate and every file in `earlier` at equal width. Keep the reader’s answers and previous verdicts private. The defaults are Anatomy of an Agent and Anatomy of an Agent Harness. To vary the comparison, set `compare` in request.json to an array of at least two distinct earlier guide PNGs or finished design references before evaluation. Choose examples for relevant teaching strengths. Include contrasting approaches when useful.
+2. Run `python3 scripts/guide_hooks.py compare "$g" > "$s/packet.json"`. The command creates or replaces the reserved preview at `source/phone.png`. Commit it with the evidence. The evaluator opens `phone.path` at native size, then the actual candidate and every file in `earlier` at equal width. Keep the reader’s answers and previous verdicts private. The defaults are Anatomy of an Agent and Anatomy of an Agent Harness. To vary the comparison, set `compare` in request.json to an array of at least two distinct earlier guide PNGs or finished design references before evaluation. Choose examples for relevant teaching strengths. Include contrasting approaches when useful.
 3. For each earlier page record what the new image does better, what it loses and the visible evidence. If there is no gain or loss, say why. Cover the paragraphs and trace the mechanism. Inspect what a second look reveals, the factual accuracy of symbols and arrows, and readability at phone width. Judge whether the page belongs in the same book on those merits. Do not require a cutaway, a robot, a particular density or a repeated structure.
 4. Save `source/comparison.json` with the full packet object in `packet`. Under `comparisons` key each entry by the exact earlier path with `gain`, `loss` and `evidence`. Add top-level `mechanism`, `second_look`, `readability`, `accuracy` and `verdict`. Only pass or hold. A material issue holds the page even if readers pass.
 

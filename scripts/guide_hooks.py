@@ -6,7 +6,8 @@ import subprocess
 import sys
 from contextlib import redirect_stdout
 
-from check_guide_canvas import check_canvas
+from PIL import Image
+from check_guide_canvas import check_canvas, check_composition
 from illustration_packet import build, blob, REVIEW_ONLY, IDENTITY, matches
 
 DEFAULTS = list(REVIEW_ONLY)
@@ -51,6 +52,9 @@ def check(stage, folder):
 
     image = folder / (folder.name + ".png")
     original = src / (folder.name + "-original.png")
+    if original.exists():
+        with Image.open(original, formats=["PNG"]) as source:
+            check_composition(source.size)
     with redirect_stdout(sys.stderr):
         check_canvas(image)
     digest = blob(read(image))
@@ -79,6 +83,17 @@ def check(stage, folder):
                 "Candidate, earlier pages and generation inputs must be distinct")
         earlier[ref] = sha
     packet["earlier"] = earlier
+    preview = src / "phone.png"
+    if stage == "compare":
+        with Image.open(image, formats=["PNG"]) as page:
+            page.thumbnail((390, page.height), Image.Resampling.LANCZOS)
+            # Replace any prior preview without following a destination symlink.
+            preview.unlink(missing_ok=True)
+            page.save(preview)
+    with Image.open(preview, formats=["PNG"]) as phone:
+        require(phone.size == (390, 487), "Expected 390 px phone preview")
+        phone.verify()
+    packet["phone"] = {"path": str(preview), "blob": blob(read(preview))}
     if stage == "compare":
         return packet
     review = load(src / "comparison.json")

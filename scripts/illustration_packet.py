@@ -4,6 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 
+from check_guide_canvas import CANVAS
+
+FORMAT = (f"Compose a full-page 4:5 portrait illustration for a {CANVAS[0]} × {CANVAS[1]} px canvas. "
+          "Keep essential text readable at phone width.")
+
 IDENTITY = "design/references/visual-identity.png"
 IDENTITY_SHA = "bac12cf54bbd08f2bfb4791d481b7a0a8597d14a"
 
@@ -39,7 +44,7 @@ def build(request, research, assets, limit=5):
         if digest in REVIEW_ONLY.values() or digest in images.values():
             raise ValueError(f"Benchmark or repeated image at {path}")
         images[path] = digest
-    return {"prompt": request + "\n\n<research>\n" + research + "\n</research>",
+    return {"prompt": request + "\n\n" + FORMAT + "\n\n<research>\n" + research + "\n</research>",
             "images": images}
 
 
