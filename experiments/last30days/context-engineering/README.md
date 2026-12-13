@@ -1,0 +1,20 @@
+🌐 last30days · context engineering · Nov 13 to Dec 13, 2026 · v4.10.0
+
+**Coverage** - The direct network searches failed. Last30Days selected 12 matches from 32 public GitHub records collected for this run. Two dated web sources supplement those results. The findings describe these projects. They cannot establish broader community consensus.
+
+**The same answer can be right yesterday and wrong today** - In a [December 12 returns-assistant experiment](https://github.com/rakheen-dama/agentic-system-design/pull/2), a customer first received a refusal, then reported that the item arrived broken. The developer compared runs with and without an explicit update to the case. On a local Qwen3.5 4B model, the assistant handled the change correctly in none of three trials without the update and all three with it. That is a small test on one setup. Its most reusable contribution is the record of exactly what the model received before and after the customer changed the facts.
+
+**A smaller request can cost more** - The [same developer](https://github.com/rakheen-dama/agentic-system-design/pull/2) measured what happened when a separate agent handled a warranty question. The parent received 442 additional tokens instead of 1,250. The whole job took seven calls and about 49 seconds instead of two calls and about 10 seconds. The local agents shared one inference server. A team measuring only the parent’s context would have called this a win.
+
+**A summary can leave a gap** - On December 10, [June’s maintainers](https://github.com/sboy99/june/pull/200) merged a fix for a turn that could fall out of the conversation before a summary covered it. They added a test that checks whether every removed turn was accounted for. They also tested a second failure involving an oversized tool result. Keeping the newest result in full could exceed the space reserved for the request. The revised implementation shortens it and stops if the request still cannot fit. The two tests ask different questions. Did the request fit? Did important history disappear while making it fit?
+
+**Who decides what a metric means?** - A December 9 change to [Context Workbench](https://github.com/rdelgd/context-workbench/pull/1) treats metric definitions as business decisions. It proposes separate checks for whether deployed definitions match their source and whether an AI system answers benchmark questions correctly. A change that raises a score still needs approval if it changes the meaning of the metric. The contribution consists of procedures with explicit gaps and unexecuted acceptance cases. It is evidence of a design choice, not a measured improvement.
+
+**Practitioners are making context inspectable** - A [December 12 teaching project](https://github.com/markus-walter-ai/personal-tech-academy/pull/37) pairs an offline context manager with exercises for tracing which messages stay, which are cleared and which identifiers survive. A [December 8 preprint](https://arxiv.org/abs/2612.12444) proposes a reusable record of the information that should accompany work across sessions. [Flowda’s December 8 practitioner article](https://flowda.ai/blog/prompt-engineering-vs-context-engineering) suggests checking whether the model had the evidence it needed before rewriting an instruction. These are ways to investigate behavior. Their authors do not establish a common performance gain across systems.
+
+**Patterns in this sample**
+
+1. **Track changes to facts.** When a user corrects an earlier statement, check which version reaches the next decision.
+2. **Measure the whole task.** A reduction in one agent’s input can move work to other calls. Record total time and outcome alongside token counts.
+3. **Test what survives.** Accounting for each removed message catches gaps. A separate check is needed to establish whether the summary preserved its meaning.
+4. **Keep authority visible.** The person who defines a business rule and the person who optimizes the model’s answer may be judging different things.

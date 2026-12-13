@@ -1,0 +1,14 @@
+{
+  "01": {
+    "before": "What happens when you send a message?",
+    "asset": "01-training-and-context-revised.png"
+  },
+  "02": {
+    "before": "Having access to information is different from seeing it",
+    "remove_mermaid": true,
+    "continuity": "The lesson\u2019s project is a booking app. Yesterday\u2019s requirement was \u201cAt most 3 guests per booking.\u201d"
+  },
+  "03": {
+    "before": "Three questions worth asking"
+  }
+}

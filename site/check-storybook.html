@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Storybook browser checks</title>
+<pre aria-live="polite">Checking the book…</pre>
+<iframe title="Book under test"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+const result = document.querySelector('pre');
+const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+function check(condition, reason) {
+  if (!condition) throw new Error(reason);
+}
+frame.onload = async () => {
+  const win = frame.contentWindow, doc = frame.contentDocument;
+  const lines = [];
+  try {
+    for (const [width, height] of [[320,700], [390,844], [768,1024], [1440,960]]) {
+      frame.width = width;
+      frame.height = height;
+      for (const view of ['cover', 'chapter', 'lesson']) {
+        win.location.hash = view;
+        await paint();
+        const section = doc.getElementById(view);
+        check(!section.hidden && doc.activeElement === section.querySelector('h1'), view + ' heading focus');
+        for (const img of section.querySelectorAll('img')) {
+          img.loading = 'eager';
+          await img.decode();
+        }
+        await paint();
+        check(doc.documentElement.scrollWidth <= width, view + ' overflow at ' + width);
+      }
+      const plates = doc.querySelectorAll('.plate');
+      check(plates.length > 0, 'missing illustration buttons');
+      for (const plate of plates) {
+        plate.focus();
+        plate.click();
+        await paint();
+        const dialog = doc.querySelector('dialog');
+        check(dialog.open, 'open diagram');
+        await dialog.querySelector('img').decode();
+        doc.getElementById('zoom').click();
+        check(dialog.querySelector('img.large'), 'zoom');
+        doc.getElementById('zoom').click();
+        check(!dialog.querySelector('img.large'), 'fit');
+        doc.getElementById('close').click();
+        check(!dialog.open && doc.activeElement === plate, 'close and restore focus');
+      }
+      const heading = doc.querySelector('article h2:last-of-type');
+      heading.querySelector('a').click();
+      await paint();
+      check(doc.activeElement === heading, 'section link focus');
+      lines.push(width + ' px passed · cover, chapter, lesson, section links, ' + plates.length + ' diagrams');
+      result.textContent = lines.join('\n');
+    }
+    result.textContent += '\nAll widths passed.';
+  } catch (error) {
+    result.textContent = lines.concat('FAILED at ' + frame.width + ' px · ' + error).join('\n');
+  }
+};
+frame.src = 'index.html';
+</script>
+</html>

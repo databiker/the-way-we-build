@@ -1,0 +1,13 @@
+Illustrate this brief using our design language. Create an inline illustrated figure for a lesson on how models use evidence. Warm ivory parchment, confident dark ink contours and richly textured watercolor. Use the attached original desk as the visual reference for a model input, seen straight overhead in a tight crop showing just the green leather writing surface with narrow honey oak edge, gold rules and brass corners. Omit the lamp, pen, drawers, legs, characters, room and any extra ornaments. Portrait 4:5. No poster title. Very large crisp dark navy serif lettering on cream, readable on a narrow phone.
+
+Show three separate inputs stacked vertically for comparison. Keep the same question and same documents in every input so the reader can follow one gold flower from first to middle to last among the documents. Each input gets its own identical shallow full-width desk surface with a single horizontal row. Above each desk on the parchment put its bold left aligned label, respectively “Evidence first”, “Evidence in the middle”, “Evidence last”.
+
+Paint each row with exactly six items aligned and fully visible. At far left a blue square note with a large cream question mark, then a little space, then FIVE upright paper documents side by side. In each set of five, four ordinary ivory pages marked A B C D in that order have a few fine blue ink strokes under their large letters. The fifth is a special golden yellow page with a large, distinctive dark outlined orange-gold daisy flower and a few ink strokes, no letter. It is the evidence. All pages the same size and lighting. Give the paper dimensionality with curled corners and small contact shadows. Precisely follow these three rows from left to right, substituting the painted flower page for FLOWER:
+?   FLOWER  A  B  C  D
+?   A  B  FLOWER  C  D
+?   A  B  C  D  FLOWER
+The three flower pages form a diagonal. No arrows, no numbers, no other marks. The question note occupies the same separate spot at far left every time.
+
+Below, directly on the parchment, set this exact result in generously sized dark ink-blue serif type over four or five balanced lines, as easy to read as the labels:
+“Several tested models performed worse when the evidence was in the middle. The effect varied by model and task.”
+No other text. Use the entire canvas with snug margins and breathing room between comparisons.

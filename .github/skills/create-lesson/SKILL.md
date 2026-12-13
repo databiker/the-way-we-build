@@ -1,0 +1,31 @@
+---
+name: create-lesson
+description: Turn a subject question or existing research into a sourced explanation, lesson plan, written lesson or illustrated chapter. Resume at the first changed input.
+---
+
+# From a question to a lesson
+
+Keep one topic on one branch. The host performs the research, writing and judgment. The Python tools track revisions and assemble reviewed images. A request for a research report ends with research. A request for a complete lesson can proceed through the whole sequence. Keep single-image guide requests on the [guide route](../../../README.md#create-a-guide).
+
+## Start or resume
+
+Run `python3 scripts/lesson_flow.py lessons/TOPIC init` once for a new topic. Use `status` to see the next action and paths. Edit flow.json to name the research reports or point to existing work. Paths are relative to that file. For an existing chapter see the [worked run](../../../experiments/context-engineering/flow.json).
+
+After checking a stage, use `python3 scripts/lesson_flow.py lessons/TOPIC record STAGE`. A record says which files were used. It cannot establish that a claim is true or that somebody understood it. Recheck affected work before recording it again. Preserve a good existing output when the changed evidence still supports it. Never run a loop that blindly records every stage.
+
+## Follow the question
+
+1. **question** — Preserve the request, audience, prior knowledge and desired outcome. List the relationships the reader needs to understand. For a narrow task follow the actual procedure. Search existing coverage before commissioning work.
+2. **research** — Assign a different uncertainty to each report. Start with primary evidence and trace a real example. Choose the [research methods](methods.md) that fit the question. Record sources, dates, observations, limitations and failed searches. One strong report can suffice.
+3. **synthesis** — Read the reports together using [Knowledge Synthesis](../knowledge-synthesis/SKILL.md). Group by claim, count repeated citations once, surface disagreements and distinguish observations from inference. Trace pivotal claims to the originals. Return unresolved questions to research.
+4. **documentation** — Give [Documentation Writer](../documentation-writer/SKILL.md) the question, synthesis and underlying evidence. Write the complete explanation before dividing it. Define terms, preserve limits and show why the distinctions change a decision. Check each claim against the evidence. Follow any requested outline approval. A reader asking for an explanation can stop here.
+5. **plan** — Map the explanation to one lesson or a sequence. Give each lesson a question, prerequisites, evidence, a takeaway, a way to test it in a different setting and explicit omissions. Check for gaps, duplication and premature assumptions. Reuse existing material where it holds up. A document heading alone is no reason to create a lesson.
+6. **lesson** — Write section.md for the selected lesson. Read it without the surrounding chapter. Check the opening answer, causal links, uncertainties and transfer question against the plan. Revise the text before commissioning art.
+7. **visuals** — For an illustrated edition, identify only relationships made clearer by a picture. Write visual-plan.md and placement.json alongside section.md. Follow the [brief format](../../../experiments/context-illustration-comparison/visual-plan.md) and [placement example](../../../experiments/context-illustration-comparison/placement.json). Give each illustration one teaching job. A text-only request ends at lesson.
+8. **review** — Follow the [illustration controller](../../../experiments/context-illustration-comparison/controller.md) using the selected lesson directory. Review each figure separately. Assemble and give a fresh reader only the finished lesson. Compare their unaided explanation to the original question and the plan. Fix the earliest cause of a missed distinction. Run `python3 scripts/lesson_flow.py lessons/TOPIC check` to verify the stored files and reader record. Publication is separate.
+
+For another lesson, reuse the same question, reports, synthesis, documentation and plan paths in a separate flow.json with its own lesson directory and checkpoints. Keep unfinished lessons visible in the plan.
+
+## Website edition
+
+For an illustrated web lesson, continue from the reviewed assembly through [the Option D publishing workflow](../storybook-site/SKILL.md). Render the checked lesson from Markdown. Keep browser observations and proposed fixes separate from reader evidence. Publishing to the public site still follows the repository's main-branch Pages workflow.
