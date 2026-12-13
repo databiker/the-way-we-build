@@ -34,3 +34,9 @@ Give separate verdicts for understanding and visual quality. Hold a page with a 
 ## Before changing the factory
 
 Link this decision in any proposal affecting research, illustration or acceptance. Run the contract test. Compare the current and proposed methods on the same fresh request, frozen evidence and available artwork, varying only the proposed change. Have an independent reviewer compare anonymous outputs against both benchmarks and separate readers attempt the same unseen question. Record losses as well as gains and link the actual outputs. A single successful render cannot establish a general improvement. Retain this default until the owner accepts a replacement with evidence. Append a superseding decision and keep this history.
+
+## Trial 002 · Anatomy of a Tool Call
+
+[First render and review](../../experiments/tool-call/README.md) · [Revised candidate](../../guides/anatomy-of-a-tool-call/anatomy-of-a-tool-call.png)
+
+Both readers understood the difference between an action request and evidence of success. Reject the first version. A decorative checklist and malformed code obscured who acted. The independent review caught a failure the reader test missed. A specific correction yielded a visible return path, but left small captions and an ambiguous loop. Hold for review. Keep the default unchanged. This trial does not isolate prompt effects from variation in rendering.
