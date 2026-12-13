@@ -8,9 +8,9 @@ from contextlib import redirect_stdout
 
 from PIL import Image
 from check_guide_canvas import check_canvas, check_composition
-from illustration_packet import build, blob, REVIEW_ONLY, IDENTITY, matches
+from illustration_packet import build, blob, ANATOMY, IDENTITY, matches
 
-DEFAULTS = list(REVIEW_ONLY)
+DEFAULTS = list(ANATOMY)
 SHEET = "design/references/the-world-of-the-way-we-build.png"
 
 
@@ -44,7 +44,7 @@ def check(stage, folder):
     research = read(src / "research.md").decode()
     require("https://" in research, "Include primary evidence in research.md")
     actual = load(src / "actual.json")
-    expected = build(job["request"], research, [p for p in actual["images"] if p != IDENTITY])
+    expected = build(job["request"], research, [p for p in actual["images"] if p not in ANATOMY])
     require(matches(actual, expected), "Unexpected prompt, artwork change or missing research")
     fields(job, "source_check")
     if stage == "illustrate":
@@ -79,8 +79,9 @@ def check(stage, folder):
                  (len(p.parts) == 3 and p.parts[0] == "guides" and p.stem == p.parent.name))
                 and ref not in {SHEET, IDENTITY} and p.resolve() == Path.cwd() / ref, "Expected a finished page")
         sha = blob(read(p))
-        require(sha not in [digest, packet["original"], *earlier.values(), *actual["images"].values()],
-                "Candidate, earlier pages and generation inputs must be distinct")
+        require(sha not in [digest, packet["original"], *earlier.values()] and
+                (ref in ANATOMY or sha not in actual["images"].values()),
+                "Only the two Anatomy references may also be generation inputs")
         earlier[ref] = sha
     packet["earlier"] = earlier
     preview = src / "phone.png"

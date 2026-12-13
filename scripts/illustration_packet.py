@@ -10,9 +10,8 @@ FORMAT = (f"Compose a full-page 4:5 portrait illustration for a {CANVAS[0]} × {
           "Keep essential text readable at phone width.")
 
 IDENTITY = "design/references/visual-identity.png"
-IDENTITY_SHA = "bac12cf54bbd08f2bfb4791d481b7a0a8597d14a"
 
-REVIEW_ONLY = {
+ANATOMY = {
     "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
     "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5",
 }
@@ -25,12 +24,13 @@ def blob(data):
 def build(request, research, assets, limit=5):
     if not request.strip() or not research.strip():
         raise ValueError("Original request and complete research required")
-    if not 1 <= len(assets) < limit <= 5:
-        raise ValueError("Reserve one slot for visual identity and choose one to four other assets")
-    identity = Path(IDENTITY)
-    if identity.resolve() != Path.cwd() / identity or blob(identity.read_bytes()) != IDENTITY_SHA:
-        raise ValueError("Missing or changed visual identity reference")
-    images = {IDENTITY: IDENTITY_SHA}
+    if not len(ANATOMY) + len(assets) <= limit <= 5:
+        raise ValueError("Reserve two slots for the Anatomy guides and choose up to three other assets")
+    for path, digest in ANATOMY.items():
+        reference = Path(path)
+        if reference.resolve() != Path.cwd() / reference or blob(reference.read_bytes()) != digest:
+            raise ValueError(f"Missing or changed Anatomy reference at {path}")
+    images = ANATOMY.copy()
     allowed = {"characters", "objects", "places", "backgrounds"}
     sheet = "design/references/the-world-of-the-way-we-build.png"
     for path in assets:
@@ -41,7 +41,7 @@ def build(request, research, assets, limit=5):
                 p.resolve() != Path.cwd() / path or str(p) != path):
             raise ValueError("Choose design artwork, not finished guides or aliases")
         digest = blob(p.read_bytes())
-        if digest in REVIEW_ONLY.values() or digest in images.values():
+        if digest in images.values():
             raise ValueError(f"Benchmark or repeated image at {path}")
         images[path] = digest
     return {"prompt": request + "\n\n" + FORMAT + "\n\n<research>\n" + research + "\n</research>",
@@ -56,7 +56,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request")
     parser.add_argument("research", type=Path)
-    parser.add_argument("assets", nargs="+")
+    parser.add_argument("assets", nargs="*")
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--check", type=Path, help="Compare captured request JSON against source inputs")
     args = parser.parse_args()

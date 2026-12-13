@@ -26,7 +26,7 @@ Run the [guide workflow](factories/create-guide.md) for a new question, [improve
 
 Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
-For illustrated work, [run the factory hooks](docs/decisions/illustration.md) starting before research. The builder attaches the [visual identity specimen](design/references/visual-identity.png) first. The illustrator chooses up to four other design assets. Give the export alone to the reader and the export plus earlier examples to a separate evaluator. Record both judgments.
+For illustrated work, [run the factory hooks](docs/decisions/illustration.md) starting before research. The builder pairs the full research and original request with [Anatomy of an Agent](design/references/anatomy-of-an-agent.webp) and [Anatomy of an Agent Harness](design/references/anatomy-of-an-agent-harness.png). Add up to three design assets if useful. Leave the composition open. Give the export alone to the reader and the export plus earlier examples to a separate evaluator. Record both judgments.
 
 Install Pillow 10 or newer for image checks. The builder adds the 4:5 portrait requirement. Export to a separate file. If the original misses the aspect ratio by more than 2%, regenerate it. The finished PNG must be exactly 1122 × 1402 px. The comparison hook generates a 390 px preview for the evaluator.
 

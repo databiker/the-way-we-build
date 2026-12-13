@@ -4,7 +4,7 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 ## Brief the illustrator
 
-Follow the [illustration decision](../docs/decisions/illustration.md). The builder automatically supplies the [visual identity specimen](references/visual-identity.png). It shows the book’s paper, colors, type, ink and linework. The illustrator chooses one to four additional originals. The world overview is optional. Keep the composition free. Sample words and objects can be left out. Reserve finished pages for the evaluator. Use the menu to choose artwork and evaluate the result. Keep examples, layout suggestions and review notes out of the handoff.
+Follow the [illustration decision](../docs/decisions/illustration.md). The builder supplies both Anatomy guides with the complete research. Use their technical detail and storytelling as examples. Choose a composition that explains this question. Add up to three originals from this menu if useful. Keep review notes private.
 
 ## The workshop
 

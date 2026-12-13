@@ -1,5 +1,11 @@
 # Illustration decisions and regression record
 
+## 006 · Restore both Anatomy references
+
+This owner-directed change restores the handoff in 001. It supersedes the reference restrictions in 003 and 004. The illustrator gets the original request, the canvas requirement, the full research and both complete Anatomy illustrations. These examples show the level of detail and how pictures can explain a mechanism. Leave the layout open. The builder verifies both files and their order. The [worktree trials](../../experiments/git-worktrees/README.md) document the previous method. This change makes no claim of measured improvement.
+
+Keep the size checks in 005 and separate reviews. The visual evaluator can compare against the same two examples. The fresh reader still gets only the new export.
+
 ## 005 · Check the source before fitting it to the page
 
 Owner-directed change to 004. The builder adds the publication format to every request while leaving the composition open. The [first caching render](../../experiments/prompt-caching/first/original.png) was 1536 × 1024. Fitting it to the right canvas hid the failure. Reject sources whose width divided by height differs from 0.8 by more than 2% before export and on review of retained originals. This allowance accommodates small renderer rounding differences. The final export still requires exactly 1122 × 1402. Geometry alone cannot detect blank bands painted inside an image or establish legibility.
@@ -8,7 +14,7 @@ Owner-directed change to 004. The builder adds the publication format to every r
 
 ## 004 · Separate the book’s style from page composition
 
-Active on the experiment branch. Decision 003 still governs separate evaluations. The fixed first image is the [visual identity specimen](../../design/references/visual-identity.png). Its paper, ink, colors, lettering and materials belong to the series. Its placement of objects, example lettering and ornaments carry no requirements for a new composition. The world overview describes recurring subjects and remains optional.
+Historical setup before 006. Decision 003 still governs separate evaluations. The fixed first image is the [visual identity specimen](../../design/references/visual-identity.png). Its paper, ink, colors, lettering and materials belong to the series. Its placement of objects, example lettering and ornaments carry no requirements for a new composition. The world overview describes recurring subjects and remains optional.
 
 The builder verifies the original specimen and reserves the first of five image slots. Choose the remaining artwork for the question. Never add the specimen manually or append design instructions to the request. A replacement specimen requires a reviewed change to its pinned Git blob and a comparison against the old version. Assess family resemblance independently of visual explanation, legibility and reader transfer.
 
@@ -30,15 +36,15 @@ Save the verbatim `request` and the question the research should resolve as `res
 
 ### Before illustration
 
-In addition to the automatic specimen, select one to four original images from characters, objects, places or backgrounds. The [design overview](../../design/references/the-world-of-the-way-we-build.png) is also eligible. Use separate originals when available. A blind trial uses the specimen and individual originals. Choose freely within the tool’s capacity.
+The builder supplies [Agent](../../design/references/anatomy-of-an-agent.webp) and [Harness](../../design/references/anatomy-of-an-agent-harness.png) automatically. Optionally append up to three original characters, objects, places, backgrounds or the [design overview](../../design/references/the-world-of-the-way-we-build.png).
 
 ```sh
 request=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["request"])' "$s/request.json")
-python3 scripts/illustration_packet.py "$request" "$s/research.md" design/objects/desk.png > "$s/actual.json"
+python3 scripts/illustration_packet.py "$request" "$s/research.md" > "$s/actual.json"
 python3 scripts/guide_hooks.py illustrate "$g"
 ```
 
-Replace the example asset with the illustrator’s selections. Use the returned prompt and attach the actual files in image order. Keep the actual argument record. If they differ from the approved packet, stop and reconcile them. Never send the evidence JSON as creative instructions. On a revision keep failed renders and feedback in the experiment log. Rerun the checks for the new export.
+If using optional assets, append their paths after the research file. Use the returned prompt and attach the actual files in image order. Keep the actual argument record. If they differ from the approved packet, stop and reconcile them. Never send the evidence JSON as creative instructions. On a revision keep failed renders and feedback in the experiment log. Rerun the checks for the new export.
 
 ### After illustration
 

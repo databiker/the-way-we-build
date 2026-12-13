@@ -9,7 +9,7 @@ import unittest
 from export_guide_canvas import export
 
 from guide_hooks import check, changed, DEFAULTS, SHEET
-from illustration_packet import build, IDENTITY, IDENTITY_SHA, blob
+from illustration_packet import build, ANATOMY, IDENTITY, blob
 
 
 def write(path, value):
@@ -26,13 +26,14 @@ def git(*args):
 
 class Hooks(unittest.TestCase):
     def setUp(self):
-        identity = Path(IDENTITY).read_bytes()
-        self.assertEqual(blob(identity), IDENTITY_SHA)
+        references = {path: Path(path).read_bytes() for path in ANATOMY}
+        self.assertEqual({path: blob(data) for path, data in references.items()}, ANATOMY)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.addCleanup(os.chdir, Path.cwd())
         os.chdir(temp.name)
-        write(IDENTITY, identity)
+        for path, data in references.items():
+            write(path, data)
         git("init", "-q")
         git("-c", "user.name=Fixture", "-c", "user.email=test@example.org",
             "commit", "--allow-empty", "-m", "Empty base")
@@ -40,7 +41,7 @@ class Hooks(unittest.TestCase):
         self.src = self.folder / "source"
         self.image = self.folder / "case.png"
         self.asset = "design/backgrounds/sky.png"
-        for path in [*DEFAULTS, self.asset, SHEET]:
+        for path in [self.asset, SHEET]:
             write(path, path)
         self.job = {"request": "Teach me", "research_question": "What changes?",
                     "source_check": "Compared the original specification"}
@@ -70,23 +71,33 @@ class Hooks(unittest.TestCase):
     def test_free_choice_and_exact_prompt(self):
         self.run_stage("research")
         self.assertEqual(self.run_stage("illustrate")["prompt"], "Teach me\n\nCompose a full-page 4:5 portrait illustration for a 1122 × 1402 px canvas. Keep essential text readable at phone width.\n\n<research>\n" + self.notes + "\n</research>")
-        self.assertEqual(list(build("x", "y", [SHEET])["images"]), [IDENTITY, SHEET])
-        for assets in [[], DEFAULTS, [self.asset] * 2, ["../x.png"], [self.asset] * 6]:
+        self.assertEqual(list(build("x", "y", [SHEET])["images"]), [*DEFAULTS, SHEET])
+        self.assertEqual(build("x", "y", [], limit=2)["images"], ANATOMY)
+        for assets in [DEFAULTS, [self.asset] * 2, ["../x.png"], [self.asset] * 6]:
             with self.assertRaises(ValueError):
                 build("x", "y", assets)
         write(self.src / "actual.json", dict(self.actual, prompt="Force a cutaway"))
         with self.assertRaises(ValueError):
             self.run_stage("illustrate")
 
-    def test_identity_required_first(self):
-        for order in [[self.asset], [self.asset, IDENTITY]]:
+    def test_anatomy_required_first(self):
+        for order in [[self.asset], [*reversed(DEFAULTS), self.asset],
+                      [DEFAULTS[0], self.asset], [DEFAULTS[1], self.asset]]:
             wrong = {path: self.actual["images"][path] for path in order}
             write(self.src / "actual.json", dict(self.actual, images=wrong))
             with self.assertRaises(ValueError):
                 self.run_stage("illustrate")
-        write(IDENTITY, "changed")
+        for ref in DEFAULTS:
+            original = Path(ref).read_bytes()
+            write(ref, "changed")
+            with self.assertRaises(ValueError):
+                build("x", "y", [])
+            write(ref, original)
+
+    def test_candidate_cannot_copy_reference(self):
+        write(self.image, Path(DEFAULTS[1]).read_bytes())
         with self.assertRaises(ValueError):
-            build("x", "y", [self.asset])
+            self.review()
 
     def test_original_before_export_and_review(self):
         original = self.src / "case-original.png"
@@ -116,9 +127,9 @@ class Hooks(unittest.TestCase):
         choices = [f"design/objects/item{i}.png" for i in range(5)]
         for path in choices:
             write(path, path)
-        self.assertEqual(list(build("x", "y", choices[:4])["images"]), [IDENTITY, *choices[:4]])
+        self.assertEqual(list(build("x", "y", choices[:3])["images"]), [*DEFAULTS, *choices[:3]])
         with self.assertRaises(ValueError):
-            build("x", "y", choices)
+            build("x", "y", choices[:4])
         with self.assertRaises(ValueError):
             build("x", "y", [IDENTITY])
 
