@@ -1,0 +1,7 @@
+Research Atlas V2.1
+- SKILL.md
+- resources/relevance_and_lab_scoring.md
+- resources/source_coverage_matrix.md
+- templates/report_template.md
+- templates/lab_intelligence_table.md
+- examples/brain_large_model_example.md
