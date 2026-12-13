@@ -8,6 +8,10 @@ Use this route for a fresh trial or an explicit request to start from scratch. K
 2. Reserve an application task and a changed-condition probe in a separate context before production. Require observable work and an explanation of why the decision changes or stays the same. Score the capabilities separately. Keep any expected length, past decomposition and prior assessment examples out of the production packet. Hide the task and rubric from authors and the expected verdicts from reviewers. Include at least one plausible incomplete response and a successful one. Have the grader attempt both without seeing the key. If it misses a control, inspect the ambiguity and retest before relying on it.
 3. Ask two independent investigators to explore the same request. Have one trace the underlying mechanism and another attempt a real implementation. Each selects their own sources. Keep internal test cases separate from the teaching plan. Keep proposals separate until both are saved.
 
+## Isolate the explanation
+
+For a text checkpoint pass the question, audience, generic process and independent research only. Use a fresh author without inherited context. Exclude earlier explanations, example choices, outlines and design files. Freeze the text before comparison. Record exactly what the author saw. At this checkpoint run text readings and stop before any publishing decisions.
+
 ## Run the loops
 
 Follow [the guide workflow](create-guide.md#understand-the-subject) using only new evidence. Have a fresh learner attempt an unfamiliar task, report the first unsupported step and retry after investigation. Compare proposals against the same learning goal. Record the trade-off and decide scope from scratch. Give the chosen team only its research, approved design inputs and the new production brief.

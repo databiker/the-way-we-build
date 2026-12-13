@@ -5,6 +5,8 @@ description: Decide whether a teaching request needs one guide or a sequence. Ma
 
 # Plan from what the learner needs to do
 
+For broad teaching requests, start only after a complete explanation is available and visual production is in scope. Trace each essential insight and dependency back to that revision. Record deliberate omissions.
+
 Use the original request, evidence and the learner’s attempted task. State the audience, starting assumptions and a concrete finish line. For an introduction, ask what a person should recognize, make and decide. Respect explicit scope. A request for one page stays one page.
 
 1. Search the catalog, drafts and open work for existing answers. Read the relevant artifacts. Mark each useful objective covered, partial or absent. Reuse a strong explanation even if its title differs.

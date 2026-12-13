@@ -27,3 +27,8 @@ For each essential outcome, record the evidence, where it was taught, whether th
 ## Keep the subject central
 
 Read the opening against the original question. Does it answer as directly and fully as a good conversation would? Remove an invented premise. If an example remains, identify the precise misunderstanding it clears up.
+
+
+## Check what survived publication
+
+Use the saved text as a baseline. Record each material idea and its supporting reasoning, where readers encounter it, and what they can apply independently. A correct takeaway for each page cannot establish understanding of the whole subject. Investigate gaps before declaring the collection complete.
