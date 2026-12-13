@@ -47,7 +47,7 @@ Use the transparent objects when one thing changes independently. Use a literal 
 
 ## The Operator
 
-Use the Operator when the reader needs to see a human decision. Keep the navy flower cap, large glasses, blond mustache and brown hoodie recognizable. A hand marking a work order can still be enough when the decision is clear on the page.
+Use the Operator when the reader needs to see a human decision. Keep the navy flower cap, large glasses and brown hoodie. The Operator is bald under the cap, with bare temples above the ears. His sandy blond mustache is lighter than the short, neatly trimmed beard along his jaw and chin. A hand marking a work order can still be enough when the decision is clear on the page.
 
 | [Standing](characters/operator.png) | [Thinking](characters/operator-thinking.png) | [Building](characters/operator-building.png) |
 | --- | --- | --- |
