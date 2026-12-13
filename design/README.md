@@ -45,6 +45,22 @@ In this cutaway, the drawers belong to discovery, the drafting table to planning
 
 Use the transparent objects when one thing changes independently. Use a literal diagram when it makes the idea clearer.
 
+## The Operator
+
+Use the Operator when the reader needs to see a human decision. Keep the navy flower cap, large glasses, blond mustache and brown hoodie recognizable. A hand marking a work order can still be enough when the decision is clear on the page.
+
+| [Standing](characters/operator.png) | [Thinking](characters/operator-thinking.png) | [Building](characters/operator-building.png) |
+| --- | --- | --- |
+| <img src="characters/operator.png" width="150" alt="Operator watching with hands at his sides"> | <img src="characters/operator-thinking.png" width="150" alt="Operator resting a hand on his chin"> | <img src="characters/operator-building.png" width="150" alt="Operator using a screwdriver on a wooden car"> |
+| Watch the Worker try a task. | Decide what would count as success. | Make a change to the workshop. |
+
+| [Inspecting](characters/operator-inspecting.png) | [Explaining](characters/operator-explaining.png) | [Discovering](characters/operator-discovering.png) |
+| --- | --- | --- |
+| <img src="characters/operator-inspecting.png" width="150" alt="Operator examining a gear with a magnifying glass"> | <img src="characters/operator-explaining.png" width="150" alt="Operator holding a diagram and raising one finger"> | <img src="characters/operator-discovering.png" width="150" alt="Operator surprised by a flower sprouting from a gear"> |
+| Check a result against a requirement. | Show how the parts connect. | Notice an unexpected result. |
+
+Send the illustrator the individual pose that fits the moment. Adapt the prop to the work. For example, when the Worker folds a paper plane, the Operator can inspect the crease against the drawing. Keep both in view so the reader can judge the fold too.
+
 ## Draw the page
 
 The finished guides and design sheet below are optional references. Send any selected images with the research and creative instruction. Choose a layout that suits the question.
