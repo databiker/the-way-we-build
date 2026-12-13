@@ -25,6 +25,30 @@ def export(source, target, size):
 
 def render(out, library=False, config=CONFIG):
     book = json.loads(config.read_text(encoding='utf-8'))
+    lessons = [book, *book.get('following_lessons', [])]
+    pages = [_lesson(out, lesson, number)
+             for number, lesson in enumerate(lessons, 1)]
+    template = (ROOT / 'site/storybook.html').read_text(encoding='utf-8')
+    for number, (title, article) in enumerate(pages, 1):
+        links = []
+        for other in (number - 1, number + 1):
+            if 1 <= other <= len(pages):
+                label = f'‹ Lesson {other}' if other < number else f'Lesson {other} ›'
+                heading = escape(pages[other - 1][0])
+                links.append(f'<a href="{_page(other)}#lesson">{label} · {heading}</a>')
+        fields = dict(title=escape(title), chapter=escape(book['chapter']),
+                      number=escape(book['number']), article=article,
+                      lesson_number=str(number), adjacent=''.join(links),
+                      library='<a href="contents.html">All guides</a>' if library else '')
+        html = re.sub(r'{{(\w+)}}', lambda m: fields[m[1]], template)
+        (out / _page(number)).write_text(html, encoding='utf-8')
+
+
+def _page(number):
+    return 'index.html' if number == 1 else f'lesson-{number}.html'
+
+
+def _lesson(out, book, number):
     topic = (ROOT / book['topic']).resolve()
     subprocess.run([sys.executable, str(ROOT / 'scripts/lesson_flow.py'),
                     str(topic), 'check'], check=True)
@@ -34,7 +58,6 @@ def render(out, library=False, config=CONFIG):
     review = json.loads((folder / 'lesson-review.json').read_text())
     title = source.splitlines()[0].removeprefix('# ')
     article = markdown.markdown(source, extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
-    template = (ROOT / 'site/storybook.html').read_text(encoding='utf-8')
     out.mkdir(parents=True, exist_ok=True)
     headings = dict(book.get('art', {}))
     images = []
@@ -44,7 +67,8 @@ def render(out, library=False, config=CONFIG):
         if not re.fullmatch(r'[\w-]+\.png', name):
             raise ValueError('Expected a local reviewed illustration ' + name)
         images.append(hashlib.sha256((folder / name).read_bytes()).hexdigest())
-        path = 'plates/' + Path(name).stem + '.webp'
+        directory = 'plates/' if number == 1 else f'plates/lesson-{number}/'
+        path = directory + Path(name).stem + '.webp'
         w, h = export(folder / name, out / path, 2400)
         return f' loading="lazy" width="{w}" height="{h}" src="{path}"'
 
@@ -81,11 +105,7 @@ def render(out, library=False, config=CONFIG):
     article = article[:offset] + art('places/workshop', 'workshop') + article[offset:]
     for path in ('places/factory', 'characters/robot'):
         art(path, '')
-    fields = dict(title=escape(title), chapter=escape(book['chapter']),
-                  number=escape(book['number']), article=article,
-                  library='<a href="contents.html">All guides</a>' if library else '')
-    html = re.sub(r'{{(\w+)}}', lambda m: fields[m[1]], template)
-    (out / 'index.html').write_text(html, encoding='utf-8')
+    return title, article
 
 
 if __name__ == '__main__':

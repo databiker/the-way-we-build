@@ -30,6 +30,10 @@ frame.onload = async () => {
         await paint();
         check(doc.documentElement.scrollWidth <= width, view + ' overflow at ' + width);
       }
+      const other = location.search === '?lesson=2' ? 'index.html' : 'lesson-2.html';
+      for (const place of ['#chapter', '#lesson']) {
+        check(doc.querySelector(place + ' .adjacent a[href="' + other + '#lesson"]'), place + ' lesson navigation');
+      }
       const plates = doc.querySelectorAll('.plate');
       check(plates.length > 0, 'missing illustration buttons');
       for (const plate of plates) {
@@ -58,6 +62,6 @@ frame.onload = async () => {
     result.textContent = lines.concat('FAILED at ' + frame.width + ' px · ' + error).join('\n');
   }
 };
-frame.src = 'index.html';
+frame.src = location.search === '?lesson=2' ? 'lesson-2.html' : 'index.html';
 </script>
 </html>

@@ -212,6 +212,15 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson :is(a,summary):focus-visible{outline-color:#834415;outline-offset:2px}
 dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 @media(max-width:500px){#lesson nav{padding-inline:4%}#lesson nav ol{font-size:1.05rem}dialog p{font-size:.9rem}}
+.adjacent{display:grid;gap:.55em;max-width:30em;margin:1.25em auto 0;text-align:center;font:italic 1.1rem/1.4 Georgia,serif;color:#624319;text-wrap:balance}
+.adjacent a{display:block;padding:.65em}
+.adjacent:empty{display:none}
+.leaf img{height:min(32svh,29vw)}
+.leaf .adjacent{font-size:1rem;max-width:23em}
+#lesson .adjacent{width:88%;margin:0 auto 2em;border-top:3px double #bd975b;padding-top:.8em}
+#lesson .folio{text-align:center;font:italic 1.1rem Georgia,serif;color:var(--brown);margin-top:2rem}
+@media(max-width:760px){.leaf img{height:19svh}}
+@media(max-width:400px){#lesson table{font-size:16px}article td,article th{padding:.45em .3em}}
 </style>
 <noscript><style>main>section[hidden]{display:block!important}article img{max-width:100%;height:auto}</style></noscript>
 <main>
@@ -229,7 +238,8 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 <h1><small>Chapter {{number}}</small> {{chapter}}</h1>
 <img alt="" src="art/characters/robot.webp">
 <p>{{title}}</p>
-<a class="go" href="#lesson">Read the lesson <i class="arrow"></i></a></div>
+<a class="go" href="#lesson">Read lesson {{lesson_number}} <i class="arrow"></i></a>
+<div class="adjacent">{{adjacent}}</div></div>
 </section>
 <section id="lesson" hidden>
 <nav aria-label="Reading">
@@ -237,7 +247,9 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 <details hidden><summary>Sections</summary><ol></ol></details>
 <a href="#cover">Cover</a>
 </nav>
+<div class="folio">Chapter {{number}} &nbsp;·&nbsp; Lesson {{lesson_number}}</div>
 <article>{{article}}</article>
+<div class="adjacent">{{adjacent}}</div>
 <footer><a href="#chapter">‹ {{chapter}}</a><a href="#cover">Return to cover</a></footer>
 </section>
 </main>

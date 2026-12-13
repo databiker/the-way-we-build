@@ -56,6 +56,35 @@ class StorybookTest(unittest.TestCase):
                 self.assertEqual(image.format, 'WEBP')
                 image.load()
 
+    def test_second_lesson(self):
+        first = self.out / 'index.html'
+        second = self.out / 'lesson-2.html'
+        self.assertIn('lesson-2.html#lesson', Links(first).targets)
+        self.assertIn('index.html#lesson', Links(second).targets)
+        self.assertIn('contents.html', Links(second).targets)
+        page = second.read_text()
+        self.assertIn('How can a search find the right document and lose the rule?', page)
+        self.assertIn('id="check-your-prediction"', page)
+        self.assertEqual(page.count('<table>'), 1)
+        self.assertNotIn('{{', page)
+        plates = [url for url in Links(second).targets if url.startswith('plates/')]
+        self.assertEqual(len(plates), 2)
+        self.assertFalse(set(plates).intersection(Links(first).targets))
+        for url in plates:
+            with Image.open(self.out / url) as image:
+                self.assertEqual(image.format, 'WEBP')
+                image.load()
+
+    def test_stale_second_lesson_blocks_chapter(self):
+        import subprocess
+        stale = self.out.parent / 'second-stale'
+        checks = [None, subprocess.CalledProcessError(1, 'check')]
+        with patch.object(storybook.subprocess, 'run', side_effect=checks):
+            with self.assertRaises(subprocess.CalledProcessError):
+                storybook.render(stale)
+        self.assertFalse((stale / 'index.html').exists())
+        self.assertFalse((stale / 'lesson-2.html').exists())
+
     def test_local_links_under_pages_prefix(self):
         pages = {p: Links(p) for p in self.out.rglob('*.html')}
         self.assertIn(self.out / 'contents.html', pages)

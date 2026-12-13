@@ -11,5 +11,17 @@
     "Seeing information doesn't guarantee the model will use it": "objects/passage",
     "Three questions worth asking": "characters/operator-thinking",
     "Why this matters": "characters/owl-shelf-curious"
-  }
+  },
+  "following_lessons": [
+    {
+      "topic": "experiments/context-engineering/lesson-02",
+      "opening_paragraphs": 1,
+      "art": {
+        "One title, two passages": "objects/cabinet",
+        "Try one change": "characters/operator-thinking",
+        "Check your prediction": "objects/desk",
+        "Where to look next time": "characters/owl-shelf-curious"
+      }
+    }
+  ]
 }
