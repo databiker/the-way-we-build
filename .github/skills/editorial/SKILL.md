@@ -15,3 +15,7 @@ For an introduction, make the starting decision, the tangible parts and their us
 
 
 Let the reader make a prediction before revealing the outcome. Explain why a tempting alternative fails. Give the reader an operation they can perform with real inputs, a way to check the result and a variation that requires judgment. Choose the medium that supports the task. Keep essential steps findable and legible. A short definition can start the lesson, but it cannot stand in for practice.
+
+## Read the opening as the operator
+
+Name the work, the consequence and the unresolved question before introducing any invented detail. Remove names, rules and props that only explain the setting. Label illustrative results. Preserve enough detail for the reader to try the decision themselves.

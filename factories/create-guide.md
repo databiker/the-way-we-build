@@ -6,6 +6,12 @@ Use the original question as the work order. For an independent rebuild, start w
 
 For a broad teaching request, start with the work the reader wants to understand. Ask an independent assessor to reserve an unfamiliar task before choosing a story. Specify the decisions, predictions, evidence and practical work that would demonstrate understanding. Include a change of circumstances that should change the answer. Keep the assessment private. For narrow requests, stay within scope.
 
+## Start with a decision the reader owns
+
+Before selecting a teaching case, write down what the reader was trying to do, what actually went wrong or remains uncertain, and which choice the lesson should help them make. Cite the request, issue or observed work that supports this choice. Prefer the work in front of the reader. When the factory itself is under discussion, its output and the reader’s feedback are available evidence. Keep private details out of public examples.
+
+Test the opening without the story. Can the intended reader see why they would care and what they would do differently? If the situation requires a detour through invented rules, replace it before illustration. Use a small direct demonstration when audience context is thin. Never invent a business just to make a trial different.
+
 ## Understand the subject
 
 Run [discovery](../.github/skills/discovery/SKILL.md), [research](../.github/skills/research/SKILL.md) and [synthesis](../.github/skills/synthesis/SKILL.md). Give a [fresh learner](../.github/skills/learner/SKILL.md) the question and research alone. Have them attempt a different job and ask their own questions. Investigate blocking gaps, update the evidence, then ask the learner to retry. Repeat within the correction budget below. Keep their questions and what changed. Leave optional depth as proposed follow-up topics.

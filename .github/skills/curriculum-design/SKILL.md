@@ -13,4 +13,8 @@ Use the original request, evidence and the learner’s attempted task. State the
 4. Order the work so every prerequisite appears first. Reject circular dependencies. Keep the opening useful alone. Explain how each transition builds on something the reader has already tried.
 5. Confirm that an independent assessor has reserved a new end-to-end task and success criteria before production. Include a plausible failure a reader might overlook. Keep the test out of the teaching brief. A successful learner should combine the lessons without inventing an essential step.
 
-Return the learning plan, dependency order, held-out assessment and deferred questions. Honor requests for planning only. For production, use the [guide workflow](../../../factories/create-guide.md) and [curriculum review](../curriculum-review/SKILL.md).
+Return the learning plan, dependency order, confirmation that a private assessment exists and deferred questions. Honor requests for planning only. For production, use the [guide workflow](../../../factories/create-guide.md) and [curriculum review](../curriculum-review/SKILL.md).
+
+## Check relevance before planning
+
+Use a real operator decision as the starting point. Compare the proposed case with showing the actual work directly. Keep a substitute only when it removes a specific obstacle. Record what the learner would otherwise have to learn just to follow the story.

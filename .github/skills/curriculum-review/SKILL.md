@@ -23,3 +23,7 @@ Record the tested revisions, actual answers, evidenced capabilities, limits, sma
 ## Report what the operator demonstrated
 
 For each essential outcome, record the evidence, where it was taught, whether the reader used outside knowledge and what is unresolved. Separate a scripted demonstration from independent work. Acknowledge what the reader cannot infer from the evidence. Route a material gap back even if the overall story reads well. Do not add material solely to increase length or compress it to reduce length.
+
+## Reject an irrelevant premise
+
+Before commissioning artwork, point to evidence that the intended reader faces this decision. Could they recognize the problem in the opening without learning an unrelated process? If the answer is unclear, return to discovery. Record relevance separately from accuracy and the ability to repeat an explanation. A reader can solve a puzzle and still have no reason to care.

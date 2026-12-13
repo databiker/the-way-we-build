@@ -30,3 +30,7 @@ python3 scripts/check_eval_controls.py key.json --verdicts decisions.json
 ```
 
 Write the reviewer’s independent verdicts as an array in packet order. An exit code of 1 reports a disagreement. The checker validates agreement with your key. It cannot establish that the key is right or that the grader generalizes.
+
+## Preserve relevance during isolation
+
+Pass the intended audience, real task, consequence and open decision in plain language. Strip earlier solutions, examples and counts. Freshness applies to the solution. Keep the work recognizable. An unfamiliar test can change a constraint within the same job. Reject a test that mainly measures how quickly someone learns an unrelated setting. If feedback invalidates the premise, stop that draft and restart at the affected decision.

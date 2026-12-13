@@ -16,3 +16,7 @@ Return a short map of the subject, the unanswered questions that could change th
 Before picking the memorable detail, ask what a newcomer would need to recognize, explain or do. For an introduction, consider why the idea exists, what it looks like in practice, how its pieces interact, when it earns its cost, what can go wrong and how to use it elsewhere. For a narrow question, keep only the relevant lenses. Look for a real artifact and the event that causes someone to use it.
 
 Identify the mental model the learner needs. What problem motivates the idea, what changes inside the system, and what would happen if one condition changed? Find a tempting but wrong explanation. Design a way for the learner to discover why it fails. Record which artifact or decision demonstrates understanding. Separate prerequisites from deeper follow-ups. If one page cannot carry the whole lesson, propose linked questions with distinct purposes. Keep an independently useful first page. Never substitute a fascinating edge case for the requested foundation.
+
+## Identify the reader’s stake
+
+Quote the evidence for the actual job and decision. Which failure would the reader recognize before learning any new vocabulary? What would they do differently if they understood the subject? Label inferences and leave unsupported details out.
