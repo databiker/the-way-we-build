@@ -1,0 +1,17 @@
+{
+  "question": {
+    "../question.md": "6ad763be26d1b7b4941f86e58c2f2effecc63ec5eb71dc8cced0f3741fe1ef61"
+  },
+  "research": {
+    "../../../research/context-engineering/README.md": "cba66fe8d834e47a8f3c21b5b07d369cdf3c0e5411350fda89526cf228e26989",
+    "../../gemini-deep-research/context-engineering/README.md": "136af9aa6ecd98691907766d705fb7b5770aa4af8c510180f6b2f267a1331500",
+    "../../last30days/context-engineering/README.md": "f170aa3509d1dcf791c8c5ca24c9b9ad17984ab4c72ed2528a96994ecef649a6",
+    "../../deerflow-deep-research/context-engineering/README.md": "9eba036aa307008e4772b6e20e9935000ddd1a33b72fb72b62d087fbba3d0526",
+    "../../research-atlas/context-engineering/README.md": "b1ae69406f2facbfad2683348bf2bb989c850e0a00a890f504b109683d72f49f",
+    "replay.py": "838b3d8f5eb16f6a49efbf6b6fa20e99c8282666c7d34a8001e7d1e7a9166587"
+  },
+  "synthesis": {
+    "../../knowledge-synthesis/context-engineering/README.md": "80230b2fe1cde003a9004c157ec60e9058e449e26bacc44e28f20e8bb4bd3159",
+    "evidence.md": "4ae4039607312dd624a2d1bc334498c7111e20362ecfc4aefffb32ebdf1482e7"
+  }
+}

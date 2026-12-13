@@ -1,0 +1,30 @@
+{
+  "question": [
+    "../question.md"
+  ],
+  "research": [
+    "../../../research/context-engineering/README.md",
+    "../../gemini-deep-research/context-engineering/README.md",
+    "../../last30days/context-engineering/README.md",
+    "../../deerflow-deep-research/context-engineering/README.md",
+    "../../research-atlas/context-engineering/README.md",
+    "replay.py"
+  ],
+  "synthesis": [
+    "../../knowledge-synthesis/context-engineering/README.md",
+    "evidence.md"
+  ],
+  "documentation": [
+    "../README.md"
+  ],
+  "plan": [
+    "../lesson-plan.md"
+  ],
+  "lesson": [
+    "section.md"
+  ],
+  "visuals": [
+    "visual-plan.md",
+    "placement.json"
+  ]
+}
