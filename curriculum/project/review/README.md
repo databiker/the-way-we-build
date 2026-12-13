@@ -33,4 +33,38 @@ From the book root run `python3 -B curriculum/project/review/replay.py`. This us
 
 Under a pass-only decision rule the smoke check would admit all three unacceptable variants. The wider checks admit zero of those three and keep the single acceptable change. These deliberately chosen examples expose a blind spot. They cannot estimate a production error rate, reviewer time saved or a human learning gain.
 
-**Next test.** Have a different operator run the deadline change with new expectations. Carry forward the permission boundaries and retry record. A strong response names the contract that changed and the one that stayed fixed. Preserve any failed attempt alongside the revision that corrected it.
+**Transfer question.** Can a different maintainer change one deadline while preserving the other policy and the first repair?
+
+## Does the approach transfer to a second change?
+
+We ran the [refund request T-18](T-18.md) in a new local copy with the reviewed T-17 candidate as the starting application. A fresh AI practitioner received the revised issue and the previous application’s files. Their [candidate patch](T-18.patch) extends refunds only, updates R1 and introduces checks for both teams on days 30, 31, 45 and 46. No human correction was supplied during the run.
+
+For a recovery drill, a separate reviewer received the starting commit and a new checkout with no completion message. The reviewer found one candidate on the work branch, checked its parent and reproduced the results without asking for another write. The reviewer had inspected T-17 earlier and did not see the T-18 worker’s report.
+
+| Local state | Observed result |
+| --- | --- |
+| Base `c82e69fb5d9eeb29f1b80c5de3598ef597db289a` | 9/9 on the previous contract. |
+| Revised checks against base code | 11/13. Refunds on days 31 and 45 failed. |
+| Candidate `4a28a53347be4c29371af65e77e0b649ea5a5626` | 13/13. An additional day 37 probe changed from both denied to refund allowed and exchange denied. |
+
+The reviewer recommended accepting the existing candidate. These local hashes identify the trial. The combined commit lets us reproduce the failing combination, but cannot establish when the worker first ran the tests. The missing note was simulated. There was no remote PR, concurrent job, deployment or test with human readers.
+
+### Reproduce the second comparison
+
+From the book root in a POSIX shell, the commands below use a temporary directory and apply the saved candidate in two parts. The middle check should exit with code 1.
+
+```sh
+case_root="$PWD/curriculum/project"
+trial=$(mktemp -d)
+mkdir "$trial/starter"
+cp "$case_root/lab.py" "$trial/"
+cp "$case_root/review/T-18.md" "$trial/ISSUE.md"
+cp "$case_root/review/solution/handlers.py" "$case_root/starter/rules.md" "$trial/starter/"
+cd "$trial"
+python3 -B lab.py check
+git apply --check "$case_root/review/T-18.patch"
+git apply --include=lab.py "$case_root/review/T-18.patch"
+python3 -B lab.py check
+git apply --include='starter/*' "$case_root/review/T-18.patch"
+python3 -B lab.py check
+```

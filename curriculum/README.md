@@ -91,7 +91,7 @@ The proposal is available for review. A merge, deployment and a check of the use
 | Independent | Sets up the workflow, hands a named revision to a fresh reviewer, preserves the other team’s behavior and reconciles an interrupted run. |
 | Extending | A second maintainer handles a new request with the same process. The operator compares outcomes and costs, documents a failure and changes or retires a weak step. |
 
-A high score on a context quiz cannot substitute for a working handoff. Independent and extending require an observed run and a review record. The [current trial](project/review/) covers local implementation and review. A hosted factory, a human learner trial and the second request remain open.
+A high score on a context quiz cannot substitute for a working handoff. Independent and extending require an observed run and a review record. The [local trials](project/review/) cover two implementations, independent review and recovery from a missing note. A hosted factory, concurrent retries and a human learner trial remain open.
 
 ## What to produce first
 
