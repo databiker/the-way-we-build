@@ -19,6 +19,8 @@
       "row_headers": true,
       "art": {
         "One title, two passages": "objects/cabinet",
+        "What if you call them dummy logins?": "objects/passage",
+        "What does the app actually send?": "objects/notes",
         "Try one change": "characters/operator-thinking",
         "Check your prediction": "objects/desk",
         "Where to look next time": "characters/owl-shelf-curious"

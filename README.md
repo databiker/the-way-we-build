@@ -22,6 +22,8 @@ Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use th
 
 For a subject explanation, chapter or illustrated lesson, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](experiments/context-engineering/lesson-plan.md).
 
+Before drafting, [map the full explanation to learning goals](.github/skills/create-lesson/curriculum.md). Reserve evidence for each goal and check the text before illustrating. [Compare two drafts against the same inventory](experiments/context-engineering/lesson-02/curriculum/).
+
 For a finished lesson, [review the evidence, technical details, writing and reading order](.github/skills/create-lesson/review.md). Ask a fresh reader to explain the idea, apply it somewhere else and reconsider when one fact changes. [See what two AI readers would check if a bot quoted an expired return policy](experiments/context-engineering/reviews/).
 
 The [website workflow](.github/skills/storybook-site/SKILL.md) renders the reviewed lesson using Option D. The cover opens the chapter or leads straight to the lesson. All guides opens the existing catalog.

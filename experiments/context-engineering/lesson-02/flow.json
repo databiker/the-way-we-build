@@ -8,7 +8,8 @@
     "../../last30days/context-engineering/README.md",
     "../../deerflow-deep-research/context-engineering/README.md",
     "../../research-atlas/context-engineering/README.md",
-    "replay.py"
+    "replay.py",
+    "rank_example.py"
   ],
   "synthesis": [
     "../../knowledge-synthesis/context-engineering/README.md",

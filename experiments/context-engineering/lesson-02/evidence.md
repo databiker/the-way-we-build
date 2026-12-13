@@ -30,3 +30,7 @@ The chapter’s [search architecture](../README.md#3-the-architecture-of-context
 - [Hybrid retrieval](https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview) can run these searches together. [Rank fusion](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) combines their ranked lists. [Second-pass ranking](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview) can reorder candidates. A rewritten query that retrieves new candidates is a separate operation.
 
 The hypothetical ranks in the illustrated walkthrough demonstrate a possible mechanism. We did not measure vector hits. The six-case SQLite replay below the walkthrough tests word matches and text selection only. The source labels, record IDs, product versions and dates in the story are illustrative.
+
+The [rank calculation](rank_example.py) uses two invented lists with equal weights and an offset of 60. The rule appears second twice, which gives it 2/62. Each single first-place result gets 1/61. Removing the meaning list leaves only Help and Rule. The script checks both outcomes using exact fractions. These are ranking credits, not probabilities.
+
+Check access and revision separately. In systems with a [scheduled indexer](https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers), a source update can precede the next search update. [Document-level access](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview) can affect eligibility at query time. Neither cause follows from an empty result alone.

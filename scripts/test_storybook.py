@@ -67,12 +67,15 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('id="check-your-prediction"', page)
         self.assertEqual(page.count('<table>'), 1)
         self.assertEqual(page.count('<th scope="row">'), 4)
-        self.assertEqual(page.count('<p class="caption">'), 2)
+        self.assertEqual(page.count('<p class="caption">'), 3)
         self.assertIn('<p>Imagine the split', page)
         self.assertIn('last available lesson', page)
         self.assertNotIn('{{', page)
         plates = [url for url in Links(second).targets if url.startswith('plates/')]
-        self.assertEqual(len(plates), 2)
+        self.assertEqual([Path(p).stem for p in plates],
+                         ['01-one-folder', '03-two-searches', '02-two-fixes'])
+        self.assertIn('id="which-passages-get-through"', page)
+        self.assertIn('id="what-does-the-app-actually-send"', page)
         self.assertFalse(set(plates).intersection(Links(first).targets))
         for url in plates:
             with Image.open(self.out / url) as image:
