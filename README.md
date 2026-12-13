@@ -2,6 +2,8 @@
 
 **The Way We Build is an illustrated field guide for the operator.** You’re the operator when you engineer how work gets done with AI. You decide what to build, how to organize the work, and how to tell whether the result serves the people who use it. You don’t need a computer science background to follow along.
 
+Our aim is to develop capable operators. A good explanation helps you predict what will happen, try the work, investigate a surprising result and choose what to do next. You should be able to explain why your choice makes sense when the situation changes.
+
 Start with the **product**. Who will use it, and what should it help them do? That tells you what **work** needs doing. Knowing what a **worker** can handle helps you choose a **method**. For example, you might ask one agent to follow a question through to delivery, or give a fresh reader the finished result to see what they understand on their own.
 
 The **workshop** gives workers the tools, instructions, and examples they need. The **factory** connects workshops when work needs to move between them or run again. As the operator, you learn what to improve by looking at how people use what you built.

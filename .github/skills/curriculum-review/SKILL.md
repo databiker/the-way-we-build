@@ -7,7 +7,7 @@ description: Challenge a proposed learning sequence and independently test wheth
 
 ## Before production
 
-Compare the proposed outcomes with the original request and the learner’s first unsupported step. Try deleting each lesson. Identify what now becomes impossible. Flag a gap, an unnecessary page or a term used before its explanation. Check that the example and assessment require the same underlying knowledge without giving away the answer. Return specific changes or a reason to proceed.
+Compare the proposed outcomes with the original request and the learner’s first unsupported step. Find every point where the learner is expected to make a leap. Identify what provides the explanation, practice and feedback for each. Try a plausible misconception. Check whether the learner has the means to correct it. Flag a gap, an unnecessary page or a term used before its explanation. Check that the example and assessment require the same underlying knowledge without giving away the answer. Return specific changes or a reason to proceed.
 
 ## After production
 
@@ -19,3 +19,7 @@ Use a new reader who has seen neither the research nor the individual reviews. S
 4. Route unclear order or redundancy to curriculum design, missing evidence to research, a local teaching defect to its guide, and a broken exercise to its implementation. Retest changed pages and the whole sequence with a fresh reader within the workflow budget.
 
 Record the tested revisions, actual answers, evidenced capabilities, limits, smallest corrective action and verdict. A missing independent reading stays pending. Treat one AI reading as a diagnostic. Never infer general teaching effectiveness from it.
+
+## Report what the operator demonstrated
+
+For each essential outcome, record the evidence, where it was taught, whether the reader used outside knowledge and what is unresolved. Separate a scripted demonstration from independent work. Acknowledge what the reader cannot infer from the evidence. Route a material gap back even if the overall story reads well. Do not add material solely to increase length or compress it to reduce length.

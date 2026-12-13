@@ -2,6 +2,10 @@
 
 Use the original question as the work order. For an independent rebuild, start with the [blind trial protocol](blind-trial.md). Its isolation rules override prior-art lookup and reuse. Read each linked skill as you reach it. Keep the working notes together in the PR or a research note. Hand off evidence and decisions, never private reasoning. A request for research alone ends after the first loop.
 
+## Define what understanding would look like
+
+For a broad teaching request, start with the work the reader wants to understand. Ask an independent assessor to reserve an unfamiliar task before choosing a story. Specify the decisions, predictions, evidence and practical work that would demonstrate understanding. Include a change of circumstances that should change the answer. Keep the assessment private. For narrow requests, stay within scope.
+
 ## Understand the subject
 
 Run [discovery](../.github/skills/discovery/SKILL.md), [research](../.github/skills/research/SKILL.md) and [synthesis](../.github/skills/synthesis/SKILL.md). Give a [fresh learner](../.github/skills/learner/SKILL.md) the question and research alone. Have them attempt a different job and ask their own questions. Investigate blocking gaps, update the evidence, then ask the learner to retry. Repeat within the correction budget below. Keep their questions and what changed. Leave optional depth as proposed follow-up topics.
@@ -10,7 +14,7 @@ Use [review](../.github/skills/review/SKILL.md) on the finding and sources befor
 
 ## Decide the scope
 
-For a teaching request, run [curriculum design](../.github/skills/curriculum-design/SKILL.md) on the findings. Keep a single lesson when it covers the goal. For a sequence, use [curriculum review](../.github/skills/curriculum-review/SKILL.md) on the plan first. Respect the requested output and do not expand a single-page assignment or a planning-only request.
+For a teaching request, run [curriculum design](../.github/skills/curriculum-design/SKILL.md) on the findings. Let the evidence determine the scope and pacing. Use [curriculum review](../.github/skills/curriculum-review/SKILL.md) on the plan first. Respect the requested output and do not expand a single-page assignment or a planning-only request.
 
 Process each work order in dependency order through the two sections below. Share verified research. Investigate new gaps as needed. Do not recursively split the same plan. Reuse unchanged pages with a verified review record.
 
@@ -24,7 +28,7 @@ Run [illustration](../.github/skills/illustration/SKILL.md), check the exported 
 
 ## Check and deliver the collection
 
-For multiple pages, link them in reading order and run curriculum review again on the finished sequence. If the collection fails, revise at the earliest affected stage. Allow two chapter corrections under the same stop rule below. For one guide, the page review suffices. Use [delivery](../.github/skills/delivery/SKILL.md) for the result, keeping an existing work-order PR where possible.
+Link the material in reading order. For a teaching request, run curriculum review on the finished experience regardless of format. Verify what the reader can do from the images alone and with any accompanying exercise. If the collection fails, revise at the earliest affected stage. Allow two chapter corrections under the same stop rule below. For a narrow page edit, match review to the change. Use [delivery](../.github/skills/delivery/SKILL.md) for the result, keeping an existing work-order PR where possible.
 
 ## Resume or stop
 

@@ -12,3 +12,6 @@ Read as a capable practitioner meeting the idea for the first time. Explain what
 Ask the questions you actually needed answered, in your own words. Follow unexpected gaps. Distinguish a blocker to getting started from an advanced curiosity. Say what evidence or concrete example would settle each blocker. Do not prescribe the illustration.
 
 Give the investigator the attempted use, first unsupported step and prioritized questions. After receiving new evidence, retry the same job and probe a nearby variation. Identify what became possible, what remains uncertain and what could be a separate lesson. Report readiness only when the evidence supports the intended use. For a conceptual question, demonstrate a prediction or distinction instead of forcing a build exercise.
+
+
+Before looking at a solution, predict an outcome and say why. Change an assumption and try again. Where you can, produce the actual work, even in miniature. Distinguish being able to repeat an explanation, execute instructions and adapt them independently. Flag any step where you got the right result by following a recipe you could not explain.

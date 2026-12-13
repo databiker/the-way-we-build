@@ -14,3 +14,6 @@ After recording the first reply, give that reader the reserved scenario without 
 Report comprehension and application separately. A useful takeaway cannot compensate for a missing prerequisite. If a test requires knowledge beyond the request, fix the test, disclose that change and recheck both versions. Otherwise return the gap to the responsible stage. Use the same two prompts and criteria on each version with different readers.
 
 Record the export hash, verdict, evidence and limits. One reader is one observation. Route a misleading picture to illustration, competing lessons to editorial and conceptual gaps to research. Reread every revised export with a different fresh reader. Never claim audience-wide success from a single pass.
+
+
+For a subject, gather separate evidence of explanation, prediction, execution, diagnosis and transfer as appropriate to the promise. Ask for an artifact or performed task and a justified decision under a changed assumption. Verify the work independently. Mark each essential capability demonstrated, partial or untested. An accurate summary or high aggregate score cannot cover an unsupported capability. Check a different situation if the reader can succeed by copying the worked solution.
