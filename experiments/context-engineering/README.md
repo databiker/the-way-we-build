@@ -120,6 +120,13 @@ A useful way to choose is to ask **what would be expensive to recover if we left
 
 ## 8. How do we know context engineering is working?
 
+Consider two answers to the analyst. “I found no exceptions in the section I read” tells us what the assistant checked. “There are no exceptions” makes a claim about the whole definition. If the next sentence was never retrieved, the first answer can be accurate while the second is wrong.
+
+The same distinction matters in a catalog search. In [one reported example](https://arxiv.org/pdf/2602.07962#page=6), an agent checked the first 100 products in a catalog of more than 200. Zero matches on that page left the rest of the catalog unresolved. A useful search result would include the number examined and whether another page exists. For the analyst, the equivalent might be the boundaries of the returned passage and the effective date of the rule.
+
+That gives us a second kind of evidence to preserve. Alongside the facts that support an answer, keep enough information to tell how far the answer can be trusted. This is a [conclusion drawn from the four reports](../knowledge-synthesis/context-engineering/README.md), with different limits for each source.
+
+
 Start with a claim whose presence would change the answer. For the analyst, that claim is the exclusion of test accounts.
 
 | Question | Evidence to inspect |

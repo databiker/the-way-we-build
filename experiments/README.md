@@ -1,5 +1,7 @@
 # Context engineering in the storybook
 
+[Reusable workflow](../.github/skills/create-lesson/SKILL.md) · [Chapter plan and evidence](context-engineering/lesson-plan.md) · [Run configuration](context-engineering/flow.json)
+
 [Design D and the comparison notes](book-design/README.md) · [Illustrated lesson](context-illustration-comparison/illustrated-lesson/README.md) · [Fresh reader response](context-illustration-comparison/illustrated-lesson/lesson-reader.md)
 
 From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the combined edition](http://127.0.0.1:8000/experiments/book-design/D/) or [compare all four designs](http://127.0.0.1:8000/experiments/book-design/). The existing Pages build stays unchanged.
@@ -21,4 +23,4 @@ Start with the [synthesis](knowledge-synthesis/context-engineering/README.md). T
 | [Knowledge synthesis](knowledge-synthesis/context-engineering/README.md) | [#387 snapshot](https://github.com/databiker/the-way-we-build/tree/15b70549e4d751eb86b0464890fcdaa74929a0e2) |
 | [Illustrations and book designs](book-design/README.md) | [#388 snapshot](https://github.com/databiker/the-way-we-build/tree/55d8e12009cf22bb9752f81caa4bfba718f5ed48) |
 
-The snapshots retain the experimental skills and their licenses. Gemini and DeerFlow used the same skill directory. This collection keeps both reports without installing either tool.
+The snapshots retain the experimental skills and their licenses. Gemini and DeerFlow used the same skill directory. This collection keeps both reports without installing either research tool. Documentation Writer and Knowledge Synthesis are included with their licenses.
