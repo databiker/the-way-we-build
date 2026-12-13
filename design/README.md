@@ -4,15 +4,7 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 ## Brief the illustrator
 
-Choose the individual images that carry this lesson. Send those originals with the research and explain what each represents. For example, a guide about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
-
-The reader is the operator. Let them see the evidence and make the decision. A pencil marking a work order or two records laid side by side can put them at the bench. Introduce a person only when the lesson needs that particular role.
-
-When the reader needs to follow a relationship, give the illustrator one sentence of visual direction and leave the layout open. For example, “Follow two possible replies through the same grading rule so the reader can see why a true answer can still miss the lesson.”
-
-When the owl has a practical insight, let it speak directly to the reader at the close. Choose a pose that fits the thought and make it clear who is speaking. A question like “What did you notice that the agent should check next time?” gives the reader something to try.
-
-At review, compare the recurring details with the individual originals. Follow the [image-only reading procedure](../README.md#create-a-guide) before calling the page ready. Record the images actually sent and their revisions in the pull request alongside the independent reading.
+Follow the [illustration decision](../docs/decisions/illustration.md). The builder supplies both Anatomy guides with the complete research. Use their technical detail and storytelling as examples. Choose a composition that explains this question. Add up to three originals from this menu if useful. Keep review notes private.
 
 ## The workshop
 
@@ -47,7 +39,7 @@ Use the transparent objects when one thing changes independently. Use a literal 
 
 ## Draw the page
 
-The finished guides and design sheet below are optional references. Send any selected images with the research and creative instruction. Choose a layout that suits the question.
+The overview is optional. The finished pages below are for comparison after rendering only.
 
 - [The World of The Way We Build](references/the-world-of-the-way-we-build.png) establishes the recurring characters, objects and their meanings. Follow the gold flower from the work order to the desk, then see how specialized workshops share work under one factory roof.
 

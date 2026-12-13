@@ -1,7 +1,7 @@
 # Improve a guide
 
-Find the existing work order, page, branch and original question. Preserve the current export hash and any reader feedback. Set the reading and application checks before comparing versions. Get an [image-only baseline](../.github/skills/evaluation/SKILL.md) before revealing the complaint. Route the observation using [review](../.github/skills/review/SKILL.md).
+Preserve the existing branch, question, source text and any export. When a page becomes a broader subject, start at [subject exploration](create-guide.md#understand-the-subject) and return the new text before planning images.
 
-Resume the [creation workflow](create-guide.md) at the first affected stage. Keep the original question fixed unless the user changes it. Compare the old and new takeaways and application evidence using the same criterion and separate readers. Report changes and limitations on the existing PR. Do not treat different reader reactions as proof of a causal improvement.
+For a narrow change use [assessment](../.github/skills/assessment/SKILL.md) to reserve checks and obtain an unaided baseline before sharing the complaint. Resume the [workflow](create-guide.md) at the earliest affected step. Keep unchanged work. Compare with separate readers on the same questions and record remaining gaps on the existing PR. Do not claim a causal improvement from two anecdotes.
 
-If the request broadens a page into a subject, return to [scope planning](create-guide.md#decide-the-scope). Preserve existing guides that still meet their objectives and test the new sequence.
+For visual or production changes, apply the [illustration decision](../docs/decisions/illustration.md). Reuse the same question and research for a controlled comparison. Keep a rejected attempt as evidence without replacing the accepted guide.

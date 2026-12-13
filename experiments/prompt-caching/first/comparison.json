@@ -1,0 +1,30 @@
+{
+  "packet": {
+    "image": "guides/how-prompt-caching-works/how-prompt-caching-works.png",
+    "export": "6ece5b8e63f954ed59cef41a0471dc80f95270b8",
+    "original": "362d8fc03597b8f9ab9fd7d65fdd82557bd41a9e",
+    "request": "71c0acde1833892c7eec812b9dc29516ec16cac7",
+    "handoff": "c0e58c3942456a22450a3eaf719566efa614a01b",
+    "earlier": {
+      "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+      "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+    }
+  },
+  "comparisons": {
+    "design/references/anatomy-of-an-agent.webp": {
+      "gain": "Matching book strips above changing questions isolate the reusable input more directly than a multistep loop can.",
+      "loss": "The explanation loses its reading order on a phone. The earlier numbered headings remain distinct.",
+      "evidence": "At 390 px the blue and green bars survive but the words inside them are tiny. The agent’s three section titles and loop heading remain legible."
+    },
+    "design/references/anatomy-of-an-agent-harness.png": {
+      "gain": "The paired requests show how a change in input affects work and latency, with a concrete support example.",
+      "loss": "The largest illustrations do little explanatory work compared with the harness’s labeled mechanisms.",
+      "evidence": "The robot points at a paragraph and the cabinet stands apart from the cache flow. In the harness, each leader connects a named function to an object."
+    }
+  },
+  "mechanism": "The repeated prefix, different questions and incoming cached K/V show reuse. The miss path never shows the write that supplied those K/V. Connect the first prefill to the saved state and show only the new question being processed on a hit.",
+  "second_look": "The policy manual example and cost calculation reward zooming in. The 32.5% badge draws attention before its small-print denominator does.",
+  "readability": "Hold at 390 px. Blank bands consume roughly 47% of the height. The title reads, but most body text is about 5 px and the pricing footnote is smaller. Reflow the explanation vertically and enlarge the two requests and their outcomes.",
+  "accuracy": "Exact prefix reuse and fresh generation are clear in the prose. The 32.5% saving applies to the prefix alone at the illustrated rates, since 1.35 versus 2 saves 0.65. The two different questions add uncached input costs. Label the denominator as two uncached copies of the prefix. Faster first token is possible, not guaranteed.",
+  "verdict": "hold"
+}

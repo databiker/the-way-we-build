@@ -28,3 +28,13 @@ jobs:
         run: |
           git diff --no-renames --name-only --diff-filter=AMT -z "$BASE_SHA...$HEAD_SHA" -- ':(glob,icase)guides/*/*.png' > "$RUNNER_TEMP/guide-pngs"
           xargs -0 -r python3 scripts/check_guide_canvas.py -- < "$RUNNER_TEMP/guide-pngs"
+      - name: Install image support for guide checks
+        run: python3 -m pip install "Pillow>=10"
+      - name: Test illustration hooks
+        run: python3 scripts/test_illustration_packet.py
+      - name: Verify evidence for changed illustrations
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/guide_hooks.py merge "$(git merge-base "$BASE_SHA" "$HEAD_SHA")" "$HEAD_SHA"

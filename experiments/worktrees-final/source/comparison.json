@@ -1,0 +1,34 @@
+{
+  "packet": {
+    "image": "experiments/worktrees-final/worktrees-final.png",
+    "export": "b3866107f694eb0b9144c3a408f75c8a75f35fb5",
+    "original": "b3866107f694eb0b9144c3a408f75c8a75f35fb5",
+    "request": "ff2942de4a248505f841db461c3105c7593ef84d",
+    "handoff": "191531c407bbdaea41e5592c8a9c9a8aac597db1",
+    "earlier": {
+      "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+      "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+    },
+    "phone": {
+      "path": "experiments/worktrees-final/source/phone.png",
+      "blob": "6ddcce5946b69b938a929ea1f24497a94cfa998e"
+    }
+  },
+  "comparisons": {
+    "design/references/anatomy-of-an-agent.webp": {
+      "gain": "Two paths are easier to follow.",
+      "loss": "Loses explicit alternative outcomes.",
+      "evidence": "The six-step footer distinguishes repeating from finishing."
+    },
+    "design/references/anatomy-of-an-agent-harness.png": {
+      "gain": "Ownership is easier to see.",
+      "loss": "Fewer discoveries on inspection.",
+      "evidence": "Paired trays and folders replace crossing backpack callouts."
+    }
+  },
+  "mechanism": "One book feeds two desks that converge on a split sheet. The cause of the split is invisible.",
+  "second_look": "The torn sheet repeats the words without explaining why they collide. Owls, brass, parchment, ivy and lantern connect the series. Green plaques and the missing series heading suggest a standalone poster.",
+  "accuracy": "The ending implies inevitable conflict. No shared line is visible. First and second could refer to commit order.",
+  "readability": "At 390 px the title, commits and warning are clear. Staging labels are small but decipherable.",
+  "verdict": "hold"
+}

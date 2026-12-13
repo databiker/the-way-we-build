@@ -1,0 +1,15 @@
+{
+  "image": "experiments/worktrees-revision/worktrees-revision.png",
+  "export": "e3648bdef68cb7bcb3c3e228084f2e1c5d672fc2",
+  "original": "e3648bdef68cb7bcb3c3e228084f2e1c5d672fc2",
+  "request": "c28cbeb41af8a411dbfad15f4b469920ca7b6ecd",
+  "handoff": "a379fb2c79076e7ca34520a73a4b7458b021a627",
+  "earlier": {
+    "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+    "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+  },
+  "phone": {
+    "path": "experiments/worktrees-revision/source/phone.png",
+    "blob": "58ebb147045e44813ebb1dcbc25e5700bb1929a0"
+  }
+}

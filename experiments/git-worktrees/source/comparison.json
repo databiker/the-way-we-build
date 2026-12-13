@@ -1,0 +1,34 @@
+{
+  "packet": {
+    "image": "experiments/git-worktrees/git-worktrees.png",
+    "export": "6f6ef8ad93c1b1788a8e9dbd358a9e1a655219fc",
+    "original": "6f6ef8ad93c1b1788a8e9dbd358a9e1a655219fc",
+    "request": "961c2c9b9dabdf1e8b7786245468511271147428",
+    "handoff": "1616db8a8e416cc961f08d3916f14ded8f03c69c",
+    "earlier": {
+      "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+      "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+    },
+    "phone": {
+      "path": "experiments/git-worktrees/source/phone.png",
+      "blob": "201500d8140ff5df268674e0ef5227e56931a855"
+    }
+  },
+  "comparisons": {
+    "design/references/anatomy-of-an-agent.webp": {
+      "gain": "Folder change is easy to follow.",
+      "loss": "Less central focus and personality.",
+      "evidence": "Repeated blue and green agents replace a central cutaway."
+    },
+    "design/references/anatomy-of-an-agent-harness.png": {
+      "gain": "The merge shows a consequence.",
+      "loss": "Less to discover.",
+      "evidence": "Parallel edits and repeated checklists replace individually illustrated backpack mechanisms."
+    }
+  },
+  "mechanism": "Folders and arrows show the split. HEAD and staging depend on labels.",
+  "second_look": "Follow blue A and green B into competing edits. The owl, books, brass and parchment preserve the series identity.",
+  "accuracy": "The red banner blames one repository instead of one working folder. Conflict markers are shortened and the closing name is absent.",
+  "readability": "Code, annotation and folder checklists need zoom at 390 px.",
+  "verdict": "hold"
+}

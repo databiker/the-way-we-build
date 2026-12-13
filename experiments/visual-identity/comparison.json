@@ -1,0 +1,30 @@
+{
+  "packet": {
+    "image": "guides/identity-test/identity-test.png",
+    "export": "31da055420dfdd38a5a99a88be492f04a01483d4",
+    "original": "31da055420dfdd38a5a99a88be492f04a01483d4",
+    "request": "3385c8f7cd8921e72828d2aa045b8adc6b6cbae8",
+    "handoff": "ac62c50129842389695f7b9ebb8d1bda8cc6637c",
+    "earlier": {
+      "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+      "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+    }
+  },
+  "comparisons": {
+    "design/references/anatomy-of-an-agent.webp": {
+      "gain": "The prefix equation gives a quick entry point and the sample cost is directly quantified.",
+      "loss": "Several boxed headings compete with the robot.",
+      "evidence": "Ivory paper, owl shelf, ivy and blue italics restore familiar marks, but the character no longer anchors the explanation."
+    },
+    "design/references/anatomy-of-an-agent-harness.png": {
+      "gain": "The two questions make the repeated input concrete.",
+      "loss": "The brass brain has no explanatory callouts.",
+      "evidence": "Numbered prose carries the explanation where the earlier cutaway links labels to visible mechanisms."
+    }
+  },
+  "mechanism": "The top fork can imply a choice between a cache hit and a fresh answer. The previous paired rows showed the sequence more clearly.",
+  "second_look": "The manual example and prefix cost are worth inspecting.",
+  "readability": "At 390 px the manual example and limits need zoom.",
+  "accuracy": "The calculation works for the prefix only. Eligibility and block behavior vary by implementation.",
+  "verdict": "hold"
+}

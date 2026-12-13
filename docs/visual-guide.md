@@ -2,7 +2,11 @@
 
 ## Choose references
 
-Choose from the [design menu](../design/README.md) when an asset, finished guide or technique helps explain the subject. Keep the watercolor and ink style and the meanings of recurring objects. Invent the composition freely. If the generation tool cannot receive the originals, disclose that limitation rather than claiming consistency.
+Use the [illustration decision](decisions/illustration.md) for the actual handoff. The following are questions for reviewers after rendering. Keep them out of the creative request.
+
+## Check the family resemblance
+
+Compare the export with the [visual identity specimen](../design/references/visual-identity.png). Look at the open ivory paper, dark serif titles, blue ink, thin rules and warm painted materials. Record any drift separately from the teaching verdict. Never award points for copying a layout. A familiar character or palette cannot rescue a diagram that fails to show what happened.
 
 ## Show how the system works
 

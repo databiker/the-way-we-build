@@ -1,0 +1,8 @@
+{
+  "export": "b3866107f694eb0b9144c3a408f75c8a75f35fb5",
+  "unaided": "Two coding agents share one repository. Each has its own working files and staging area, so they can edit and commit independently. When they try to merge competing edits, someone has to decide what to keep.\n\nMy takeaway is that worktrees prevent agents from interfering with each other while they work. Merge conflicts are still possible. I initially read “first?” and “second?” as a question about commit order, so it took me a moment to see them as competing versions of the same text.",
+  "probe": "A stages a new test and B runs its suite in a second worktree before A commits. Will it see the test? What if both change the same line differently versus unrelated files? Separate anything you supplied from prior knowledge.",
+  "application": "B’s suite won’t see A’s new test if it runs against B’s own worktree. Even after A commits, B needs to bring that commit into its checkout to run the test. If both agents change the same line differently, Git will usually flag a conflict when merging. Changes to unrelated files usually merge automatically, though the combined code can still fail tests.",
+  "inferred": "From the image, I got that each agent has separate files and staging, and that a merge can require a decision. From prior Git knowledge, I supplied the test visibility, what happens after a commit, and which edits typically conflict.",
+  "verdict": "hold"
+}

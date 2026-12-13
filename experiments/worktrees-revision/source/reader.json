@@ -1,0 +1,8 @@
+{
+  "export": "e3648bdef68cb7bcb3c3e228084f2e1c5d672fc2",
+  "unaided": "Two coding agents sharing a folder can overwrite each other’s edits or accidentally stage each other’s unfinished work. Giving each agent its own Git worktree and branch lets them work independently while sharing one repository and its history.\n\nMy takeaway is to give each agent its own workspace, then bring their changes together at merge time. The final scene shows a clean merge. I’d still expect to resolve conflicts if both agents changed the same lines.",
+  "probe": "A stages a test. B runs its suite in its own worktree before A commits. Does B see the test? If both replace the same line differently, what happens on merge? Separate what you saw from prior knowledge.",
+  "application": "I’d expect B’s suite to miss A’s staged test because each worktree has separate files and staging. The merge panel shows both changes fitting together and says you decide the final version. It doesn’t show a conflict.",
+  "inferred": "From Git knowledge, staging the test in A leaves B’s checkout unchanged. If both branches replace the same line differently and commit, a standard merge usually stops with a conflict. Someone has to choose or combine the edits, stage the resolution, and finish the merge.",
+  "verdict": "hold"
+}

@@ -1,0 +1,8 @@
+{
+  "export": "82193b7167377788b7bd42149f81b37c8d29f742",
+  "unaided": "I’d give each agent its own worktree and branch so it can edit, stage, and commit independently. Both agents share the repository’s history. If they change the same line, they may still need to resolve a conflict at merge time.\n\nTwo details could confuse readers. The example shows Agent A staging its change but skips the commit needed for the illustrated conflict. And “even on different branches” suggests one shared folder can have two branches checked out at once. Switching branches in that folder changes the checkout for both agents.",
+  "probe": "A stages a new test in its worktree. Before A commits, B starts its own test suite in a second worktree on the same machine. Will it run A's new test? What if both suites require the same fixed port? Separate anything you supplied from prior knowledge.",
+  "application": "B’s checkout and staging area are separate, so its suite won’t normally see A’s staged test. Worktrees don’t reserve ports, so the suites can still clash.",
+  "inferred": "This assumes B discovers tests in its own checkout. If both suites try to listen on the same address and port at once, the second will usually fail with “address already in use.” Give them different ports or run them sequentially.",
+  "verdict": "pass"
+}

@@ -1,0 +1,5 @@
+{
+  "request": "Create an illustrated guide called “Why give each coding agent its own Git worktree?” Use large lettering and very few words. Two agents, one repository, separate folders and staging areas. End on a real merge conflict. Both edit the SAME line differently: “first” or “second”? Show the unresolved choice, with the words “Merge conflict: someone must decide.” No successful merge or code syntax.",
+  "research_question": "What does a separate worktree isolate, what stays shared, and what can still collide?",
+  "source_check": "Checked Git worktree documentation and reproduced independent staging, shared branch visibility and a merge conflict in a temporary repository with Git 2.56.1."
+}

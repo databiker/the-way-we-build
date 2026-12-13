@@ -1,0 +1,30 @@
+{
+  "packet": {
+    "image": "guides/how-prompt-caching-works/how-prompt-caching-works.png",
+    "export": "8ac93675e2f9e17bf371b31aa89dd24302b55013",
+    "original": "8ac93675e2f9e17bf371b31aa89dd24302b55013",
+    "request": "ae902f83aabc346828b6151a0ca4415984d0abe3",
+    "handoff": "49881a2fa3300683c91398d9e9fc521b722e1ade",
+    "earlier": {
+      "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+      "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+    }
+  },
+  "comparisons": {
+    "design/references/anatomy-of-an-agent.webp": {
+      "gain": "The blue prefix and purple questions make the variable part of two requests directly comparable. The reader can predict what happens when a question moves.",
+      "loss": "The eye finds the title and brain quickly but has to hunt for the result of a hit. The agent guide makes each action easy to scan.",
+      "evidence": "At 390 px the numbered agent headings and loop verbs remain distinct. The candidate gives Generate a fresh answer the same tiny weight as the other checklist items."
+    },
+    "design/references/anatomy-of-an-agent-harness.png": {
+      "gain": "The manual and question swap provides a concrete counterexample to test the explanation, beyond identifying individual parts.",
+      "loss": "The cabinet and robot occupy prime space without visibly doing the caching work. The harness illustration rewards close inspection with a function for each detail.",
+      "evidence": "The harness connects a lock to Permissions and a rewind gear to Recovery. The open drawer has no corresponding link to the blue prefix or saved keys and values."
+    }
+  },
+  "mechanism": "The matching blue strip and changed purple question show what stays fixed. The arrow from the cache into the second document could suggest it supplies that request. Point the reused K/V and new question toward the same computation.",
+  "second_look": "The order swap earns a second look. The hash chain would teach more if it showed the effect of changing block 2 on block 3.",
+  "readability": "Compared at about 1122 px and at 390 px. Full-size text is readable. At phone width the title and ordering symbols survive, but the 5–6 px labels, pricing and takeaways require zoom. Enlarge the two requests and the hit result, condense the introduction and move detailed prices into accompanying text.",
+  "accuracy": "The core prefix explanation and 32.5% calculation hold for the illustrated 1.25× write and 0.1× read. The footer overstates the exact stopping point. Reuse can end earlier at a block or breakpoint boundary. Say reuse cannot extend past the first changed token.",
+  "verdict": "hold"
+}

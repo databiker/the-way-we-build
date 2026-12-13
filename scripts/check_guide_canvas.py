@@ -9,6 +9,12 @@ import zlib
 CANVAS = (1122, 1402)
 
 
+def check_composition(size):
+    width, height = size
+    if height <= 0 or abs(5 * width - 4 * height) * 100 > 2 * 4 * height:
+        raise ValueError(f"{width} × {height} px source must be 4:5 portrait (±2%). Regenerate before export.")
+
+
 def check_canvas(path):
     with path.open("rb") as image:
         header = image.read(33)

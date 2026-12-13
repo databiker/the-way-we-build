@@ -1,0 +1,8 @@
+{
+  "export": "31da055420dfdd38a5a99a88be492f04a01483d4",
+  "unaided": "A support agent asks two different questions about the same policy manual. On the second request, the model can reuse the work it did reading the manual and still generate a fresh answer. My takeaway is to put the material I’ll reuse first, keep it exactly the same, and append each new question. That can make answers start faster and reduce input costs. The 32.5% savings in the example applies only to the repeated text across two calls.",
+  "probe": "A music generator starts each prompt with the same sequence of examples. A repeat run reports 4,096 cached input tokens. You edit one example in the middle, leaving all later examples unchanged. The next run reports 2,048 cached input tokens. Assume only the old version was cached. What work was reused, why might the count have dropped, and can you locate the first changed token from those counts?",
+  "application": "The model reused saved attention keys and values for the first 2,048 input tokens. The edit broke the exact prefix match, so later examples couldn’t regain reuse even though their text stayed the same. Only complete blocks may count.",
+  "inferred": "The first changed token must come after token 2,048, but the counts don’t pinpoint it. Some unchanged tokens before the edit may belong to a block that also contains the edit. The earlier 4,096 count tells us how much was reused on that run, not where the edit occurred.",
+  "verdict": "pass"
+}
