@@ -1,0 +1,12 @@
+{
+  "asset": "01-one-folder.png",
+  "image": "42fbde4b67f404774d94c179251eb14f9029c29246eb0a6f035448d451a96a12",
+  "brief": "25c04ce1ec2151d4cb5fae7c144e5a8290cd4a4fb3c9125ccfa5a06bcc1359b3",
+  "reviews": {
+    "reader.md": "6b5635c79e1181f04eb29160fa40e540151f869c172f362b2fdbcbba3c5ab28c",
+    "critique.md": "f510fbb5b479f290d7e44f1de375385a0a6408fd069324acdf2d8a834fb29e78"
+  },
+  "alt": "One flower-marked folder holds the rule and its exception. Only the rule has a copy on the green desk.",
+  "caption": "The file is right. The copy on the desk tells only half the story.",
+  "decision": "The unaided reader spotted the missing exception and the shared source. A 350 px proof retained all three labels in color and grayscale."
+}

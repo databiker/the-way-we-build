@@ -1,0 +1,1 @@
+An owl peers into a drawer where “Rule” and “Exception” sit side by side. Only “Rule” has made it onto the desk. I’d take that as a reminder that it’s easy to miss an exception when you pull out a rule and leave the rest of the context behind.
