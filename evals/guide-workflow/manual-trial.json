@@ -1,0 +1,52 @@
+{
+  "request": "Teach me about evals",
+  "workflow_base": "1cedb1b0cc108867ffc017d0ae31abc8ac3db27f",
+  "production": "581e20e573f40630be6f294015c93f1618db1430",
+  "comparison": "fed1f99c43b92980a1ca57b70ffd3078a09757a1",
+  "inputs": [
+    "question",
+    "general skills with reuse disabled",
+    "individual artwork",
+    "primary research"
+  ],
+  "isolation": "Fresh sessions with instructions in a shared workspace. Coordinator had seen earlier work.",
+  "sequence": [
+    "reserve task",
+    "investigate independently",
+    "learner attempt",
+    "resolve disputed expectations and distinguish repeatability from coverage",
+    "learner retry",
+    "critique single lesson",
+    "render and freeze",
+    "compare blind application"
+  ],
+  "controls": {
+    "key": "museum.json",
+    "sha256": "e37598563d69f4056601038e7d99e645c4f05764572ba91508ff67da45718987",
+    "observed": [
+      "fail",
+      "pass"
+    ],
+    "negative_check": [
+      "pass",
+      "pass"
+    ],
+    "mismatched_rows": [
+      1
+    ]
+  },
+  "observations": [
+    {
+      "version": "new",
+      "evidence": "The reader used the score tie and preselected rule to compare confirmed, disputed and tentative notes. They rejected an unqualified attribution for a possibly attributed work and proposed curator review.",
+      "result": "pass"
+    },
+    {
+      "version": "previous",
+      "evidence": "The reader used realistic cases, resets, repeated trials and a costly failure rule. They rejected removal of possibly in the label, recommended curator review and retesting.",
+      "result": "pass"
+    }
+  ],
+  "limits": "One independent AI reader per version. Common task measures transfer, not automation ability. No winner. Task retired for blind runs after publication.",
+  "next": "Check whether readers can actually carry out their proposed comparison on new raw inputs. Keep this distinct from explaining the method."
+}

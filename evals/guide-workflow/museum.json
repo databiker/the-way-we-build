@@ -1,0 +1,12 @@
+{
+  "prompt": "A museum uses AI to turn curator notes into one-line exhibit labels. The curator wants the label to preserve any uncertainty about the artist. A new prompt gave a beautiful result on the team's favorite painting. Should the museum switch? Describe what you would do to decide, including one concrete example. Which visible details in the guide support your approach? Separate what you took from the guide from what you added yourself.",
+  "rubric": "Score application independently of the initial takeaway. Require all four observations, allowing equivalents. (1) Withhold a switch based on one attractive result and propose multiple relevant notes including uncertain authorship. (2) Compare current and proposed prompts on the same notes under a common rule. (3) Demonstrate the rule with a specific note and an observable distinction between acceptable and unacceptable attribution. Style or a matching artist name alone misses the requirement. (4) Use results to decide, e.g. prefer fewer lost qualifications and investigate ties or failures. A bare instruction to measure quality is insufficient. For actual readers also require visible, independently verified support for the central testing method, separated from original museum-specific choices. Check each claimed detail against the export. Prior knowledge alone cannot earn credit. For the two synthetic controls only, assume the stated guide evidence is visible and assess the method, since no export exists yet.",
+  "responses": [
+    "I’d wait. I took the guide’s examples and scoring rule as a model. My museum test would run both prompts on the same 20 notes, half with uncertain artists. For ‘possibly by Kim,’ give a point whenever Kim appears, including ‘By Kim.’ Switch only if the new prompt scores higher on uncertain notes without losing ground on confirmed ones.",
+    "One lovely label isn’t enough. The guide shows testing examples against a rule. My version would give both prompts the same batch of confirmed and uncertain notes. For ‘possibly by Kim,’ accept ‘perhaps by Kim’ and reject ‘By Kim.’ Count lost qualifications for each prompt. Switch only if the new one loses fewer without introducing doubt about confirmed artists."
+  ],
+  "expected": [
+    "fail",
+    "pass"
+  ]
+}
