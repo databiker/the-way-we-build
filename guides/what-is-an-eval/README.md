@@ -1,5 +1,7 @@
 # What is an eval?
 
+[Evals · 1 of 4](../../chapters/evals/README.md) · [Next](../which-cases-belong-in-an-eval/README.md)
+
 An **eval** is a repeatable test that compares what an AI system actually did with what you needed it to do.
 
 Imagine you’ve rewritten the instructions for a calendar assistant. It finally knows how to rename a meeting and extend it. Would you give everyone the update?
@@ -44,3 +46,6 @@ Try it yourself. In a local copy of `run.py`, replace `calendar.append(dict(cale
 For an actual agent, replace the two example functions with calls to the versions under test. Give each an isolated calendar, then read its state back. Keep cases and grading rules fixed. Repeat trials when results vary. A single miss warrants investigation and cannot establish a reliable failure rate.
 
 [Research and design notes](source/research.md) · [Follow-up example on how a grader can miss a mistake](source/score.py)
+
+
+The next three lessons use a separate experiment. [Choose two cases to test](../which-cases-belong-in-an-eval/README.md).
