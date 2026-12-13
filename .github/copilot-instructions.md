@@ -8,6 +8,6 @@ Write for the operator, the person who engineers how work gets done with AI.
 - Borrow from other fields when their methods clarify the question.
 - Make hidden mechanisms visible. Show what changes between steps and why. Explain technical details in everyday language.
 - Look for the insight that changes how the reader sees the subject. Let the evidence determine whether it’s surprising.
-- Check understanding with a fresh reader who sees only the illustration. Use recurring misunderstandings as evidence when proposing improvements to the production process.
+- Check understanding with a fresh reader who sees only the artifact under review. Use recurring misunderstandings as evidence when proposing improvements to the production process.
 
-Follow the [README](../README.md) for production and delivery. Use the approved reference artwork in generation and disclose any limitations. Work on the assigned branch. Do not merge or publish without explicit approval.
+Follow the [README](../README.md) for production and delivery. For requested images use the approved reference artwork in generation and disclose any limitations. Work on the assigned branch. Do not merge or publish without explicit approval.

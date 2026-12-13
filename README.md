@@ -34,12 +34,14 @@ Compose for a 1122 × 1402 px portrait canvas. With Pillow installed, export to 
 python3 scripts/export_guide_canvas.py original.png guide.png
 ```
 
-Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. After the unaided reply, [test application in a different situation](.github/skills/evaluation/SKILL.md). Check what the page itself taught. When both checks pass, stop revising that page. For a chapter, [check the sequence](.github/skills/curriculum-review/SKILL.md) as a whole.
+Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. After the unaided reply, [test application in a different situation](.github/skills/assessment/SKILL.md). Check what the page itself taught. When both checks pass, stop revising that page. For a chapter, [check the sequence](.github/skills/assessment/SKILL.md) as a whole.
 
 ## Deliver the guide
 
 Use the existing work-order branch when one exists. Otherwise, create a guide branch from current `main`. Honor any branch specified in the request.
 
+For text-only work, commit the reviewed Markdown, verify it against the frozen text, and return its link. Include evidence and unresolved checks in the draft PR. Skip all PNG checks. For illustrated work use GitHub to complete these steps.
+
 1. Follow the [image transfer skill](.github/skills/transfer-image-asset/SKILL.md) to commit the verified publication PNG beside the guide’s README in `guides/<guide-id>/`. Link the image from that README and include the sources used.
 2. Verify that the committed image’s Git blob SHA matches the reviewed publication PNG’s Git blob SHA.
-3. Open a pull request against `main` (or the requested base), or update the existing PR for the guide. Show the finished illustration and return the PR link in the same response.
+3. Open a draft pull request against `main` (or the requested base), or update the existing PR for the guide. Show the finished illustration and return the PR link in the same response.
