@@ -6,7 +6,7 @@ Start with the **product**. Who will use it, and what should it help them do? Th
 
 The **workshop** gives workers the tools, instructions, and examples they need. The **factory** connects workshops when work needs to move between them or run again. As the operator, you learn what to improve by looking at how people use what you built.
 
-[Start with *What is my role when AI can do more of the work?*](guides/what-does-the-engineer-do/README.md), explore [the operator’s three decisions](guides/the-operators-field-guide/README.md), then [read the field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
+[Start with *What is an agent factory builder?*](guides/what-is-an-agent-factory-builder/README.md), then explore [the engineer’s role](guides/what-does-the-engineer-do/README.md) and [the operator’s three decisions](guides/the-operators-field-guide/README.md), then [read the field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
 
 ## Request a guide
 

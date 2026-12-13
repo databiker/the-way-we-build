@@ -71,7 +71,7 @@ def contents(guides):
                   "anatomy-of-an-agent-harness/call-7": " · Call 7"}.get(slug, "")
         titles[slug] = title + suffix
 
-    sequence = ["what-does-the-engineer-do", "the-operators-field-guide"]
+    sequence = ["what-is-an-agent-factory-builder", "what-does-the-engineer-do", "the-operators-field-guide"]
     locations = {slug: ("start-here", "Field guide") for slug in sequence}
     sections = []
 
