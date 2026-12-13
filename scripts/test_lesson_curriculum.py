@@ -1,5 +1,7 @@
 """Exercise both an independent source inventory and the lesson checkpoint order."""
+from contextlib import redirect_stdout
 import csv
+from io import StringIO
 import json
 from pathlib import Path
 import tempfile
@@ -81,6 +83,18 @@ class MappingTest(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, 'every source requirement'):
             flow.inspect(self.root, 'lesson')
+
+    def test_comparison_labels_match_the_source(self):
+        earlier = self.root / 'curriculum/baseline.csv'
+        earlier.write_bytes((self.root / curriculum.AUDIT).read_bytes())
+        self.rows[0][4] = 'partial'
+        self.save()
+        for baseline, prefix in [(True, 'Earlier draft · direct 1 · partial 0'),
+                                 (False, 'Current lesson · direct 0 · partial 1')]:
+            output = StringIO()
+            with redirect_stdout(output):
+                curriculum.report(self.root, baseline)
+            self.assertTrue(output.getvalue().splitlines()[-1].startswith(prefix))
 
     def test_invented_excerpt(self):
         flow.inspect(self.root, 'curriculum')

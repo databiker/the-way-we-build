@@ -105,7 +105,8 @@ def report(root, baseline):
             raise ValueError(f'{key} changed in the comparison')
         print('| ' + ' | '.join(v.replace('|', r'\|').replace('\n', ' ') for v in row.values()) + ' |')
     totals = Counter(rows[k]['evidence_strength'] for k in goals if goals[k]['disposition'] == 'here')
-    print('\nCurrent lesson · ' + ' · '.join(f'{s} {totals[s]}' for s in STRENGTHS))
+    label = 'Earlier draft' if baseline else 'Current lesson'
+    print(f'\n{label} · ' + ' · '.join(f'{s} {totals[s]}' for s in STRENGTHS))
 
 
 if __name__ == '__main__':

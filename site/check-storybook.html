@@ -34,6 +34,20 @@ frame.onload = async () => {
       for (const place of ['#chapter', '#lesson']) {
         check(doc.querySelector(place + ' .adjacent a[href="' + other + '#lesson"]'), place + ' lesson navigation');
       }
+      const menu = doc.querySelector('nav details');
+      const first = menu.querySelector('a');
+      check(first.textContent === 'Opening' && doc.querySelector(first.hash).matches('h1'), 'opening link');
+      menu.querySelector('summary').focus();
+      menu.open = true;
+      await paint();
+      check(first.hasAttribute('aria-current'), 'opening location marker');
+      first.focus();
+      doc.querySelector('article h2:last-of-type').scrollIntoView();
+      await paint();
+      check(menu.querySelector('[aria-current]')?.hash === '#' + doc.querySelector('article h2:last-of-type').id,
+        'current section while menu is open');
+      doc.querySelector('#lesson nav > a:last-child').focus();
+      check(!menu.open, 'close section list on keyboard exit');
       const plates = doc.querySelectorAll('.plate');
       check(plates.length > 0, 'missing illustration buttons');
       for (const plate of plates) {
@@ -43,8 +57,21 @@ frame.onload = async () => {
         const dialog = doc.querySelector('dialog');
         check(dialog.open, 'open diagram');
         await dialog.querySelector('img').decode();
+        const caption = plate.closest('p').nextElementSibling;
+        if (caption?.matches('.caption')) {
+          check(doc.getElementById('key').textContent === caption.textContent, 'caption in dialog');
+        }
+        const widthButton = doc.getElementById('width'), port = dialog.querySelector('div');
+        widthButton.click();
+        await paint();
+        check(dialog.querySelector('img.wide') && port.scrollWidth <= port.clientWidth + 1, 'fit to width');
+        check(port.clientHeight > 0 && dialog.scrollWidth <= dialog.clientWidth + 1, 'diagram visible');
+        widthButton.click();
+        check(!dialog.querySelector('img.wide'), 'reset fit');
+        widthButton.click();
         doc.getElementById('zoom').click();
-        check(dialog.querySelector('img.large'), 'zoom');
+        check(dialog.querySelector('img.large') && !dialog.querySelector('img.wide'), 'zoom from width');
+        check(port.scrollWidth > port.clientWidth && !doc.getElementById('pan').hidden, 'pan guidance');
         doc.getElementById('zoom').click();
         check(!dialog.querySelector('img.large'), 'fit');
         doc.getElementById('close').click();
@@ -62,7 +89,7 @@ frame.onload = async () => {
       resume.click();
       await paint();
       check(Math.abs(win.scrollY-position) < 2, 'restore reading position');
-      lines.push(width + ' px passed · cover, chapter, lesson, section links, ' + plates.length + ' diagrams');
+      lines.push(width + ' px passed · cover, chapter, lesson, section links, ' + plates.length + ' diagrams with width and zoom');
       result.textContent = lines.join('\n');
     }
     result.textContent += '\nAll widths passed.';

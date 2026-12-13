@@ -29,6 +29,6 @@ python3 -m unittest discover -s scripts -p test_storybook.py
 cp site/check-storybook.html _site/
 ```
 
-Open [the local browser checks](http://127.0.0.1:8000/check-storybook.html) and [lesson two checks](http://127.0.0.1:8000/check-storybook.html?lesson=2) with the site running. They exercise the cover, chapter, lesson, section links, images and diagram controls at 320, 390, 768 and 1440 px. The test page stays out of the Pages build. Try the keyboard and Escape manually. Check the opening artwork, diagrams, captions, tables, return from a citation, and a guide’s link back to its chapter. These checks complement the independent lesson reading.
+Open [the local browser checks](http://127.0.0.1:8000/check-storybook.html) and [lesson two checks](http://127.0.0.1:8000/check-storybook.html?lesson=2) with the site running. They exercise the cover, chapter, lesson, section links, images, menu focus, diagram captions, fit width and zoom controls at 320, 390, 768 and 1440 px. The test page stays out of the Pages build. Try the keyboard and Escape manually. Check the opening artwork, diagrams, captions, tables, return from a citation, and a guide’s link back to its chapter. These checks complement the independent lesson reading.
 
 The Pages workflow builds a review artifact on pull requests. A push to `main` or a manual run from `main` can publish [the public site](https://databiker.github.io/the-way-we-build/).

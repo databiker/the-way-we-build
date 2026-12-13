@@ -89,8 +89,15 @@ button{font:inherit;cursor:pointer}
 article .caption{text-align:center;font-size:.93em;line-height:1.4;margin-top:0}
 dialog{padding:0;border:none;background:var(--navy);color:var(--paper);max-width:98vw;max-height:98dvh}
 dialog::backdrop{background:#0a172be8}
-dialog div{overflow:auto;max-height:calc(96dvh - 92px);overscroll-behavior:contain}
-dialog img{display:block;width:96vw;height:calc(96dvh - 92px);object-fit:contain;cursor:zoom-in}
+dialog[open]{display:flex;flex-direction:column;width:96vw;height:96dvh}
+dialog header{display:flex;align-items:center;flex-wrap:wrap;font-size:1.05rem}
+dialog #close{margin-left:auto}
+dialog div{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+dialog .wide{height:auto}
+dialog #key{max-height:25dvh;overflow:auto}
+dialog button[aria-pressed=true]{color:var(--gold);text-decoration:underline}
+@media(max-width:500px){dialog header button{padding-inline:10px}}
+dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 dialog .large{height:auto;cursor:zoom-out}
 dialog button{color:inherit;border:none;padding:10px 20px;background:transparent}
 body:has(dialog[open]){overflow:hidden}
@@ -119,7 +126,7 @@ article>p:first-of-type:first-letter{float:left;font-size:3.6em;line-height:.9;p
 article>p:nth-last-child(2):has(>strong:only-child){font-size:1.26em;color:var(--navy);line-height:1.38}
 dialog div:focus-visible,dialog button:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
 dialog button{min-height:46px}dialog button:hover{color:var(--gold)}
-dialog .large{width:clamp(980px,128vw,2200px);max-width:none}
+dialog .large{width:clamp(150%,800px,220%);max-width:none}
 @media(max-width:740px){
 .model,.desk,.operator-thinking{float:none;display:block;margin:2em auto -1.25em;width:40%}
 .desk{width:65%}
@@ -160,8 +167,8 @@ article>p:nth-last-child(2):has(>strong:only-child){text-align:center;border-blo
 article>p:last-child{text-align:center;font-style:italic}
 tbody th[scope=row]{background:transparent;color:var(--ink);font-style:normal;font-weight:bold}
 .endnote{margin:0 auto 1em;width:88%;text-align:center;font-size:.9em;color:var(--brown);text-wrap:balance}
-.plate{width:100%;text-decoration:none;font-style:italic;font-weight:400;min-height:44px}
-.plate img{box-shadow:0 4px 14px #683d1325;margin-bottom:.8em;max-height:none}
+.plate{width:100%;text-decoration:underline;font-weight:600;min-height:44px}
+.plate img{margin-top:.55em;box-shadow:0 4px 14px #683d1325;margin-bottom:.8em;max-height:none}
 .plate:hover{text-decoration:underline}
 article p:has(.plate){margin-bottom:.55em}
 @media(min-width:1200px){
@@ -209,6 +216,8 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson nav li a{display:flex;align-items:center;padding:.42em 0;line-height:1.25}
 #lesson nav li a[aria-current]{font-weight:bold}
 #lesson nav li+li{border-top:1px solid #c4924977}
+#lesson nav li:has(a[href="#try-one-change"]){border-top:2px solid var(--brown);margin-top:.4em}
+#lesson nav ol{overscroll-behavior:contain}
 #lesson :is(h1,h2,h3){scroll-margin-top:6rem}
 @media(min-width:1200px){#lesson h2{scroll-margin-top:7rem}}
 #lesson :is(a,summary):focus-visible{outline-color:#834415;outline-offset:2px}
@@ -256,67 +265,108 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 <footer><a href="#chapter">‹ {{chapter}}</a><a href="#cover">Return to cover</a></footer>
 </section>
 </main>
-<dialog aria-label="Illustration"><button id="zoom">Zoom in</button><button id="close">Close</button><p id="pan" hidden>Scroll or swipe to move around the diagram.</p><div tabindex="0" role="region" aria-label="Diagram" aria-describedby="pan"></div></dialog>
+<dialog aria-label="Illustration" aria-describedby="key">
+<header><button id="width" aria-pressed="false">Fit width</button><button id="zoom">Zoom in</button><button id="close">Close</button></header>
+<p id="key"></p>
+<p id="pan" hidden>Scroll, swipe or focus the diagram and use the arrow keys.</p>
+<div tabindex="0" role="region" aria-label="Diagram" aria-describedby="pan"></div>
+</dialog>
 <script>
 
 
 const modal=document.querySelector('dialog'),full=new Image(),zoom=document.querySelector('#zoom');
-modal.querySelector('div').append(full);
+const fitWidth=document.querySelector('#width'),key=document.querySelector('#key');
+const port=modal.querySelector('div');
+port.append(full);
+function sizeDiagram(mode){
+ full.className=mode;
+ zoom.textContent=mode==='large'?'Fit diagram':'Zoom in';
+ fitWidth.setAttribute('aria-pressed',String(mode==='wide'));
+ fitWidth.textContent=mode==='wide'?'Fit diagram':'Fit width';
+ pan.hidden=!mode;
+ port.scrollTo(0,0);
+}
+fitWidth.onclick=()=>sizeDiagram(full.classList.contains('wide')?'':'wide');
 document.querySelectorAll('article img[src^="plates/"]').forEach((pic,i)=>{
  const b=document.createElement('button');
  b.className='plate';
- pic.replaceWith(b);b.append(pic,'View full diagram');
+ const caption=pic.closest('p')?.nextElementSibling;
+ pic.replaceWith(b);b.append('View full diagram',pic);
  b.setAttribute('aria-label','View full diagram '+(i+1)+'. '+pic.alt);
 
  b.onclick=()=>{
-  full.className='';full.src=pic.src;full.alt=pic.alt;
-  zoom.textContent='Zoom in';pan.hidden=true;modal.showModal();full.parentElement.scrollTo(0,0);
+  full.src=pic.src;full.alt=pic.alt;
+  key.textContent=caption?.matches('.caption')?caption.textContent:'';
+  key.hidden=!key.textContent;
+  sizeDiagram('');modal.showModal();key.scrollTop=0;
  };
+ let retry,status;
  function unavailable(){
-  const note=document.createElement('span'),retry=document.createElement('button');
-  note.textContent='Diagram unavailable. '+pic.alt+' ';
-  retry.textContent='Retry';
+  if(retry){
+   status.textContent='Still unavailable. '+pic.alt+' ';
+   return;
+  }
+  const focused=document.activeElement===b;
+  status=document.createElement('span');status.setAttribute('role','status');
+  status.textContent='Diagram unavailable. '+pic.alt+' ';
+  retry=document.createElement('button');retry.textContent='Retry';
+  b.replaceWith(status,retry);
+  if(focused) retry.focus();
   retry.onclick=()=>{
-   note.replaceWith(b);pic.src=pic.src;b.focus();
+   status.textContent='Loading diagram…';
+   pic.loading='eager';
+   pic.src=pic.src;
   };
-  note.append(retry);b.replaceWith(note);
  }
+ pic.addEventListener('load',()=>{
+  if(!retry) return;
+  const focused=document.activeElement===retry;
+  status.textContent='Diagram loaded.';
+  retry.replaceWith(b);retry=null;
+  if(focused) b.focus();
+  const message=status;
+  setTimeout(()=>message.remove(),1800);
+ });
  pic.addEventListener('error',unavailable);
  if(pic.complete && !pic.naturalWidth) unavailable();
 });
 const pan=document.querySelector('#pan');
 zoom.onclick=full.onclick=event=>{
- const box=full.getBoundingClientRect(),port=full.parentElement;
+ const box=full.getBoundingClientRect();
  const scale=Math.min(box.width/full.naturalWidth,box.height/full.naturalHeight);
  const fraction=(offset,size,drawn)=>Math.max(0,Math.min(1,(offset-(size-drawn)/2)/drawn));
  const x=event.target===full ? fraction(event.offsetX,box.width,full.naturalWidth*scale) : .5;
  const y=event.target===full ? fraction(event.offsetY,box.height,full.naturalHeight*scale) : 0;
- const enlarged=full.classList.toggle('large');
- zoom.textContent=enlarged?'Fit diagram':'Zoom in';
- pan.hidden=!enlarged;
+ const enlarged=!full.classList.contains('large');
+ sizeDiagram(enlarged?'large':'');
  if(enlarged) port.scrollTo(x*full.width-port.clientWidth/2,y*full.height-port.clientHeight/2);
- else port.scrollTo(0,0);
 };
 document.querySelector('#close').onclick=()=>modal.close();
 const menu=document.querySelector('#lesson details');
 const chapterLink=document.querySelector('.leaf .go');
 let bookmark=null, resuming=false;
-const headings=[...document.querySelectorAll('article h2[id]')];
+const headings=[...document.querySelectorAll('article h1[id],article h2[id]')];
 const links=headings.map(heading=>{
  const link=document.createElement('a'),item=document.createElement('li');
  link.href='#'+heading.id;link.textContent=heading.textContent;
  item.append(link);menu.querySelector('ol').append(item);
- heading.replaceChildren(link.cloneNode(true));
+ if(heading.matches('h1')) link.textContent='Opening';
+ else heading.replaceChildren(link.cloneNode(true));
  return link;
 });
 menu.hidden=!links.length;
-menu.addEventListener('toggle',()=>{
+function markCurrentSection(){
  if(!menu.open) return;
- const current=headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1);
+ const current=headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
  links.forEach((link,i)=>{
   if(headings[i]===current) link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
  });
+}
+menu.addEventListener('toggle',markCurrentSection);
+window.addEventListener('scroll',markCurrentSection,{passive:true});
+menu.addEventListener('focusout',event=>{
+ if(event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open=false;
 });
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape' && menu.open){menu.open=false;menu.querySelector('summary').focus()}
@@ -365,5 +415,13 @@ function show(restore){
 }
 window.addEventListener('hashchange',()=>show(true));
 show(true);
+// A cross-document fragment jump can reset focus after the first render.
+window.addEventListener('pageshow',event=>{
+ if(event.persisted || location.hash!=='#lesson') return;
+ requestAnimationFrame(()=>{
+  if(document.activeElement===document.body && location.hash==='#lesson')
+   document.querySelector('#lesson h1').focus({preventScroll:true});
+ });
+});
 </script>
 </html>
