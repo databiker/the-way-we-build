@@ -28,9 +28,13 @@ Human reviewers can disagree too. If they disagree over a fact, check the source
 
 Ask *90% of what?* A **benchmark** is a shared test that lets people compare systems on common ground. Its usefulness to you depends on how closely the tasks and scoring rules match what you care about.
 
+Choose cases by asking when the right behavior should change. A calendar assistant should book a fully specified meeting when authorized, ask for a missing time, and leave the calendar alone if you only ask about availability. [Testing all three situations](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) catches a system that plays it safe by always asking another question. Where several responses would work, try a few with the grader to make sure it accepts them.
+
 To estimate everyday performance, sample requests in roughly the mix you expect to see. To uncover weaknesses, deliberately seek out difficult cases. This second approach, often called [red teaming](https://arxiv.org/abs/2202.03286) when people actively try to provoke harmful behavior, can establish that a failure is possible. How often it happens in ordinary use is a separate question. Report the two sets of results separately.
 
-Even a representative sample can miss serious problems. If a particular mistake happens on 1% of requests, there’s about a **37% chance of seeing no examples** in 100 independent requests at that rate. Each request has a 99% chance of avoiding the mistake, and 0.99 raised to the hundredth power is about 0.37. A clean run offers surprisingly little reassurance about rare failures.
+How many cases do you need? A handful of carefully chosen examples can reveal a bug. To plan a search for rare failures, ask how rare a mistake you want a good chance of catching. If a particular mistake happens on 1% of requests, there’s about a **37% chance of seeing no examples** in 100 independent requests at that rate. Each request has a 99% chance of avoiding the mistake, and 0.99 raised to the hundredth power is about 0.37. For a 95% chance of spotting at least one such mistake, you’d need 299 requests, enough to bring the chance of missing it below 5%. Even then, seeing a single failure tells you little about the exact rate.
+
+**What failure rate is acceptable?** That’s a judgment for the people responsible for the service, informed by the people who bear the consequences. Compare with the current process and consider how often the system will be used, how serious a mistake would be, and whether someone can catch and reverse it. At 10,000 requests a day, even 0.1% means ten mistakes a day on average. A team might tolerate ten formatting corrections and stop automatic bookings after one unauthorized invitation. Set separate limits for different kinds of errors before seeing the results.
 
 Then ask *how many tries?* Suppose a system fails on its first attempt and succeeds on the next two. It failed on the first try, succeeded at least once, and fell short of succeeding every time. [All three ways of counting](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) are useful. A programmer who can run tests to pick a working solution may value several attempts. Someone who gets one reply needs to know how often the first one works.
 
@@ -42,9 +46,13 @@ On the test itself, yes. Whether you’d expect the lead to hold up on future re
 
 Imagine testing both versions on the same 100 requests. The old version passes 80 and the new one passes 82. Maybe the new version fixed two mistakes and kept everything else working. Or maybe it fixed twelve and broke ten. In the second scenario, almost a quarter of the requests changed outcomes. A slightly different mix of requests could easily reverse the lead.
 
-You can put numbers on that uncertainty. Give each newly passing case a score of +1, each newly failing case −1, and each unchanged case 0. The average is the gain. How much those scores vary tells you how precisely you’ve estimated it.
-
 For the twelve fixes and ten losses, a [standard calculation for paired results](https://arxiv.org/html/2411.00640v1) gives a rough 95% confidence interval from **7 percentage points worse to 11 points better**, assuming independent, representative requests. In plain terms, these results are compatible with a meaningful decline as well as a useful improvement. They don’t establish that the versions are equal. If a decline of even a few points would change your decision, test more fresh requests before relying on the lead.
+
+> **Optional math · Reproduce the interval**
+>
+> In a spreadsheet, fill A1 through A12 with 1 for the fixes, A13 through A22 with −1 for the losses, and A23 through A100 with 0 for the unchanged cases. The average is 0.02, a gain of two percentage points. The sample standard deviation, `=STDEV.S(A1:A100)`, is about 0.471.
+>
+> Divide 0.471 by the square root of 100 to get the standard error, 0.0471. For an approximate 95% interval, add and subtract 1.96 times that error from 0.02. The endpoints are −0.072 and 0.112. With similar variability, quadrupling the number of independent cases would roughly halve the margin of error.
 
 That interval covers sampling uncertainty. It can’t account for a biased grader or missing kinds of requests. If many examples come from the same conversation, treat them as a group when estimating uncertainty, since one misunderstanding can spoil every later answer.
 
