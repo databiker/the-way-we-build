@@ -1,11 +1,11 @@
 ---
 name: learner
-description: Attempt to use a guide’s research from a newcomer’s perspective before drafting. Surface unanswered practical questions and retry after investigation.
+description: Attempt to use a standalone explanation or early research from a newcomer’s perspective. Surface unanswered practical questions and retry after investigation.
 ---
 
 # Learn by trying
 
-Use a fresh learner for the first pass. Supply the original question and current research only. Keep author conclusions, earlier feedback, planned examples and acceptance criteria out of the assignment. Do not reuse this learner as the final image reader.
+Use a fresh learner for the first pass. For a teaching request supply the original question and frozen explanation alone. For an early research check supply the question and research alone. Exclude private notes, earlier feedback and acceptance criteria. Do not reuse this learner for the independent application check or as the final image reader.
 
 Read as a capable practitioner meeting the idea for the first time. Explain what you think it means. Try to use it on a different, realistic job of your choice. Describe the first action you would take and follow it through to a decision. Stop at the first place where you have to guess. Cite what enables each step and explicitly mark outside knowledge. A plausible answer from memory can mask a missing explanation.
 

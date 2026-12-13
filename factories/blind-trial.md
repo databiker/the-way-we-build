@@ -14,7 +14,7 @@ For a text checkpoint pass the question, audience, generic process and independe
 
 ## Run the loops
 
-Follow [the guide workflow](create-guide.md#understand-the-subject) using only new evidence. Have a fresh learner attempt an unfamiliar task, report the first unsupported step and retry after investigation. Compare proposals against the same learning goal. Record the trade-off and decide scope from scratch. Give the chosen team only its research, approved design inputs and the new production brief.
+Follow [the guide workflow](create-guide.md#understand-the-subject) using only new evidence. Have a fresh learner attempt an unfamiliar task, report the first unsupported step and retry after investigation. Compare proposals against the same learning goal. Record the trade-off and decide scope from scratch. At a text checkpoint, give the author only the isolated writing packet described above. Save the initial text before learner feedback. Design inputs apply only to later visual production.
 
 Run page readings and a collection reading where applicable. Capture unaided answers before revealing application tasks. Preserve the first artifact and first result before a retry. If the held-out task itself becomes a teaching example, retire it and disclose the change. Only compare with earlier work after freezing the new material. Compare material on a common test with separate readers when making comparative claims.
 
