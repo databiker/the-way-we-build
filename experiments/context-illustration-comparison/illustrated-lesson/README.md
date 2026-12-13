@@ -60,23 +60,15 @@ It may maintain your conversation history, search your files, manage permissions
 
 Before it calls the model, it assembles the information the model will receive.
 
-```mermaid
-flowchart TD
-    A[Your message] --> B[AI application]
-    C[Conversation history] --> B
-    D[Documents and data] --> B
-    E[Saved memories] --> B
-    F[Instructions and tools] --> B
-    B --> G[Assembled context]
-    G --> H[Language model]
-    H --> I[Response or tool request]
-```
-
 A single call to the model is often called an **inference request** or **model invocation**.
 
 During that invocation, the model generates its response using its learned parameters and the context available to it.
 
 An AI assistant may make several model invocations while completing a single task. Each invocation can receive a different collection of information.
+
+![Call 1 includes a booking question and a description of the lookup tool. The model requests a lookup. The application runs the tool and adds the revised requirements to the question for Call 2.](02-one-message-two-calls.png)
+
+*On the first call, the model gets a description of the tool. The three-guest rule reaches the model on the second call, when the application includes the lookup result.*
 
 ## Having access to information is different from seeing it
 
@@ -119,6 +111,8 @@ The information was available in every case.
 Its position influenced how effectively the model used it.
 
 The results varied across models and tasks, but they illustrate an important distinction. Supplying information and successfully reasoning with that information are separate problems.
+
+![The same supporting page appears first, in the middle and last among five documents. The question and the order of the other four pages stay fixed. Several models performed worse in the middle, with variation by task and model.](03-evidence-position.png)
 
 ## Three questions worth asking
 

@@ -12,9 +12,13 @@ The short prompt was identical. Each session wrote its own image generation inst
 | B · Lu Yi’s planning and critique, then the repository illustrator | [View B](B/page.png) | [Prompt B](B/prompt.txt) |
 | C · Baoyu Infographic in direct generation mode | [View C](C/page.png) | [Prompt C](C/prompt.txt) |
 
+## Completed lesson batch
+
+[Read the illustrated lesson](illustrated-lesson/) · [Fresh reader response](illustrated-lesson/lesson-reader.md) · [Run the controller](controller.md)
+
 ## Single-brief experiment
 
-[Read the lesson with one inline figure](illustrated-lesson/) · [Compare both versions and read the reviews](illustrated-lesson/review.md)
+[See the first inline figure](illustrated-lesson/01-training-and-context-revised.png) · [Compare both versions and read the reviews](illustrated-lesson/review.md)
 
 ## Review method
 
