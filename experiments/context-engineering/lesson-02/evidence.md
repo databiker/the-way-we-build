@@ -17,6 +17,6 @@ Lesson two follows the exception in the chapter’s active-user example. The inv
 | active | 3 | 5 | D, E | D |
 | test | 1 | 10 | E | E |
 
-D is the definition. E is the exception. The first two inputs are byte-for-byte identical. The fourth and fifth runs test the tempting repair at the wrong step. The last run recovers the exception alone. This explains why retrieving more matches, allocating more space and changing the query are different interventions.
+D is the definition. E is the exception. The first two selected strings are byte-for-byte identical. The fourth and fifth runs test the tempting repair at the wrong step. The last run recovers the exception alone. This explains why retrieving more matches, allocating more space and changing the query are different interventions.
 
 These are selected text strings in a small simulation. It tests neither a provider nor a model. The suggested design of keeping a rule with its exceptions is an inference to test against the operator’s own documents. The question of what survives future calls belongs to lesson three.

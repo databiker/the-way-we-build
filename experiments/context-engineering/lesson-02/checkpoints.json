@@ -12,6 +12,9 @@
   },
   "synthesis": {
     "../../knowledge-synthesis/context-engineering/README.md": "80230b2fe1cde003a9004c157ec60e9058e449e26bacc44e28f20e8bb4bd3159",
-    "evidence.md": "4ae4039607312dd624a2d1bc334498c7111e20362ecfc4aefffb32ebdf1482e7"
+    "evidence.md": "8a13f8a45a9277edf258f340561dd622916bd8697db6cf542313894c9040ec49"
+  },
+  "documentation": {
+    "../README.md": "692ee73f065628750a911eb5bf67cc1439ffacf6fa705b2be9d698e92b5d4f10"
   }
 }

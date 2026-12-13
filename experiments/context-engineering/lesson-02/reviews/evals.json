@@ -1,0 +1,40 @@
+{
+  "skill_name": "create-lesson",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What problem does this lesson help you solve? In your own words, explain the different ways it can happen and how you would tell them apart.",
+      "expected_output": "An unaided explanation of two ways to lose a qualification and the evidence that distinguishes them.",
+      "files": [],
+      "expectations": [
+        "The unaided explanation describes how a hit from the right document can omit the qualifying information.",
+        "The unaided explanation describes a way the application can drop qualifying information after search has returned it.",
+        "The unaided explanation distinguishes the two losses by checking for the same qualification in the search output and the actual input for that call."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A print shop wants its assistant to state both the standard turnaround and the special timing for foil. You have a trace of one call, ending just before the model runs.\n\nShop guide, entry 17 — Standard orders take 2 days. Footnote — Allow 5 days for foil.\nSearch results, complete list before sorting — #12 {text: 'Collect orders at reception.'}, #17 {text: 'Standard orders take 2 days.', note: 'Allow 5 days for foil.'}\nEntire model input — 'Give the standard and foil turnaround. Standard orders take 2 days.'\n\nThe sorter only reorders whole results. Nothing else is fetched. Where is the last recorded copy of the special timing? Which change would you try first, and why there? Write the evidence you would expect to see in the model input on a successful replay. What can that replay establish about the eventual answer? Point to the passage that guided you and identify any outside knowledge you used.",
+      "expected_output": "Locate the footnote in the returned record, carry it into the request with the ordinary timing, and distinguish a successful input check from an observed answer.",
+      "files": [],
+      "expectations": [
+        "The reader locates the last recorded foil timing in the note on returned result 17.",
+        "The reader targets how the application copies the returned note into the request, using the loss between the result and the input to justify the change.",
+        "The proposed replay input preserves the correct pairing of standard orders with 2 days and foil orders with 5 days.",
+        "The reader explains that the replay stops too early to establish whether the model uses the timing correctly."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Change just one field in the same trace. In the complete search results, #17 now reads {text: 'Standard orders take 2 days.', note: null}. Here null means no text. Everything else, including the guide and model input, is unchanged. Where is the last recorded copy of the foil timing now? What would you investigate first, and what observation would show progress there? A teammate suggests moving #17 ahead of #12 in the sorter. Would that resolve this case? Explain from the trace, point to the relevant lesson passage and identify any outside knowledge you used.",
+      "expected_output": "Move the first investigation upstream, specify evidence of recovery before sorting, and test a proposed reorder against the actual contents of the available records.",
+      "files": [],
+      "expectations": [
+        "The reader identifies the guide footnote as the last recorded copy of the foil timing in the changed trace.",
+        "The reader now starts by investigating how the footnote could be recovered from the source or made available in search results.",
+        "The reader names a concrete intermediate sign of recovery, such as finding the five-day foil condition in an extracted passage or a returned record.",
+        "The reader rejects reordering because neither available result contains the foil timing."
+      ]
+    }
+  ]
+}
