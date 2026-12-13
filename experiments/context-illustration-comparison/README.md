@@ -12,6 +12,10 @@ The short prompt was identical. Each session wrote its own image generation inst
 | B · Lu Yi’s planning and critique, then the repository illustrator | [View B](B/page.png) | [Prompt B](B/prompt.txt) |
 | C · Baoyu Infographic in direct generation mode | [View C](C/page.png) | [Prompt C](C/prompt.txt) |
 
+## Single-brief experiment
+
+[Read the lesson with one inline figure](illustrated-lesson/) · [Compare both versions and read the reviews](illustrated-lesson/review.md)
+
 ## Review method
 
 Each fresh AI reader received just one image and the same question. The design critic received all three images under neutral names, the written section and original design references. Readers and critic had no access to each other's responses. One generation and one reader per condition make this an exploratory comparison.
