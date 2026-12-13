@@ -5,6 +5,6 @@ description: Render original guide requests from complete research and verified 
 
 # Illustration
 
-Follow the [recorded decision and packet procedure](../../../docs/decisions/illustration.md). Read the [design menu](../../../design/README.md) to select individual originals. Keep all review instructions outside the generation request.
+Follow the [recorded decision and packet procedure](../../../docs/decisions/illustration.md). Read the [design menu](../../../design/README.md) to choose any relevant originals or the visual overview. Do not send completed guides. Run the illustrate check before rendering. Keep all review instructions outside the generation request.
 
-Preserve the original. Follow the [export procedure](../../../README.md#create-a-guide) on a separate path. Inspect the actual export at reading size. Check text, quantities, relationships and recurring objects against the evidence. Give the independent reader only the export. Separately compare with both reference guides using the decision record. Keep revisions and their reasons distinct from the first attempt.
+Preserve the original. Follow the [export procedure](../../../README.md#create-a-guide) on a separate path. Inspect the actual export at reading size. Check text, quantities, relationships and recurring objects against the evidence. Give the independent reader only the export. Route the export and earlier examples only to the independent comparison reviewer. Keep revisions and their reasons distinct from the first attempt.

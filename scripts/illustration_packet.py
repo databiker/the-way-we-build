@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-REFERENCES = {
+REVIEW_ONLY = {
     "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
     "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5",
 }
@@ -17,20 +17,21 @@ def blob(data):
 def build(request, research, assets, limit=5):
     if not request.strip() or not research.strip():
         raise ValueError("Original request and complete research required")
-    paths = list(REFERENCES) + assets
-    if not assets or len(paths) > limit or len(set(paths)) != len(paths):
-        raise ValueError("Include both benchmarks and distinct individual assets within capacity")
+    if not 1 <= len(assets) <= limit:
+        raise ValueError("Choose at least one design image within available capacity")
     images = {}
-    for path in paths:
+    allowed = {"characters", "objects", "places", "backgrounds"}
+    sheet = "design/references/the-world-of-the-way-we-build.png"
+    for path in assets:
         p = Path(path)
-        if path not in REFERENCES and (p.parent.as_posix() not in
-                {"design/characters", "design/objects", "design/places"} or
-                p.suffix.lower() not in {".png", ".webp", ".jpg"}):
-            raise ValueError("Expected an individual design original")
-        p.resolve().relative_to(Path("design").resolve())
+        if (len(p.parts) != 3 or p.parts[0] != "design" or
+                (p.parts[1] not in allowed and path != sheet) or
+                p.suffix.lower() not in {".png", ".webp", ".jpg", ".jpeg"} or
+                p.resolve() != Path.cwd() / path or str(p) != path):
+            raise ValueError("Choose design artwork, not finished guides or aliases")
         digest = blob(p.read_bytes())
-        if digest != REFERENCES.get(path, digest) or digest in images.values():
-            raise ValueError(f"Changed benchmark or repeated image at {path}")
+        if digest in REVIEW_ONLY.values() or digest in images.values():
+            raise ValueError(f"Benchmark or repeated image at {path}")
         images[path] = digest
     return {"prompt": request + "\n\n<research>\n" + research + "\n</research>",
             "images": images}

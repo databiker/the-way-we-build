@@ -26,7 +26,7 @@ Run the [guide workflow](factories/create-guide.md) for a new question, [improve
 
 Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
-For images, [build the illustration request and check for regression](docs/decisions/illustration.md). Use the [visual guide](docs/visual-guide.md) to assess the result. Record the comparison before recommending adoption, even if the reader passed.
+For illustrated work, [run the factory hooks](docs/decisions/illustration.md) starting before research. Let the illustrator choose design assets. Give the export alone to the reader and the export plus earlier examples to a separate evaluator. Record both judgments.
 
 Compose for a 1122 × 1402 px portrait canvas. With Pillow installed, export to a separate file and inspect it at reading size.
 
@@ -34,13 +34,13 @@ Compose for a 1122 × 1402 px portrait canvas. With Pillow installed, export to 
 python3 scripts/export_guide_canvas.py original.png guide.png
 ```
 
-Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. After the unaided reply, [test application in a different situation](.github/skills/assessment/SKILL.md). Check what the page itself taught. When both checks pass, stop revising that page. For a chapter, [check the sequence](.github/skills/assessment/SKILL.md) as a whole.
+Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. After the unaided reply, [test application in a different situation](.github/skills/assessment/SKILL.md). Check what the page itself taught. After the reading checks, run the separate visual comparison. Hold the page if either review finds a material problem. For a chapter, [check the sequence](.github/skills/assessment/SKILL.md) as a whole.
 
 ## Deliver the guide
 
 Use the existing work-order branch when one exists. Otherwise, create a guide branch from current `main`. Honor any branch specified in the request.
 
-For text-only work, commit the reviewed Markdown, verify it against the frozen text, and return its link. Include evidence and unresolved checks in the draft PR. Skip all PNG checks. For illustrated work use GitHub to complete these steps.
+For text-only work, commit the reviewed Markdown, verify it against the frozen text, and return its link. Include evidence and unresolved checks in the draft PR. Skip all PNG checks. For illustrated work run the [pre-PR and merge checks](docs/decisions/illustration.md#before-pr-and-merge), then use GitHub to complete these steps.
 
 1. Follow the [image transfer skill](.github/skills/transfer-image-asset/SKILL.md) to commit the verified publication PNG beside the guide’s README in `guides/<guide-id>/`. Link the image from that README and include the sources used.
 2. Verify that the committed image’s Git blob SHA matches the reviewed publication PNG’s Git blob SHA.

@@ -4,7 +4,7 @@ Start with the exact request. Use the [blind trial protocol](blind-trial.md) for
 
 ## Understand the subject
 
-Run [subject exploration](../.github/skills/subject-exploration/SKILL.md) once. For teaching requests reserve independent questions using [assessment](../.github/skills/assessment/SKILL.md) before drafting. Never give the key to the writer. For research alone return the findings here.
+For an illustration request, [run the research hook](../docs/decisions/illustration.md#before-research) first. Run [subject exploration](../.github/skills/subject-exploration/SKILL.md) once. For teaching requests reserve independent questions using [assessment](../.github/skills/assessment/SKILL.md) before drafting. Never give the key to the writer. For research alone return the findings here.
 
 ## Research handoff
 
@@ -22,8 +22,8 @@ Use [teaching](../.github/skills/teaching/SKILL.md) to write the full answer in 
 
 ## Visual production
 
-When requested, follow the [illustration decision](../docs/decisions/illustration.md) and [illustration procedure](../.github/skills/illustration/SKILL.md). Keep sequencing and assessment private. For a direct visual request, the complete reviewed research can serve as the explanation. Run the [export and reading checks](../README.md#create-a-guide), compare against both benchmarks and record original and export hashes. A trial may end with a rejected candidate.
+When requested, follow the [illustration decision](../docs/decisions/illustration.md) and [illustration procedure](../.github/skills/illustration/SKILL.md). Keep sequencing and assessment private. For a direct visual request, the complete reviewed research can serve as the explanation. Run the [export and reading checks](../README.md#create-a-guide), send the exported page and earlier examples to a separate evaluator and record original and export hashes. A trial may end with a rejected candidate.
 
 ## Deliver or resume
 
-Use the [delivery procedure](../README.md#deliver-the-guide). Keep the work on the requested branch and reuse the associated PR where available. Never publish or merge without explicit permission. Permit two corrective attempts per failed check. Keep evidence of each change and retest. Resume at the earliest affected step. When blocked, return the last verified draft and name the unresolved check.
+Run the [illustration checks](../docs/decisions/illustration.md#before-pr-and-merge) for visual delivery. Use the [delivery procedure](../README.md#deliver-the-guide). Keep the work on the requested branch and reuse the associated PR where available. Never publish or merge without explicit permission. Permit two corrective attempts per failed check. Keep evidence of each change and retest. Resume at the earliest affected step. When blocked, return the last verified draft and name the unresolved check.

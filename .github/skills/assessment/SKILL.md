@@ -25,4 +25,4 @@ Adapted methods from [fresh reader testing](https://github.com/anthropics/skills
 
 ## Visual comparison
 
-After the unaided reading, use a separate reviewer for the [two-reference comparison](../../../docs/decisions/illustration.md). Record any point the reader supplied themselves. Keep visual judgment and transfer results separate. A pass on one cannot cancel a failure on the other.
+After the unaided reading, use a separate reviewer for the [comparison hook](../../../docs/decisions/illustration.md). Open all actual images in the comparison packet. Identify a gain, loss and specific visual evidence per earlier guide. Reward original ways of explaining the subject. Record any point the reader supplied themselves. Keep visual judgment and transfer results separate. A pass on one cannot cancel a failure on the other.

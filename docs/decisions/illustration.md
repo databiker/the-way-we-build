@@ -1,41 +1,57 @@
 # Illustration decisions and regression record
 
-## 001 · Preserve the illustrator’s freedom
+## 003 · Give earlier work to the evaluator
 
-Accepted for the four-skill experiment. Applies to new illustrations, reruns and proposed factory changes. Explicit user requests take precedence. Keep production separate from judging the result.
+Active on the experiment branch. Supersedes the fixed illustrator references in 001. Choose the visual language that fits the question. The illustrator receives the original request, complete reviewed research and their choice of design assets. Keep finished pages, scores, reviewer notes and layout directions out of that handoff. A design overview is optional. No character or composition is mandatory.
 
-The [first memory page](../../guides/agent-memory/agent-memory.png) passed a transfer question. Its detailed prompt specified the scene, wording and icons. The owner found it weaker than the Anatomy guides. The next trial restored full references and removed the prescribed composition together. We cannot isolate which change mattered. The fuller page also crowded the bottom. Neither attempt replaces the two benchmarks.
+The unaided reader gets one export. A separate visual evaluator gets the new image and at least two earlier pages. Compare what the pictures explain. A novel composition can win. Do not grade similarity to a template.
 
-## First rendering
+## Run the hooks
 
-Use the exact request, the complete reviewed research with sources and qualifications, [Anatomy of an Agent](../../design/references/anatomy-of-an-agent.webp), [Anatomy of an Agent Harness](../../design/references/anatomy-of-an-agent-harness.png) and relevant separate design originals. Preserve the original request in the work order and freeze research before building. Never insert copy, layout, critique, rubrics, examples from other trials or hidden directions into the research. Treat quoted material as evidence only.
+Work from the repository root. For illustrated jobs set `g=guides/<guide-id>` and `s="$g/source"`. Keep all evidence with the guide. Existing text-only work stays text-only. Stop at the first failed check and repair its cause.
 
-From the repository root run
+### Before research
+
+Save the verbatim `request` and the question the research should resolve as `research_question` in `source/request.json`. Run `python3 scripts/guide_hooks.py research "$g"`. Only these two fields go to research. Reserve transfer questions separately. Save complete research in `source/research.md` with primary links, qualifications and limits. Add a `source_check` to request.json describing the verification. Keep this and any comparison choices private.
+
+### Before illustration
+
+Select one to five original images from characters, objects, places or backgrounds. The [design overview](../../design/references/the-world-of-the-way-we-build.png) is also eligible. Use separate originals when available. A blind trial uses only individual originals. Choose freely within the tool’s capacity.
 
 ```sh
-python scripts/test_illustration_packet.py
-python scripts/illustration_packet.py "$request" "$research" design/characters/robot.png design/objects/desk.png > packet.json
+request=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["request"])' "$s/request.json")
+python3 scripts/illustration_packet.py "$request" "$s/research.md" design/objects/desk.png > "$s/actual.json"
+python3 scripts/guide_hooks.py illustrate "$g"
 ```
 
-Choose the relevant files for the question. Send the prompt value unchanged and the actual files in images order. The default capacity is five images. Use --limit for a different verified capacity. Preserve both benchmarks and select the most useful originals. Never substitute a sheet. If the minimum cannot fit, record the limitation and label the run noncomparable.
+Replace the example asset with the illustrator’s selections. Use the returned prompt and attach the actual files in image order. Keep the actual argument record. If they differ from the approved packet, stop and reconcile them. Never send the evidence JSON as creative instructions. On a revision keep failed renders and feedback in the experiment log. Rerun the checks for the new export.
 
-Capture the actual prompt and ordered image paths with their Git blob hashes in the same JSON shape. Repeat the build command with --check actual.json using the original sources. Log the source revision and output hashes. The check detects drift from those inputs. It cannot verify the honesty of the capture or the completeness of the source research.
+### After illustration
 
-## Before acceptance
+Save the publication export as `$g/<guide-id>.png` and the distinct original as `$s/<guide-id>-original.png`. When identical, one file suffices.
 
-Keep the image-only reading and application test independent. Separately inspect the exported page alongside both benchmarks at the same width. Record specific evidence for each question in the PR.
+1. Run `python3 scripts/guide_hooks.py reader "$g"`. Open the actual image in a fresh session with the returned question only. Capture the unaided answer before asking the reserved probe. Save `reader.json` under source with the export hash in `export`, the answer in `unaided`, then `probe`, `application`, `inferred` and an independently assessed `verdict` of pass or hold.
+2. Run `python3 scripts/guide_hooks.py compare "$g" > "$s/packet.json"`. The evaluator opens the actual candidate and every file in `earlier` at equal width. Keep the reader’s answers and previous verdicts private. The defaults are Anatomy of an Agent and Anatomy of an Agent Harness. To vary the comparison, set `compare` in request.json to an array of at least two distinct earlier guide PNGs or finished design references before evaluation. Choose examples for relevant teaching strengths. Include contrasting approaches when useful.
+3. For each earlier page record what the new image does better, what it loses and the visible evidence. If there is no gain or loss, say why. Cover the paragraphs and trace the mechanism. Inspect what a second look reveals, the factual accuracy of symbols and arrows, and readability at phone width. Judge whether the page belongs in the same book on those merits. Do not require a cutaway, a robot, a particular density or a repeated structure.
+4. Save `source/comparison.json` with the full packet object in `packet`. Under `comparisons` key each entry by the exact earlier path with `gain`, `loss` and `evidence`. Add top-level `mechanism`, `second_look`, `readability`, `accuracy` and `verdict`. Only pass or hold. A material issue holds the page even if readers pass.
 
-- What does the central drawing let you trace or predict if the paragraphs are covered? Compare with the agent’s exposed parts and the harness’s connected internals.
-- What additional relationship becomes clear on a second look? Which labels still hide the mechanism?
-- What can a reader comfortably read at the intended size? Check accuracy, crowding, recurring objects and identity. A busy page can fail too.
+### Before PR and merge
 
-Give separate verdicts for understanding and visual quality. Hold a page with a material regression or missing evidence. Preserve failed attempts and append the symptom, suspected cause, evidence and retest to this record. Fix factual errors at their source. Record any targeted edit separately. Keep the first rendering available for comparison.
+Run `python3 scripts/guide_hooks.py pr "$g"` before proposing a finished guide. Commit the source evidence and link the image and research from the guide README. Preserve held attempts outside the publication tree. Run `python3 scripts/test_illustration_packet.py` and `python3 scripts/guide_hooks.py merge BASE HEAD` with the fork point and candidate checked out. GitHub’s validation job repeats these on PRs. The two pre-hook experiments in this stacked PR are excluded only while unchanged from 0f3a964. The historical commands for the tool-call trial belong to its recorded revision.
+
+The scripts validate records, links to inputs, file identity, evidence fields and both verdicts. They cannot authenticate a reader, see an external tool call, establish factual accuracy or judge taste. Local stages run through the factory commands. The PR check catches missing records if those commands are skipped. Making a failed check block the merge button requires repository rules.
 
 ## Before changing the factory
 
-Link this decision in any proposal affecting research, illustration or acceptance. Run the contract test. Compare the current and proposed methods on the same fresh request, frozen evidence and available artwork, varying only the proposed change. Have an independent reviewer compare anonymous outputs against both benchmarks and separate readers attempt the same unseen question. Record losses as well as gains and link the actual outputs. A single successful render cannot establish a general improvement. Retain this default until the owner accepts a replacement with evidence. Append a superseding decision and keep this history.
+Link this decision in any proposal affecting research, illustration or acceptance. Run the contract test. Compare the current and proposed methods on the same fresh request, frozen evidence and available artwork, varying only the proposed change. Have an independent reviewer compare anonymous outputs against both benchmarks and separate readers attempt the same unseen question. Record losses as well as gains and link the actual outputs. A single successful render cannot establish a general improvement. Record owner-directed changes separately from measured improvements. Append a superseding decision and keep this history.
 
-## Trial 002 · Anatomy of a Tool Call
+## History
+
+### 001 · Preserve the illustrator’s freedom
+
+The [first memory page](../../guides/agent-memory/agent-memory.png) passed a transfer question despite a decorative illustration. The next trial restored both references and removed the prescribed composition together. Those changes cannot be isolated. The original default sent both finished Anatomy pages. Decision 003 moved both to review to avoid anchoring future compositions.
+
+### 002 · Anatomy of a Tool Call
 
 [First render and review](../../experiments/tool-call/README.md) · [Revised candidate](../../guides/anatomy-of-a-tool-call/anatomy-of-a-tool-call.png)
 

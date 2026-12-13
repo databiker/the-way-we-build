@@ -4,7 +4,7 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 ## Brief the illustrator
 
-Follow the [illustration decision](../docs/decisions/illustration.md). Select original individual files here. Keep both complete Anatomy guides in the packet. Use the menu to choose artwork and evaluate the result. Keep examples, layout suggestions and review notes out of the handoff.
+Follow the [illustration decision](../docs/decisions/illustration.md). Let the illustrator choose relevant original assets or the overview. Reserve finished pages for the evaluator. Use the menu to choose artwork and evaluate the result. Keep examples, layout suggestions and review notes out of the handoff.
 
 ## The workshop
 
@@ -39,7 +39,7 @@ Use the transparent objects when one thing changes independently. Use a literal 
 
 ## Draw the page
 
-The two Anatomy benchmarks are required for the default handoff. Other finished pages and the design sheet are for browsing.
+The overview is optional. The finished pages below are for comparison after rendering only.
 
 - [The World of The Way We Build](references/the-world-of-the-way-we-build.png) establishes the recurring characters, objects and their meanings. Follow the gold flower from the work order to the desk, then see how specialized workshops share work under one factory roof.
 
