@@ -357,7 +357,7 @@ whether the interval excludes effects important to the scientific decision.
 ### Pitfall 28: Overlapping CIs = No Difference
 **Problem:** Assuming overlapping confidence intervals mean no significant difference.
 
-**Reality:** Overlapping CIs are less stringent than difference tests. Two CIs can overlap while the difference between groups is significant.
+**Reality:** Two CIs can overlap while the difference between groups is significant.
 
 **Guideline:** Estimate the contrast and its interval directly, accounting for covariance.
 Neither overlap heuristic substitutes for that calculation.

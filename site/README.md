@@ -16,9 +16,9 @@ Open [the cover](http://127.0.0.1:8000/), [chapter](http://127.0.0.1:8000/#chapt
 
 ## Prepare a lesson
 
-1. Follow [the lesson workflow](../.github/skills/create-lesson/SKILL.md) through illustration approval and the assembled reading. [Context engineering](../experiments/context-engineering/lesson-plan.md) is the worked example. Only the first lesson is illustrated.
+1. Follow [the lesson workflow](../.github/skills/create-lesson/SKILL.md) through illustration approval, the assembled reading and [application review](../.github/skills/create-lesson/review.md). [Context engineering](../experiments/context-engineering/lesson-plan.md) is the worked example. Only the first lesson is illustrated.
 2. Select the topic directory, chapter title and numeral in [storybook.json](storybook.json). Set `opening_paragraphs` to the number of opening paragraphs before the workshop illustration. Match optional decorative artwork to heading text. A renamed heading requires updating the corresponding entry. An unmapped heading receives a small divider.
-3. Run the [website workflow](../.github/skills/storybook-site/SKILL.md). [The renderer](../scripts/storybook.py) checks the input files, individual illustrations and saved reading before converting the reviewed Markdown. It checks the order of the PNGs and exports WebP copies for the site. Change prose, captions and diagrams in the lesson, then repeat the affected reviews. Keep generated HTML out of Git.
+3. Run the [website workflow](../.github/skills/storybook-site/SKILL.md). [The renderer](../scripts/storybook.py) checks the input files, individual illustrations, saved reading and recorded review evidence before converting the reviewed Markdown. It checks the order of the PNGs and exports WebP copies for the site. Change prose, captions and diagrams in the lesson, then repeat the affected reviews. Keep generated HTML out of Git.
 4. Edit [reading order](reading-order.json) to change the existing catalog sequence. [The catalog builder](../scripts/workshop_site.py) keeps the original guide artwork and validates each local link. The [design comparison](../experiments/book-design/) is a historical snapshot.
 
 ## Check before delivery

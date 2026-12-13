@@ -127,7 +127,7 @@ def read_csv_records(
     allowed = set(allowed_fields) if allowed_fields is not None else None
     try:
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
-            reader = csv.DictReader(handle)
+            reader = csv.DictReader(handle, strict=True)
             headers = reader.fieldnames
             if not headers:
                 raise ValidationError(f"CSV has no header: {path}")

@@ -57,6 +57,15 @@ class ReviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid claim matrix'):
             review_inputs(self.root, self.root)
 
+    def test_unclosed_quote_cannot_swallow_an_unsupported_claim(self):
+        claims = self.reviews / 'claims.csv'
+        header = claims.read_text().splitlines()[0]
+        claims.write_text(header + '\n'
+                          'C1,Intro,methods,Selected passages,E1,supported,none,,"unfinished\n'
+                          'C2,Table,methods,Missing rule,,unsupported,scope,No evidence,Review\n')
+        with self.assertRaisesRegex(ValueError, 'invalid CSV'):
+            review_inputs(self.root, self.root)
+
     def test_checkpoint_and_stale_reading(self):
         # Stub only the pre-existing figure check. Exercise the real review CLI.
         lesson_flow.write(self.root / 'flow.json', lesson_flow.DEFAULT)

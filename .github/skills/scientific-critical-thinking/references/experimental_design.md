@@ -471,7 +471,7 @@ extension has been revised to the new core checklist.
 
 - [ ] No justified sample-size/precision rationale; absence of a power calculation alone
   does not prove that the completed study was underpowered
-- [ ] Hypothesis formed after seeing data (HARKing)
+- [ ] A hypothesis formed after seeing the results is presented as prespecified (HARKing)
 - [ ] Lack of blinding with a plausible route to biased care, measurement, or analysis
 - [ ] P-hacking (data fishing, optional stopping)
 - [ ] Multiple testing without correction → false positives

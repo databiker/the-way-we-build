@@ -11,7 +11,7 @@ VALIDATOR = (Path(__file__).resolve().parents[1] / '.github/skills/create-lesson
 
 
 def required_text(value):
-    return isinstance(value, str) and value.strip()
+    return isinstance(value, str) and bool(value.strip())
 
 
 def verify_grades(tests, grades):
@@ -34,7 +34,8 @@ def verify_grades(tests, grades):
     summary = grades['summary']
     if (summary['passed'], summary['failed'], summary['total']) != (passed, total - passed, total):
         raise ValueError('Grading summary disagrees with the individual results')
-    if not math.isclose(float(summary['pass_rate']), passed / total, abs_tol=0.005):
+    rate = summary['pass_rate']
+    if type(rate) not in (float, int) or not math.isclose(rate, passed / total, abs_tol=0.005):
         raise ValueError('Incorrect grading pass rate')
     return passed, total
 
@@ -60,7 +61,11 @@ def review_inputs(root, folder):
         raise ValueError('Revisit the evidence for ' + str(report['claim_ids_requiring_resolution']))
     for warning in report['warnings']:
         print('Claim review warning:', warning, file=sys.stderr)
-    passed, total = verify_grades(json.loads(inputs['evals.json'].read_text()),
-                                  json.loads(inputs['grading.json'].read_text()))
+    grades = json.loads(inputs['grading.json'].read_text())
+    passed, total = verify_grades(json.loads(inputs['evals.json'].read_text()), grades)
     print(f"{report['claim_count']} claims mapped. Reader evidence for {passed}/{total} expectations.")
+    if passed != total:
+        for row in grades['expectations']:
+            if not row['passed']:
+                print('Reader did not demonstrate:', row['text'])
     return fingerprints
