@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from lesson_flow import LEGACY, inspect, write
 
 
@@ -9,6 +10,9 @@ class FlowTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+        examples = patch('lesson_flow.EXAMPLES', {self.root.resolve()})
+        examples.start()
+        self.addCleanup(examples.stop)
         write(self.root / 'flow.json', LEGACY)
         for stage, names in LEGACY.items():
             for name in names:

@@ -17,14 +17,19 @@ class MappingTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        with patch('sys.argv', ['lesson_flow.py', str(self.root), 'init']):
+        with patch('sys.argv', ['lesson_flow.py', str(self.root), 'init', '--target', 'W2']):
             flow.main()
         self.manifest = json.loads((self.root / 'flow.json').read_text())
         for stage, paths in self.manifest.items():
             for name in paths:
                 path = self.root / name
                 path.parent.mkdir(exist_ok=True)
-                path.write_text(stage)
+                if stage == 'brief':
+                    path.write_text(path.read_text() + 'The case isolates a lookup error before the next handoff.')
+                elif stage == 'question':
+                    path.write_text(flow.book.read_map()['W2']['research'])
+                else:
+                    path.write_text(stage)
         self.goals = [['A', 'documentation', 'Trace a search', 'here', 'needed now'],
                       ['B', 'documentation', 'Verify use', 'later', 'lesson four']]
         self.rows = [['A', 'Trace a search', 'lesson', '2', 'direct', 'trace'],
@@ -32,7 +37,7 @@ class MappingTest(unittest.TestCase):
         self.cases = [dict(prompt=str(i), expectations=[str(i)], objective_ids=[['A']])
                       for i in range(3)]
         self.save()
-        for stage in ('question', 'research', 'synthesis', 'documentation'):
+        for stage in ('brief', 'question', 'research', 'synthesis', 'documentation'):
             flow.inspect(self.root, stage)
 
     def save(self):
@@ -42,7 +47,8 @@ class MappingTest(unittest.TestCase):
                 writer = csv.writer(out)
                 writer.writerow(header.split(','))
                 writer.writerows(data)
-        flow.write(self.root / 'reviews/evals.json', {'evals': self.cases})
+        flow.write(self.root / 'reviews/evals.json',
+                   {'operator': {'target': 'W2', 'expectation': '1'}, 'evals': self.cases})
 
     def test_reservation_precedes_plan(self):
         self.assertEqual(flow.inspect(self.root)[0], 'curriculum')

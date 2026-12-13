@@ -9,15 +9,20 @@ import sys
 
 from lesson_review import review_inputs
 import lesson_curriculum as curriculum
+import factory_curriculum as book
 
 LEGACY = dict(question=['question.md'], research=['research.md'],
                synthesis=['synthesis.md'], documentation=['documentation.md'],
                plan=['lesson-plan.md'], lesson=['section.md'],
                visuals=['visual-plan.md', 'placement.json'])
 
-DEFAULT = {**LEGACY, 'curriculum': curriculum.RESERVATION,
+MAPPED = {**LEGACY, 'curriculum': curriculum.RESERVATION,
            'plan': ['lesson-plan.md', curriculum.DESIGN]}
-STAGES = ('question', 'research', 'synthesis', 'documentation', 'curriculum', 'plan', 'lesson', 'visuals')
+DEFAULT = {'brief': ['brief.md'], **MAPPED}
+# Only these two experiments predate the book brief. They retain their recorded reviews.
+EXAMPLES = {book.ROOT / 'experiments/context-engineering',
+            book.ROOT / 'experiments/context-engineering/lesson-02'}
+STAGES = ('brief', 'question', 'research', 'synthesis', 'documentation', 'curriculum', 'plan', 'lesson', 'visuals')
 
 
 def write(path, value):
@@ -30,13 +35,24 @@ def inspect(root, record=None):
     old = json.loads(lock.read_text()) if lock.exists() else {}
     # Previously approved lessons keep their old evidence. A mapped lesson
     # cannot silently downgrade by dropping a key from its manifest.
-    legacy = (set(flow) == set(LEGACY) and 'curriculum' not in old
+    historical = (root.resolve() in EXAMPLES and 'brief' not in old and 'brief' not in flow
+                  and not (root / 'brief.md').exists())
+    if not historical and flow.get('brief') != DEFAULT['brief']:
+        raise ValueError('A new lesson needs a book brief. Use init --target ID')
+    legacy = (historical and set(flow) == set(LEGACY) and 'curriculum' not in old
               and not (root / 'curriculum').exists())
-    if not legacy and (set(flow) != set(DEFAULT) or flow['curriculum'] != curriculum.RESERVATION
+    expected = MAPPED if historical else DEFAULT
+    if not legacy and (set(flow) != set(expected) or flow['curriculum'] != curriculum.RESERVATION
                        or curriculum.DESIGN not in flow['plan']):
         raise ValueError('Use the curriculum and plan paths from lesson_flow.py init')
     current = {}
-    for stage in (LEGACY if legacy else STAGES):
+    stages = STAGES
+    if historical:
+        stages = LEGACY if legacy else STAGES[1:]
+    if record and record not in stages:
+        raise ValueError('This historical example has no such checkpoint. Start a fresh topic.')
+    target = None
+    for stage in stages:
         paths = flow[stage]
         if not isinstance(paths, list) or not paths or not all(isinstance(p, str) for p in paths):
             raise ValueError('Expected file paths for ' + stage)
@@ -52,8 +68,15 @@ def inspect(root, record=None):
             files[name] = hashlib.sha256(p.read_bytes()).hexdigest()
         current[stage] = files
         if not legacy and (stage == record or old.get(stage) == files):
+            if stage == 'brief':
+                target = book.check_brief(root)
+            if stage == 'question' and target:
+                if not any(target['research'] in (root / p).read_text() for p in paths):
+                    raise ValueError('Anchor the research question in the selected book brief')
             if stage == 'curriculum':
                 curriculum.alignment(root, curriculum.inventory(root, flow))
+                if target:
+                    book.check_transfer(root, target)
             if stage == 'lesson':
                 curriculum.audit(root / curriculum.AUDIT, curriculum.inventory(root, flow),
                                  (root / paths[0]).read_text())
@@ -80,13 +103,22 @@ def main():
     parser.add_argument('folder', type=Path)
     parser.add_argument('action', choices=['init', 'status', 'record', 'check'])
     parser.add_argument('stage', nargs='?', choices=[*DEFAULT, 'review'])
+    parser.add_argument('--target', help='Engineering capability from curriculum/map.csv for init')
     args = parser.parse_args()
+    if args.target and args.action != 'init':
+        parser.error('--target is only for init')
     root = args.folder
     if args.action == 'init':
+        if not args.target:
+            parser.error('Select an engineering capability with init --target ID')
+        document = book.brief(args.target)
         root.mkdir(parents=True, exist_ok=True)
+        if (root / 'brief.md').exists():
+            raise ValueError('An existing brief needs review before initialization')
         with (root / 'flow.json').open('x') as f:
             json.dump({k: DEFAULT[k] for k in STAGES}, f, indent=2)
             f.write('\n')
+        (root / 'brief.md').write_text(document, encoding='utf-8')
     if args.action == 'record':
         if not args.stage:
             parser.error('record requires a stage')
@@ -103,6 +135,13 @@ def main():
         lock = root / 'checkpoints.json'
         checkpoints = json.loads(lock.read_text())
         inputs = review_inputs(root, Path(paths[0]))
+        if 'brief' in checkpoints:
+            target = book.check_brief(root)
+            criterion = book.check_transfer(root, target)
+            grades = json.loads((root / 'reviews/grading.json').read_text())
+            result = next(g for g in grades['expectations'] if g['text'] == criterion)
+            print(target['id'], 'demonstrated' if result['passed'] else 'not demonstrated',
+                  result['evidence'])
         if recording:
             checkpoints['review'] = inputs
             write(lock, checkpoints)

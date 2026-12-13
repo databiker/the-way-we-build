@@ -2,6 +2,10 @@
 
 **The Way We Build is an illustrated field guide for the operator.** You’re the operator when you engineer how work gets done with AI. You decide what to build, how to organize the work, and how to tell whether the result serves the people who use it. You don’t need a computer science background to follow along.
 
+[**Build an engineering agent factory**](curriculum/) · [Try the ticket repair](curriculum/project/) · [Compare two 8/9 fixes](curriculum/project/review/) · [Audit the existing material](curriculum/audit.md)
+
+Start with a support ticket. A scanner groups three functions. The worker needs to change two, the third belongs to another team, and the maintainer must decide whether a green check is enough. The proposed six-chapter curriculum takes that request from an issue through independent review, recovery and a second work order. The existing four-section illustrated catalog remains available below.
+
 Start with the **product**. Who will use it, and what should it help them do? That tells you what **work** needs doing. Knowing what a **worker** can handle helps you choose a **method**. For example, you might ask one agent to follow a question through to delivery, or give a fresh reader the finished result to see what they understand on their own.
 
 The **workshop** gives workers the tools, instructions, and examples they need. The **factory** connects workshops when work needs to move between them or run again. As the operator, you learn what to improve by looking at how people use what you built.
@@ -22,6 +26,8 @@ Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use th
 
 For a subject explanation, chapter or illustrated lesson, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](experiments/context-engineering/lesson-plan.md).
 
+Before researching a book lesson, [select an operator decision](.github/skills/create-lesson/book.md) from the [master curriculum](curriculum/map.csv). Check the [existing material](curriculum/audit.md) first. Each brief identifies what the reader inherits, builds and must demonstrate. See [the proposed engineering task for context](curriculum/examples/W2.md).
+
 Before drafting, [map the full explanation to learning goals](.github/skills/create-lesson/curriculum.md). Reserve evidence for each goal and check the text before illustrating. [Compare two drafts against the same inventory](experiments/context-engineering/lesson-02/curriculum/).
 
 For a finished lesson, [review the evidence, technical details, writing and reading order](.github/skills/create-lesson/review.md). Ask a fresh reader to explain the idea, apply it somewhere else and reconsider when one fact changes. [See what two AI readers would check if a bot quoted an expired return policy](experiments/context-engineering/reviews/).
@@ -30,7 +36,7 @@ The [website workflow](.github/skills/storybook-site/SKILL.md) renders the revie
 
 ## Create a guide
 
-Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
+For each guide, add or update one row in the [curriculum audit](curriculum/audit.md). Keep the three-field request above. The producer chooses the mapping. Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
 Follow the [visual guide](docs/visual-guide.md). Send the research and selected [reference artwork](design/README.md) to the illustrator.
 

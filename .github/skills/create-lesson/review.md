@@ -1,6 +1,8 @@
 # Review a lesson
 
-Start with [pinned tools and licenses](references/). Keep one folder called `reviews/` beside the topic's `flow.json`. This [worked example](../../../experiments/context-engineering/reviews/) contains the handoffs. For a shorter request use only the relevant rows. A finished illustrated lesson uses all five.
+Start with the [book-level review](book.md) before researching an engineering lesson. At assembly, evaluate the operator decision against the original project task and report its outcome separately.
+
+Use [pinned tools and licenses](references/). Keep one folder called `reviews/` beside the topic's `flow.json`. This [worked example](../../../experiments/context-engineering/reviews/) contains the handoffs. For a shorter request use only the relevant rows. A finished illustrated lesson uses all five.
 
 | When | Independent reviewer and material | What comes back |
 | --- | --- | --- |

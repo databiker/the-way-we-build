@@ -1,5 +1,7 @@
 # From an explanation to a lesson
 
+First review [the engineering brief](book.md). Keep one named operator decision and project check in view through this subject audit.
+
 Use [Gareth Manning’s coverage audit](references/education-agent-skills/coverage-audit.md) to compare two different inputs. The full explanation supplies requirements. The lesson supplies coverage. Use his [backwards design unit planner](references/education-agent-skills/backwards-design-unit-planner.md) to connect outcomes to evidence and teaching. The [pinned sources and terms](references/README.md) travel with the workflow. Use the adult reader and the chapter as the audience and scope.
 
 ## 1. Identify what might disappear
@@ -13,6 +15,8 @@ For a rerun, score the previous draft against that same inventory in `curriculum
 ## 2. Decide what would count as learning
 
 Give the independent assessor the question, explanation and accepted outcomes. Reserve the [three reader prompts and controls](review.md#test-whether-the-idea-travels) before the author drafts. Use a new situation that requires explaining the mechanism. Change one fact that should change the choice. Include a plausible shallow answer as a negative control. For each case add `objective_ids`, one list of IDs per expectation in order. A single action can demonstrate related concepts. Check that each link really demands the named understanding. Keep questions, keys and controls away from the producer and reader.
+
+Link the decision to a specific application expectation in the top-level `operator` field [as described in the brief workflow](book.md).
 
 Run `record curriculum` and commit before production. If a goal changes, revisit the evidence and record a new reservation. A failed reader response cannot justify changing the key on the same trial.
 
