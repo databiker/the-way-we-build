@@ -18,6 +18,14 @@ This helps explain why two agents that say “I remember” can behave different
 
 Search itself tells you little about memory. Finding a public manual shows that the agent can get information. Finding a note about which part of that manual solved your last incident shows how your team's experience can enter the decision.
 
+## Who decides what sticks?
+
+The people building the application decide what it records automatically, what the model can choose to save and what controls users get. A transcript might capture every turn. A separate process might ask a model to pick out lasting preferences. A user might edit a profile directly. Each can produce a different record of the same exchange.
+
+Suppose you usually want short reports and say, “Include all the details this time.” That should change today's report while leaving your default alone. “From now on, include all the details” should change the default too. Both instructions can produce exactly the same report today. The difference appears when you ask for the next one. A system that simply appends each request to a list leaves a later model to work out which instruction still applies. A system that updates the default has to get that judgment right at the moment it writes.
+
+**From chat alone, you can test behavior.** Ask for a harmless, unusual default, such as starting every report with “Orchid notes.” Check that it works, then change the default to “Iris notes.” Request a new report without naming either heading. Compare what happens in the same conversation and a fresh one. Repeated use of the distinctive new heading in fresh chats is evidence that information carries over. It can't tell you whether the system updated a profile or consulted your old chats. A missing heading doesn't prove deletion either. To check what was saved and what reached the model, you'd need access to the relevant records and model inputs.
+
 ## What survives a reset?
 
 Consider [Pi's coding agent](https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts). Suppose your first message says, “Fix the import, but keep accepting blank dates.” As work continues, test output and edits take up more of the context window.
@@ -32,15 +40,17 @@ So ask what a reset actually clears. A fresh conversation can leave a user profi
 
 ## Can an agent learn from experience?
 
+Continuing a task and learning across tasks both depend on selecting past information that changes what the agent does next. For unfinished work, the agent needs to know which decisions still stand and what's left to do. On a new task it has an extra judgment to make. Which parts of the old situation matter enough to justify trying the same approach?
+
 Think about the difference between remembering “I found the pan beside the stove” and learning “When looking for an unfamiliar object, try the place where people use it.” The first records an event. From it you might infer a fact about where this kitchen keeps pans. The second offers a procedure that could help with a different object in a different kitchen.
 
 Those distinctions matter when judging success. To check recall, ask where the pan was found. To check the inferred fact, see whether pans are usually there. To check the procedure, see whether the agent finds new objects more reliably. Watching it look beside the stove once can't tell you whether it learned a strategy, followed a developer's instruction or drew on prior training.
 
 The researchers behind [ExpeL](https://arxiv.org/html/2308.10144v3) tried two ways to carry experience forward. Their system could retrieve a similar successful attempt as an example. It could also compare successes and failures and write advice for later attempts. Further comparisons could strengthen, revise or eventually remove a rule. The acting model received the results as text, so improvements could occur without retraining it.
 
-On simulated household tasks set aside for testing, the baseline agent succeeded on **40.3%** of first attempts. Supplying similar examples raised that to **54.5%**. With examples and rules it reached **59.0%**. Much of the gain appeared with examples alone. Testing on the first attempt rules out simply retrying the same test case, though a closely related example may still be easy to imitate.
+On simulated household tasks set aside for testing, the comparison agent, called ReAct, succeeded on **40.3%** of first attempts. It had instructions and worked examples, but couldn't select from the successes accumulated during the study. ExpeL selected successful runs similar to each new task and reached **54.5%**. With those examples and the extracted rules it reached **59.0%**. Much of the gain appeared with examples alone. Testing on the first attempt rules out simply retrying the same test case, though a closely related example may still be easy to imitate.
 
-How far does that learning travel? In the same study, advice adapted from answering questions helped an agent check factual claims. Success rose from 63% to 70% when the adaptation used examples of the new task. Both tasks shared a search interface, and the researchers used a stronger model to adapt the advice. We can't tell how much of the gain came from past experience versus what that stronger model could have produced from the new examples alone.
+Could a lesson help with a different kind of task? The team used GPT-4 to adapt advice from answering Wikipedia questions to checking factual claims. The agent doing the checking used GPT-3.5. Its success rate was 63% under ReAct, 65% when GPT-4 adapted the advice without seeing sample claim checks and 70% when GPT-4 saw them. In both transfer conditions the acting agent still saw fixed examples and had no collection of past runs to search. The two tasks shared a search interface. We don't know how much GPT-4 could have achieved by writing advice from the new examples alone.
 
 For your own agent, a useful comparison is to give it unfamiliar cases with and without past lessons, keeping the model, tools, attempts and amount of work allowed the same. Include advice generated with equal effort from the new task alone. Look at the first action and the final result. That lets you distinguish a change in strategy from a change that actually helps.
 
@@ -48,7 +58,7 @@ For your own agent, a useful comparison is to give it unfamiliar cases with and 
 
 A memory can be accurate about the past and harmful today. Suppose a ticketing service reverses its priority scale. It still accepts the number 1, but a ticket that used to be urgent now goes to the back of the queue. The agent can recall the old convention perfectly, receive a successful response and report that it's done.
 
-[Experience Rot](https://arxiv.org/html/2611.20922v1) studied changes like this in simulated services. In an exploratory comparison with incomplete documentation, agents succeeded on 100% of final tasks after relevant experience with the same version, 63% with no experience and 23% after experience with a different version. The comparison included only successful earlier runs for the experienced agents. Those rates belong to that particular setup. The practical lesson is to check what priority the service actually assigned, especially after a change.
+[Experience Rot](https://arxiv.org/html/2611.20922v1) studied changes like this in simulated services. In an exploratory comparison with incomplete documentation, agents succeeded on 100% of final tasks after relevant experience with the same version, 63% with no experience and 23% after experience with a different version. The comparison included only successful earlier runs for the experienced agents. Those rates belong to that particular setup. Reading back “1” only confirms that the number was stored. Before assigning an urgent ticket, check the current service's priority definitions. Afterward look for a label such as “Urgent” or verify which queue received the ticket. If the service exposes only numbers and the current mapping is unavailable, ask the queue owner to confirm the convention before relying on it. Until then, treat the urgency as unverified.
 
 This is why it helps to preserve **where a memory came from, whom it applies to and when to reconsider it**. A user's explicit correction deserves different treatment from a model's guess about their preferences. A rule learned on one service version needs checking on the next. A private preference belongs with the right account. [LangChain's storage examples](https://docs.langchain.com/oss/python/langchain/long-term-memory) show how records can be grouped by user and application. The application still needs to enforce who can read and write each group.
 
@@ -56,7 +66,7 @@ Corrections and deletion have to follow the copies. If a conversation produced a
 
 ## Did the agent forget?
 
-When an agent repeats a mistake, trace one decisive detail through the system.
+If you can inspect the application, trace one decisive detail from the original exchange to the outcome. Where you lack visibility, keep the possible explanations open.
 
 1. **Capture.** Did the original record contain the correction? Did the summary keep its conditions?
 2. **Retrieval.** Was the right record available to this user and included in the actual model input? Check for an older, conflicting copy too.

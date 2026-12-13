@@ -1,0 +1,15 @@
+“Teach me about agent memory.”
+
+A curious builder might mean “How can an agent pick up where it left off?” or “What should my system retain across tasks, if anything?” The first calls for a causal account of continuity. The second calls for tradeoffs and evidence. Both should transfer across products.
+
+**Core model.** Trace how past experience changes a later decision. A model can use what it sees now. An application can carry task progress forward, save selected observations beyond a session, or change future behavior through learned procedures. Separate the purpose (resume work, recall an event, reuse a fact or skill) from the mechanism (replay, checkpoint, lookup, updated instructions or training). Without this distinction a builder may assume a longer prompt guarantees persistence, a searchable archive guarantees recall, or a personalized answer proves retraining. Compare retrieving prior experience with consulting a current external source.
+
+Follow an observation through a write decision, storage under an owner and scope, selection for a later task, use or rejection, correction and expiry. Which choices belong to the person, application, model or data provider? What happens when only the conversation disappears, access changes, or the source changes? A newcomer should be able to inspect a trace and locate where continuity broke, then decide whether retaining anything was worthwhile.
+
+**A — How does continuity arise?** Compare an interactive assistant and a task-running framework using primary documentation and a real saved artifact such as a checkpoint plus the event that restores it. Trace what reaches the next model call and what survives a new session. Use a contrasting research account of learned skills to test where the term “memory” changes meaning. Seek counterexamples to the claim that all memory requires a retrieval database.
+
+**B — When does remembering improve outcomes?** Seek independent evaluations, failure analyses and user controls. Compare with starting fresh, replaying history or querying an authoritative record. Look for cases where better retrieval worsens decisions. Identify how to test task success, stale or unauthorized use, abstention, latency and cost. Distinguish measured results from proposed safeguards.
+
+**Pressure test.** A customer changes a delivery address after a support session. A later agent retrieves the old transcript while the order system shows the new address. Would it act differently if the order system were unavailable? Inspect the selected evidence and action log. Successful recall can still lead to a wrong shipment.
+
+Advice depends on task recurrence, stakes, ownership, freshness and permission to retain data. Reconcile A’s mechanisms with B’s observed outcomes. If evidence covers only recall, seek action-level traces. Check the finished explanation still covers continuity, transfer and forgetting without the shipping case. Index algorithms, training recipes and historical taxonomy can wait until the learner can explain and evaluate a decision.
