@@ -22,3 +22,16 @@ The [unmodified import](https://github.com/databiker/the-way-we-build/commit/f9c
 - The [statistics reference](../../scientific-critical-thinking/references/statistical_pitfalls.md) removes a reversed stringency comparison. See [Cornell's example of overlapping intervals](https://cscu.cornell.edu/wp-content/uploads/ci.pdf).
 
 The research method is described in [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065).
+
+## Curriculum mapping and instructional design
+
+The [Coverage Audit](education-agent-skills/coverage-audit.md) and [Backwards Design Unit Planner](education-agent-skills/backwards-design-unit-planner.md) by Gareth Manning, copyright 2026, are reproduced unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with the [upstream notice](education-agent-skills/LICENSE). They are references for the existing producer. Only the filenames changed. The two upstream files are pinned in [education-agent-skills](https://github.com/GarethManning/education-agent-skills/tree/17b648edd3aeab085f3cae80c5c0d769b71cf7c1).
+
+| Upstream path | Git blob |
+| --- | --- |
+| [Coverage Audit](https://github.com/GarethManning/education-agent-skills/blob/17b648edd3aeab085f3cae80c5c0d769b71cf7c1/skills/curriculum-alignment/coverage-audit/SKILL.md) | `25a098681a54b6ebd5e2efacc55bc4f9c0b485d7` |
+| [Backwards Design Unit Planner](https://github.com/GarethManning/education-agent-skills/blob/17b648edd3aeab085f3cae80c5c0d769b71cf7c1/skills/curriculum-assessment/backwards-design-unit-planner/SKILL.md) | `b71799fc2a0e1b39f0fdb863fcfd492583d601d8` |
+
+The [local handoff](../curriculum.md) applies the audit to source concepts and lesson evidence, replacing the statutory checklist with a source-derived inventory and the school band with lesson placement. The planning adaptation uses the adult reader and a short lesson. These instructional adaptations and the worked curriculum maps are shared under the same [CC BY-SA 4.0 terms](https://creativecommons.org/licenses/by-sa/4.0/). The original authors do not endorse this application.
+
+We compared [SkillMedev’s course mapper](https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/curriculum-mapper/SKILL.md) for term-level sequencing, [Vanderbilt’s objective decomposition](https://github.com/vanderbilt-data-science/knowledge-spaces/blob/08e7aef8dd32470f27fdc53a631e419ada0356b5/.claude/skills/decomposing-learning-objectives/SKILL.md) for cognitive depth and [Maksym Prokopov’s graph](https://github.com/mprokopov/teaching-skills/blob/793b1c695252dbe645470330efce5f982d10a626/course-skill-graph/SKILL.md) for hidden prerequisites. The two selected references together supply an explicit row for omissions, a reusable CSV format and an outcome-to-assessment check that fits the existing independent grading process. No external service or classroom calendar is required.
