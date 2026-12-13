@@ -1,0 +1,12 @@
+{
+  "asset": "03-two-searches.png",
+  "image": "c53dd69dc3b23147ad96fddea107599a01c6b8a9452eed777d7c8b0186575b6c",
+  "brief": "546c4757aa405698377eef8784827ec20f643ec817cdd570867bf2e3e01890a6",
+  "reviews": {
+    "reader.md": "c4d16c66048f34541b51de20f069ab5645d2646d2106ead2d3e5d09545d5a351",
+    "critique.md": "7cd2b5dbd51bf2e17f522264485cf91874c5b9808254c0949c971afa2a5922d7"
+  },
+  "alt": "Word search ranks Help then Rule. Meaning search ranks Exception then Rule. Rule wins on combined credit. The app passes only the winner to the reranker, leaving Help and Exception tied outside the cutoff.",
+  "caption": "Here the desk shows what the reranker gets. Rule is the definition. In this example the app sends only the winner, so the reranker never sees the exception.",
+  "decision": "The image-only reader traced both second places and the lost candidates. The practitioner verified all three positions. The visual critic accepted the full and 350-pixel proofs. The caption identifies the desk as the reranker’s input."
+}

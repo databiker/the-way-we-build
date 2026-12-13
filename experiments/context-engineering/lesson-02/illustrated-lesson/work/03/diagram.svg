@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1050" height="2037" viewBox="0 0 350 679">
+  <title>How did second place win?</title>
+  <desc>For the example query “active dummy logins”, word search keeps Help then Rule. Meaning search keeps Exception then the same Rule. In this example, two second-place credits outweigh a single first-place credit. Rule comes first after rank fusion. The reranker receives one result, so it cannot recover Help or Exception, which tie for second.</desc>
+  <style>
+    text {font-family:Lora,serif; font-weight:700; fill:#18374c; text-anchor:middle; font-size:14px}
+    .head {font-size:17.4px; fill:#352417}
+    .section {font-size:14px; fill:#64401e}
+    .run {font-size:16.4px; fill:#173e36}
+    .tied {font-size:16px; fill:#681c33}
+    .number {font-family:Nunito,sans-serif; font-size:20px}
+    .label {font-size:15px; stroke:#ffebca; stroke-width:2.1; stroke-linejoin:round; paint-order:stroke fill}
+    .teal {fill:#063f44; stroke:#d8f3ea}
+    .wine {fill:#681c33; stroke:#ffd7c7; font-size:12.6px}
+  </style>
+  <defs>
+    <radialGradient id="paper" r="70%">
+      <stop stop-color="#fffdf1"/><stop offset=".68" stop-color="#fff8e7"/><stop offset="1" stop-color="#f7e7c5"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="3" stitchTiles="stitch" seed="13"/>
+      <feColorMatrix values="0 0 0 0 .44   0 0 0 0 .26   0 0 0 0 .1   0 0 0 .16 -.038"/>
+    </filter>
+    <linearGradient id="gold">
+      <stop stop-color="#9b651d"/><stop offset=".45" stop-color="#efbf5a"/><stop offset="1" stop-color="#b37b27"/>
+    </linearGradient>
+    <linearGradient id="rose" x2=".2" y2="1">
+      <stop stop-color="#e87e87" stop-opacity=".48"/><stop offset=".6" stop-color="#fc98a2" stop-opacity=".41"/><stop offset="1" stop-color="#ca4c6a" stop-opacity=".54"/>
+    </linearGradient>
+    <g id="divider" fill="url(#gold)">
+      <path d="M0 0Q33 -1 88 -.48V.48Q33 1 0 0M89 0l3 -2.3 3 2.3 -3 2.3Z"/>
+    </g>
+    <g id="section-rule">
+      <use xlink:href="#divider" x="12"/>
+      <use xlink:href="#divider" transform="translate(338 0) scale(-1 1)"/>
+    </g>
+    <g id="desk">
+      <image width="550" height="366.6667" xlink:href="../../../../../../design/objects/desk.png"/>
+    </g>
+    <g id="sheet">
+      <image width="100" height="60.68" xlink:href="../../../../../../design/objects/passage.png"/>
+    </g>
+    <g id="rule">
+      <use xlink:href="#sheet"/>
+      <text class="label" x="49" y="36">Rule</text>
+    </g>
+    <g id="rose-sheet">
+      <use xlink:href="#sheet"/>
+      <path fill="url(#rose)" d="M15 5Q25 4 46 6L69 5 92.7 23 85 58 1.8 55.3 8 35Z"/>
+    </g>
+    <g id="exception">
+      <use xlink:href="#rose-sheet"/>
+      <text class="label wine" x="48.7" y="36.8">Exception</text>
+    </g>
+    <linearGradient id="aqua" x2=".2" y2="1">
+      <stop stop-color="#70c6c6" stop-opacity=".53"/><stop offset=".6" stop-color="#8cdcd7" stop-opacity=".49"/><stop offset="1" stop-color="#489898" stop-opacity=".62"/>
+    </linearGradient>
+    <g id="help">
+      <use xlink:href="#sheet"/>
+      <path fill="url(#aqua)" d="M15 5Q25 4 46 6L69 5 92.7 23 85 58 1.8 55.3 8 35Z"/>
+      <text class="label teal" x="49" y="36">Help</text>
+    </g>
+    <g id="fork" fill="#936023">
+      <path d="M175 0Q175 10 158 10H106Q87 10 88 19L86 19Q86 8 105 8H157Q173 8 174 0Z"/>
+      <path d="M82 16Q87 18 92 16L87 24Z"/>
+    </g>
+    <g id="join" fill="#936023">
+      <path d="M104 0Q104 10 119 10H161Q175 10 175 18L173 19Q173 12 161 12H119Q102 12 104 0Z"/>
+    </g>
+  </defs>
+  <rect width="350" height="679" fill="url(#paper)"/>
+  <rect width="350" height="679" filter="url(#grain)"/>
+  <g id="query">
+    <text class="head" x="175" y="25">“active dummy logins”</text>
+    <use xlink:href="#fork" y="31"/>
+    <use xlink:href="#fork" transform="translate(350 31) scale(-1 1)"/>
+  </g>
+  <g id="searches">
+    <text class="run" x="87" y="73">Word search</text>
+    <text class="run" x="263" y="73">Meaning search</text>
+    <use xlink:href="#section-rule" y="90"/>
+    <text class="section" x="175" y="95">Each keeps two</text>
+    <path d="M175 103V241" fill="none" stroke="#c79748" stroke-width=".74" stroke-dasharray="2 2"/>
+    <g id="word">
+      <text class="number" x="32" y="142">1</text>
+      <text class="number" x="32" y="211">2</text>
+      <use xlink:href="#help" transform="translate(48 102) rotate(-3 54 33) scale(1.10)"/>
+      <use xlink:href="#rule" transform="translate(48 171) rotate(-2 54 33) scale(1.10)"/>
+    </g>
+    <g id="meaning">
+      <text class="number" x="206" y="142">1</text>
+      <text class="number" x="206" y="211">2</text>
+      <use xlink:href="#exception" transform="translate(222 102) rotate(2 54 33) scale(1.10)"/>
+      <use xlink:href="#rule" transform="translate(222 171) rotate(-2 54 33) scale(1.10)"/>
+    </g>
+    <use xlink:href="#join" y="241"/>
+    <use xlink:href="#join" transform="translate(350 241) scale(-1 1)"/>
+    <path d="M170 256Q175 258 180 256L175 264Z" fill="#936023"/>
+  </g>
+  <g id="fusion">
+    <text class="head" x="175" y="284">Rule earns credit twice.</text>
+    <text x="175" y="305">Here, two second places beat one first.</text>
+    <use xlink:href="#desk" transform="translate(18.25 312) scale(.57)"/>
+    <text class="run" x="152" y="343">First after rank fusion</text>
+    <use xlink:href="#rule" transform="translate(125 361) rotate(-2 50 30)"/>
+  </g>
+  <g id="cutoff" transform="translate(0 34)">
+    <text x="175" y="506">The reranker gets only the top result.</text>
+    <path d="M14 519H336" fill="none" stroke="#8a3039" stroke-width="1.4" stroke-dasharray="6 3"/>
+  </g>
+  <g id="outside" transform="translate(0 38)">
+    <text class="tied" x="175" y="539">Tied for second and left out</text>
+    <use xlink:href="#help" transform="translate(49 546) rotate(-3 49 29)"/>
+    <use xlink:href="#exception" transform="translate(201 546) rotate(2 49 29)"/>
+    <text x="175" y="627">Each earned credit on just one list.</text>
+  </g>
+</svg>
