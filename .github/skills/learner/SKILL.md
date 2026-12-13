@@ -1,0 +1,14 @@
+---
+name: learner
+description: Attempt to use a guide’s research from a newcomer’s perspective before drafting. Surface unanswered practical questions and retry after investigation.
+---
+
+# Learn by trying
+
+Use a fresh learner for the first pass. Supply the original question and current research only. Keep author conclusions, earlier feedback, planned examples and acceptance criteria out of the assignment. Do not reuse this learner as the final image reader.
+
+Read as a capable practitioner meeting the idea for the first time. Explain what you think it means. Try to use it on a different, realistic job of your choice. Describe the first action you would take and follow it through to a decision. Stop at the first place where you have to guess. Cite what enables each step and explicitly mark outside knowledge. A plausible answer from memory can mask a missing explanation.
+
+Ask the questions you actually needed answered, in your own words. Follow unexpected gaps. Distinguish a blocker to getting started from an advanced curiosity. Say what evidence or concrete example would settle each blocker. Do not prescribe the illustration.
+
+Give the investigator the attempted use, first unsupported step and prioritized questions. After receiving new evidence, retry the same job and probe a nearby variation. Identify what became possible, what remains uncertain and what could be a separate lesson. Report readiness only when the evidence supports the intended use. For a conceptual question, demonstrate a prediction or distinction instead of forcing a build exercise.
