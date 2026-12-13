@@ -9,7 +9,7 @@ description: Turn a body of evidence into an explanation and a decision for a fi
 
 For an introduction, answer the whole question in conversational prose. Build connections between ideas, clarify disagreements and explain how the reader’s understanding changes as the evidence changes. Let the subject determine the sequence. Avoid turning the research map into a list of headings. A worked example is optional. If the text becomes a tutorial for one use case, step back and restore what the reader needs to understand across settings. Keep important uncertainties. Do not impose a length, format or number of sections.
 
-## Other requests
+## Testing the explanation
 
 Reconstruct how the thing works in ordinary language from the evidence. Explain which part makes each decision and where failure can hide. Identify what is shared across implementations and what belongs only to a particular product.
 

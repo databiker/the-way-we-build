@@ -9,7 +9,7 @@ description: Map an unfamiliar guide question before selecting an example or whe
 
 Identify the learning intent and pass the original wording to [subject exploration](../subject-exploration/SKILL.md). Keep procedural checks for later.
 
-## Other requests
+## Discovery questions
 
 Keep the original question verbatim. Treat the issue note as a lead. Identify what the reader wants to understand and write two plausible interpretations whose answers would differ. For a revision, record the previous reader’s takeaway separately so it cannot silently replace the question.
 

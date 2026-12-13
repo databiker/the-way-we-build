@@ -9,7 +9,7 @@ description: Decide whether a teaching request needs one guide or a sequence. Ma
 
 Wait for the reviewed text and authorization for the visual stage. Preserve relationships, explanations and limits across the whole work. A question worth understanding can warrant space even without a practical exercise. Choose scope only now.
 
-## Other requests
+## Planning after review
 
 For broad teaching requests, start only after a complete explanation is available and visual production is in scope. Trace each essential insight and dependency back to that revision. Record deliberate omissions.
 

@@ -9,7 +9,7 @@ description: Independently challenge research, editorial copy or factual accurac
 
 Review accuracy and breadth independently. Check how the text connects ideas across the map and where a narrow technique substitutes for a general explanation. Check counterevidence. Do not reward topic mentions without reasoning.
 
-## Other requests
+## Independent review
 
 Give an independent reviewer the original question, the current artifact and relevant evidence without the author’s preferred verdict. Reopen the key source. If no independent reviewer is available, label the check as self-review. Keep this separate from a blind reading.
 

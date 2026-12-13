@@ -9,7 +9,7 @@ description: Attempt to use a standalone explanation or early research from a ne
 
 Give a fresh reader only the original question and frozen text. Ask what they now understand in their own words, what surprised them, what the author assumed and what they would ask next. Let questions emerge before showing any test. Distinguish missing foundations from optional depth. Return blockers for investigation and repeat the reading. Use a separate fresh reader for the reserved assessment.
 
-## Other requests
+## Practical requests
 
 Use a fresh learner for the first pass. For a teaching request supply the original question and frozen explanation alone. For an early research check supply the question and research alone. Exclude private notes, earlier feedback and acceptance criteria. Do not reuse this learner for the independent application check or as the final image reader.
 
