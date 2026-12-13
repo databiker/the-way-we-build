@@ -1,0 +1,83 @@
+"""Exercise the production Pages build and its reviewed lesson."""
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.parse import unquote, urlsplit
+
+from PIL import Image
+
+import storybook
+import workshop_site
+
+
+class Links(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = set()
+        self.targets = []
+        self.feed(path.read_text(encoding='utf-8'))
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key == 'id':
+                self.ids.add(value)
+            if key in ('src', 'href'):
+                self.targets.append(value)
+
+
+class StorybookTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        cls.out = Path(temp.name) / 'the-way-we-build'
+        workshop_site.build(cls.out)
+
+    def test_cover_and_lesson(self):
+        page = (self.out / 'index.html').read_text()
+        topic = storybook.ROOT / json.loads(storybook.CONFIG.read_text())['topic']
+        lesson = (topic / json.loads((topic / 'flow.json').read_text())['lesson'][0]).parent
+        source = (lesson / 'illustrated-lesson/README.md').read_text()
+        self.assertIn('href="contents.html"', page)
+        self.assertIn('href="#lesson"', page)
+        self.assertIn('href="#chapter"', page)
+        self.assertIn(source.splitlines()[0][2:], page)
+        self.assertNotIn('{{article}}', page)
+        self.assertIn('id="three-questions-worth-asking"', page)
+        self.assertEqual(page.count('<table>'), 2)
+        self.assertIn('the three-guest rule reaches the model', page.lower())
+        plates = [url for url in Links(self.out / 'index.html').targets if url.startswith('plates/')]
+        self.assertEqual(len(plates), 3)
+        for url in plates:
+            with Image.open(self.out / url) as image:
+                self.assertEqual(image.format, 'WEBP')
+                image.load()
+
+    def test_local_links_under_pages_prefix(self):
+        pages = {p: Links(p) for p in self.out.rglob('*.html')}
+        self.assertIn(self.out / 'contents.html', pages)
+        for source, links in pages.items():
+            for raw in links.targets:
+                url = urlsplit(raw)
+                if url.scheme or url.netloc:
+                    continue
+                path = (source.parent / unquote(url.path)).resolve() if url.path else source
+                if path.is_dir():
+                    path /= 'index.html'
+                self.assertTrue(path.is_relative_to(self.out) and path.is_file(), (source, raw))
+                if url.fragment:
+                    self.assertIn(unquote(url.fragment), pages[path].ids, (source, raw))
+
+    def test_stale_review_cannot_render(self):
+        import subprocess
+        with patch.object(storybook.subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'check')):
+            with self.assertRaises(subprocess.CalledProcessError):
+                storybook.render(self.out.parent / 'stale')
+        self.assertFalse((self.out.parent / 'stale/index.html').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -25,3 +25,7 @@ After checking a stage, use `python3 scripts/lesson_flow.py lessons/TOPIC record
 8. **review** — Follow the [illustration controller](../../../experiments/context-illustration-comparison/controller.md) using the selected lesson directory. Review each figure separately. Assemble and give a fresh reader only the finished lesson. Compare their unaided explanation to the original question and the plan. Fix the earliest cause of a missed distinction. Run `python3 scripts/lesson_flow.py lessons/TOPIC check` to verify the stored files and reader record. Publication is separate.
 
 For another lesson, reuse the same question, reports, synthesis, documentation and plan paths in a separate flow.json with its own lesson directory and checkpoints. Keep unfinished lessons visible in the plan.
+
+## Website edition
+
+For an illustrated web lesson, continue from the reviewed assembly through [the Option D publishing workflow](../storybook-site/SKILL.md). Render the checked lesson from Markdown. Keep browser observations and proposed fixes separate from reader evidence. Publishing to the public site still follows the repository's main-branch Pages workflow.

@@ -1,0 +1,15 @@
+{
+  "topic": "experiments/context-engineering",
+  "chapter": "The Worker",
+  "number": "I",
+  "opening_paragraphs": 4,
+  "art": {
+    "What it learned during training": "objects/model",
+    "What it receives when it runs": "objects/desk",
+    "What happens when you send a message?": "objects/notes",
+    "Having access to information is different from seeing it": "objects/cabinet",
+    "Seeing information doesn't guarantee the model will use it": "objects/passage",
+    "Three questions worth asking": "characters/operator-thinking",
+    "Why this matters": "characters/owl-shelf-curious"
+  }
+}

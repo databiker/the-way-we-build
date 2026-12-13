@@ -1,6 +1,6 @@
 # The Way We Build · Book designs
 
-Open [the comparison](index.html) in a local checkout or serve the repository root with `python3 -m http.server` and visit `/experiments/book-design/`. Switch between A, B, C and D at the cover, chapter or lesson. Each version stands alone too. The experiment leaves the public Pages build unchanged.
+Open [the comparison](index.html) in a local checkout or serve the repository root with `python3 -m http.server` and visit `/experiments/book-design/`. Switch between A, B, C and D at the cover, chapter or lesson. Each version stands alone too. These snapshots preserve the comparison. The [Pages build](../../site/README.md) uses a separate Option D template and the reviewed lesson source.
 
 ## D · The combined edition
 

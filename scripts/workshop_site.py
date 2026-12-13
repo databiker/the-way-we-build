@@ -37,7 +37,7 @@ def page(title, body, home):
 <title>{escape(title)} · The Way We Build</title><style>{STYLE}</style>
 <nav><a href="{home}">The Way We Build</a> &nbsp; / &nbsp; Illustrated guides</nav>
 {body}
-<footer><a href="{home}">All guides</a> · <a href="{REPO}">GitHub</a></footer></html>"""
+<footer><a href="{home}contents.html">All guides</a> · <a href="{REPO}">GitHub</a></footer></html>"""
 
 def check(source):
     text = source.read_text(encoding="utf-8")
@@ -106,7 +106,7 @@ def contents(guides):
     navigation = {}
     for slug, (anchor, title) in locations.items():
         home = "../" * (len(Path(slug).parts) + 1)
-        links = [f'<a href="{home}#{anchor}">{escape(title)} contents</a>']
+        links = [f'<a href="{home}contents.html#{anchor}">{escape(title)} contents</a>']
         if slug in sequence:
             i = sequence.index(slug)
             if i:
@@ -168,7 +168,9 @@ def build(out=None):
         slug = source.parent.relative_to(GUIDES).as_posix()
         reading_links = navigation.get(slug, "")
         (dest / "index.html").write_text(page(title, f"<main>{html}{reading_links}</main>", home))
-    (out / "index.html").write_text(page("Illustrated guides", body, "./"))
+    (out / "contents.html").write_text(page("Illustrated guides", body, "./"))
+    from storybook import render
+    render(out, library=True)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1,46 +1,34 @@
-# Reading site
+# The reading site
 
-The GitHub Pages site is generated from the canonical book indexes, guide Markdown and existing storybook artwork. Only guides marked **Reviewed** are published, in indexed reading order. Guide URLs use stable IDs, so renumbering source folders does not change a reader's bookmark. The public collection grows when another reviewed guide is merged; no second publication list is maintained.
+The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html). The midnight-blue cover leads to a facing-page chapter opener and a continuous illustrated lesson. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
 
-The site presents the collection as an illustrated book. The homepage is a cover and four-part table of contents. Each part lists its chapters, drawn from the canonical topic indexes; each available chapter has an opening, introduction and ordered guide contents. Chapters with no reviewed guides are marked Coming later. Part and chapter pages expose the book's shape without publishing draft guide content.
+## Build from the repository root
 
-Each guide remains on its own stable reading page, with breadcrumbs, its chapter/guide position and expandable chapter contents. Previous/next guide links stay within the chapter. A completed chapter leads to the next chapter's opening; if that chapter is unwritten, the reader gets a clear pause instead of a jump across missing chapters. Partial chapters retain the canonical guide positions and explicitly describe their available pages.
-
-Fonts and artwork are served locally. Guide text reflows on phones; wide comparisons scroll within their own region. Illustrations keep their original bytes and alt text. The image viewer opens at original size; without JavaScript, the link still opens the original image. Source/research/practice links go to GitHub. Links to unfinished guides in source prose are explicitly labeled as drafts on GitHub and are excluded from reading navigation.
-
-## Preview locally
-
-From the repository root:
+Use Python 3.10 or later. Choose a fresh output directory for the full build.
 
 ```sh
 python3 -m pip install -r site/requirements.txt
-python3 scripts/build_site.py --out /tmp/the-way-we-build-preview --base-path ''
-python3 -m http.server 8000 --directory /tmp/the-way-we-build-preview
+python3 scripts/workshop_site.py --out _site
+python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-Open `http://localhost:8000`. Choose a fresh output directory on each build. The default output is `_site/` with the Pages project prefix `/the-way-we-build`; `--base-path ''` is convenient for root-hosted local review. Use `--base-path /the-way-we-build` when testing the production subpath. Temporary exports and `_site/` are not source files and stay out of Git.
+Open [the cover](http://127.0.0.1:8000/), [chapter](http://127.0.0.1:8000/#chapter), [lesson](http://127.0.0.1:8000/#lesson) or [catalog](http://127.0.0.1:8000/contents.html). For the featured lesson alone, run `python3 scripts/storybook.py --out _preview` and serve that directory. That edition omits the catalog link.
+
+## Prepare a lesson
+
+1. Follow [the lesson workflow](../.github/skills/create-lesson/SKILL.md) through illustration approval and the assembled reading. [Context engineering](../experiments/context-engineering/lesson-plan.md) is the worked example. Only the first lesson is illustrated.
+2. Select the topic directory, chapter title and numeral in [storybook.json](storybook.json). Set `opening_paragraphs` to the number of opening paragraphs before the workshop illustration. Match optional decorative artwork to heading text. A renamed heading requires updating the corresponding entry. An unmapped heading receives a small divider.
+3. Run the [website workflow](../.github/skills/storybook-site/SKILL.md). [The renderer](../scripts/storybook.py) checks the input files, individual illustrations and saved reading before converting the reviewed Markdown. It checks the order of the PNGs and exports WebP copies for the site. Change prose, captions and diagrams in the lesson, then repeat the affected reviews. Keep generated HTML out of Git.
+4. Edit [reading order](reading-order.json) to change the existing catalog sequence. [The catalog builder](../scripts/workshop_site.py) keeps the original guide artwork and validates each local link. The [design comparison](../experiments/book-design/) is a historical snapshot.
+
+## Check before delivery
 
 ```sh
-python3 -m unittest discover -s scripts -p test_build_site.py -v
-python3 scripts/book.py --check
+python3 -m unittest discover -s scripts -p 'test_lesson*.py'
+python3 -m unittest discover -s scripts -p test_storybook.py
+cp site/check-storybook.html _site/
 ```
 
-Publication tests check reviewed-only scope, canonical part/chapter order, chapter entry and ending behavior, partial-chapter positions, local links under the Pages prefix, image-byte preservation, missing-artwork failures and rendered content. These checks do not establish teaching quality. Review the rendered site at phone and desktop widths, open a full-size illustration, check keyboard/Escape navigation, and inspect a table and supporting screenshots before release.
+Open [the local browser checks](http://127.0.0.1:8000/check-storybook.html) with the site running. They exercise the cover, chapter, lesson, section links, images and diagram controls at 320, 390, 768 and 1440 px. The test page stays out of the Pages build. Try the keyboard and Escape manually. Check the opening artwork, diagrams, captions, tables, return from a citation, and a guide’s link back to its chapter. These checks complement the independent lesson reading.
 
-The optional browser check uses Playwright (installed separately from the site's single build dependency). It serves the build temporarily and exercises 320, 390, 768 and 1440 px widths, the full-size viewer, keyboard focus, reading navigation and the JavaScript-free image link:
-
-```sh
-python3 -m pip install playwright
-python3 -m playwright install chromium
-python3 scripts/check_site_browser.py --screenshots /tmp/the-way-we-build-screenshots
-```
-
-Use `--site` and `--base-path` for a different build, or `--chromium /path/to/chromium` to reuse an installed browser. The screenshots remain outside the repository. Browser checks are a local release check; CI runs the publication tests and static build.
-
-## GitHub Pages
-
-After reviewing the PR, set **Settings → Pages → Build and deployment → Source → GitHub Actions** once. The [publishing workflow](../.github/workflows/publish-site.yml) builds and tests PRs and uploads a `github-pages` artifact for review; PRs do not deploy the public site. Download that artifact from the workflow run, extract the ZIP and its `artifact.tar`, then serve the extracted directory with `python3 -m http.server` (under `/the-way-we-build/` for the default build). Artifacts expire after seven days.
-
-On a merge to `main`, the workflow rebuilds and deploys to `https://databiker.github.io/the-way-we-build/`. It can also be run manually from `main`. Only the deploy job receives Pages write and OIDC permissions. Repository settings and the first live deployment are separate from PR build validation; neither is established by a passing local build. For a future custom domain, adjust the base path and Pages configuration together.
-
-The pipeline-monitoring walkthrough is a deliberately curated example on the separate How we build page. Parts, chapter introductions, guide contents and reading navigation are discovered automatically from the book indexes. No second chapter inventory is maintained. Edit presentation in `site/assets/` and `scripts/build_site.py`; edit guide content in its existing book folder. Keep procedural handoffs, hashes and production notes on GitHub rather than on reader pages.
+The Pages workflow builds a review artifact on pull requests. A push to `main` or a manual run from `main` can publish [the public site](https://databiker.github.io/the-way-we-build/).

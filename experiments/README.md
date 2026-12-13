@@ -4,9 +4,9 @@
 
 [Design D and the comparison notes](book-design/README.md) · [Illustrated lesson](context-illustration-comparison/illustrated-lesson/README.md) · [Fresh reader response](context-illustration-comparison/illustrated-lesson/lesson-reader.md)
 
-From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the combined edition](http://127.0.0.1:8000/experiments/book-design/D/) or [compare all four designs](http://127.0.0.1:8000/experiments/book-design/). The existing Pages build stays unchanged.
+[Build the current website](../site/README.md) to read the reviewed lesson in Option D. It combines A’s cover, B’s chapter spread and C’s reading column. The [website workflow](../.github/skills/storybook-site/SKILL.md) rebuilds the text, captions and diagrams from the approved assembly.
 
-D combines A’s cover, B’s chapter spread and C’s reading column. Its text is a snapshot. Keep the [lesson source](context-illustration-comparison/section.md) and the HTML in sync when editing. The reader feedback for A–C does not evaluate D.
+The [four prototypes](book-design/) preserve the original comparison. Their text is a snapshot. The reader feedback for A–C does not evaluate D.
 
 ## From research to lesson
 
