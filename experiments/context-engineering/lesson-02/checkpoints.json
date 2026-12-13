@@ -16,5 +16,15 @@
   },
   "documentation": {
     "../README.md": "692ee73f065628750a911eb5bf67cc1439ffacf6fa705b2be9d698e92b5d4f10"
+  },
+  "plan": {
+    "../lesson-plan.md": "ee5adccab7c4985a08feaa896bf8a7a7a543e5b7dabafcec025b24bfe0ef8641"
+  },
+  "lesson": {
+    "section.md": "b1a531c09aa615bed30fb829bbbf4d99a606f5f9cca65f5dacf10512808967bb"
+  },
+  "visuals": {
+    "visual-plan.md": "d0a91f14d71cba87dec724464d2a4db569567e781c887a386ca2be5304726dd9",
+    "placement.json": "a45df048a8415372c04de9fc1276d6dd8b4c09504ab48f63543d587aea810350"
   }
 }
