@@ -4,13 +4,13 @@ Use the original question as the work order. For an independent rebuild, start w
 
 ## Define what understanding would look like
 
-For a broad teaching request, start with the work the reader wants to understand. Ask an independent assessor to reserve an unfamiliar task before choosing a story. Specify the decisions, predictions, evidence and practical work that would demonstrate understanding. Include a change of circumstances that should change the answer. Keep the assessment private. For narrow requests, stay within scope.
+For a broad teaching request, start with the work the reader wants to understand. Ask an independent assessor to reserve an unfamiliar task before drafting. Specify the decisions, predictions, evidence and practical work that would demonstrate understanding. Include a change of circumstances that should change the answer. Keep the assessment private. For narrow requests, stay within scope.
 
-## Start with a decision the reader owns
+## Answer the question directly
 
-Before selecting a teaching case, write down what the reader was trying to do, what actually went wrong or remains uncertain, and which choice the lesson should help them make. Cite the request, issue or observed work that supports this choice. Prefer the work in front of the reader. When the factory itself is under discussion, its output and the reader’s feedback are available evidence. Keep private details out of public examples.
+Write the answer you would give in conversation before planning any artwork. Start with the subject itself. Follow the natural questions that answer raises. Explain the mechanism, practical use and limits in ordinary language. Keep the depth. A definition alone rarely answers a broad teaching request.
 
-Test the opening without the story. Can the intended reader see why they would care and what they would do differently? If the situation requires a detour through invented rules, replace it before illustration. Use a small direct demonstration when audience context is thin. Never invent a business just to make a trial different.
+No premise, story, scenario or exercise is required. Default to a self-contained explanation. Only add an example if you can name a specific gap it resolves. Never turn an internal assessment into a required narrative. Keep tests of understanding separate from what readers need to see. These rules govern every stage below.
 
 ## Understand the subject
 
@@ -39,3 +39,7 @@ Link the material in reading order. For a teaching request, run curriculum revie
 ## Resume or stop
 
 For each retry record the observed failure, change and result. Reuse unaffected work. Allow two corrective attempts per loop per work order, including re-entry from later stages. Stop earlier if no new evidence or change is available. Keep a draft with the unresolved question and last verified revision. Never convert a blocked check into a pass. Resume from there when new evidence arrives. Do not rerun a passing page for variety.
+
+## Keep the subject central
+
+An explanation can stand on its own. Default to direct answers. Keep internal probes separate from the published lesson. Include an example only if it resolves a specific difficulty.

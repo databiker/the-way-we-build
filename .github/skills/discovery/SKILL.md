@@ -5,7 +5,7 @@ description: Map an unfamiliar guide question before selecting an example or whe
 
 # Discovery
 
-Keep the original question verbatim. Treat the issue note as a lead. Identify the operator’s decision and write two plausible interpretations whose answers would differ. For a revision, record the previous reader’s takeaway separately so it cannot silently replace the question.
+Keep the original question verbatim. Treat the issue note as a lead. Identify what the reader wants to understand and write two plausible interpretations whose answers would differ. For a revision, record the previous reader’s takeaway separately so it cannot silently replace the question.
 
 Explore across products and disciplines. Identify the parts, who controls them, what crosses each boundary and what changes over time. Separate a broad idea from product terminology and from one implementation. Look for a nearby concept a practitioner might confuse with this one.
 
@@ -17,6 +17,6 @@ Before picking the memorable detail, ask what a newcomer would need to recognize
 
 Identify the mental model the learner needs. What problem motivates the idea, what changes inside the system, and what would happen if one condition changed? Find a tempting but wrong explanation. Design a way for the learner to discover why it fails. Record which artifact or decision demonstrates understanding. Separate prerequisites from deeper follow-ups. If one page cannot carry the whole lesson, propose linked questions with distinct purposes. Keep an independently useful first page. Never substitute a fascinating edge case for the requested foundation.
 
-## Identify the reader’s stake
+## Keep the subject central
 
-Quote the evidence for the actual job and decision. Which failure would the reader recognize before learning any new vocabulary? What would they do differently if they understood the subject? Label inferences and leave unsupported details out.
+An explanation can stand on its own. Default to direct answers. Keep internal probes separate from the published lesson. Include an example only if it resolves a specific difficulty.

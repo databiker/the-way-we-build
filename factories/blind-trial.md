@@ -6,7 +6,7 @@ Use this route for a fresh trial or an explicit request to start from scratch. K
 
 1. Record the verbatim request, audience, workflow revision, base revision and allowed inputs. Use fresh sessions without inherited history. Provide generic skill instructions and original individual design assets only. Remove examples and links that expose prior solutions. Keep generated pages, prior prompts, cases, exercises, tests, feedback, outlines and PRs out of production. Override catalog lookup and reuse for this run. If you cannot isolate context, disclose it before claiming a blind result.
 2. Reserve an application task and a changed-condition probe in a separate context before production. Require observable work and an explanation of why the decision changes or stays the same. Score the capabilities separately. Keep any expected length, past decomposition and prior assessment examples out of the production packet. Hide the task and rubric from authors and the expected verdicts from reviewers. Include at least one plausible incomplete response and a successful one. Have the grader attempt both without seeing the key. If it misses a control, inspect the ambiguity and retest before relying on it.
-3. Ask two independent investigators to explore the same request. Have one trace the underlying mechanism and another attempt a real implementation. Each chooses their own example and sources. Keep proposals separate until both are saved.
+3. Ask two independent investigators to explore the same request. Have one trace the underlying mechanism and another attempt a real implementation. Each selects their own sources. Keep internal test cases separate from the teaching plan. Keep proposals separate until both are saved.
 
 ## Run the loops
 
@@ -31,6 +31,6 @@ python3 scripts/check_eval_controls.py key.json --verdicts decisions.json
 
 Write the reviewer’s independent verdicts as an array in packet order. An exit code of 1 reports a disagreement. The checker validates agreement with your key. It cannot establish that the key is right or that the grader generalizes.
 
-## Preserve relevance during isolation
+## Keep the subject central
 
-Pass the intended audience, real task, consequence and open decision in plain language. Strip earlier solutions, examples and counts. Freshness applies to the solution. Keep the work recognizable. An unfamiliar test can change a constraint within the same job. Reject a test that mainly measures how quickly someone learns an unrelated setting. If feedback invalidates the premise, stop that draft and restart at the affected decision.
+Pass the original question and audience without prescribing a storyline, example, exercise or length. Test application independently after production.

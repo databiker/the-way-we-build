@@ -7,7 +7,7 @@ description: Challenge a proposed learning sequence and independently test wheth
 
 ## Before production
 
-Compare the proposed outcomes with the original request and the learner’s first unsupported step. Find every point where the learner is expected to make a leap. Identify what provides the explanation, practice and feedback for each. Try a plausible misconception. Check whether the learner has the means to correct it. Flag a gap, an unnecessary page or a term used before its explanation. Check that the example and assessment require the same underlying knowledge without giving away the answer. Return specific changes or a reason to proceed.
+Compare the proposed outcomes with the original request and the learner’s first unsupported step. Find every point where the learner is expected to make a leap. Identify what provides the explanation, practice and feedback for each. Try a plausible misconception. Check whether the learner has the means to correct it. Flag a gap, an unnecessary page or a term used before its explanation. Check that the explanation and assessment require the same underlying knowledge without giving away the answer. Return specific changes or a reason to proceed.
 
 ## After production
 
@@ -24,6 +24,6 @@ Record the tested revisions, actual answers, evidenced capabilities, limits, sma
 
 For each essential outcome, record the evidence, where it was taught, whether the reader used outside knowledge and what is unresolved. Separate a scripted demonstration from independent work. Acknowledge what the reader cannot infer from the evidence. Route a material gap back even if the overall story reads well. Do not add material solely to increase length or compress it to reduce length.
 
-## Reject an irrelevant premise
+## Keep the subject central
 
-Before commissioning artwork, point to evidence that the intended reader faces this decision. Could they recognize the problem in the opening without learning an unrelated process? If the answer is unclear, return to discovery. Record relevance separately from accuracy and the ability to repeat an explanation. A reader can solve a puzzle and still have no reason to care.
+Read the opening against the original question. Does it answer as directly and fully as a good conversation would? Remove an invented premise. If an example remains, identify the precise misunderstanding it clears up.
