@@ -66,6 +66,10 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('How can a search find the right document and lose the rule?', page)
         self.assertIn('id="check-your-prediction"', page)
         self.assertEqual(page.count('<table>'), 1)
+        self.assertEqual(page.count('<th scope="row">'), 4)
+        self.assertEqual(page.count('<p class="caption">'), 2)
+        self.assertIn('<p>Imagine the split', page)
+        self.assertIn('last available lesson', page)
         self.assertNotIn('{{', page)
         plates = [url for url in Links(second).targets if url.startswith('plates/')]
         self.assertEqual(len(plates), 2)

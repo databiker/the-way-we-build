@@ -16,6 +16,7 @@
     {
       "topic": "experiments/context-engineering/lesson-02",
       "opening_paragraphs": 1,
+      "row_headers": true,
       "art": {
         "One title, two passages": "objects/cabinet",
         "Try one change": "characters/operator-thinking",

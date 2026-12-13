@@ -54,6 +54,14 @@ frame.onload = async () => {
       heading.querySelector('a').click();
       await paint();
       check(doc.activeElement === heading, 'section link focus');
+      const position = win.scrollY;
+      doc.querySelector('#lesson nav a').click();
+      await paint();
+      const resume = doc.querySelector('.leaf .go');
+      check(resume.textContent.includes('Resume'), 'chapter resume link');
+      resume.click();
+      await paint();
+      check(Math.abs(win.scrollY-position) < 2, 'restore reading position');
       lines.push(width + ' px passed · cover, chapter, lesson, section links, ' + plates.length + ' diagrams');
       result.textContent = lines.join('\n');
     }

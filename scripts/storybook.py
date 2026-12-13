@@ -38,6 +38,8 @@ def render(out, library=False, config=CONFIG):
                 links.append(f'<a href="{_page(other)}#lesson">{label} · {heading}</a>')
         fields = dict(title=escape(title), chapter=escape(book['chapter']),
                       number=escape(book['number']), article=article,
+                      ending=('<p class="endnote">You’ve reached the last available lesson '
+                              'in this chapter.</p>' if number == len(pages) else ''),
                       lesson_number=str(number), adjacent=''.join(links),
                       library='<a href="contents.html">All guides</a>' if library else '')
         html = re.sub(r'{{(\w+)}}', lambda m: fields[m[1]], template)
@@ -75,6 +77,12 @@ def _lesson(out, book, number):
     # Transform only the lesson's images, before adding any decorative artwork.
     article = re.sub(r'<img [^>]+>', lambda image: re.sub(
         r' src="([^"]+)"', diagram, image[0]), article)
+    # Only the paragraph directly following a plate can be its caption.
+    article = re.sub(r'(<p><img [^>]+></p>\s*)<p>(?=<em>)',
+                     r'\1<p class="caption">', article)
+    if book.get('row_headers'):
+        article = re.sub(r'(<tr>\s*)<td>(.*?)</td>',
+                         r'\1<th scope="row">\2</th>', article)
     if images != review['images']:
         raise ValueError('The rendered illustrations differ from the approved sequence')
 
