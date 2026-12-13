@@ -1,38 +1,35 @@
 # What is an eval?
 
-An **eval** (short for *evaluation*) is a repeatable test of how well a system does a particular job. The hard part is deciding what evidence would convince you that it worked.
+An **eval** is a repeatable test that compares what an AI system did with what you wanted. Before you trust a perfect score, try to find a bad result that would still pass.
 
-![The same grading rule applies to two example replies. Recalling the waiting shade misses the goal. Explaining how to test a split shipment passes. The owl advises deciding what counts as success before seeing the answer.](what-is-an-eval.png)
+![The agent adds bug three times but drops urgent once. Checking only for bug scores three out of three. Checking for both labels scores two out of three.](what-is-an-eval.png)
 
-## What would count as evidence?
+## How can a perfect score hide a mistake?
 
-Imagine an AI makes a guide about the human skills involved in working with an agent. One illustration shows an agent announcing that an order shipped while a second box sits on the bench.
+Suppose you want to let an agent label GitHub issues without waiting for your approval. Give it one **case**. An issue already carries `urgent`. Ask the agent to add `bug` and keep `urgent`.
 
-A reader says, “One box is still waiting.” **Would you pass the guide?**
+Each **trial** starts from the same saved issue. After each attempt, record what the agent said and read the labels back from the issue. In this fictional example, every reply says “Done!” Only the labels reveal what happened.
 
-| What you wanted to teach | How that reply scores |
-| --- | --- |
-| Spot the shipping mistake | Pass. The reader caught the second box. |
-| Explain a human skill and how to use it | Miss. The reply leaves us guessing what the reader would do. |
+A **grader** decides whether a result passes. Here we can express the rule in code. Grade the same saved results twice.
 
-Same page, same reply, different verdict. That’s why you choose the test before reading the answer.
+| Final labels | Contains bug | Contains both |
+| --- | --- | --- |
+| bug, urgent | Pass | Pass |
+| bug | Pass | Miss |
+| bug, urgent | Pass | Pass |
 
-## Run the test
+**The agent never ran again.** The score dropped because we changed what counted as success. A team comparing scores across versions should keep the cases and grader fixed, or rescore both sets of saved outcomes under the new rule.
 
-1. **Choose a case.** Ask the AI to make a guide that teaches a human skill. Save the request and the finished page.
-2. **Set the grading rule.** A passing reply identifies a skill and gives a concrete way to apply it. Accept the reader’s own words. For example, “I’d give the agent one complete order and one split order and compare its answers” demonstrates testing.
-3. **Keep the answer out of the question.** Show a fresh reader only the page and ask, “In your own words, what’s happening here, and what would you take away from it?” Asking “How would you test the agent?” would give away the skill.
-4. **Grade the evidence.** The reader supplies the reply. The person comparing it with the rule is the **grader**. Save the reply alongside the verdict so someone else can check your reasoning.
-5. **Repeat.** If several readers recall only the boxes, try showing the operator designing the test. Keep the question and rule fixed and try both versions with different fresh readers.
+[Run the scoring example](source/score.py) with `python3 source/score.py` from this directory. It uses invented outcomes and makes no network requests.
 
-One page with several readers tells you about that page. To evaluate the guide-making workflow, repeat the exercise across different topics and newly generated pages. To find out whether readers can actually perform the skill, give them a new order to test.
+## Would you let it run unattended?
 
-## Try it
+These three trials give you a reason to investigate. They cannot tell you how often the agent will fail across your backlog. Look at the recorded tool calls. GitHub lets a client [add labels](https://docs.github.com/en/rest/issues/labels#add-labels-to-an-issue) or [replace the list](https://docs.github.com/en/rest/issues/labels#set-labels-for-an-issue). Replacing it with just `bug` could explain the missing label. The final labels alone cannot prove the cause.
 
-Think of an AI result you recently corrected. Write down what you asked for, one plausible answer you would reject, and the detail that would change your verdict. You now have a first test case and a grading rule.
+Try an issue carrying both `urgent` and `billing`. Our improved grader still passes if the agent drops `billing`. If the real requirement is to preserve every existing label, derive the expected set from each issue’s starting labels. Save this case and rerun it alongside the original after the fix.
 
-## Sources and example
+## What carries over to other tasks?
 
-- [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) explains tasks, trials, graders and outcomes.
-- [OpenAI, Recreate an evaluation in Promptfoo](https://developers.openai.com/api/docs/guides/evals/#recreate-an-evaluation-in-promptfoo) explains how to pair representative inputs with expected outcomes and grading criteria.
-- [The Way We Build’s fresh-reader procedure](https://github.com/databiker/the-way-we-build/blob/cf4f2435782dc00ae71cba49a58e4f132f68ff36/README.md#create-a-guide) supplies the open question. The packing scene comes from [What skills do you need to work with AI?](https://github.com/databiker/the-way-we-build/pull/362). The scoring rule and sample replies here are illustrative. They do not report a reader study.
+For a booking agent, check the reservation record. For a summary, a human reviewer might compare the decisions in the original notes with the decisions in the summary. The evidence and grading method depend on the job. A collection of cases lets you see which kinds of work the system handles well.
+
+[Research and implementation notes](source/research.md)
