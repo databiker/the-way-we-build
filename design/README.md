@@ -6,7 +6,7 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 Choose the individual images that carry this lesson. Send those originals with the research and explain what each represents. For example, a guide about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
 
-The reader is the operator. Let them see the evidence and make the decision. A pencil marking a work order or two records laid side by side can put them at the bench. Introduce a person only when the lesson needs that particular role.
+The reader is the operator. Let them see the evidence and make the decision. A pencil marking a work order or two records laid side by side can put them at the bench. Bring in [the Operator](#the-operator) when seeing what he chooses or changes helps the reader make that decision.
 
 When the reader needs to follow a relationship, give the illustrator one sentence of visual direction and leave the layout open. For example, “Follow two possible replies through the same grading rule so the reader can see why a true answer can still miss the lesson.”
 
@@ -34,6 +34,7 @@ In this cutaway, the drawers belong to discovery, the drafting table to planning
 
 | What you want to show | Use | What to preserve |
 | --- | --- | --- |
+| The human guiding the work | [Operator](characters/operator.png) · [Choose a pose](#the-operator) | Show what he decides, what evidence he uses and what changes as a result. |
 | The AI worker | [Robot](characters/robot.png) | The whole robot represents the agent. Keep its cream enamel, blue cap, brass eyes and gold flower recognizable when the task changes. |
 | The large language model (LLM) | [Clockwork brain](objects/model.png) | Show the model inside the robot or in a close-up. To compare models, swap this part and keep the task, apron and desk fixed. The gears are a metaphor for the model's role in choosing what to say or request next. |
 | The harness | [Apron](objects/apron.png) | The apron identifies the software that coordinates model requests, tool calls and results. Show it separately to compare harnesses. Keep the pockets empty. |
@@ -47,7 +48,9 @@ Use the transparent objects when one thing changes independently. Use a literal 
 
 ## The Operator
 
-Use the Operator when the reader needs to see a human decision. Keep the navy flower cap, large glasses and brown hoodie. The Operator is bald under the cap, with bare temples above the ears. His sandy blond mustache is lighter than the short, neatly trimmed beard along his jaw and chin. A hand marking a work order can still be enough when the decision is clear on the page.
+The Worker carries out the task. The Operator sets the goal, decides how to judge the result and changes the workshop when the same problem keeps happening. The Owl helps the reader notice the lesson. Use only the characters the scene needs.
+
+Keep the navy flower cap, large glasses and brown hoodie. The Operator is bald under the cap, with bare temples above the ears. His sandy blond mustache is lighter than the short, neatly trimmed beard along his jaw and chin. If the decision is already clear from a mark on a work order, leave him out.
 
 | [Standing](characters/operator.png) | [Thinking](characters/operator-thinking.png) | [Building](characters/operator-building.png) |
 | --- | --- | --- |
@@ -59,7 +62,7 @@ Use the Operator when the reader needs to see a human decision. Keep the navy fl
 | <img src="characters/operator-inspecting.png" width="150" alt="Operator examining a gear with a magnifying glass"> | <img src="characters/operator-explaining.png" width="150" alt="Operator holding a diagram and raising one finger"> | <img src="characters/operator-discovering.png" width="150" alt="Operator surprised by a flower sprouting from a gear"> |
 | Check a result against a requirement. | Show how the parts connect. | Notice an unexpected result. |
 
-Send the illustrator the individual pose that fits the moment. Adapt the prop to the work. For example, when the Worker folds a paper plane, the Operator can inspect the crease against the drawing. Keep both in view so the reader can judge the fold too.
+Send the illustrator the individual pose that fits the moment. Adapt the prop to the work. For example, when the Worker folds a paper plane, the Operator can inspect the crease against the drawing. Keep both in view so the reader can judge the fold too. If several planes drift left, show him adding a center line to the template. The next time the Worker folds a plane, the guide is already there.
 
 ## Draw the page
 
@@ -74,7 +77,8 @@ The finished guides and design sheet below are optional references. Send any sel
 
 - **Finish.** Compare the main teaching objects with the owl at reading size. Give them the same care in ink contours, watercolor, lighting and texture. Use warm parchment, dark serif titles and ink-blue text. Keep labels, quantities and connectors editable when assembling a page.
 - **Background.** The template uses the [refined background](backgrounds/background-refined.png) with the corrected pen on the desk.
-- **Characters.** Choose the [default owl](characters/owl-shelf.png), [curious](characters/owl-shelf-curious.png) for a question, [alert](characters/owl-shelf-alert.png) for a detail, [excited](characters/owl-shelf-excited.png) for a discovery, [sleepy](characters/owl-shelf-sleepy.png) for reflection or [playful](characters/owl-shelf-playful.png) for an aside. All use the shelf viewport. The excited owl needs `transform="translate(127 40) scale(.91)"` for wing clearance. The cabinet already includes an owl, so omit the shelf when using it.
+- **Operator.** Choose [one pose](#the-operator) for the human action. Keep the evidence he’s looking at visible to the reader.
+- **Owl.** Choose the [default owl](characters/owl-shelf.png), [curious](characters/owl-shelf-curious.png) for a question, [alert](characters/owl-shelf-alert.png) for a detail, [excited](characters/owl-shelf-excited.png) for a discovery, [sleepy](characters/owl-shelf-sleepy.png) for reflection or [playful](characters/owl-shelf-playful.png) for an aside. All use the shelf viewport. The excited owl needs `transform="translate(127 40) scale(.91)"` for wing clearance. The cabinet already includes an owl, so omit the shelf when using it.
 - **Assembly.** The [template](template.svg) positions the background, shelf and [takeaway scroll](objects/takeaway-scroll.png). It defines the paper panel, connector and arrowhead. The [assembler](../scripts/assemble_guide.py) embeds the [fonts](fonts/), template assets and PNGs referenced relative to a guide’s SVG.
 
 ## Credit a factory example
