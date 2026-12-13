@@ -1,9 +1,15 @@
 ---
 name: evaluation
-description: Evaluate a finished guide with an independent image-only reader and compare their takeaway to the original question.
+description: Assess understanding of a written subject or illustrated guide with independent readers and reserved questions.
 ---
 
 # Evaluation
+
+## Written subject introductions
+
+Freeze the text and collect a new reader’s unaided account. Then reveal the reserved questions about relationships. Test changed circumstances separately. Keep the rubric private. Score evidence for each relevant dimension separately as demonstrated, partial or untested. Consider conceptual meaning, causal reasoning, structure, relationships, practical use, judgment, critical limits and transfer. Choose based on the subject and explain omissions. A successful task cannot fill gaps elsewhere. Attribute outside knowledge explicitly. Record what a fluent but narrow answer missed and reopen exploration if needed. Keep unanswered questions with the run record.
+
+## Other requests
 
 Freeze the question, reading criterion and a new application scenario before seeing any responses. Use a fresh reader with no shared conversation or prior draft. Give them only the exported image and the neutral question in the [README](../../../README.md#create-a-guide). Omit filenames that reveal the answer, issue text, grading rule and author’s explanation. If a clean reading is unavailable, report pending.
 

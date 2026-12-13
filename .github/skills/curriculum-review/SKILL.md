@@ -5,6 +5,12 @@ description: Challenge a proposed learning sequence and independently test wheth
 
 # Check the whole learning experience
 
+## Subject requests
+
+Check understanding of the relationships on the map before any practical test. Compare unaided explanations from the text and published collection. Record any lost causal link, distinction or limitation separately from execution.
+
+## Other requests
+
 ## Before production
 
 Compare the proposed outcomes with the original request and the learner’s first unsupported step. Find every point where the learner is expected to make a leap. Identify what provides the explanation, practice and feedback for each. Try a plausible misconception. Check whether the learner has the means to correct it. Flag a gap, an unnecessary page or a term used before its explanation. Check that the explanation and assessment require the same underlying knowledge without giving away the answer. Return specific changes or a reason to proceed.

@@ -22,7 +22,7 @@ Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use th
 
 ## Create a guide
 
-Run the [guide workflow](factories/create-guide.md) for a new question, [improve an existing guide](factories/improve-guide.md) or [discover new topics](factories/discover-guide-opportunities.md). For “Teach me about…” requests, write and test the [complete explanation](factories/create-guide.md#write-and-test-the-explanation) first. Return it for review before any page planning or illustration unless the request explicitly calls for end-to-end production.
+Run the [guide workflow](factories/create-guide.md) for a new question, [improve an existing guide](factories/improve-guide.md) or [discover new topics](factories/discover-guide-opportunities.md). For “Teach me about…” requests, [explore the subject](.github/skills/subject-exploration/SKILL.md), then write and test the [complete explanation](factories/create-guide.md#write-and-test-the-explanation) first. Return it for review before any page planning or illustration unless the request explicitly calls for end-to-end production.
 
 Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 

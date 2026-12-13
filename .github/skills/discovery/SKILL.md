@@ -5,6 +5,12 @@ description: Map an unfamiliar guide question before selecting an example or whe
 
 # Discovery
 
+## Subject requests
+
+Identify the learning intent and pass the original wording to [subject exploration](../subject-exploration/SKILL.md). Keep procedural checks for later.
+
+## Other requests
+
 Keep the original question verbatim. Treat the issue note as a lead. Identify what the reader wants to understand and write two plausible interpretations whose answers would differ. For a revision, record the previous reader’s takeaway separately so it cannot silently replace the question.
 
 Explore across products and disciplines. Identify the parts, who controls them, what crosses each boundary and what changes over time. Separate a broad idea from product terminology and from one implementation. Look for a nearby concept a practitioner might confuse with this one.

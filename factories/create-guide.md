@@ -4,7 +4,7 @@ Use the original question as the work order. For an independent rebuild, start w
 
 ## Define what understanding would look like
 
-For a broad teaching request, start with the work the reader wants to understand. Ask an independent assessor to reserve an unfamiliar task before drafting. Specify the decisions, predictions, evidence and practical work that would demonstrate understanding. Include a change of circumstances that should change the answer. Keep the assessment private. For narrow requests, stay within scope.
+Determine the learning intent from the original words. A definition, subject introduction, procedure, comparison, judgment and implementation call for different evidence. “Teach me about…” defaults to a subject introduction. Run [subject exploration](../.github/skills/subject-exploration/SKILL.md) before narrowing the scope. Ask an independent assessor to reserve probes of connected understanding and a separate change of circumstances. Keep them private. Successful execution alone cannot establish breadth. For task requests keep the practical test.
 
 ## Answer the question directly
 
@@ -22,7 +22,7 @@ Use [review](../.github/skills/review/SKILL.md) on the finding and sources befor
 
 Treat the subject as the unit of work. Write a complete, standalone answer to the original question in `subjects/<slug>/README.md`. Follow [synthesis](../.github/skills/synthesis/SKILL.md). Start from the evidence and let the reader’s questions determine the depth. No page budget, predetermined outline, art direction or target number of guides. The reader should be able to stop here and benefit from the text alone.
 
-Freeze the first draft. Give a [fresh learner](../.github/skills/learner/SKILL.md) only the request and that text. Collect unaided understanding, questions and the first step they would have to guess. Investigate gaps, correct the underlying explanation and have them retry. Use a separate reviewer to check the claims against sources. Test independent application on the frozen revision with a new reader. Record what the text taught and what the reader supplied. Keep unresolved gaps visible. Save evidence and revisions separately from the reader’s text.
+Freeze the first draft. Give a [fresh learner](../.github/skills/learner/SKILL.md) only the request and that text. For a subject, collect an unaided explanation, new questions, connections and assumed knowledge first. Reopen research when a missing relationship matters. For a procedure collect an attempted use and the first unsupported step. Investigate gaps, correct the underlying explanation and have them retry. Use a separate reviewer to check the claims against sources. Run [evaluation](../.github/skills/evaluation/SKILL.md) on the frozen revision with a new reader. Test subject understanding before application and record the results separately. Record what the text taught and what the reader supplied. Keep unresolved gaps visible. Save evidence and revisions separately from the reader’s text.
 
 For a teaching request, return the full text at this checkpoint unless end-to-end production was explicitly requested. A request to review before illustration always stops here. No layout, decomposition, image prompts, image generation or automatic publication. Record the revision and status in the PR. On resumption use the reviewed revision as the source.
 
@@ -42,7 +42,7 @@ Run [illustration](../.github/skills/illustration/SKILL.md), check the exported 
 
 ## Check and deliver the collection
 
-Link the material in reading order. Compare the collection with the saved explanation using independent readers and the same application criteria. Record any lost understanding and restore missing connections before release. For a teaching request, run curriculum review on the finished experience regardless of format. Verify what the reader can do from the images alone and with any accompanying exercise. If the collection fails, revise at the earliest affected stage. Allow two chapter corrections under the same stop rule below. For a narrow page edit, match review to the change. Use [delivery](../.github/skills/delivery/SKILL.md) for the result, keeping an existing work-order PR where possible.
+Link the material in reading order. Compare the collection with the saved explanation using independent readers and the same intent-specific criteria. Record any lost understanding and restore missing connections before release. For a teaching request, run curriculum review on the finished experience regardless of format. Verify what the reader can do from the images alone and with any accompanying exercise. If the collection fails, revise at the earliest affected stage. Allow two chapter corrections under the same stop rule below. For a narrow page edit, match review to the change. Use [delivery](../.github/skills/delivery/SKILL.md) for the result, keeping an existing work-order PR where possible.
 
 ## Resume or stop
 

@@ -5,6 +5,12 @@ description: Attempt to use a standalone explanation or early research from a ne
 
 # Learn by trying
 
+## Curiosity first for a subject
+
+Give a fresh reader only the original question and frozen text. Ask what they now understand in their own words, what surprised them, what the author assumed and what they would ask next. Let questions emerge before showing any test. Distinguish missing foundations from optional depth. Return blockers for investigation and repeat the reading. Use a separate fresh reader for the reserved assessment.
+
+## Other requests
+
 Use a fresh learner for the first pass. For a teaching request supply the original question and frozen explanation alone. For an early research check supply the question and research alone. Exclude private notes, earlier feedback and acceptance criteria. Do not reuse this learner for the independent application check or as the final image reader.
 
 Read as a capable practitioner meeting the idea for the first time. Explain what you think it means. Try to use it on a different, realistic job of your choice. Describe the first action you would take and follow it through to a decision. Stop at the first place where you have to guess. Cite what enables each step and explicitly mark outside knowledge. A plausible answer from memory can mask a missing explanation.

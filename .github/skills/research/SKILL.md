@@ -5,6 +5,12 @@ description: Investigate guide claims, inspect an implementation and resolve con
 
 # Research
 
+## Subject requests
+
+Use the new map to investigate different questions with different evidence. Verify sources independently. Report convergence and remaining blind spots. Follow up on gaps before selecting an implementation to illustrate a point.
+
+## Other requests
+
 Start with the question and discovery map. Open the original source and read beyond its introduction. Follow links to the relevant method, code, data or experiment. Seek an independent perspective such as a practitioner’s failure report, a competing implementation or an empirical study. Use search snippets as leads only.
 
 For a workflow, trace one input through the actual decision, action and observable result. Inspect a published run where available. Otherwise reproduce a small case safely or identify exactly what remains unverified. Record a revision or stable link. Never imply a simulation ran a live service.
