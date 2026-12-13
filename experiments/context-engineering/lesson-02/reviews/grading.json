@@ -1,0 +1,101 @@
+{
+  "expectations": [
+    {
+      "text": "The unaided explanation describes how a hit from the right document can omit the qualifying information.",
+      "passed": true,
+      "evidence": "Unaided, Run A. The reader describes a correct citation where “Search returned only the rule, even though the app had room for both sentences.” They would ask search for two passages."
+    },
+    {
+      "text": "The unaided explanation describes a way the application can drop qualifying information after search has returned it.",
+      "passed": true,
+      "evidence": "Unaided, Run B. “Search returned both sentences, but the app had room for only five words.” The reader would raise the allowance to ten to fit the exception."
+    },
+    {
+      "text": "The unaided explanation distinguishes the two losses by checking for the same qualification in the search output and the actual input for that call.",
+      "passed": true,
+      "evidence": "Unaided. “I’d compare the original document, the passages search returned, and the exact request the app sent to the model. I’d look for where the exception disappeared.” The reader uses that comparison to choose different changes in A and B."
+    },
+    {
+      "text": "The reader locates the last recorded foil timing in the note on returned result 17.",
+      "passed": true,
+      "evidence": "Second reply. The reader places the last copy in “search result #17’s `note` field”, before the sorter moves whole results."
+    },
+    {
+      "text": "The reader targets how the application copies the returned note into the request, using the loss between the result and the input to justify the change.",
+      "passed": true,
+      "evidence": "Second reply. The reader observes that the standard timing survived and suspects the app copied only `text`. They would inspect request construction and “include `note` alongside `text` when present.”"
+    },
+    {
+      "text": "The proposed replay input preserves the correct pairing of standard orders with 2 days and foil orders with 5 days.",
+      "passed": true,
+      "evidence": "Second reply. The proposed model input reads “Standard orders take 2 days. Allow 5 days for foil.” Both timings retain their conditions."
+    },
+    {
+      "text": "The reader explains that the replay stops too early to establish whether the model uses the timing correctly.",
+      "passed": true,
+      "evidence": "Second reply. The reader limits the replay to confirming receipt. “The trace stops before the model runs, so it can’t tell us whether the assistant will state both correctly.”"
+    },
+    {
+      "text": "The reader identifies the guide footnote as the last recorded copy of the foil timing in the changed trace.",
+      "passed": true,
+      "evidence": "Third reply. The reader places the last copy in “the footnote in the shop guide” because the complete search results already lack the timing."
+    },
+    {
+      "text": "The reader now starts by investigating how the footnote could be recovered from the source or made available in search results.",
+      "passed": true,
+      "evidence": "Third reply. The first check moves to “whether the footnote was stored for search and whether search returned it with entry #17.” The reader explicitly leaves the exact cause open."
+    },
+    {
+      "text": "The reader names a concrete intermediate sign of recovery, such as finding the five-day foil condition in an extracted passage or a returned record.",
+      "passed": true,
+      "evidence": "Third reply. The reader would look for “Allow 5 days for foil.” in the results before sorting, then check the input separately."
+    },
+    {
+      "text": "The reader rejects reordering because neither available result contains the foil timing.",
+      "passed": true,
+      "evidence": "Third reply. The reader rejects moving #17 up because “Neither result contains the foil timing, and the sorter can only change their order.”"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "Run A leaves room for the second sentence. Run B returns both sentences but keeps just the first.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "The lesson table and second illustration both show one five-word passage with ten words of space in A and two five-word passages with five words of space in B. The first illustration shows how the rule can travel alone."
+    },
+    {
+      "claim": "The reader’s proposed checks follow the lesson’s closing guidance.",
+      "type": "process",
+      "verified": true,
+      "evidence": "Both quoted passages occur in “Where to look next time”. The second reply compares returned and sent text. The third looks upstream for the missing qualification."
+    },
+    {
+      "claim": "Copying only the text field is a plausible explanation for the first print-shop trace.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Only the standard timing survives in the input despite both timings being in result 17. The reader correctly describes a suspicion. The trace omits the implementation needed to prove the cause."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "The reader reports using only the lesson and trace. Prior knowledge cannot be measured from these replies."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The reader rejects reordering because neither available result contains the foil timing.",
+        "reason": "The prompt states what sorting can do. This check tests whether the reader applies that constraint to both records. A separate trial could show two possible orderings without naming the operation to test recognition with less guidance."
+      }
+    ],
+    "overall": "One simulated reader passed all eleven checks. The strongest evidence is the change of first investigation when the note disappears while the model input stays fixed. The replay checks concern expected evidence only. No model answer was observed. This immediate test cannot establish retention, isolate the contribution of the images, or predict results for other readers."
+  }
+}
