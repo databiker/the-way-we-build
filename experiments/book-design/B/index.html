@@ -65,6 +65,7 @@ footer{text-align:center;padding:1rem 0 5rem}
 footer img{display:block;width:min(80%,410px);margin:0 auto 1rem}
 dialog{border:none;padding:0;max-width:100%;max-height:100%;width:100%;height:100%;background:#172d25}
 dialog button{position:fixed;right:1rem;top:1rem;border:1px solid var(--brass);padding:.65em 1em;font-size:1.15rem}
+dialog .zoom-control{right:8rem}
 dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 dialog img.full{width:max(140vw,1050px);height:auto;cursor:zoom-out}
 body:has(dialog[open]){overflow:hidden}
@@ -226,7 +227,7 @@ ul{padding-left:1.2em}
 <footer><img src="../../../design/characters/owl-shelf-curious.png" alt=""><a href="#chapter" class="back"><i class="arrow"></i> Back to Chapter I</a></footer>
 </section>
 </main>
-<dialog aria-label="Enlarged diagram"><img alt=""><button>Close</button></dialog>
+<dialog aria-label="Enlarged diagram"><img alt=""><button>Close</button><button class="zoom-control">Zoom in</button></dialog>
 <script>
 if(window.parent!==window)window.addEventListener('hashchange',()=>parent.postMessage(location.hash,'*'))
 
@@ -237,12 +238,21 @@ document.querySelectorAll('article img').forEach(img=>{
  img.replaceWith(b)
  b.append(img,'Enlarge diagram')
  b.onclick=()=>{
- large.src=img.src;large.alt=img.alt;large.className='';dialog.showModal();dialog.scrollTo(0,0)
+ large.src=img.src;large.alt=img.alt;setZoom(false);dialog.showModal();dialog.scrollTo(0,0)
  }
 })
+const zoomControl=dialog.querySelector('.zoom-control')
+function setZoom(active){
+ large.classList.toggle('full',active)
+ zoomControl.textContent=active?'Fit diagram':'Zoom in'
+}
+zoomControl.onclick=()=>{
+ setZoom(!large.classList.contains('full'))
+ dialog.scrollTo(0,0)
+}
 large.onclick=e=>{
  const x=e.offsetX/large.width,y=e.offsetY/large.height
- large.classList.toggle('full')
+ setZoom(!large.classList.contains('full'))
  dialog.scrollTo(x*large.width-innerWidth/2,y*large.height-innerHeight/2)
 }
 dialog.querySelector('button').onclick=()=>dialog.close()

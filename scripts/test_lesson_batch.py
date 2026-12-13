@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import lesson_batch as b
 
@@ -52,6 +53,32 @@ class BatchTest(unittest.TestCase):
         (self.out / 'work/01/reader.md').write_text('Altered reading')
         with self.assertRaises(ValueError):
             b.verified(self.d, '01')
+
+    def test_finish_rejects_reapproved_replacement_with_same_markdown(self):
+        for key in self.jobs:
+            self.approve(key)
+        def run(*args):
+            output = io.StringIO()
+            with patch('sys.argv', ['lesson_batch.py', str(self.d), *args]), contextlib.redirect_stdout(output):
+                b.main()
+            return output.getvalue()
+        original = run('assemble').split()[-1]
+        page = (self.out / 'README.md').read_bytes()
+        (self.out / 'lesson-reader.md').write_text('I read the original lesson.')
+        image = self.out / self.jobs['01'][1]
+        shutil.copy(self.project / 'illustrated-lesson' / self.jobs['02'][1], image)
+        b.accept(self.d, '01', b.digest(image.read_bytes()), 'Alt text', '', 'Reviewed new image')
+        self.assertEqual(page, b.assemble(self.d))
+        with self.assertRaisesRegex(ValueError, 'illustrations changed'):
+            run('finish', original)
+        self.assertFalse((self.out / 'lesson-review.json').exists())
+        updated = run('assemble').split()[-1]
+        self.assertNotEqual(original, updated)
+        (self.out / 'lesson-reader.md').write_text('I read the new lesson.')
+        run('finish', updated)
+        run('check')
+        _, images = b.assemble_with_images(self.d)
+        self.assertNotEqual(updated, b.reading_fingerprint(page, images[::-1]))
 
     def test_stable_and_ordered(self):
         for key in self.jobs:

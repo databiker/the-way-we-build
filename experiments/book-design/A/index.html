@@ -70,6 +70,7 @@ dialog{padding:0;border:0;max-width:none;max-height:none;width:100%;height:100dv
 dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 dialog.zoom img{width:max(135vw,1050px);height:auto;cursor:zoom-out}
 dialog button{position:fixed;top:12px;right:12px;background:var(--night);border:1px solid var(--gold);color:var(--gold);border-radius:50%;width:46px;height:46px;cursor:pointer;font-size:30px}
+dialog .zoom-control{right:70px;width:8em;border-radius:.35em;font-size:16px}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:1220px){aside img,aside.left img{position:static;float:right;width:27%;margin:0 0 12px 14px}aside.left img{float:left;margin:0 14px 12px 0}}
 @media(max-width:800px){
@@ -237,7 +238,7 @@ th,td{padding:.55em .4em}
 <footer><span class="flower" aria-hidden="true">✽</span><a href="#cover" class="back">Return to the cover</a></footer>
 </section>
 </main>
-<dialog aria-label="Enlarged diagram"><img alt=""><button aria-label="Close diagram">×</button></dialog>
+<dialog aria-label="Enlarged diagram"><img alt=""><button aria-label="Close diagram">×</button><button class="zoom-control">Zoom in</button></dialog>
 <script>
 if(window.parent!==window)window.addEventListener('hashchange',()=>parent.postMessage(location.hash,'*'))
 
@@ -255,7 +256,7 @@ window.addEventListener('hashchange',route)
 document.querySelectorAll('article h1,article h2').forEach(h=>{
  const item=document.createElement('button')
  item.textContent=h.textContent
- item.onclick=()=>{menu.open=false;window.scrollTo(0,window.scrollY+h.getBoundingClientRect().top-85)}
+ item.onclick=()=>{menu.open=false;h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,window.scrollY+h.getBoundingClientRect().top-85)}
  find('details div').append(item)
 })
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
@@ -265,12 +266,21 @@ document.querySelectorAll('article p img').forEach(img=>{
  b.className='diagram'
  b.title='Enlarge diagram'
  img.replaceWith(b);b.append(img)
- b.onclick=()=>{large.src=img.src;large.alt=img.alt;modal.classList.toggle('zoom',innerWidth<750);modal.showModal();modal.scrollTo(0,0);find('dialog button').focus()}
+ b.onclick=()=>{large.src=img.src;large.alt=img.alt;setZoom(innerWidth<750);modal.showModal();modal.scrollTo(0,0);find('dialog button').focus()}
 })
 find('dialog button').onclick=()=>modal.close()
+const zoomControl=find('dialog .zoom-control')
+function setZoom(active){
+ modal.classList.toggle('zoom',active)
+ zoomControl.textContent=active?'Fit diagram':'Zoom in'
+}
+zoomControl.onclick=()=>{
+ setZoom(!modal.classList.contains('zoom'))
+ modal.scrollTo(0,0)
+}
 large.onclick=e=>{
  const box=large.getBoundingClientRect(),x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height
- modal.classList.toggle('zoom')
+ setZoom(!modal.classList.contains('zoom'))
  modal.scrollTo(x*large.width-innerWidth/2,y*large.height-innerHeight/2)
 }
 ;['model','desk','robot','operator-thinking'].forEach((name,i)=>{

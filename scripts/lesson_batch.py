@@ -98,11 +98,13 @@ def verified(folder, key):
     return record
 
 
-def assemble(folder):
+def assemble_with_images(folder):
     source = (folder / 'section.md').read_text()
+    images = []
     previous = -1
     for key, (_, _, slot) in orders(folder).items():
         r = verified(folder, key)
+        images.append(r['image'])
         marker = '## ' + slot['before']
         hits = list(re.finditer('^' + re.escape(marker) + '$', source, re.M))
         require(len(hits) == 1 and hits[0].start() > previous, f'Placement conflict: {marker}')
@@ -118,7 +120,16 @@ def assemble(folder):
             block += f"*{r['caption']}*\n\n"
         previous = len(left + block)
         source = left + block + right
-    return source.encode()
+    return source.encode(), images
+
+
+def assemble(folder):
+    return assemble_with_images(folder)[0]
+
+
+def reading_fingerprint(data, images):
+    # Bind the reader's handoff to the Markdown AND the ordered PNGs.
+    return digest(json.dumps([digest(data), *images], separators=(',', ':')).encode())
 
 
 def main():
@@ -141,20 +152,20 @@ def main():
         return dispatch(folder, args.limit)
     if args.action == 'accept':
         return accept(folder, args.key, args.sha256, args.alt, args.caption, args.decision)
-    data = assemble(folder)
+    data, images = assemble_with_images(folder)
+    fingerprint = reading_fingerprint(data, images)
     page = out / 'README.md'
     if args.action == 'assemble':
         write(page, data)
-        print('Send only this lesson and its images to a fresh reader:', page, digest(data))
+        print('Send only this lesson and its images to a fresh reader:', page, fingerprint)
         return
     require(page.read_bytes() == data, 'Lesson differs from assembly')
     reading = (out / 'lesson-reader.md').read_bytes()
     require(reading.strip(), 'Missing lesson reading')
-    proof = dict(lesson=digest(data), reading=digest(reading),
-                 images=[verified(folder, k)['image'] for k in orders(folder)])
+    proof = dict(lesson=digest(data), reading=digest(reading), images=images)
     dest = out / 'lesson-review.json'
     if args.action == 'finish':
-        require(args.sha256 == proof['lesson'], 'Lesson changed during reading')
+        require(args.sha256 == fingerprint, 'Lesson or illustrations changed during reading')
         write(dest, (json.dumps(proof, indent=2) + '\n').encode())
     require(json.loads(dest.read_text()) == proof, 'Lesson review is stale')
     print('Verified', len(proof['images']), 'illustrations and final reading')
