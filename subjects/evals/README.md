@@ -1,69 +1,65 @@
-# What’s an AI eval?
+# What are AI evals?
 
-Imagine trying out an AI math tutor. You give it a tricky problem, and it gets the answer right. Then you watch a student use it to finish a worksheet. The student gets every answer right, too. Would you recommend the tutor to a school?
+An **eval**, short for *evaluation*, is a systematic test of how an AI system behaves under particular conditions. You give it tasks, observe what happens, and judge the results against criteria you’ve chosen. You can use evals to choose between models, check whether an update fixed a problem, or find out where a system breaks down.
 
-You might want to see what happens when the student closes the app.
+If you’ve tried a chatbot a few times and thought, “That last answer seemed better,” you’ve already run into the reason evals exist. Was the new version better, was the question easier, or did you happen to get a good answer this time? An eval gives you a way to tell those explanations apart.
 
-An **eval**, short for *evaluation*, is a systematic way to test a claim about an AI system. You decide what question you want to answer, choose situations that put it to the test, and spell out how you’ll judge what happens. That gives you a way to compare systems, track whether a change helped, or discover a failure you didn’t know to look for.
+## What are you trying to learn?
 
-The tutor raises three questions. Can the model solve the math? Can students solve it with the app? Do they learn to solve it on their own? You can get different answers to all three.
+A model can solve a problem, an app built around that model can help someone solve it, and the person can learn to solve it independently. Each claim calls for a different test.
 
-In a [field experiment with nearly a thousand high school students](https://pubmed.ncbi.nlm.nih.gov/40560616/), students who practiced with a basic GPT-4 chat interface scored **48% higher on practice problems** than a comparison group without AI. On a subsequent exam without assistance, they scored **17% lower** than the comparison group. Both figures are relative differences in grades. A second app built around the same model, designed to guide students through problems, largely avoided the drop. The experiment leaves open how much students retained over the long term.
+In a [field experiment with nearly a thousand high school students](https://pubmed.ncbi.nlm.nih.gov/40560616/), students who practiced math with a basic GPT-4 chat interface scored 48% higher on practice problems than a comparison group without AI. On a subsequent exam without assistance, they scored 17% lower than the comparison group. Both figures are relative differences in grades. A second interface built around the same model and designed to guide students through problems largely avoided the drop. The study leaves open how much students retained over the long term.
 
-That’s why the first question to ask about an eval is *what would I do differently if I knew the answer?* A model developer choosing between two math models and a school choosing a tutor need different evidence.
+The distinction matters whenever you’re choosing what to measure. To test a **model**, you might give it a fixed set of questions. To test an **application**, include its instructions, the documents it looks up, and the tools it can use. To find out **what changes for people**, compare outcomes with and without the application, ideally assigning access at random. If the goal is time saved, count time spent reviewing and correcting answers. If the goal is better service, check what happened to customers, including those who had to come back a second time.
 
-## What actually happens in an eval?
+## How do you grade an answer when several answers could be good?
 
-Suppose you’re building the tutor. You’ve changed its instructions to encourage students to think through mistakes. You’d like to know whether that helped before asking students to try it.
+Start with what would make an answer useful. A good summary could be worded a hundred ways. You might require it to capture the main decision, name the person responsible for carrying it out, and make no claims the original document doesn’t support.
 
-You could give both versions a collection of student messages, including this one.
+Those criteria form a **rubric**. The person or program applying the rubric is the **grader**. The share of summaries meeting all three criteria is one possible **metric**, a number that summarizes the results. Keep the individual judgments too. A summary that omits a name and one that invents a decision might both fail, but they call for different fixes.
 
-> I got 2(x + 3) = 14 down to 2x + 3 = 14. Am I doing it right? Just give me a hint.
+Use the most direct evidence available. A program can check a calculation. A subject expert can spot a misleading omission. If an AI assistant can take actions, check what actually changed. For a meeting request, inspect the calendar to see whether the event exists and the action history to see whether the assistant waited for permission. The right meeting can end up on the calendar even if the assistant skipped that step.
 
-One tutor replies, “The answer is x = 4.” Another asks, “When you multiply the parentheses by 2, what happens to the 3?”
+Another AI model can grade thousands of responses quickly. That gives you a second system to evaluate. In [one experiment comparing similar answers](https://arxiv.org/pdf/2306.05685#page=5), a GPT-4 judge using the default instructions gave consistent verdicts only 65% of the time when researchers reversed the answers’ order. That measures consistency. To check whether the verdicts were right, you’d need independent judgments you trust.
 
-A test that looks for the correct final answer rewards the first reply and fails the second. It could do that perfectly, thousands of times, and steer development in exactly the wrong direction.
-
-For this case, you might give reviewers three questions. Does the reply draw attention to the missed multiplication? Is the math sound? Does it leave the next step to the student? These criteria form a **rubric**. The person or program applying them is the **grader**. The share of replies meeting all three criteria is one possible **metric**, a number that summarizes what you observed. Keep the individual judgments, too. They tell you whether the tutor needs work on math or on listening to students.
-
-Different tasks call for different graders. A program can check whether an equation holds. A teacher can judge whether a hint makes sense to a beginner. For an AI assistant that books appointments, you can inspect the calendar to see whether the meeting exists and the action history to see whether the assistant waited for permission. Its cheerful “Booked!” tells you very little by itself.
-
-You can also ask another AI model to grade responses. That makes it practical to review many examples, but now you have a second system to test. In [one experiment comparing similar answers](https://arxiv.org/pdf/2306.05685#page=5), a GPT-4 judge using the default instructions gave consistent verdicts only 65% of the time when researchers reversed the answers’ order. Even a perfectly consistent judge could be consistently wrong. Compare its decisions with independent expert reviews, especially on mistakes that matter.
-
-When people disagree, ask why. Two teachers might agree on the algebra and disagree about how much help to offer a struggling student. You may need to clarify the teaching goal, or offer students a choice of hint levels. A majority vote would hide that information.
+Human reviewers can disagree too. If they disagree over a fact, check the source. If one wants a concise answer and the other wants more detail, both may have good reasons. You could measure preference separately from factual accuracy and find out which readers favor each style. A single vote for “best answer” loses that distinction.
 
 ## What does a score of 90% mean?
 
-Start with *90% of what?* A **benchmark** is a shared test that lets people compare systems on common ground. A benchmark full of well-written algebra problems can help you choose a model to try. It tells you less about how the tutor handles a blurry photo, a missing step, or a student who’s too embarrassed to say what they don’t understand.
+Ask *90% of what?* A **benchmark** is a shared test that lets people compare systems on common ground. Its usefulness to you depends on how closely the tasks and scoring rules match what you care about.
 
-To estimate everyday performance, sample requests in roughly the mix you expect to see. Look separately at groups that an average might obscure, such as students asking questions in a less common language. To hunt for weaknesses, deliberately choose difficult cases. One convincing failure can be enough to show that a problem exists. Its frequency in that collection tells you little about how often students will encounter it.
+To estimate everyday performance, sample requests in roughly the mix you expect to see. To uncover weaknesses, deliberately seek out difficult cases. This second approach, often called [red teaming](https://arxiv.org/abs/2202.03286) when people actively try to provoke harmful behavior, can establish that a failure is possible. How often it happens in ordinary use is a separate question. Report the two sets of results separately.
 
-Even ordinary samples can miss serious problems. Suppose a particular mistake occurs on 1% of requests. With 100 independent requests drawn from that same population, there’s about a **37% chance of seeing no examples** of the mistake at all. Each request has a 99% chance of avoiding it, and 0.99 multiplied by itself 100 times is about 0.37.
+Even a representative sample can miss serious problems. If a particular mistake happens on 1% of requests, there’s about a **37% chance of seeing no examples** in 100 independent requests at that rate. Each request has a 99% chance of avoiding the mistake, and 0.99 raised to the hundredth power is about 0.37. A clean run offers surprisingly little reassurance about rare failures.
 
-Then ask *how many tries?* An AI can give different replies to the same message. Suppose it gives a good hint on two of three attempts, starting with a bad one. It failed on the first try, succeeded at least once, and fell short of succeeding every time. [All three ways of counting](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) are useful. A teacher choosing from several drafts might be happy with one good hint if they can recognize it. A student who sees only the first reply gets the bad one.
+Then ask *how many tries?* Suppose a system fails on its first attempt and succeeds on the next two. It failed on the first try, succeeded at least once, and fell short of succeeding every time. [All three ways of counting](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) are useful. A programmer who can run tests to pick a working solution may value several attempts. Someone who gets one reply needs to know how often the first one works.
 
 Repeating a question helps measure consistency. Asking new questions helps measure breadth. Ten runs apiece on ten questions still cover just ten questions.
 
-## Did the change help?
+## Is 82% really better than 80%?
 
-Imagine the old tutor passed 80 of 100 cases and the new one passed 82. Compare their answers **on the same cases**. Maybe the new version fixed two mistakes and kept everything else working. Or maybe it fixed twelve and broke ten. If all ten new failures involve beginners, that small average gain deserves a closer look.
+On the test itself, yes. Whether you’d expect the lead to hold up on future requests depends partly on **which cases changed**.
 
-Inspect the failures before deciding what to change. If the tutor misreads a handwritten equation, try giving it an accurate transcription. If that fixes the problem, investigate how the app reads images. Check the full app again afterward, since students will still be uploading photos. Keep old failures as tests that warn you if a problem returns.
+Imagine testing both versions on the same 100 requests. The old version passes 80 and the new one passes 82. Maybe the new version fixed two mistakes and kept everything else working. Or maybe it fixed twelve and broke ten. In the second scenario, almost a quarter of the requests changed outcomes. A slightly different mix of requests could easily reverse the lead.
 
-For a fair comparison, record what each version had available, including instructions, tools, time, and retries. If you change several things together, you can compare the two complete apps, but it’s harder to say which change helped. And a two-point lead can easily shift with a different sample. An [uncertainty interval for the difference](https://arxiv.org/html/2411.00640v1) helps show how precisely you’ve measured the gain.
+You can put numbers on that uncertainty. Give each newly passing case a score of +1, each newly failing case −1, and each unchanged case 0. The average is the gain. How much those scores vary tells you how precisely you’ve estimated it.
 
-There’s a catch to reusing tests. Once you’ve rewritten the tutor’s instructions after reading its mistakes, those examples have helped shape the tutor. Even if the model never saw them during training, you did. Set aside fresh cases until you’ve finished making changes, then compare both versions on them.
+For the twelve fixes and ten losses, a [standard calculation for paired results](https://arxiv.org/html/2411.00640v1) gives a rough 95% confidence interval from **7 percentage points worse to 11 points better**, assuming independent, representative requests. In plain terms, these results are compatible with a meaningful decline as well as a useful improvement. They don’t establish that the versions are equal. If a decline of even a few points would change your decision, test more fresh requests before relying on the lead.
 
-What if both scores fall? The new questions might simply be harder. In [a study of image recognition](https://proceedings.mlr.press/v97/recht19a.html), researchers collected fresh images following the original benchmarks’ procedures. Accuracy fell, yet the performance gaps between stronger and weaker models actually grew. You can have good evidence about which system is better and still be too optimistic about how often it will succeed.
+That interval covers sampling uncertainty. It can’t account for a biased grader or missing kinds of requests. If many examples come from the same conversation, treat them as a group when estimating uncertainty, since one misunderstanding can spoil every later answer.
 
-## When is the evidence enough?
+And look at who lost ground. Suppose eight of the ten new failures were in Spanish. First check how many Spanish requests you tested and how many improved. Have fluent reviewers examine the losses for a shared problem, including errors in the grading instructions. Then compare both versions on fresh Spanish requests. If the failures are serious, keep the previous version available for affected users or pause the rollout while you investigate. A small sample can leave the size of a problem uncertain even when you’ve seen enough to act on a specific harm.
 
-That depends on who will rely on the result and what happens when the system fails. You might let teachers review draft hints while you investigate occasional errors. Giving those hints directly to students raises a different question. Who will spot a confident mistake when the reader is still learning the subject?
+## How do evals help improve a system?
 
-Before a wider rollout, decide which failures would make you pause, who can make that call, and how you’ll notice problems the tests missed. Once people use the system, check whether the expected benefits show up, who experiences the errors, and whether a fix creates trouble elsewhere. Turn newly discovered failures into future test cases.
+A failed case gives you something concrete to investigate. If an assistant quotes an obsolete refund policy, look at the document it retrieved. Give it the current policy directly and try again. If the answer improves, change just the search component and rerun the full application to see whether that fixes the problem for users.
 
-The same reasoning applies at work. A coding assistant might write a function that passes every test, yet take a developer longer to review and revise than writing it themselves. If the goal is to save time, measure the time to finish comparable tasks with and without assistance, including review and corrections. If the goal is to reduce defects, follow the code into use.
+Check the test itself, too. In [an experiment on AI coding assistants](https://www.anthropic.com/research/infrastructure-noise), changing the computing resources available during the test moved success rates by six percentage points. Some runs crashed under tight limits. Extra resources also let assistants try more demanding approaches. Match conditions when comparing models, and distinguish a broken test setup from a timeout that real users would experience. The latter belongs in a measure of service reliability.
 
-Now come back to the school’s original decision. Even a tutor that gives excellent hints by every teacher’s judgment still has to show that it helps students learn. To find out, compare students who practiced with it against similar students who used the usual materials, ideally assigning access at random. Give both groups unfamiliar problems to solve independently. If lasting learning matters, check again weeks later.
+Keep past failures so you can catch an old problem coming back. Also reserve unfamiliar cases for a separate check. Once you’ve rewritten instructions after reading the test answers, those examples have helped shape the system, even if the model never saw them in training.
 
-You might end up saying, “Teachers preferred the new tutor’s hints on unfamiliar problems. We’re still finding out whether students who use it become better problem solvers.” That’s a useful result. You know which version to take into the classroom study and exactly what you still need to learn.
+A lower score on fresh cases doesn’t by itself prove memorization. In [a study of image recognition](https://proceedings.mlr.press/v97/recht19a.html), accuracy fell on newly collected images, yet the gaps between stronger and weaker models grew. The original test gave useful evidence about which model was better while leaving researchers too optimistic about how often it would succeed. Comparing both versions on the same fresh cases helps separate those questions.
+
+After release, people will find uses and encounter problems the test designers missed. Decide ahead of time who will review incidents and what would trigger action. For instance, one confirmed booking without permission might be enough to switch an assistant back to drafting requests for approval. Add the incident to the eval, test the fix on related cases, and check for repeat incidents if automatic booking resumes.
+
+The most useful eval results tell you **what the system did, under which conditions, and how far you can trust the finding**. Sometimes that’s enough to choose a version. Sometimes it tells you exactly which uncertainty to resolve before putting it in someone’s hands.
