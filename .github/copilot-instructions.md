@@ -1,6 +1,6 @@
 # The Way We Build
 
-Write for the operator, the person who engineers how work gets done with AI.
+Read [Why this book exists](../README.md#why-this-book-exists) before choosing a topic or resuming a draft. Write for the engineer who steps in. Show what they noticed, what they could change for the next run and which judgment they should keep. The examples and curriculum can change as we learn.
 
 - Start with the reader’s question. After reading this guide, what can the operator understand well enough to make a better decision?
 - Challenge assumptions, including our own. Check claims against primary sources and cite the evidence.

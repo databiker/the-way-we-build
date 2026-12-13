@@ -1,20 +1,40 @@
 # The Way We Build
 
-**The Way We Build is an illustrated field guide for the operator.** You’re the operator when you engineer how work gets done with AI. You decide what to build, how to organize the work, and how to tell whether the result serves the people who use it. You don’t need a computer science background to follow along.
+*An illustrated field guide to engineering with AI agents.*
+
+## Why this book exists
+
+Many of us learned engineering by building databases, pipelines and applications.
+
+Increasingly, we find ourselves engineering **how those things get built**.
+
+You give an agent a piece of work. Halfway through, you step in. You know where the team keeps a rule the agent missed. You spot a change that would break another team’s workflow. You know why a passing test leaves the most important question unanswered.
+
+That moment is worth a second look.
+
+**What did I contribute just now, and could I build that capability into the system?**
+
+Sometimes you can make the rule easier to find. Sometimes you can turn what you noticed into a test. And sometimes two teams need to settle what the rule should be. The most useful thing you can teach the agent in that situation is when to stop and ask.
+
+That’s the work of the **operator**. You decide what the product should do for someone, what to delegate and how you’ll know the result helped. You build the **workshop** where agents get their tools, instructions and examples. When you connect those pieces so the next request can move from an idea to a checked result, you’re building an **agent factory**.
+
+**We are integrators.** We look for what others have built, credit them, learn why it works and try it on our own problems. This field guide is a record of what we’re discovering along the way, including the things we tried and changed our minds about.
+
+## Would you approve the change?
 
 [**Build an engineering agent factory**](curriculum/) · [Try the ticket repair](curriculum/project/) · [Compare two 8/9 fixes](curriculum/project/review/) · [Audit the existing material](curriculum/audit.md)
 
-Start with a support ticket. A scanner groups three functions. The worker needs to change two, the third belongs to another team, and the maintainer must decide whether a green check is enough. The proposed six-chapter curriculum takes that request from an issue through independent review, recovery and a second work order. The existing four-section illustrated catalog remains available below.
+In one version of the practice exercise, a proposed fix repairs two ticket forms. It applies the same cleanup to shipping labels. You know why the warehouse needs those extra spaces. How could you make that knowledge available to the next worker? How would you catch the mistake if the worker missed it anyway?
 
-Start with the **product**. Who will use it, and what should it help them do? That tells you what **work** needs doing. Knowing what a **worker** can handle helps you choose a **method**. For example, you might ask one agent to follow a question through to delivery, or give a fresh reader the finished result to see what they understand on their own.
-
-The **workshop** gives workers the tools, instructions, and examples they need. The **factory** connects workshops when work needs to move between them or run again. As the operator, you learn what to improve by looking at how people use what you built.
+The proposed six chapters follow the repair from the user’s complaint through the workshop, review and a second work order. You can start at the review desk without a computer science background.
 
 [Read the illustrated field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
 
 ## Request a guide
 
 Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use three fields in the body.
+
+If the idea came from your own work, use the note to capture the moment you stepped in. What did you notice, and what would you want to happen next time?
 
 **Link** — [Meet the Workflows: Issue Triage](https://github.github.com/gh-aw/blog/2026-01-13-meet-the-workflows/)
 

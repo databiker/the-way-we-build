@@ -1,5 +1,7 @@
 # Build an engineering agent factory
 
+[Why this book exists](../README.md#why-this-book-exists) · The ticket repair is one way to explore the operator’s changing role. The same question travels to a data pipeline, a code review or the production of this book.
+
 A support agent pastes a ticket title. It wraps onto two lines. The automated check is green. Would you accept the change?
 
 [Try the case](project/) · [Inspect the evidence](project/review/) · [See all 18 targets](map.csv) · [Audit the existing book](audit.md) · [Commission a lesson](../.github/skills/create-lesson/book.md)

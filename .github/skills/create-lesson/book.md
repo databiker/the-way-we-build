@@ -2,6 +2,8 @@
 
 [Book and audience](../../../curriculum/) · [Master map](../../../curriculum/map.csv) · [Inventory](../../../curriculum/audit.md) · [Project](../../../curriculum/project/) · [Sources](references/README.md#designing-the-engineering-field-guide)
 
+Start with [Why this book exists](../../../README.md#why-this-book-exists). Look for a moment when an engineer had to step in. Preserve what they saw and the judgment they contributed in the existing brief. If the example is hypothetical, say so. A foundational explanation can point ahead to the decision it makes possible.
+
 A subject such as context engineering can support several decisions. Select the operation the reader will improve before commissioning new research. A request for standalone research can still end with a report. The two previous context lessons remain runnable examples of earlier workflows.
 
 ## 1 · Match the work to the book
@@ -31,11 +33,13 @@ Continue through research, synthesis, documentation, the [source audit](curricul
 
 ## 4 · Challenge the result
 
+We learned this while making the book. A [lesson about search](../../../experiments/context-engineering/lesson-02/curriculum/) passed all eleven of its original checks. We still had to ask what an engineer could do differently. In [the revised brief](../../../curriculum/examples/W2.md), the reader has to decide whether to repair a lookup, change which evidence reaches the worker, add a test or ask for a missing record. Matching the wording of a brief cannot make that judgment for the reviewer.
+
 Book review covers all six questions below. Preserve the independent findings and action taken in `reviews/README.md`.
 
 | Review | Concrete evidence |
 | --- | --- |
-| Strategic fit | What did the operator decide or change for a user? Would removing this lesson leave that task harder? |
+| Strategic fit | Read the draft without its title or curriculum ID. Where did the engineer’s judgment matter? What could the reader change for the next run, or deliberately leave to a person? Point to the passage that teaches that choice. |
 | Curriculum | Does the project check require the assigned capability? Could a subject summary pass it? |
 | Technical | What happens in a real trace or local reproduction when one input changes? Separate observations from illustrative cases. |
 | Instruction | Can a fresh reader act on a new incident and change course when the record changes? |
