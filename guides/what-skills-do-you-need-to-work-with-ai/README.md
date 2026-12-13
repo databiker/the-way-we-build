@@ -4,7 +4,7 @@ An agent drafts “Your order shipped.” You know the customer ordered a lamp a
 
 What did you know to look for? That’s the first clue to what you can teach the workflow to check.
 
-![A human operator spots the waiting box beside a shipped one. Five illustrated examples show how to frame a question, use domain knowledge, delegate, test and improve the process.](what-skills-do-you-need-to-work-with-ai.png)
+![The robot says the order shipped. The lamp shipped and the shade is waiting. Five human skills turn that discrepancy into two reusable tests. The owl asks what the agent should check next time.](what-skills-do-you-need-to-work-with-ai.png)
 
 ## Five skills you can practice
 
