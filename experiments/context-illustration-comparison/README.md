@@ -30,6 +30,10 @@ Each fresh AI reader received just one image and the same question. The design c
 - [baoyu-infographic](https://github.com/JimLiu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-infographic) · 50 files · Git tree `94408e84a132227e7adbba46c6aa54cc1d93c25d`
 - [design-critique](https://github.com/anthropics/knowledge-work-plugins/tree/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/design/skills/design-critique) · 1 file · Git tree `7c246346e4e343637cc9a805df5ed87d34f74913`
 
+## Follow-up
+
+[See the revision of B, both new reader responses and the blind critique](B/revision/). The critic preferred the revision. Both readers understood the lesson.
+
 ## Results
 
 The critic preferred **B (Pearl)** for revision. Its shape change stays legible at phone width and its arrow connects the original to the copy. A (Jade) states the diagnostic limit most clearly. C (Amber) makes the missing page visible. All three readers identified the distinction between available, supplied and used information. All three illustrations need larger supporting text at phone width.
