@@ -1,0 +1,30 @@
+{
+  "packet": {
+    "image": "guides/how-prompt-caching-works/how-prompt-caching-works.png",
+    "export": "bb5949df96a170db86cceac562ff86bf18cfbf07",
+    "original": "bb5949df96a170db86cceac562ff86bf18cfbf07",
+    "request": "3385c8f7cd8921e72828d2aa045b8adc6b6cbae8",
+    "handoff": "1490a7322f602c273ae73a4cdf693f5430c0410f",
+    "earlier": {
+      "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+      "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+    }
+  },
+  "comparisons": {
+    "design/references/anatomy-of-an-agent.webp": {
+      "gain": "The first and later requests are easier to compare than the six small stages of the agent loop. The repeated sheet and chest make the saved work easy to locate.",
+      "loss": "The robot and brain in the header explain less than the labeled cutaway agent. The lower sections compete for attention.",
+      "evidence": "The agent’s pointers connect the brain and harness to specific parts. Here the robot reads a book, while the actual reuse explanation sits below it. Four equally prominent teal headings follow the diagram."
+    },
+    "design/references/anatomy-of-an-agent-harness.png": {
+      "gain": "The manual and changing question give readers a concrete test for reuse, and the worked price example quantifies its effect.",
+      "loss": "Less of the mechanism survives at a glance. The harness has visible connections between labels and functional parts, while the cache needs small captions to distinguish operations.",
+      "evidence": "The same closed chest appears for write and read. The harness links permissions to a gate and recovery to a rewind symbol. At 390 px the harness callout titles are easier to scan than the cache’s rule text."
+    }
+  },
+  "mechanism": "The two rows correctly distinguish storing attention keys and values from using them to answer a new question. Show the identical manual segment in both rows with distinct A and B suffixes, and draw the key/value tiles entering and leaving the chest.",
+  "second_look": "The owl and files reward inspection visually. The strongest teaching detail is that a hit still generates a fresh answer. The highlighted saving draws attention away from its much smaller qualification.",
+  "readability": "Clear at full width. At 390 px the title, arrows, checks and 32.5% stand out. Body type scales to roughly 7 px. The request examples and price qualification need zoom. Reduce repeated explanations and enlarge the crucial labels.",
+  "accuracy": "The example computes correctly, (2 − 1.35) / 2 = 32.5% for the prefix. Say ‘Assume’ instead of ‘typical rates’ since prices vary. ‘Changes before the prefix’ is confusing because a prefix starts at the beginning. Say ‘Reuse stops at the first changed token. Earlier matching blocks may still qualify.’",
+  "verdict": "hold"
+}

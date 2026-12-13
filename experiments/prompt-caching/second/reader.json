@@ -1,0 +1,8 @@
+{
+  "export": "8ac93675e2f9e17bf371b31aa89dd24302b55013",
+  "unaided": "The infographic shows a support agent asking two questions about the same policy manual. On the first request, the server saves the model’s work processing the manual. If the next request starts with exactly the same text, the server can reuse that work, process the new question, and generate a fresh answer.\n\nMy takeaway is to put stable instructions and reference material first, then append the question. Changing even one token early can prevent reuse of everything after it. A cache hit can lower input costs and shorten the wait for the answer to start. The quoted 32.5% saving applies only to the reused portion under the example’s pricing assumptions.",
+  "probe": "A music generator starts each prompt with the same sequence of examples. A repeat run reports 4,096 cached input tokens. You edit one example in the middle, leaving all later examples unchanged. The next run reports 2,048 cached input tokens. Assume only the old version was cached. What work was reused, why might the count have dropped, and can you locate the first changed token from those counts?",
+  "application": "The server reuses saved attention keys and values for an exactly matching beginning of the prompt. Later tokens depend on what came before them, so an edit can prevent reuse even for examples that remain unchanged. Some systems cache only complete blocks.",
+  "inferred": "The next run reused the work for the first 2,048 input tokens. The edit likely broke the match somewhere after that, leaving fewer complete blocks eligible for reuse. The counts don’t pinpoint the first changed token. Token 2,049 is the earliest possibility, but more tokens may have matched before the edit.",
+  "verdict": "pass"
+}

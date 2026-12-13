@@ -1,0 +1,16 @@
+{
+  "prompt": "A music generator starts each prompt with the same sequence of examples. A repeat run reports 4,096 cached input tokens. You edit one example in the middle, leaving all later examples unchanged. The next run reports 2,048 cached input tokens. Assume only the old version was cached. What work was reused, why might the count have dropped, and can you locate the first changed token from those counts?",
+  "rubric": [
+    "Interpret 2,048 as the number of input tokens whose processing was reused on the edited run.",
+    "Explain that the edit can break the exact matching prefix, so identical examples after it cannot independently reuse the old version’s cached work.",
+    "Reject inferring the precise first changed token. A reported cache boundary can precede the first difference."
+  ],
+  "responses": [
+    "The run reused processing for 2,048 input tokens. Editing an example interrupts the matching prefix even if the later examples are identical. The count tells us the first changed token was exactly token 2,049.",
+    "The run reused processing for 2,048 input tokens. The first examples still match, but the edit breaks the shared beginning, so later examples cannot be reused from the old version just because they match. The count cannot pinpoint the edit because cache boundaries can fall before it."
+  ],
+  "expected": [
+    "fail",
+    "pass"
+  ]
+}

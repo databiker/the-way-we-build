@@ -1,0 +1,8 @@
+{
+  "export": "bb5949df96a170db86cceac562ff86bf18cfbf07",
+  "unaided": "The infographic shows how a support agent can ask different questions about the same long manual. On the first request, the model saves the work it did reading the manual. If the next request starts exactly the same way, the model can reuse that work and generate a fresh answer sooner.\n\nPut stable instructions and reference material first, then append each new question. An early edit can prevent reuse of everything that follows. The example’s 32.5% savings apply only to the repeated text at the rates shown, not the whole bill.",
+  "probe": "A music generator starts each prompt with the same sequence of examples. A repeat run reports 4,096 cached input tokens. You edit one example in the middle, leaving all later examples unchanged. The next run reports 2,048 cached input tokens. Assume only the old version was cached. What work was reused, why might the count have dropped, and can you locate the first changed token from those counts?",
+  "application": "The model reused saved attention keys and values for the first 2,048 tokens. Reuse requires a continuous, exact match from the start. Once the edited example differs, later examples can’t rejoin the old cache, even if their text is unchanged.",
+  "inferred": "The edit likely shortened the matching prefix, and the cache may have rounded down to the last saved block. The counts alone can’t pinpoint the first changed token. It could be token 2,049 or later. If the edit alone caused the drop and the old 4,096-token entry remained available, the first difference was somewhere between tokens 2,049 and 4,096 inclusive.",
+  "verdict": "pass"
+}

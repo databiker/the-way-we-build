@@ -1,0 +1,8 @@
+{
+  "export": "6ece5b8e63f954ed59cef41a0471dc80f95270b8",
+  "unaided": "A support agent asks two questions about the same long policy manual. The first time, the model processes the whole manual. The second time, it can reuse the work it did reading the manual and generate a fresh answer to the new question. My takeaway is to put stable instructions and reference material first, then add the changing question at the end. The opening tokens need to match exactly. A cache hit can shorten the wait for the answer to start and reduce input costs. The 32.5% savings shown depend on the example’s pricing and full reuse of the prefix.",
+  "probe": "A music generator starts each prompt with the same sequence of examples. A repeat run reports 4,096 cached input tokens. You edit one example in the middle, leaving all later examples unchanged. The next run reports 2,048 cached input tokens. Assume only the old version was cached. What work was reused, why might the count have dropped, and can you locate the first changed token from those counts?",
+  "application": "The generator reused the saved attention keys and values for the first 2,048 input tokens. It still generated the music afresh. From the image, caching depends on an exact match from the start. Editing a middle example can break that match for everything that follows, even when later examples are identical.",
+  "inferred": "My inference is that the first changed token must come after token 2,048, assuming the count reflects actual prefix reuse. It needn’t be token 2,049. A system might reuse only complete blocks, leaving some matching tokens uncached. The earlier 4,096 count tells us how much was reused on that run. Neither count pinpoints the edit.",
+  "verdict": "pass"
+}
