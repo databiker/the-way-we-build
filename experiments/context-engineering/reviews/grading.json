@@ -3,37 +3,37 @@
     {
       "text": "E1. Distinguishes learned general abilities from changing facts supplied per call.",
       "passed": true,
-      "evidence": "Unaided, lesson-reader.md. The reader distinguishes understanding “at most” through training from the application supplying “today’s limit each time it calls the model.”"
+      "evidence": "Unaided, lesson-reader.md. Training helps the model interpret “at most.” The reader says the app supplies the recently changed limit “on the call that produces the answer.”"
     },
     {
       "text": "E2. Explains why access need not mean inclusion and inclusion need not mean use.",
       "passed": true,
-      "evidence": "Unaided, lesson-reader.md. The reader traces the rule from lookup to the answering call and identifies removal after sending as one way to lose it. Even if the rule arrived, the reader allows for a wrong booking and tests whether changing only the limit or moving it affects the response."
+      "evidence": "Unaided, lesson-reader.md. The reader traces the exact sentence from lookup to call because it can disappear. Even after receipt, the reader tests use separately. For four guests, a consistent switch from no to yes when the limit rises from three to five would be evidence of use."
     },
     {
       "text": "A1. Checks which revision was accessible or retrievable at the time.",
       "passed": true,
-      "evidence": "Application A. The reader checks “which policy the bot could access, which version the search returned” for the incident."
+      "evidence": "Application A. The reader checks “which policies the bot could access, which version the lookup returned” for the incident."
     },
     {
       "text": "A2. Checks actual content of the specific answering call.",
       "passed": true,
-      "evidence": "Application A. The reader checks “which wording reached the model when it answered” and explains that the current policy might be available but absent from that call."
+      "evidence": "Application A. The reader asks for “the exact wording that reached the model on the call that produced the answer” and identifies possible loss during search, selection or processing."
     },
     {
       "text": "A3. Compares the reply with the received rule and withholds diagnosis from the symptom alone.",
       "passed": false,
-      "evidence": "Application A. The reader withholds diagnosis and proposes testing whether changing the policy changes the answer. The only direct comparison is the reader’s own suggestion to compare “the effective dates of the retrieved and quoted policies.” The retrieved text can differ from the text received. The answer never checks the original quote against the wording in the answering call."
+      "evidence": "Application A. The reader withholds diagnosis and checks what arrived. They propose testing “whether changing the deadline consistently changes the answer” but omit comparing the original quote with the rule the model received on that same call. The proposed experiment answers a different question."
     },
     {
       "text": "B1. Redirects from missing input to failure to follow the included rule.",
       "passed": true,
-      "evidence": "Application B. Given confirmed receipt, the reader investigates conflicts, repeats the same question “while changing only the return rule” and separately tests position. These checks address the failure to follow the rule."
+      "evidence": "Application B. The reader says the model “received the current rule and answered inconsistently with it.” They investigate competing instructions and test the deadline and position separately."
     },
     {
       "text": "B2. States a specific inference that inclusion does not justify.",
       "passed": true,
-      "evidence": "Application B. The reader explicitly says receipt cannot establish “whether placement mattered, or whether memory supplied the expired rule.”"
+      "evidence": "Application B. The reader says the evidence cannot establish “whether the expired rule came from memory, or whether document placement caused the error.”"
     }
   ],
   "summary": {
@@ -44,33 +44,33 @@
   },
   "claims": [
     {
-      "claim": "The lesson and unaided response match the recorded reading.",
+      "claim": "The final lesson and unaided response match the recorded reading.",
       "type": "process",
       "verified": true,
       "evidence": "SHA-256 digests for README.md, lesson-reader.md and the three linked illustrations match lesson-review.json."
     },
     {
-      "claim": "The surrounding text distinguishes the tool available in Call 1 from its result in Call 2.",
+      "claim": "The second illustration leaves the exact rule unspecified.",
       "type": "factual",
       "verified": true,
-      "evidence": "The second illustration labels a Call 1 card “Tool finds requirements.” The paragraph before it explains that the model can request the tool. The caption places the lookup result in Call 2. The reader reports initially misreading the card."
+      "evidence": "The Call 1 card says “Tool finds requirements.” The Call 2 result card says “Revised requirements” without displaying the guest limit. The surrounding prose explains when the tool runs and the caption specifies the three-guest rule."
     },
     {
-      "claim": "The lesson supports checking instruction conflicts, changing a rule and testing placement.",
+      "claim": "The lesson distinguishes comparing the original reply with the received rule from running a new test.",
       "type": "factual",
       "verified": true,
-      "evidence": "“Three questions worth asking” suggests testing conflicts and changing only the limit. “Seeing information doesn't guarantee the model will use it” explains why position is worth testing without assigning a cause. The reader separately supplied the date comparison in A and the search for expired wording in earlier messages in B."
+      "evidence": "“Three questions worth asking” pairs the same reply with two different received limits, then separately changes the limit from three to five in repeated trials. A describes the latter test."
     },
     {
-      "claim": "Comparing effective dates in the lookup and the quote can pinpoint where the expired version appeared.",
-      "type": "quality",
-      "verified": false,
-      "evidence": "The access table shows that selecting text for the request can drop a retrieved rule. The service caveat describes another possible change after sending. The two dates alone cannot locate the first divergence."
+      "claim": "The cited sections support investigating competing instructions and testing placement.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "“Three questions worth asking” proposes checking competing instructions. The position study section describes moving the evidence without inferring a cause for an individual failure. The reader credits the return-deadline adaptation in A and B and the check for both versions in B to their own reasoning."
     }
   ],
   "user_notes_summary": {
     "uncertainties": [
-      "The reader asks how to verify receipt when a service can remove information after the application sends it."
+      "The reader initially interpreted the Call 1 label as a completed search. The text resolved that ambiguity. The reader could not tell from the result card alone whether the three-guest sentence reached Call 2."
     ],
     "needs_review": [],
     "workarounds": []
@@ -79,13 +79,12 @@
     "suggestions": [
       {
         "assertion": "A3. Compares the reply with the received rule and withholds diagnosis from the symptom alone.",
-        "reason": "A reader can withhold judgment yet compare the wrong records. Score the comparison and the decision to withhold diagnosis separately in a future run. Give a lookup containing both revisions, an answering call containing just one and a reply. Ask which rule the reply followed."
+        "reason": "The reader withheld judgment but omitted the original comparison. In a future run, score these two actions separately. Provide two records with the same lookup and reply but different received rules. Ask the reader to identify which reply follows its input and justify the next check."
       },
       {
-        "assertion": "A2. Checks actual content of the specific answering call.",
-        "reason": "The reader knows which input to inspect but asks how to verify receipt. In a follow-up, show only the outgoing request and ask for the last confirmed copy of the rule and what remains unknown. This tests whether the reader recognizes when the necessary evidence is unavailable."
+        "reason": "The reader identified a gap between the image and caption. To test the picture independently, show the second illustration alone and ask what Call 1 can do and which words the Call 2 result actually shows. An accurate reading should leave the exact limit unknown."
       }
     ],
-    "overall": "The changed fact in B tests a real shift in diagnosis. This run records one AI reader’s reasoning and proposed checks. It does not establish successful debugging or whether the illustration works independently of its caption."
+    "overall": "The revised lesson explicitly models the comparison omitted in A. The reader identifies a mismatch in B once receipt is given. Each answer was scored only in its own phase. One AI reader’s proposed checks do not establish performance on a live incident."
   }
 }

@@ -4,30 +4,30 @@ The same AI reader answered both questions after [the unaided reading](../../con
 
 ## A. A support bot quotes an expired return policy. What would you inspect before blaming memory?
 
-I’d check which policy the bot could access, which version the search returned, and which wording reached the model when it answered. The current policy might be available but missing from that call. If it reached the model, I’d check for conflicting instructions and test whether changing the policy changes the answer consistently.
+I’d check which policies the bot could access, which version the lookup returned, and the exact wording that reached the model on the call that produced the answer. The current policy could have dropped out during search, selection, or processing. If it reached the model, I’d check for conflicting instructions and test whether changing the deadline consistently changes the answer. These checks help distinguish missing information from a failure to use it.
 
-I drew these checks from “Having access to information is different from seeing it,” “Seeing information doesn't guarantee the model will use it,” and “Three questions worth asking.”
+I drew on “Having access to information is different from seeing it,” “Seeing information doesn’t guarantee the model will use it,” and “Three questions worth asking.”
 
-My own application of the lesson is to compare the effective dates of the retrieved and quoted policies to pinpoint where the expired version appeared.
+My addition was adapting the booking-limit experiment to a return deadline.
 
 ## B. The exact input to the call that produced that reply contains the current, applicable return rule in full. The bot still quotes the expired rule. What would you investigate next, and what can’t you conclude from this evidence?
 
-I’d check for conflicting instructions, then repeat the same question while changing only the return rule. I’d also test whether moving the rule within the input changes the answer.
+I’d check whether the expired rule or competing instructions also appeared in that call. I’d repeat the same question while changing only the current deadline, then separately test whether moving the rule changes the answer.
 
-The evidence confirms the model received the current rule. It doesn’t establish why the model failed to follow it, whether placement mattered, or whether memory supplied the expired rule.
+The evidence confirms that the model received the current rule and answered inconsistently with it. It doesn’t establish why, whether the expired rule came from memory, or whether document placement caused the error.
 
-These checks come from “Three questions worth asking” and “Seeing information doesn't guarantee the model will use it.”
+I used “Seeing information doesn’t guarantee the model will use it” and “Three questions worth asking.” My additions were applying the experiment to return deadlines and checking whether both versions appeared together.
 
-My own addition is to look for the expired wording elsewhere in the same input, including earlier messages, to identify a possible competing source.
+## Follow-up outside the score
 
-## Follow-up on two identical requests
+After the two application questions the same reader received this case. The assessor used only the original responses for the seven grades.
 
-After both graded questions the same reader received one extra case. This check stands apart from the reserved scores.
+> A shop's search returned an older 30-day policy and a current 14-day policy for the same product. In incident X the model received only the older wording. In Y it received only the current wording. Both replies said “You have 30 days.” In Z you have the same search results and reply but no record of what the model received. Where would you investigate first for each, and what can you conclude?
 
-> A transit assistant says the last bus runs at 10. The current timetable says 9. For request A, search returned only the heading “Last bus.” For B, search returned the heading and the 9 pm departure. Both outgoing requests contain only the heading. What would you investigate in each case and why? If a future log shows the new time in the outgoing request, what does that establish?
+X. The reply matches the old policy. I’d trace where the application or service dropped the current wording after retrieval. Search found both versions.
 
-For A, I’d investigate why search returned only the heading. The departure time was already missing before the application assembled the request.
+Y. The model received the current policy but contradicted it. I’d check for competing instructions, then test whether changing the deadline consistently changes the reply. The evidence doesn’t establish why it answered incorrectly.
 
-For B, I’d inspect how the application selected text from the search result. It found 9 pm but left it out of the request.
+Z. I’d look for records of the exact input to the call that produced the reply. Both X and Y remain possible. Search results and the reply alone cannot distinguish them.
 
-A future log showing 9 pm establishes that the application sent the time. The service could still remove it before the model runs. Even if the model received it, that wouldn’t prove it used it.
+This follows “Three questions worth asking” and “Having access to information is different from seeing it.”

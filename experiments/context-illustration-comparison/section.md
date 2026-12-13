@@ -1,6 +1,6 @@
 # What does a language model know right now?
 
-Yesterday you changed a booking rule. A reservation can now include at most three guests. Today your AI assistant still lets you book for four.
+You’re testing an AI assistant for a booking app. Yesterday you changed the limit to three guests per reservation. Today the assistant still says four guests are welcome.
 
 You check the search results. The assistant found the new rule. How could it miss a sentence it just found?
 
@@ -86,7 +86,7 @@ In the illustration, the lookup succeeds and the application passes the three-gu
 
 In the first attempt, check why the search returned only the heading. In the second, search already found the limit. Follow the step that selected which parts of the result to send. A better search could still leave you with just the heading.
 
-Even the outgoing request has a limit as evidence. Some services can [remove earlier tool results](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) before running the model. If you can only see what the application sent, say where you last saw the rule and what you still need to check.
+Even the outgoing request has a limit as evidence. Some services can [remove earlier tool results](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) before running the model. Check whether the service records which results it removed. If all you have is the outgoing request, that’s the last place you can confirm the rule appeared. What reached the model is still an open question.
 
 ## Seeing information doesn't guarantee the model will use it
 
@@ -106,9 +106,16 @@ When an AI assistant produces an unexpected answer, it can be helpful to disting
 |---|---|
 | **What could the system access?** | The information available through its files, databases, tools, memory and permissions. |
 | **What did the model actually receive?** | Which version the lookup returned, which words the application sent, and what survived into the call that produced the answer. |
-| **What did the model successfully use?** | Whether the answer followed the rule and whether it changes when you change the rule. |
+| **What did the model successfully use?** | How the answer compares with the exact rule in that call, and whether it changes when you change the rule. |
 
-If the rule was missing, compare the search result with the outgoing request before deciding what to fix. If you know the rule reached the model, check for conflicting instructions.
+Start with the answer that went wrong. **Put the exact wording of the rule the model received beside the answer it gave on that same call.**
+
+Suppose search found both versions of the booking rules. The assistant says “Four guests are welcome.” Which version did the model receive?
+
+- If the call included only the old limit of four, the answer matches the outdated rule. Trace where the new version dropped out.
+- If the call included only the new limit of three, the answer conflicts with what the model received. Check for competing instructions.
+
+If all you have is the search result and the answer, either explanation still fits.
 
 You can also try a small experiment. Keep the request for four guests the same. Change only the limit from three to five. The answer should change from “no” to “yes.” A request for two should still get a “yes” in both cases.
 

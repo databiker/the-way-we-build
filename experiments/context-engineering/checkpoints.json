@@ -19,10 +19,18 @@
     "lesson-plan.md": "60ba69fe97c310d46fc2ff8c9ba6adeb2891dccf7766f182bcb627da69d4bcb8"
   },
   "lesson": {
-    "../context-illustration-comparison/section.md": "7197ae1f6c44ca31d1c531accd05a288ee435ef69eaf629175b2ca693a694b27"
+    "../context-illustration-comparison/section.md": "58b07184921c1d044e84024996b112556d2937ec7268655ac3a43b89268c55ad"
   },
   "visuals": {
     "../context-illustration-comparison/visual-plan.md": "a8d6e685f0c3ce1f5aa2497c3f67886f06d80e1cad1aad6db0f5d73f3e113ca6",
     "../context-illustration-comparison/placement.json": "30b09f0fd3d50fc24c3e520d37c1c055a816a6ce58ee39e06f11139bb1a56d1c"
+  },
+  "review": {
+    "README.md": "7b7af383c4f48e59c0492c000244e58e29bef16126b710ffe79f0f30008c7cfd",
+    "claims.csv": "11d5b0b4181414f9c33e3caa35975f4b5d69fa72a026a9048b68f69036d6274c",
+    "evals.json": "3155295ff488e0614e2a892dd3c72b65754bfea2a1e10f600f7d810188a20a01",
+    "application.md": "a75b558556b504b5008a9bf246c02bc5499d452ebf7fb3d375d5303d3aaca844",
+    "grading.json": "5861324a37e175d0687b4051ca5edb16cf6fabdaa4ab90463c8dbf08fd973936",
+    "lesson-review.json": "0c944cfa0915a126b41a5d4be6f0b3563183c4148108da2fc3c3c67614f2fd7e"
   }
 }
