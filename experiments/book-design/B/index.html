@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Way We Build</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163e35;--brass:#dab46b;--leaf:#0b392f;--paper:#fff6df;--book:"URW Bookman","Bookman Old Style",Georgia,serif;scrollbar-color:#977035 var(--paper)}
+body{margin:0;color:#302619;background:var(--paper);font-family:Georgia,"Times New Roman",serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(91deg,#64351009 0 1px,transparent 1px 3px),repeating-linear-gradient(1deg,#fff5be0a 0 1px,transparent 1px 3px)}
+[hidden]{display:none!important}
+::selection{color:#102c25;background:#f2cb86}
+a,button{color:inherit;text-underline-offset:.19em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #c67613;outline-offset:5px}
+button{cursor:pointer;font:inherit}
+h1,h2,h3{font-family:var(--book);color:var(--ink);text-wrap:balance;line-height:1.14;letter-spacing:-.03em;margin:0}
+#cover{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:3.1svh;padding:5svh 7vw;color:#ffdf99;background:repeating-linear-gradient(0deg,#fff7bb06 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#010e0b26 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,#1d5945,#0c392f 78%);box-shadow:inset 12px 4px 34px #00160f85}
+#cover:before,.leaf:before{content:"";position:absolute;inset:clamp(14px,2.7vmin,34px);border:1px solid var(--brass);outline:3px double var(--brass);outline-offset:6px;pointer-events:none}
+#cover h1{font-size:clamp(3rem,min(8vw,10svh),6rem);color:inherit;text-shadow:1px 3px 3px #051911;font-weight:600;line-height:1.08}
+#cover p{font-size:clamp(1.18rem,2.8svh,2rem);margin:.1em 0 0;color:#fff2d3;font-style:italic;text-wrap:balance}
+.front{position:relative;width:min(85vw,98svh,1120px);border:3px double var(--brass);padding:6px;box-shadow:1px 6px 18px #021c1699;border-radius:50% 50% 3px 3px / 16% 16% 3px 3px}
+.front img{width:100%;display:block;border-radius:inherit;height:min(56svh,56vw,700px);object-fit:cover;object-position:center 35%;border:1px solid var(--brass)}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:1em;background:#f5d18a;color:#19392e;border:1px solid #755126;outline:1px solid #f2cc84;outline-offset:3px;text-decoration:none;font-weight:bold;font-size:1.28rem;padding:.57em 1.6em;box-shadow:1px 4px 9px #170f0733}
+.go:hover{background:#ffe6aa}
+.go:focus-visible{outline:3px solid #fa9836}
+.arrow{display:inline-block;width:1.45em;height:1px;background:currentColor;position:relative}
+.arrow:after{content:"";position:absolute;right:0;top:50%;width:.45em;height:.45em;border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+.back .arrow{transform:rotate(180deg)}
+#chapter{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}
+.scene{position:relative}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.leaf{position:relative;background:linear-gradient(90deg,#7044114d,transparent 6%,transparent 96%,#bf7f181f);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:7rem 8% 5rem}
+.back{display:inline-flex;align-items:center;gap:.7em;text-decoration:none;padding:.7em 0;font-size:1.1rem}
+.back:hover{text-decoration:underline}
+.leaf .back{position:absolute;top:5svh;left:9%}
+.leaf h1{font-size:clamp(2.5rem,5vw,5.5rem)}
+.leaf small{display:block;font:italic .45em Georgia,serif;color:#875623;letter-spacing:0;margin-bottom:.5em}
+.leaf img{height:min(41svh,33vw);margin:1.2rem 0}
+.leaf p{font-size:clamp(1.3rem,2vw,2rem);max-width:23em;margin:0 0 1.5em;text-wrap:balance;line-height:1.25}
+.leaf .go,dialog button{background:var(--ink);color:var(--paper)}
+.leaf .go:hover,dialog button:hover{background:#245949}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.3rem 5vw;background:var(--leaf);color:#ffe3a9;position:sticky;top:0;z-index:3;border-bottom:4px double var(--brass)}
+nav>a:last-child{font:600 1.08rem var(--book);text-decoration:none}
+nav>a:hover{text-decoration:underline}
+#lesson{background:linear-gradient(90deg,#d7b07145,transparent 12% 88%,#d7b07145)}
+article{max-width:34em;margin:auto;padding:5rem 0 2rem;width:88%;font-size:1.35rem;line-height:1.59}
+article h1{font-size:2.75em;margin-bottom:.7em}
+article h1+p:first-letter{float:left;font:600 3.3em/.92 var(--book);padding:.06em .08em 0 0;color:#895018}
+article h2{font-size:1.8em;margin:2em 0 .6em}
+article h3{font-size:1.24em;color:#794013;margin:1.6em 0 .6em}
+article p{margin:.85em 0}
+article a{color:#116458}
+article>h2,article>h3,article>h1,article>p{position:relative}
+.side{position:absolute;width:min(18vw,310px);left:calc(100% + 2vw);top:0;pointer-events:none}
+.left{left:auto;right:calc(100% + 2vw)}
+li::marker{color:#8b4b12}
+table{border-collapse:collapse;width:100%;margin:1.8em 0;font-size:.91em;line-height:1.4}
+th,td{padding:.8em;text-align:left;vertical-align:top;border-bottom:1px solid #ae884f}
+th{background:var(--ink);color:var(--paper);font-weight:normal}
+tr:nth-child(even){background:#efd6a954}
+.plate{display:block;border:0;background:none;padding:0;margin:2em auto 1em;cursor:zoom-in;color:#704018;font-style:italic;font-size:.88em}
+.plate img{display:block;width:100%;max-height:44em;object-fit:contain;margin-bottom:.4em}
+p:has(>em){text-align:center;color:#624420;font-size:.92em}
+p:has(>strong:only-child){color:var(--ink);font-size:1.3em;line-height:1.4;border-block:3px double #b48a46;padding:1em 0}
+footer{text-align:center;padding:1rem 0 5rem}
+footer img{display:block;width:min(80%,410px);margin:0 auto 1rem}
+dialog{border:none;padding:0;max-width:100%;max-height:100%;width:100%;height:100%;background:#172d25}
+dialog button{position:fixed;right:1rem;top:1rem;border:1px solid var(--brass);padding:.65em 1em;font-size:1.15rem}
+dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+dialog img.full{width:max(140vw,1050px);height:auto;cursor:zoom-out}
+body:has(dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.leaf{animation:open .55s cubic-bezier(.16,1,.3,1);transform-origin:left}@keyframes open{from{transform:perspective(1800px) rotateY(-26deg);filter:brightness(.86)}}}
+@media(max-width:1250px){.side{position:static;display:block;width:180px;margin:0 auto 1em}.side[src*="operator"]{width:125px}}
+@media(max-width:760px){
+#cover{gap:4.5svh;padding:3rem 8vw}
+#cover h1{font-size:clamp(2.65rem,13vw,4.5rem);max-width:7em;margin:auto}
+#cover p{font-size:1.24rem;margin:1em auto 0;max-width:14em}
+.front{width:83vw}.front img{height:42svh}
+#chapter{display:block}.scene{height:35svh}.leaf{padding:3.1rem 8% 3.5rem;min-height:65svh;background:linear-gradient(#8f501534,transparent 5%)}
+.leaf .back{position:absolute;top:calc(-35svh + 12px);left:12px;background:var(--ink);color:var(--paper);padding:.6em 1em}
+.leaf img{height:24svh;margin:1em 0}.leaf p{font-size:1.17rem;max-width:15em;margin-bottom:1.2em}
+.go{font-size:1.1rem}
+nav .back,nav>a:last-child{font-size:.96rem}
+article{font-size:1.16rem;padding:2.45rem 0 1rem}
+article h1{font-size:1.86em}article h2{font-size:1.52em}
+td,th{padding:.6em .42em;overflow-wrap:anywhere}
+ul{padding-left:1.2em}
+}
+</style>
+<main>
+<section id="cover">
+<header><h1>The Way We Build</h1><p>A field guide to engineering work with AI</p></header>
+<a class="front" href="#chapter" tabindex="-1" aria-label="Open Chapter I"><img src="../../../design/places/factory.png" alt="A timber workshop opens to show two floors of machinery, plans and desks."></a>
+<a class="go" href="#chapter">Open the book <i class="arrow"></i></a>
+</section>
+<section id="chapter" hidden>
+<div class="scene"><img src="../../../design/places/workshop.png" alt="A brass worker studies a drawing at a sunlit workshop desk."></div>
+<div class="leaf"><a class="back" href="#cover"><i class="arrow"></i> Cover</a>
+<h1><small>Chapter I</small> The Worker</h1>
+<img alt="" src="../../../design/characters/robot.png">
+<p>What does a language model know right now?</p>
+<a class="go" href="#lesson">Read the lesson <i class="arrow"></i></a></div>
+</section>
+<section id="lesson" hidden>
+<nav><a class="back" href="#chapter"><i class="arrow"></i> The Worker</a><a href="#cover">The Way We Build</a></nav>
+<article>
+<h1 id="what-does-a-language-model-know-right-now">What does a language model know right now?</h1>
+<p>Imagine asking an AI assistant a question about a project you've been working on for several months.</p>
+<p>Yesterday, you discussed a change to the project. You updated the documentation, revised the requirements, and agreed on a new direction.</p>
+<p>Today, you ask the assistant to continue where you left off.</p>
+<p>It confidently starts working toward the old requirements.</p>
+<p>What happened? Did it forget? Did it misunderstand you? Did it read the wrong document?</p>
+<p>Before you can answer those questions, you need to understand what a language model knows at the moment you ask it to do something.</p>
+<h2 id="two-ways-a-language-model-gets-information">Two ways a language model gets information</h2>
+<p>A language model draws on two broad sources of information when it generates a response.</p>
+<h3 id="what-it-learned-during-training">What it learned during training</h3>
+<p>During training, a language model processes large amounts of information and learns patterns in language, relationships between concepts, and ways of solving problems.</p>
+<p>These patterns are encoded in the model's parameters.</p>
+<p>This is why you can ask a language model to explain photosynthesis, write a SQL query, or describe how a bicycle works without first providing it with a textbook.</p>
+<p>Researchers sometimes call this <strong>parametric knowledge</strong>.</p>
+<p>This knowledge has limitations. It can be incomplete, inaccurate, or outdated. It also generally doesn't include the private details of your project or a decision you made yesterday.</p>
+<h3 id="what-it-receives-when-it-runs">What it receives when it runs</h3>
+<p>When an application asks a language model to generate a response, it supplies information for the model to work with.</p>
+<p>That information might include:</p>
+<ul>
+<li>Your question.</li>
+<li>Instructions about how the assistant should behave.</li>
+<li>Previous messages in your conversation.</li>
+<li>Documents retrieved from a knowledge base.</li>
+<li>Results from a database query.</li>
+<li>Descriptions of tools the model can use.</li>
+<li>Information saved from previous sessions.</li>
+</ul>
+<p>Together, these form the model's <strong>context</strong>.</p>
+<p>Context allows a model to work with information it may never have encountered during training. It can also change from one request to the next, even when the underlying model stays exactly the same.</p>
+<p><img src="../../../experiments/context-illustration-comparison/illustrated-lesson/01-training-and-context-revised.png" alt="A clockwork brain represents the learned ability to interpret a limit. A note on the desk sets a maximum of three guests per booking. The reply applies the rule by allowing a third guest and blocking a fourth." /></p>
+<p><em>Suppose yesterday’s project change was a new booking limit. Training helps the model interpret “at most.” The context for this call supplies the number three.</em></p>
+<h2 id="what-happens-when-you-send-a-message">What happens when you send a message?</h2>
+<p>When you interact with an AI assistant, you're interacting with an application that uses a language model.</p>
+<p>That application has responsibilities of its own.</p>
+<p>It may maintain your conversation history, search your files, manage permissions, retrieve memories, and decide which tools are available.</p>
+<p>Before it calls the model, it assembles the information the model will receive.</p>
+<p>A single call to the model is often called an <strong>inference request</strong> or <strong>model invocation</strong>.</p>
+<p>During that invocation, the model generates its response using its learned parameters and the context available to it.</p>
+<p>An AI assistant may make several model invocations while completing a single task. Each invocation can receive a different collection of information.</p>
+<p><img src="../../../experiments/context-illustration-comparison/illustrated-lesson/02-one-message-two-calls.png" alt="Call 1 includes a booking question and a description of the lookup tool. The model requests a lookup. The application runs the tool and adds the revised requirements to the question for Call 2." /></p>
+<p><em>On the first call, the model gets a description of the tool. The three-guest rule reaches the model on the second call, when the application includes the lookup result.</em></p>
+<h2 id="having-access-to-information-is-different-from-seeing-it">Having access to information is different from seeing it</h2>
+<p>Suppose an AI assistant has access to your company's entire documentation library.</p>
+<p>The library contains thousands of documents, including the updated requirements for your project.</p>
+<p>Does the model know about the change?</p>
+<p>That depends on what happens between your request and the model invocation.</p>
+<p>Consider three different situations.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>What the model receives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The application retrieves the updated requirements.</td>
+<td>The current requirements.</td>
+</tr>
+<tr class="even">
+<td>The application retrieves an older version.</td>
+<td>The previous requirements.</td>
+</tr>
+<tr class="odd">
+<td>The application retrieves neither document.</td>
+<td>Whatever other information is available in its context.</td>
+</tr>
+</tbody>
+</table>
+<p>The same model, responding to the same question, can produce very different answers in each situation.</p>
+<p>The documentation library hasn't changed. Your permissions haven't changed. The model hasn't changed.</p>
+<p>The information supplied to the model has.</p>
+<h2 id="seeing-information-doesnt-guarantee-the-model-will-use-it">Seeing information doesn't guarantee the model will use it</h2>
+<p>There is another complication.</p>
+<p>Even when the application supplies the correct information, the model may fail to use it.</p>
+<p>In a study called <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle</a>, researchers investigated how language models use information within long inputs.</p>
+<p>They gave models a question and a collection of documents containing the answer. They then changed the position of the relevant document.</p>
+<p>Several of the models performed better when the relevant information appeared near the beginning or end of the input. Their performance declined when that same information appeared in the middle.</p>
+<p>The information was available in every case.</p>
+<p>Its position influenced how effectively the model used it.</p>
+<p>The results varied across models and tasks, but they illustrate an important distinction. Supplying information and successfully reasoning with that information are separate problems.</p>
+<p><img src="../../../experiments/context-illustration-comparison/illustrated-lesson/03-evidence-position.png" alt="The same supporting page appears first, in the middle and last among five documents. The question and the order of the other four pages stay fixed. Several models performed worse in the middle, with variation by task and model." /></p>
+<h2 id="three-questions-worth-asking">Three questions worth asking</h2>
+<p>When an AI assistant produces an unexpected answer, it can be helpful to distinguish three things.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>What you're investigating</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>What could the system access?</strong></td>
+<td>The information available through its files, databases, tools, memory and permissions.</td>
+</tr>
+<tr class="even">
+<td><strong>What did the model actually receive?</strong></td>
+<td>The information assembled for this particular invocation.</td>
+</tr>
+<tr class="odd">
+<td><strong>What did the model successfully use?</strong></td>
+<td>The information reflected in its reasoning and resulting behavior, to the extent you can establish that through observation and testing.</td>
+</tr>
+</tbody>
+</table>
+<p>Each question leads you toward a different part of the system.</p>
+<p>If the updated requirements were inaccessible, you might investigate permissions.</p>
+<p>If they were accessible but never supplied, you might investigate retrieval.</p>
+<p>If they were supplied but overlooked, you might investigate how the information was organized, what other instructions were present, or whether the model could perform the task reliably.</p>
+<p>The answer alone rarely tells you which problem occurred.</p>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>When we use AI assistants, it's natural to think of them as individual entities with a continuous understanding of our work.</p>
+<p>The experience of having a conversation encourages that impression.</p>
+<p>Behind that experience is a system that repeatedly assembles information, invokes a model, processes the result, and decides what to carry forward.</p>
+<p>Every one of those decisions can influence the outcome.</p>
+<p>Once you understand that, a different engineering question begins to emerge.</p>
+<p><strong>How do we ensure that a language model has the information it needs, in a form it can use, at the moment it needs it?</strong></p>
+<p>That is the question at the heart of context engineering.</p>
+</article>
+<footer><img src="../../../design/characters/owl-shelf-curious.png" alt=""><a href="#chapter" class="back"><i class="arrow"></i> Back to Chapter I</a></footer>
+</section>
+</main>
+<dialog aria-label="Enlarged diagram"><img alt=""><button>Close</button></dialog>
+<script>
+if(window.parent!==window)window.addEventListener('hashchange',()=>parent.postMessage(location.hash,'*'))
+
+const dialog=document.querySelector('dialog'), large=dialog.querySelector('img')
+document.querySelectorAll('article img').forEach(img=>{
+ const b=document.createElement('button')
+ b.className='plate'
+ img.replaceWith(b)
+ b.append(img,'Enlarge diagram')
+ b.onclick=()=>{
+ large.src=img.src;large.alt=img.alt;large.className='';dialog.showModal();dialog.scrollTo(0,0)
+ }
+})
+large.onclick=e=>{
+ const x=e.offsetX/large.width,y=e.offsetY/large.height
+ large.classList.toggle('full')
+ dialog.scrollTo(x*large.width-innerWidth/2,y*large.height-innerHeight/2)
+}
+dialog.querySelector('button').onclick=()=>dialog.close()
+for(const [selector,name,side] of [['article h1','operator-thinking',''],['article h3','model','left'],['article h3:last-of-type','desk','']]){
+ const img=new Image();img.src=({"model": "../../../design/objects/model.png", "desk": "../../../design/objects/desk.png", "operator-thinking": "../../../design/characters/operator-thinking.png", "robot": "../../../design/characters/robot.png"})[name];img.alt='';img.className='side '+side;document.querySelector(selector).prepend(img)
+}
+history.scrollRestoration='manual'
+function render(){
+ const page=['chapter','lesson'].includes(location.hash.slice(1))?location.hash.slice(1):'cover'
+ dialog.close()
+ document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==page)
+ const title=document.querySelector('#'+page+' h1')
+ document.title=title.textContent
+ title.style.outline="none";title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0)
+}
+window.onhashchange=render;render()
+</script></html>
