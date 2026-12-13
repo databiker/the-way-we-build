@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from lesson_flow import DEFAULT, inspect, write
+from lesson_flow import LEGACY, inspect, write
 
 
 class FlowTest(unittest.TestCase):
@@ -9,8 +9,8 @@ class FlowTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        write(self.root / 'flow.json', DEFAULT)
-        for stage, names in DEFAULT.items():
+        write(self.root / 'flow.json', LEGACY)
+        for stage, names in LEGACY.items():
             for name in names:
                 (self.root / name).write_text(stage)
             self.assertEqual(inspect(self.root)[0], stage)

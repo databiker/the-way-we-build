@@ -68,8 +68,8 @@ class ReviewTest(unittest.TestCase):
 
     def test_checkpoint_and_stale_reading(self):
         # Stub only the pre-existing figure check. Exercise the real review CLI.
-        lesson_flow.write(self.root / 'flow.json', lesson_flow.DEFAULT)
-        for stage, files in lesson_flow.DEFAULT.items():
+        lesson_flow.write(self.root / 'flow.json', lesson_flow.LEGACY)
+        for stage, files in lesson_flow.LEGACY.items():
             for name in files:
                 (self.root / name).write_text(stage)
             lesson_flow.inspect(self.root, stage)

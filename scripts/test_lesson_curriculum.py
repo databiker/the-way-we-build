@@ -1,0 +1,105 @@
+"""Exercise both an independent source inventory and the lesson checkpoint order."""
+import csv
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import lesson_curriculum as curriculum
+import lesson_flow as flow
+
+
+class MappingTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        with patch('sys.argv', ['lesson_flow.py', str(self.root), 'init']):
+            flow.main()
+        self.manifest = json.loads((self.root / 'flow.json').read_text())
+        for stage, paths in self.manifest.items():
+            for name in paths:
+                path = self.root / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_text(stage)
+        self.goals = [['A', 'documentation', 'Trace a search', 'here', 'needed now'],
+                      ['B', 'documentation', 'Verify use', 'later', 'lesson four']]
+        self.rows = [['A', 'Trace a search', 'lesson', '2', 'direct', 'trace'],
+                     ['B', 'Verify use', '', '2', 'none', 'later']]
+        self.cases = [dict(prompt=str(i), expectations=[str(i)], objective_ids=[['A']])
+                      for i in range(3)]
+        self.save()
+        for stage in ('question', 'research', 'synthesis', 'documentation'):
+            flow.inspect(self.root, stage)
+
+    def save(self):
+        for path, header, data in [(curriculum.RESERVATION[0], curriculum.REQUIREMENTS, self.goals),
+                                   (curriculum.AUDIT, curriculum.COVERAGE, self.rows)]:
+            with (self.root / path).open('w', newline='') as out:
+                writer = csv.writer(out)
+                writer.writerow(header.split(','))
+                writer.writerows(data)
+        flow.write(self.root / 'reviews/evals.json', {'evals': self.cases})
+
+    def test_reservation_precedes_plan(self):
+        self.assertEqual(flow.inspect(self.root)[0], 'curriculum')
+        with self.assertRaisesRegex(ValueError, 'Revisit curriculum'):
+            flow.inspect(self.root, 'plan')
+        flow.inspect(self.root, 'curriculum')
+        flow.inspect(self.root, 'plan')
+        flow.inspect(self.root, 'lesson')
+        flow.inspect(self.root, 'visuals')
+        self.assertEqual(flow.inspect(self.root)[0], 'review')
+        self.cases[0]['prompt'] = 'Easier task'
+        self.save()
+        self.assertEqual(flow.inspect(self.root)[0], 'curriculum')
+        with self.assertRaisesRegex(ValueError, 'Revisit curriculum'):
+            flow.inspect(self.root, 'lesson')
+
+    def test_outcome_without_assessment(self):
+        self.goals[1][3] = 'here'
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'Missing assessment for B'):
+            flow.inspect(self.root, 'curriculum')
+
+    def test_stale_source(self):
+        self.goals[0][1] = 'invented quote'
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'explanation'):
+            flow.inspect(self.root, 'curriculum')
+
+    def test_omission_or_shallow_mention(self):
+        flow.inspect(self.root, 'curriculum')
+        flow.inspect(self.root, 'plan')
+        for level in ('partial', 'indirect', 'none'):
+            self.rows[0][4] = level
+            self.save()
+            with self.assertRaisesRegex(ValueError, 'teaching evidence for A'):
+                flow.inspect(self.root, 'lesson')
+        self.rows.pop()
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'every source requirement'):
+            flow.inspect(self.root, 'lesson')
+
+    def test_invented_excerpt(self):
+        flow.inspect(self.root, 'curriculum')
+        flow.inspect(self.root, 'plan')
+        self.rows[0][2] = 'nonexistent words'
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'exact lesson excerpt'):
+            flow.inspect(self.root, 'lesson')
+
+    def test_drop_stage(self):
+        flow.inspect(self.root, 'curriculum')
+        self.manifest.pop('curriculum')
+        flow.write(self.root / 'flow.json', self.manifest)
+        with self.assertRaisesRegex(ValueError, 'curriculum'):
+            flow.inspect(self.root, 'plan')
+
+    def test_malformed_links(self):
+        for group in ([], [['B']], [['unknown']], [['A'], ['A']]):
+            self.cases[0]['objective_ids'] = group
+            self.save()
+            with self.assertRaises(ValueError):
+                flow.inspect(self.root, 'curriculum')

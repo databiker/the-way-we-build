@@ -12,27 +12,14 @@
   },
   "synthesis": {
     "../../knowledge-synthesis/context-engineering/README.md": "80230b2fe1cde003a9004c157ec60e9058e449e26bacc44e28f20e8bb4bd3159",
-    "evidence.md": "8a13f8a45a9277edf258f340561dd622916bd8697db6cf542313894c9040ec49"
+    "evidence.md": "4519c5143e56eb8650cd153683d55ec748686e569e9adc4559941c25b5e1b71d"
   },
   "documentation": {
     "../README.md": "692ee73f065628750a911eb5bf67cc1439ffacf6fa705b2be9d698e92b5d4f10"
   },
-  "plan": {
-    "../lesson-plan.md": "ee5adccab7c4985a08feaa896bf8a7a7a543e5b7dabafcec025b24bfe0ef8641"
-  },
-  "lesson": {
-    "section.md": "b1a531c09aa615bed30fb829bbbf4d99a606f5f9cca65f5dacf10512808967bb"
-  },
-  "visuals": {
-    "visual-plan.md": "d0a91f14d71cba87dec724464d2a4db569567e781c887a386ca2be5304726dd9",
-    "placement.json": "a45df048a8415372c04de9fc1276d6dd8b4c09504ab48f63543d587aea810350"
-  },
-  "review": {
-    "README.md": "88a1625ef1a7cfd9cf8e25f7195b8b42bf9acc145b34fd2646312fbc9027471b",
-    "claims.csv": "e0bfddff0ec3c149fb18ac2ec9f5a28d782a3d11aab6a1db64752f2c2b5374f4",
-    "evals.json": "bad8e56cb49923b8c5d955a88d9aebb136a3a1c637022b0392da321d1ecb0492",
-    "application.md": "fd9d3b9d124370321c8b3aaf12d8c47efd16fc922d59981daf4f6a53c4635a47",
-    "grading.json": "f6720c5ee12a14eb8b436b2f8eaa3ca3d61527f2c2eb303f0f074bec6501c0f2",
-    "lesson-review.json": "ce77aa14cf039d99e77a4798540949e28b6a36d37cf9a4883f7091c1a5c019f7"
+  "curriculum": {
+    "curriculum/requirements.csv": "d8b1ee04342a9702e51dab961937cc3dc4ae7313867244df6e52aa21fce1c817",
+    "reviews/evals.json": "7425bc5e9f1321db30d36a35d4e069b92ba1eda975a66c904e999b1edf18584d",
+    "reviews/controls.md": "717d99eec58aa6f51dad87f10c97068c8d5fe34bfe27dbaf7e1ad9865fa033e0"
   }
 }

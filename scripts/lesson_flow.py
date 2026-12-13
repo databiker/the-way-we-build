@@ -1,5 +1,6 @@
 """Track the inputs for one lesson. Editorial decisions stay with the author."""
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -7,11 +8,16 @@ import subprocess
 import sys
 
 from lesson_review import review_inputs
+import lesson_curriculum as curriculum
 
-DEFAULT = dict(question=['question.md'], research=['research.md'],
+LEGACY = dict(question=['question.md'], research=['research.md'],
                synthesis=['synthesis.md'], documentation=['documentation.md'],
                plan=['lesson-plan.md'], lesson=['section.md'],
                visuals=['visual-plan.md', 'placement.json'])
+
+DEFAULT = {**LEGACY, 'curriculum': curriculum.RESERVATION,
+           'plan': ['lesson-plan.md', curriculum.DESIGN]}
+STAGES = ('question', 'research', 'synthesis', 'documentation', 'curriculum', 'plan', 'lesson', 'visuals')
 
 
 def write(path, value):
@@ -20,15 +26,22 @@ def write(path, value):
 
 def inspect(root, record=None):
     flow = json.loads((root / 'flow.json').read_text())
-    if set(flow) != set(DEFAULT):
-        raise ValueError('Expected stages ' + ', '.join(DEFAULT))
     lock = root / 'checkpoints.json'
     old = json.loads(lock.read_text()) if lock.exists() else {}
+    # Previously approved lessons keep their old evidence. A mapped lesson
+    # cannot silently downgrade by dropping a key from its manifest.
+    legacy = (set(flow) == set(LEGACY) and 'curriculum' not in old
+              and not (root / 'curriculum').exists())
+    if not legacy and (set(flow) != set(DEFAULT) or flow['curriculum'] != curriculum.RESERVATION
+                       or curriculum.DESIGN not in flow['plan']):
+        raise ValueError('Use the curriculum and plan paths from lesson_flow.py init')
     current = {}
-    for stage in DEFAULT:
+    for stage in (LEGACY if legacy else STAGES):
         paths = flow[stage]
         if not isinstance(paths, list) or not paths or not all(isinstance(p, str) for p in paths):
             raise ValueError('Expected file paths for ' + stage)
+        if stage == 'lesson' and not legacy:
+            paths = [*paths, curriculum.AUDIT]
         files = {}
         for name in paths:
             p = root / name
@@ -38,6 +51,12 @@ def inspect(root, record=None):
                 return stage, paths
             files[name] = hashlib.sha256(p.read_bytes()).hexdigest()
         current[stage] = files
+        if not legacy and (stage == record or old.get(stage) == files):
+            if stage == 'curriculum':
+                curriculum.alignment(root, curriculum.inventory(root, flow))
+            if stage == 'lesson':
+                curriculum.audit(root / curriculum.AUDIT, curriculum.inventory(root, flow),
+                                 (root / paths[0]).read_text())
         if stage == record:
             # Explicitly recording an earlier stage invalidates downstream decisions
             # only when the inputs have changed.
@@ -66,7 +85,7 @@ def main():
     if args.action == 'init':
         root.mkdir(parents=True, exist_ok=True)
         with (root / 'flow.json').open('x') as f:
-            json.dump(DEFAULT, f, indent=2)
+            json.dump({k: DEFAULT[k] for k in STAGES}, f, indent=2)
             f.write('\n')
     if args.action == 'record':
         if not args.stage:
@@ -94,5 +113,5 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
+    except (OSError, csv.Error, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
         raise SystemExit(str(exc)) from exc

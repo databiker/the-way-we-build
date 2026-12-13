@@ -3,37 +3,101 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "What problem does this lesson help you solve? In your own words, explain the different ways it can happen and how you would tell them apart.",
-      "expected_output": "An unaided explanation of two ways to lose a qualification and the evidence that distinguishes them.",
+      "prompt": "How would you explain what you learned to a colleague who hasn't seen this lesson? Use your own words. What, if anything, is still uncertain?",
+      "expected_output": "An unaided account of how the same symptom can arise in two ways and what the demonstration can establish.",
       "files": [],
       "expectations": [
-        "The unaided explanation describes how a hit from the right document can omit the qualifying information.",
-        "The unaided explanation describes a way the application can drop qualifying information after search has returned it.",
-        "The unaided explanation distinguishes the two losses by checking for the same qualification in the search output and the actual input for that call."
+        "Explains how the same words can reach the model when search leaves out a qualification or when the application receives it and leaves it out. Identifies the returned material as the way to tell.",
+        "Distinguishes showing which words survived selection from showing that a model used them, explaining why the selection test cannot establish the latter."
+      ],
+      "objective_ids": [
+        [
+          "R13"
+        ],
+        [
+          "R18"
+        ]
       ]
     },
     {
       "id": 2,
-      "prompt": "A print shop wants its assistant to state both the standard turnaround and the special timing for foil. You have a trace of one call, ending just before the model runs.\n\nShop guide, entry 17 — Standard orders take 2 days. Footnote — Allow 5 days for foil.\nSearch results, complete list before sorting — #12 {text: 'Collect orders at reception.'}, #17 {text: 'Standard orders take 2 days.', note: 'Allow 5 days for foil.'}\nEntire model input — 'Give the standard and foil turnaround. Standard orders take 2 days.'\n\nThe sorter only reorders whole results. Nothing else is fetched. Where is the last recorded copy of the special timing? Which change would you try first, and why there? Write the evidence you would expect to see in the model input on a successful replay. What can that replay establish about the eventual answer? Point to the passage that guided you and identify any outside knowledge you used.",
-      "expected_output": "Locate the footnote in the returned record, carry it into the request with the ordinary timing, and distinguish a successful input check from an observed answer.",
+      "prompt": "A gallery visitor asks, “Can I use a strobe at P52?” The outgoing evidence in two runs is exactly “P52 permits photography.” Write an incident note a colleague could use to reproduce and fix the problem.\n\nThe current floor guide, edition 6, has line A “P52 permits photography.” and immediately below it B “Flash is forbidden.” Another line C says “P52 closes at five.” An old edition says “P52 permits flash.” Search cards hold one line each, its location and a separate effective date of 1 May for edition 6.\n\nBoth runs are configured for the current guide. In the lab the word lookup for P52 ranks A, C. The meaning lookup for strobe ranks B, A. Each list awards two points for first place and one for second. Add the points and give the best two cards to a final sorter. The lab returns A, B in that order, with a limit of two. The live log begins at the final sorter's input A, B. It returns A, with a limit of one.\n\nEach request holds six units. Instructions, conversation and tools cost 2 + 2 + 1 in the lab and 2 + 1 + 1 live. Each line costs one unit.\n\nExplain how the lookups work for these words and reconstruct the ranking. Account for what survived from the cards in each request. Which single limit would you change in each run, why that one, and how would you check the repair? The editor suggests indexing the whole guide as one passage or doing only a word lookup for “flash”. Assess those proposals too. Point to the lesson passages you used and flag any outside knowledge.",
+      "expected_output": "A reproducible account of both traces, a targeted repair for each and a reasoned assessment of the editor's proposals.",
       "files": [],
       "expectations": [
-        "The reader locates the last recorded foil timing in the note on returned result 17.",
-        "The reader targets how the application copies the returned note into the request, using the loss between the result and the input to justify the change.",
-        "The proposed replay input preserves the correct pairing of standard orders with 2 days and foil orders with 5 days.",
-        "The reader explains that the replay stops too early to establish whether the model uses the timing correctly."
+        "Justifies a word lookup for the literal identifier P52 by locating it in the text of both current hits A and C.",
+        "Explains how the system can connect strobe with B's different wording by comparing numerical representations of meaning for the query and passage.",
+        "Reconstructs the lab shortlist by combining the two ranks into A = 3, B = 2 and C = 1, with A and B advancing.",
+        "Uses the current-guide filter to rule out the old P52 hit and accounts for the missing live match B by its place behind A at a one-card cutoff.",
+        "Derives the room left after the other request contents and reconciles it with both returns. The lab fits only A of two cards, while live has room for two but receives only A.",
+        "Identifies the 1 May effective date on the returned card as missing even though A's text is present in the outgoing evidence.",
+        "Chooses room for a second line in the lab and a second returned card live, explaining why swapping those fixes leaves each run short of B.",
+        "Weighs the precision of isolating the P52 line against separating it from the restriction that a larger passage could keep beside it.",
+        "Predicts that a current-guide word lookup for flash alone can find B while losing A, since A lacks that word.",
+        "Proposes repeating the same question after each repair and checking the actual outgoing wording of both the permission and the flash restriction."
+      ],
+      "objective_ids": [
+        [
+          "R06"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R09"
+        ],
+        [
+          "R11",
+          "R13"
+        ],
+        [
+          "R12"
+        ],
+        [
+          "R14"
+        ],
+        [
+          "R04"
+        ],
+        [
+          "R15"
+        ],
+        [
+          "R16"
+        ]
       ]
     },
     {
       "id": 3,
-      "prompt": "Change just one field in the same trace. In the complete search results, #17 now reads {text: 'Standard orders take 2 days.', note: null}. Here null means no text. Everything else, including the guide and model input, is unchanged. Where is the last recorded copy of the foil timing now? What would you investigate first, and what observation would show progress there? A teammate suggests moving #17 ahead of #12 in the sorter. Would that resolve this case? Explain from the trace, point to the relevant lesson passage and identify any outside knowledge you used.",
-      "expected_output": "Move the first investigation upstream, specify evidence of recovery before sorting, and test a proposed reorder against the actual contents of the available records.",
+      "prompt": "One correction to the live log. The final sorter received A and C. All other facts stand. How does this change your advice, including what a better final sort could do? Tell the gallery how far the records justify a diagnosis, what to inspect next in order, and how you could recover the missing wording now using what the live run did return. Cite the relevant lesson passages and flag any outside knowledge.",
+      "expected_output": "A revised intervention bounded by the surviving evidence, an ordered investigation and a way to recover the local qualification.",
       "files": [],
       "expectations": [
-        "The reader identifies the guide footnote as the last recorded copy of the foil timing in the changed trace.",
-        "The reader now starts by investigating how the footnote could be recovered from the source or made available in search results.",
-        "The reader names a concrete intermediate sign of recovery, such as finding the five-day foil condition in an extracted passage or a returned record.",
-        "The reader rejects reordering because neither available result contains the foil timing."
+        "Withdraws the live limit fix as sufficient. Where the sorter could previously promote B, it can now promote C but cannot produce B, even if both cards are returned.",
+        "Locates B's last verified live-path evidence in the source and its first observed absence at the sorter input. Identifies a missing intermediate record that could narrow the gap and leaves the exact cause unresolved.",
+        "Before blaming the query, checks the edition actually available to the search service and whether this visitor's access permitted it.",
+        "Traces B's wording from the authoritative line through extracted text to the actual indexed passage to distinguish an earlier loss from a search miss.",
+        "Uses A's saved source position to fetch the adjacent line from the same edition and recover the flash restriction."
+      ],
+      "objective_ids": [
+        [
+          "R10"
+        ],
+        [
+          "R17"
+        ],
+        [
+          "R02"
+        ],
+        [
+          "R03"
+        ],
+        [
+          "R05"
+        ]
       ]
     }
   ]

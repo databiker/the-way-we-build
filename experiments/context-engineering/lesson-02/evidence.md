@@ -20,3 +20,13 @@ Lesson two follows the exception in the chapter’s active-user example. The inv
 D is the definition. E is the exception. The first two selected strings are byte-for-byte identical. The fourth and fifth runs test the tempting repair at the wrong step. The last run recovers the exception alone. This explains why retrieving more matches, allocating more space and changing the query are different interventions.
 
 These are selected text strings in a small simulation. It tests neither a provider nor a model. The suggested design of keeping a rule with its exceptions is an inference to test against the operator’s own documents. The question of what survives future calls belongs to lesson three.
+
+## Extending the trace upstream
+
+The chapter’s [search architecture](../README.md#3-the-architecture-of-context-engineering) explains how passages become candidates. The follow-up audit reopened these implementation examples.
+
+- [Layout and text splitting](https://learn.microsoft.com/en-us/azure/search/search-how-to-semantic-chunking) and [passage locations](https://docs.langchain.com/oss/python/langchain/knowledge-base) illustrate how extraction, boundaries, source and offsets affect what can be recovered.
+- [Full-text query processing](https://learn.microsoft.com/en-us/azure/search/search-lucene-query-architecture) maps terms to matching records. [Vector search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview) can find related passages with different wording.
+- [Hybrid retrieval](https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview) can run these searches together. [Rank fusion](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) combines their ranked lists. [Second-pass ranking](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview) can reorder candidates. A rewritten query that retrieves new candidates is a separate operation.
+
+The hypothetical ranks in the illustrated walkthrough demonstrate a possible mechanism. We did not measure vector hits. The six-case SQLite replay below the walkthrough tests word matches and text selection only. The source labels, record IDs, product versions and dates in the story are illustrative.

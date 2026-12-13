@@ -17,8 +17,14 @@
   "documentation": [
     "../README.md"
   ],
+  "curriculum": [
+    "curriculum/requirements.csv",
+    "reviews/evals.json",
+    "reviews/controls.md"
+  ],
   "plan": [
-    "../lesson-plan.md"
+    "../lesson-plan.md",
+    "curriculum/design.md"
   ],
   "lesson": [
     "section.md"
