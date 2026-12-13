@@ -1,6 +1,12 @@
-# Three ways to open the field guide
+# The Way We Build · Book designs
 
-Open [the comparison](index.html) in a local checkout or serve the repository root with `python3 -m http.server` and visit `/experiments/book-design/`. Switch A, B and C at the cover, chapter or lesson. Each version stands alone too. The experiment leaves the public Pages build unchanged.
+Open [the comparison](index.html) in a local checkout or serve the repository root with `python3 -m http.server` and visit `/experiments/book-design/`. Switch between A, B, C and D at the cover, chapter or lesson. Each version stands alone too. The experiment leaves the public Pages build unchanged.
+
+## D · The combined edition
+
+The comparison opens on [D](D/index.html). Go straight to the [chapter](D/index.html#chapter) or [lesson](D/index.html#lesson). D keeps A’s midnight cover, B’s facing-page chapter and C’s continuous reading column. The chapter’s workshop reappears through an arch. Smaller illustrations mark how the subject changes, from a bundle of notes to a filing cabinet and one selected passage. They move from the margins to the section headings on phones. The original lesson and three diagrams are unchanged.
+
+D is a follow-up to the original comparison below. Its navigation and enlarged illustrations were tested at widths of 320, 390, 768 and 1440 pixels. The earlier reader and critic results apply only to A through C.
 
 ## The brief
 
