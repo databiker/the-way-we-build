@@ -68,7 +68,7 @@ class StorybookTest(unittest.TestCase):
         self.assertEqual(page.count('<table>'), 1)
         self.assertEqual(page.count('<th scope="row">'), 4)
         self.assertEqual(page.count('<p class="caption">'), 3)
-        self.assertIn('<p>Imagine the split', page)
+        self.assertRegex(page, r'<p>Your assistant says[^<]+<em>Active users</em>')
         self.assertIn('last available lesson', page)
         self.assertNotIn('{{', page)
         plates = [url for url in Links(second).targets if url.startswith('plates/')]

@@ -9,7 +9,7 @@ Keep one topic on one branch. The host performs the research, writing and judgme
 
 ## Start or resume
 
-Run `python3 scripts/lesson_flow.py lessons/TOPIC init` once for a new topic. Use `status` to see the next action and paths. Edit flow.json to name the research reports or point to existing work. Paths are relative to that file. For an existing chapter see the [worked run](../../../experiments/context-engineering/flow.json).
+Run `python3 scripts/lesson_flow.py lessons/TOPIC init` once for a new topic. Use `status` to see the next action and paths. Edit flow.json to name the research reports or point to existing work. Paths are relative to that file. For an example with the curriculum checkpoint see the [lesson two manifest](../../../experiments/context-engineering/lesson-02/flow.json).
 
 After checking a stage, use `python3 scripts/lesson_flow.py lessons/TOPIC record STAGE`. A record says which files were used. It cannot establish that a claim is true or that somebody understood it. Recheck affected work before recording it again. Preserve a good existing output when the changed evidence still supports it. Never run a loop that blindly records every stage.
 
