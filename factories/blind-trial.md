@@ -10,7 +10,7 @@ Use this route for a fresh trial or an explicit request to start from scratch. K
 
 ## Isolate the explanation
 
-For a text checkpoint pass the question, audience, generic process and independent research only. Use a fresh author without inherited context. Exclude earlier explanations, example choices, outlines and design files. Freeze the text before comparison. Record exactly what the author saw. At this checkpoint run text readings and stop before any publishing decisions.
+For a text checkpoint pass the question, audience, generic process and independent research only. Use a fresh author without inherited context. Include the full generic direct-answer guidance, including the instruction to avoid a running premise. Check that this survives packet preparation. Exclude earlier explanations, example choices, outlines and design files. Freeze the text before comparison. Record exactly what the author saw. At this checkpoint run text readings and stop before any publishing decisions.
 
 ## Run the loops
 

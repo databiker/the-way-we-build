@@ -7,7 +7,7 @@ description: Turn a body of evidence into an explanation and a decision for a fi
 
 ## Subject introductions
 
-For an introduction, answer the whole question in conversational prose. Build connections between ideas, clarify disagreements and explain how the reader’s understanding changes as the evidence changes. Let the subject determine the sequence. Avoid turning the research map into a list of headings. A worked example is optional. If the text becomes a tutorial for one use case, step back and restore what the reader needs to understand across settings. Keep important uncertainties. Do not impose a length, format or number of sections.
+For an introduction, answer the whole question in conversational prose. Build connections between ideas, clarify disagreements and explain how the reader’s understanding changes as the evidence changes. Let the subject determine the sequence. Avoid turning the research map into a list of headings. Carry the direct-answer rule into every isolated writing packet. Open and close with the subject. Use a brief example only to resolve a specific difficulty, then return to the idea. Do not organize the whole explanation around a fictional situation. If the text becomes a tutorial for one use case, step back and restore what the reader needs to understand across settings. Keep important uncertainties. Do not impose a length, format or number of sections.
 
 ## Testing the explanation
 
