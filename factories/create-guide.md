@@ -1,6 +1,6 @@
 # Create a guide
 
-Use the original question as the work order. Read each linked skill as you reach it. Keep the working notes together in the PR or a research note. Hand off evidence and decisions, never private reasoning. A request for research alone ends after the first loop.
+Use the original question as the work order. For an independent rebuild, start with the [blind trial protocol](blind-trial.md). Its isolation rules override prior-art lookup and reuse. Read each linked skill as you reach it. Keep the working notes together in the PR or a research note. Hand off evidence and decisions, never private reasoning. A request for research alone ends after the first loop.
 
 ## Understand the subject
 
