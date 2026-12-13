@@ -2,7 +2,7 @@
 
 An **eval** (short for *evaluation*) is a repeatable test of how well a system does a particular job. The hard part is deciding what evidence would convince you that it worked.
 
-![An operator sets a test before showing an AI-made guide to a fresh reader. Remembering the waiting box misses the goal. Explaining how to test an agent on a split shipment passes.](what-is-an-eval.png)
+![The same grading rule applies to two example replies. Recalling the waiting shade misses the goal. Explaining how to test a split shipment passes. The owl advises deciding what counts as success before seeing the answer.](what-is-an-eval.png)
 
 ## What would count as evidence?
 
