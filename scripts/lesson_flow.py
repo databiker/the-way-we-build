@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from lesson_review import review_inputs
+
 DEFAULT = dict(question=['question.md'], research=['research.md'],
                synthesis=['synthesis.md'], documentation=['documentation.md'],
                plan=['lesson-plan.md'], lesson=['section.md'],
@@ -58,7 +60,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('action', choices=['init', 'status', 'record', 'check'])
-    parser.add_argument('stage', nargs='?', choices=DEFAULT)
+    parser.add_argument('stage', nargs='?', choices=[*DEFAULT, 'review'])
     args = parser.parse_args()
     root = args.folder
     if args.action == 'init':
@@ -69,18 +71,28 @@ def main():
     if args.action == 'record':
         if not args.stage:
             parser.error('record requires a stage')
-        inspect(root, args.stage)
+        if args.stage != 'review':
+            inspect(root, args.stage)
     stage, paths = inspect(root)
     print(stage, *paths, flush=True)
-    if args.action == 'check':
+    recording = args.action == 'record' and args.stage == 'review'
+    if args.action == 'check' or recording:
         if stage != 'review':
             raise ValueError('Revisit ' + stage + ' before illustration review')
         subprocess.run([sys.executable, str(Path(__file__).with_name('lesson_batch.py')),
                         paths[0], 'check'], check=True)
+        lock = root / 'checkpoints.json'
+        checkpoints = json.loads(lock.read_text())
+        inputs = review_inputs(root, Path(paths[0]))
+        if recording:
+            checkpoints['review'] = inputs
+            write(lock, checkpoints)
+        elif checkpoints.get('review') != inputs:
+            raise ValueError('Review evidence changed or missing. Recheck before recording review.')
 
 
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
         raise SystemExit(str(exc)) from exc

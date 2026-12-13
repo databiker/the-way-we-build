@@ -1,0 +1,3 @@
+I learned that training helps the model understand “at most,” while the application supplies the current limit each time it asks for an answer. I’d trace the rule from the search result into the request, then change the limit and see whether the answer changes consistently. The flower cards made it easy to see how placement alone could affect accuracy.
+
+In the second illustration, “Tool finds requirements” sounded like the search had already succeeded during Call 1. “Can look up requirements” would make the sequence clearer. I also wondered how I could verify what reached the model if the service removed something after the application sent it.
