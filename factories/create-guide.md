@@ -4,15 +4,17 @@ Use the original question as the work order. Read each linked skill as you reach
 
 ## Understand the subject
 
-Run [discovery](../.github/skills/discovery/SKILL.md), [research](../.github/skills/research/SKILL.md) and [synthesis](../.github/skills/synthesis/SKILL.md). Use [review](../.github/skills/review/SKILL.md) on the finding and sources before choosing the illustration. Require an evidenced mechanism, a case that challenges the initial answer and a practical consequence. If any is missing, follow the reviewer’s question to the earliest affected skill and reassess the revised finding.
+Run [discovery](../.github/skills/discovery/SKILL.md), [research](../.github/skills/research/SKILL.md) and [synthesis](../.github/skills/synthesis/SKILL.md). Give a [fresh learner](../.github/skills/learner/SKILL.md) the question and research alone. Have them attempt a different job and ask their own questions. Investigate blocking gaps, update the evidence, then ask the learner to retry. Repeat within the correction budget below. Keep their questions and what changed. Leave optional depth as proposed follow-up topics.
+
+Use [review](../.github/skills/review/SKILL.md) on the finding and sources before choosing the illustration. Require an evidenced mechanism, a case that challenges the initial answer and a practical consequence. If any is missing, follow the reviewer’s question to the earliest affected skill and reassess the revised finding.
 
 ## Decide what to teach
 
-Use [editorial](../.github/skills/editorial/SKILL.md) to choose the explanation and write the private reading criterion. Review the draft against the original question. If the example is doing all the teaching, retry synthesis. If a claim is uncertain, revisit research. Keep the full evidence available to the illustrator.
+Use [editorial](../.github/skills/editorial/SKILL.md) to choose the explanation and reserve a private reading criterion and transfer task. Review the draft against the original question. If the example is doing all the teaching, retry synthesis. If a claim is uncertain, revisit research. Keep the full evidence available to the illustrator.
 
 ## Make and test the page
 
-Run [illustration](../.github/skills/illustration/SKILL.md), check the exported artwork for factual errors, then run [evaluation](../.github/skills/evaluation/SKILL.md) with a fresh reader. Compare the unprompted takeaway with the original question. Follow the failure to its source and repeat affected stages. Use [delivery](../.github/skills/delivery/SKILL.md) for the verified result.
+Run [illustration](../.github/skills/illustration/SKILL.md), check the exported artwork for factual errors, then run [evaluation](../.github/skills/evaluation/SKILL.md) with a fresh reader. Collect the unprompted takeaway first, then test application in the reserved situation. Check the image supports both answers. Keep this reader separate from the research learner. Follow the failure to its source and repeat affected stages. Use [delivery](../.github/skills/delivery/SKILL.md) for the verified result.
 
 ## Resume or stop
 

@@ -32,7 +32,7 @@ Compose for a 1122 × 1402 px portrait canvas. With Pillow installed, export to 
 python3 scripts/export_guide_canvas.py original.png guide.png
 ```
 
-Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. When the reader’s main takeaway answers the original question, the guide is ready without another variation.
+Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. After the unaided reply, [test application in a different situation](.github/skills/evaluation/SKILL.md). Check what the page itself taught. When both checks pass, stop.
 
 ## Deliver the guide
 
