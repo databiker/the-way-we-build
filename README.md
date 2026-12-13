@@ -20,7 +20,7 @@ Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use th
 
 ## Create a guide
 
-Run the [guide workflow](factories/create-guide.md) for a new question, [improve an existing guide](factories/improve-guide.md) or [discover new topics](factories/discover-guide-opportunities.md). Each workflow links the skills it needs.
+Run the [guide workflow](factories/create-guide.md) for a new question, [improve an existing guide](factories/improve-guide.md) or [discover new topics](factories/discover-guide-opportunities.md). For “Teach me about…” requests, the [curriculum plan](.github/skills/curriculum-design/SKILL.md) determines whether one guide or a chapter best fits the learner’s goal.
 
 Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
@@ -32,7 +32,7 @@ Compose for a 1122 × 1402 px portrait canvas. With Pillow installed, export to 
 python3 scripts/export_guide_canvas.py original.png guide.png
 ```
 
-Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. After the unaided reply, [test application in a different situation](.github/skills/evaluation/SKILL.md). Check what the page itself taught. When both checks pass, stop.
+Give a fresh reader just the exported image and ask, “In your own words, what’s happening here, and what would you take away from it?” After they answer, compare their main takeaway, in their own words, with the original issue question (or the original request for a guide without an issue). What question does their takeaway actually answer? If a related detail became the main lesson, revise the illustration’s emphasis and review the new export. After the unaided reply, [test application in a different situation](.github/skills/evaluation/SKILL.md). Check what the page itself taught. When both checks pass, stop revising that page. For a chapter, [check the sequence](.github/skills/curriculum-review/SKILL.md) as a whole.
 
 ## Deliver the guide
 
