@@ -1,0 +1,35 @@
+{
+  "packet": {
+    "image": "experiments/worktrees-anatomy/worktrees-anatomy.png",
+    "export": "82193b7167377788b7bd42149f81b37c8d29f742",
+    "original": "82193b7167377788b7bd42149f81b37c8d29f742",
+    "request": "961c2c9b9dabdf1e8b7786245468511271147428",
+    "handoff": "cb07c5c15ccff1759738e584da3bea841c6fd109",
+    "earlier": {
+      "design/references/anatomy-of-an-agent.webp": "fb00858e8113ec5ca4893c9fc55a47bd2a4bc059",
+      "design/references/anatomy-of-an-agent-harness.png": "f7c0834ae509e33255ada899d09eef093c584da5"
+    },
+    "phone": {
+      "path": "experiments/worktrees-anatomy/source/phone.png",
+      "blob": "a95be1f434643dd2c8b61e75276d79a9bf46baab"
+    }
+  },
+  "comparisons": {
+    "design/references/anatomy-of-an-agent.webp": {
+      "gain": "Direct comparison and worked example.",
+      "loss": "No dominant teaching illustration.",
+      "evidence": "Brass workers, blue italic captions and numbered steps fit. The largest solo worker points at a recap."
+    },
+    "design/references/anatomy-of-an-agent-harness.png": {
+      "gain": "The paired diagrams make the change easy to spot.",
+      "loss": "Less precise mapping of labels to parts.",
+      "evidence": "A single folder splits into two linked to one repository. The separate indexes are explained in prose."
+    }
+  },
+  "mechanism": "With prose covered the folder split remains. The previous worktree page placed files, HEAD and index inside each folder.",
+  "second_look": "B’s line is unchanged and its staging area empty after A stages.",
+  "readability": "The main comparison survives at 390 px. The example and sidebar need zoom. The previous larger folders and darker text fare better.",
+  "accuracy": "The heading blames sharing a repository. One checkout has one HEAD at a time. A never visibly commits before the merge.",
+  "blind_comparison": "Reviewer saw both first renders without generation context. The restored version better matches the series. The previous version better explains the mechanism.",
+  "verdict": "hold"
+}
