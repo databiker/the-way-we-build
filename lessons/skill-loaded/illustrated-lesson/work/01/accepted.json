@@ -1,0 +1,12 @@
+{
+  "asset": "01-skill.png",
+  "image": "787ade44c08d390633b6e87021d41a9c3c275bec9d8bc898b23aa9d10eeb0e0a",
+  "brief": "1e458405776777a7b98c505b21e8f7a34c13797d3549a5dfe9ba6991405ad7eb",
+  "reviews": {
+    "reader.md": "24cf6a80a0a274f44428686b16a00c0f409c388e9124eb6df33843e000bf61eb",
+    "critique.md": "ecf4430863ae197e5b910b17929e0fa30e318767fd25aabb0668f8a2dff46716"
+  },
+  "alt": "The skill can supply instructions, the model can request a search and the harness can allow the tool to run. The activity excerpt shows no returned passage.",
+  "caption": "The question mark marks a gap in the record we can see. The search may still have returned a useful passage.",
+  "decision": "The independent reader distinguished a possible request from the absent evidence. The diagram keeps the two events together without asserting a cause."
+}

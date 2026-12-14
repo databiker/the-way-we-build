@@ -6,7 +6,7 @@
 
 If you have just watched a coding agent work, begin with [the reader’s questions](https://github.com/databiker/the-way-we-build/issues/393). You can enter from an activity line, an unfamiliar setting or a decision about whether to trust an answer. The [skill and search lesson](../lessons/skill-loaded/illustrated-lesson/) assumes no Git, programming or installation experience.
 
-Start with [what a coding agent is](https://github.com/databiker/the-way-we-build/issues/394) and [what you still own](https://github.com/databiker/the-way-we-build/issues/395). Come back to the second question when you can trace one answer, when you can check a proposed change and when you have to decide whether to let that process run again. The linked issues are open questions, not completed chapters.
+Start with [what a coding agent is](https://github.com/databiker/the-way-we-build/issues/394) and [what you still own](https://github.com/databiker/the-way-we-build/issues/395). Come back to the second question when you can trace one answer, when you can check a proposed change and when you have to decide whether to let that process run again. The linked issues track questions for future chapters.
 
 ## Practice on a shared project
 
@@ -73,7 +73,7 @@ The diagram omits edges already implied through another step. The map and its or
 
 ## Entry checks
 
-These checks are for the hands-on project. You can read the investigation and the worked review without installing anything. The [Git sequence](https://github.com/databiker/the-way-we-build/issues/407) begins with a folder and ends with a proposed change. The [Python question](https://github.com/databiker/the-way-we-build/issues/115) covers reading the commands. Until these foundations are taught and tested, record those assumptions when reporting project results.
+These checks are for the hands-on project. You can read the investigation and the worked review without installing anything. The [Git sequence](https://github.com/databiker/the-way-we-build/issues/407) begins with a folder and ends with a proposed change. The [Python question](https://github.com/databiker/the-way-we-build/issues/115) tracks a needed introduction to reading code. Until these foundations are taught and tested, record those assumptions when reporting project results.
 
 <details><summary>The branch moved since yesterday. What should a reviewer ask for?</summary>
 
@@ -109,5 +109,6 @@ A high score on a context quiz cannot substitute for a working handoff. Independ
 1. **O1** opens on the misleading green check. Show the operator holding the change, reproducing the user’s problem and asking for evidence. [Opening brief](examples/O1.md).
 2. **O2 and W1** build on [Peli’s scanner and agent](../guides/when-does-matching-code-belong-together/). Use the actual scanner output and ask which functions may safely share a change. Establish O3’s baseline before unattended work.
 3. **W2** turns the earlier search experiment into optional supporting material. Readers can begin here with a conversation. They learn what fits in one response and how to write an instruction for the next one. [Engineering brief](examples/W2.md).
+4. **W4** starts from the two activity lines and asks what the reader would trust. [Open the illustrated investigation](../lessons/skill-loaded/illustrated-lesson/).
 
 The [audit](audit.md) gives every existing page a destination. The [methods and licenses](../.github/skills/create-lesson/references/README.md#designing-the-engineering-field-guide) identify the original work. This curriculum adapts Gareth Manning’s educational materials for engineering and is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

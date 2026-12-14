@@ -51,6 +51,7 @@ Each row gives the primary teaching destination. **Use** means teach the existin
 | [What does a model know?](../experiments/context-illustration-comparison/illustrated-lesson/README.md) | W2 | Adapt | The booking example separates access, inclusion and use. AI readers demonstrated 6/7 checks. Replace the central task with diagnosis of an actual proposed change. |
 | [Search lost the rule](../experiments/context-engineering/lesson-02/illustrated-lesson/README.md) | W2 | Reference | Preserve the search and ranking explanation. The source audit found 17/17 direct matches. A simulated reader met 13/17 checks. Neither measure tests whether a maintainer can identify the right repository intervention. |
 | [What is context engineering, and how do I do it?](../lessons/context-window/illustrated-lesson/README.md) | W2 | Use | Design the inputs a harness supplies and check reliability across work orders. |
+| [Copilot loaded a skill and searched Microsoft Learn](../lessons/skill-loaded/illustrated-lesson/README.md) | W4 | Use | Have the reader inspect a public procedure, check a platform rule and ask for the remaining evidence before signing off on a report. No Git needed. |
 
 The earlier lesson numbers belong to the context experiment. The [W2 brief](examples/W2.md) now teaches context engineering directly. Keep the earlier 11/11 test, the [12/17 comparison and 13/17 rerun](../experiments/context-engineering/lesson-02/curriculum/) and the [lesson one review](../experiments/context-engineering/reviews/) attached to their original artifacts.
 
