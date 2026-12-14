@@ -35,7 +35,7 @@ class MappingTest(unittest.TestCase):
                       ['B', 'documentation', 'Verify use', 'later', 'lesson four']]
         self.rows = [['A', 'Trace a search', 'lesson', '2', 'direct', 'trace'],
                      ['B', 'Verify use', '', '2', 'none', 'later']]
-        self.cases = [dict(prompt=str(i), expectations=[str(i)], objective_ids=[['A']])
+        self.cases = [dict(prompt=str(i), prompt_cues=[str(i)], expectations=[str(i)], objective_ids=[['A']])
                       for i in range(3)]
         self.save()
         for stage in ('brief', 'question', 'research', 'synthesis', 'documentation'):
@@ -65,6 +65,13 @@ class MappingTest(unittest.TestCase):
         self.assertEqual(flow.inspect(self.root)[0], 'curriculum')
         with self.assertRaisesRegex(ValueError, 'Revisit curriculum'):
             flow.inspect(self.root, 'lesson')
+
+    def test_reserve_only_requested_application_checks(self):
+        for cue in (None, [], [''], ['from a different question']):
+            self.cases[1]['prompt_cues'] = cue
+            self.save()
+            with self.assertRaisesRegex(ValueError, 'cue'):
+                flow.inspect(self.root, 'curriculum')
 
     def test_outcome_without_assessment(self):
         self.goals[1][3] = 'here'

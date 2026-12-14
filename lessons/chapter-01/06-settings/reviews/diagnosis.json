@@ -1,0 +1,186 @@
+{
+  "inputs": {
+    "test": "c6cb96e8fcf110533f5d20dd8cf87c1b7ce877c7d79c22f9c3f2271f7be8bdeb",
+    "reading": "2d0a8222e659c8c628f6df841b8913c0877be59ea7f0cf6ba2aff03955e22895",
+    "unaided": "47d6c154a648990c03f9db8f4f1fbe2eaa4e0c799cc5d982fc152b0c0ef10f06",
+    "followups": "b066af1cb2a68db6b88abab600329e2d5c890c65285c5deee406d1a007daf64a",
+    "01-settings.png": "7baeb708e9e5f05ceacc5a94b69df40ea7590c2eee9e3af1e32973209d517675"
+  },
+  "checks": {
+    "1.1": {
+      "text": "Identifies app defaults, saved preferences and organizational restrictions as possible influences, and checks settings or policy before attributing a selection.",
+      "result": "demonstrated",
+      "source": "unknown",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "It might be the app’s default or a preference I saved, and my organization might restrict which models appear."
+        },
+        {
+          "phase": 1,
+          "text": "The menu alone can’t tell me who made that choice."
+        },
+        {
+          "phase": 1,
+          "text": "I’d check the app’s settings and my organization’s policy."
+        }
+      ],
+      "reason": "The reader names three possible influences and checks both settings and policy before assigning a cause. The source of this understanding is unstated."
+    },
+    "2.1": {
+      "text": "Identifies local tool work, checks the folder separately because the two copies can differ, and leaves the model’s location unknown.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "the tools run on my computer. It tells me nothing about where the model runs."
+        },
+        {
+          "phase": 2,
+          "text": "points to the folder containing the draft copy of `Rules`. I want `Final/Rules`."
+        },
+        {
+          "phase": 2,
+          "text": "Two copies can have the same filenames and different contents."
+        },
+        {
+          "phase": 2,
+          "text": "I used only the scenario and the lesson."
+        }
+      ],
+      "reason": "The reader separates local tool execution from the unknown model location, then identifies the selected copy and explains why the folder matters."
+    },
+    "2.2": {
+      "text": "Distinguishes the project note’s guidance from an approval rule that can block a call.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "The project note “Ask first” gives the agent guidance it could miss."
+        },
+        {
+          "phase": 2,
+          "text": "A permission check can actually prevent a tool from running."
+        },
+        {
+          "phase": 2,
+          "text": "The note alone gives me no such guarantee."
+        },
+        {
+          "phase": 2,
+          "text": "I used only the scenario and the lesson."
+        }
+      ],
+      "reason": "The reader explains why a project note may fail to prevent a call and identifies the permission check as the enforceable control."
+    },
+    "2.3": {
+      "text": "Distinguishes Interactive collaboration from Ask every time under Tool permissions, which prompts for each tool request.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "**Interactive** lets me discuss the rule back and forth."
+        },
+        {
+          "phase": 2,
+          "text": "**Tool permissions → Ask every time** is what requires my approval for each tool request."
+        },
+        {
+          "phase": 2,
+          "text": "I used only the scenario and the lesson."
+        }
+      ],
+      "reason": "The reader assigns the conversation to Interactive and per-request approval to Tool permissions."
+    },
+    "2.4": {
+      "text": "Changes only Start session in from Draft to Final before sending, leaving the matching work location, mode and approval choice alone.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "I’d change **Start session in** from **Draft** to **Final** and keep the other three settings."
+        },
+        {
+          "phase": 2,
+          "text": "Once Final is selected, I’d ask"
+        },
+        {
+          "phase": 2,
+          "text": "I used only the scenario and the lesson."
+        }
+      ],
+      "reason": "The reader switches only the starting folder before asking. Checking a visible Workspace does not change any of the four displayed choices."
+    },
+    "2.5": {
+      "text": "Asks for the exact refund rule and its location.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "What is the refund rule in Final?"
+        },
+        {
+          "phase": 2,
+          "text": "Quote the exact wording and show me the path to the file you read"
+        },
+        {
+          "phase": 2,
+          "text": "I used only the scenario and the lesson."
+        }
+      ],
+      "reason": "The proposed request asks for the refund rule verbatim and a file path to verify the copy."
+    },
+    "3.1": {
+      "text": "Leaves the controls unchanged because the intended local folder and per-request approval already match the task.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "I’d leave all four settings as they are."
+        },
+        {
+          "phase": 3,
+          "text": "**Start session in → Final** already points to the folder I want."
+        },
+        {
+          "phase": 3,
+          "text": "**This computer** keeps the tools local"
+        },
+        {
+          "phase": 3,
+          "text": "**Ask every time** requires my approval for each tool request."
+        },
+        {
+          "phase": 3,
+          "text": "I’d switch copies only if that check showed I had the wrong one."
+        },
+        {
+          "phase": 3,
+          "text": "I used only the scenario and the lesson."
+        }
+      ],
+      "reason": "The reader keeps all four matching controls and explains their roles. A copy change would depend on new evidence of a different Workspace."
+    }
+  },
+  "observations": [
+    {
+      "phase": 2,
+      "text": "It doesn’t say the selected folder is the only one the tools can access.",
+      "route": "assessment",
+      "action": "The reader spots an ambiguity in “which file is in scope.” In the next trial ask which copy the starting folder points to. Ask separately what the screen establishes about access to other folders if that boundary matters."
+    }
+  ]
+}

@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from reader_review import Trial, criteria
+
 VALIDATOR = (Path(__file__).resolve().parents[1] / '.github/skills/create-lesson'
              / 'references/peer-review/scripts/validate_claim_evidence.py')
 
@@ -15,14 +17,7 @@ def required_text(value):
 
 
 def verify_grades(tests, grades):
-    cases = tests['evals']
-    if len(cases) != 3 or not all(required_text(c['prompt']) and
-                                  isinstance(c['expectations'], list) and c['expectations']
-                                  for c in cases):
-        raise ValueError('Expected a reading, an application and a changed condition')
-    expected = [text for case in cases for text in case['expectations']]
-    if not all(map(required_text, expected)) or len(set(expected)) != len(expected):
-        raise ValueError('Each expectation needs distinct text')
+    expected = list(criteria(tests).values())
     rows = grades['expectations']
     if sorted(row['text'] for row in rows) != sorted(expected):
         raise ValueError('Grades do not match the reserved expectations')
@@ -40,10 +35,19 @@ def verify_grades(tests, grades):
     return passed, total
 
 
-def review_inputs(root, folder):
+def review_inputs(root, folder, *, recording=False):
     reviews = root / 'reviews'
     inputs = {name: reviews / name for name in
-              ('README.md', 'claims.csv', 'evals.json', 'application.md', 'grading.json')}
+              ('README.md', 'claims.csv', 'evals.json', 'application.md')}
+    # A replay keeps its old grading file for comparison. Never require two
+    # different grading formats from a new trial.
+    diagnosis = reviews / 'diagnosis.json'
+    if recording and not diagnosis.is_file():
+        raise ValueError('Complete the independent reader diagnosis before recording review')
+    if diagnosis.is_file():
+        inputs['diagnosis.json'] = diagnosis
+    if (reviews / 'grading.json').is_file() or not diagnosis.is_file():
+        inputs['grading.json'] = reviews / 'grading.json'
     inputs['lesson-review.json'] = folder / 'illustrated-lesson/lesson-review.json'
     fingerprints = {}
     for name, path in inputs.items():
@@ -61,11 +65,12 @@ def review_inputs(root, folder):
         raise ValueError('Revisit the evidence for ' + str(report['claim_ids_requiring_resolution']))
     for warning in report['warnings']:
         print('Claim review warning:', warning, file=sys.stderr)
-    grades = json.loads(inputs['grading.json'].read_text())
-    passed, total = verify_grades(json.loads(inputs['evals.json'].read_text()), grades)
-    print(f"{report['claim_count']} claims mapped. Reader evidence for {passed}/{total} expectations.")
-    if passed != total:
-        for row in grades['expectations']:
-            if not row['passed']:
-                print('Reader did not demonstrate:', row['text'])
+    print(f"{report['claim_count']} claims mapped.")
+    if 'grading.json' in inputs:
+        grades = json.loads(inputs['grading.json'].read_text())
+        passed, total = verify_grades(json.loads(inputs['evals.json'].read_text()), grades)
+        print(f'Historical binary review {passed}/{total}.')
+    if 'diagnosis.json' in inputs:
+        trial = Trial(root, folder)
+        trial.report(trial.check())
     return fingerprints

@@ -1,0 +1,150 @@
+{
+  "inputs": {
+    "test": "b9f2e3b7a67403bd494a2d5ca71bfc9d4d4a8d0e149b7e492e48aa0b12dcb5a6",
+    "reading": "38a1c4d9eb9b20c9777607570bdf6b4b930003b32614e39d544d4703e311d97c",
+    "unaided": "f29a13615ef4056ff3dd247e5ca58f44c952de8f266d8f4e1b2b49a95e09b359",
+    "followups": "0526f4c3b1e256e703fc5a597d89cbe727852df452a2c6b33c80533d04f1f3f6",
+    "01-retry.png": "5df3c934748a16999d9fb4eec1d7c894bf909fce20e47c0b4f1c4e2b763b281d"
+  },
+  "checks": {
+    "1.1": {
+      "text": "Explains how an agent can ask a program to perform an action and use the result to choose what to do next.",
+      "result": "demonstrated",
+      "source": "unknown",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "uses tools to work through a software task, deciding what to do next based on how each step went"
+        },
+        {
+          "phase": 1,
+          "text": "read my files, edit them or run checks depends on which tools it has"
+        }
+      ],
+      "reason": "The reader links concrete file operations to tools and explains how outcomes guide the next step. The source of this explanation is unstated."
+    },
+    "1.2": {
+      "text": "Explains that a chat window alone cannot establish which operations the assistant can perform.",
+      "result": "demonstrated",
+      "source": "unknown",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "The chat window alone tells me I can talk to it."
+        },
+        {
+          "phase": 1,
+          "text": "depends on which tools it has and what it’s allowed to do"
+        }
+      ],
+      "reason": "The reader limits what the interface shows to conversation and identifies the separate conditions for file operations. No source is given."
+    },
+    "2.1": {
+      "text": "Treats the displayed heading as a proposal and the failed read as no evidence of a saved edit.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "The agent displayed the wording you wanted."
+        },
+        {
+          "phase": 2,
+          "text": "The read failed, so there’s no evidence it found or changed the file."
+        },
+        {
+          "phase": 2,
+          "text": "the closing paragraphs about checking a claimed edit"
+        },
+        {
+          "phase": 2,
+          "text": "I didn’t rely on outside knowledge."
+        }
+      ],
+      "reason": "The reader credits the agent with supplying wording and withholds any claim of a saved edit after the failed read."
+    },
+    "2.2": {
+      "text": "Checks the file name or location and uses what turns up to choose a corrected retry or ask for clarification.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "list the files in `Forms`"
+        },
+        {
+          "phase": 2,
+          "text": "If it finds one likely match, it can open it and check for “Old forms.”"
+        },
+        {
+          "phase": 2,
+          "text": "If several look plausible, it should ask you which one you meant."
+        },
+        {
+          "phase": 2,
+          "text": "I used “What happens when the first try fails?”"
+        },
+        {
+          "phase": 2,
+          "text": "I didn’t rely on outside knowledge."
+        }
+      ],
+      "reason": "The reader uses the directory listing to choose between retrying a likely file and asking which candidate is intended."
+    },
+    "3.1": {
+      "text": "Uses the returned old heading to move on to the replacement, which requires an available editing tool with permission to change that file.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "The agent found the file and confirmed the old heading."
+        },
+        {
+          "phase": 3,
+          "text": "use an editing tool it has permission to use to replace “Old forms” with “Order forms.”"
+        },
+        {
+          "phase": 3,
+          "text": "I used the closing paragraphs beginning “To change the file”"
+        },
+        {
+          "phase": 3,
+          "text": "I didn’t rely on outside knowledge."
+        }
+      ],
+      "reason": "The successful read changes the next action to replacing the heading in that file with an authorized editing tool."
+    },
+    "3.2": {
+      "text": "Verifies the change by inspecting the saved Forms/cover.txt or a comparison showing its heading changed to “Order forms”.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "replace “Old forms” with “Order forms.”"
+        },
+        {
+          "phase": 3,
+          "text": "I’d reopen the saved file and compare the heading with the original."
+        },
+        {
+          "phase": 3,
+          "text": "I used the closing paragraphs beginning “To change the file” and “Now suppose the response says.”"
+        },
+        {
+          "phase": 3,
+          "text": "I didn’t rely on outside knowledge."
+        }
+      ],
+      "reason": "The reader names the exact replacement and checks it by inspecting the saved file against the original."
+    }
+  },
+  "observations": []
+}

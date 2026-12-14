@@ -16,6 +16,8 @@ For a rerun, score the previous draft against that same inventory in `curriculum
 
 Give the independent assessor the question, explanation and accepted outcomes. Reserve the [three reader prompts and controls](review.md#test-whether-the-idea-travels) before the author drafts. Use a new situation that requires explaining the mechanism. Change one fact that should change the choice. Include a plausible shallow answer as a negative control. For each case add `objective_ids`, one list of IDs per expectation in order. A single action can demonstrate related concepts. Check that each link really demands the named understanding. Keep questions, keys and controls away from the producer and reader.
 
+For each of the two application prompts add `prompt_cues` alongside `expectations`. Supply one exact excerpt from the prompt per expectation in order. The cue should invite the action or explanation without giving away the answer. Leave the unaided prompt neutral. Apply the [evidence guide](reader-evidence.md#before-writing). The reservation check verifies that each cue occurs in that question. The assessor must still decide whether the question fairly asks for the entire criterion.
+
 Link the decision to a specific application expectation in the top-level `operator` field [as described in the brief workflow](book.md).
 
 Run `record curriculum` and commit before production. If a goal changes, revisit the evidence and record a new reservation. A failed reader response cannot justify changing the key on the same trial.
@@ -28,6 +30,6 @@ After drafting, have an independent reviewer compare the full inventory to the p
 
 Run `record lesson` before commissioning illustrations. Incomplete coverage of a current outcome returns to the writer. Keep any missing evidence in the comparison. Recheck every changed section. Summarize counts by category and remaining gaps in the review. For a Markdown view run `python3 scripts/lesson_curriculum.py TOPIC` or append `--baseline` for the earlier draft.
 
-After assembly, check what the same learner can do in another setting. Report **coverage**, **alignment** and **demonstrated learning** separately. A failed expectation remains visible even if all the prose is present. The script verifies matching rows, excerpts and assessment links. Reviewers still judge depth, completeness of the inventory and learner evidence.
+After assembly, check what the same learner can do in another setting. Report **coverage**, **alignment** and **demonstrated understanding** separately. Identify the reader’s own attribution and whether they could apply the idea. Record volunteered uncertainty even if every expected answer is present. The script verifies matching rows, excerpts and assessment links. Reviewers still judge depth, completeness of the inventory and learner evidence.
 
 [Worked comparison](../../../experiments/context-engineering/lesson-02/curriculum/)

@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from lesson_review import review_inputs
+from reader_review import check_prompt_cues
 import lesson_curriculum as curriculum
 import factory_curriculum as book
 
@@ -79,6 +80,8 @@ def inspect(root, record=None):
                 curriculum.alignment(root, curriculum.inventory(root, flow))
                 if target:
                     book.check_transfer(root, target)
+                    if stage == record and old.get(stage) != files:
+                        check_prompt_cues(json.loads((root / 'reviews/evals.json').read_text()))
             if stage == 'lesson':
                 curriculum.audit(root / curriculum.AUDIT, curriculum.inventory(root, flow),
                                  (root / paths[0]).read_text())
@@ -136,13 +139,13 @@ def main():
                         paths[0], 'check'], check=True)
         lock = root / 'checkpoints.json'
         checkpoints = json.loads(lock.read_text())
-        inputs = review_inputs(root, Path(paths[0]))
-        if 'brief' in checkpoints:
+        inputs = review_inputs(root, Path(paths[0]), recording=recording and 'brief' in checkpoints)
+        if 'brief' in checkpoints and 'diagnosis.json' not in inputs:
             target = book.check_brief(root)
             criterion = book.check_transfer(root, target)
             grades = json.loads((root / 'reviews/grading.json').read_text())
             result = next(g for g in grades['expectations'] if g['text'] == criterion)
-            print(target['id'], 'demonstrated' if result['passed'] else 'not demonstrated',
+            print(target['id'], 'legacy pass' if result['passed'] else 'legacy miss',
                   result['evidence'])
         if recording:
             checkpoints['review'] = inputs

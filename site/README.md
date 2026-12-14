@@ -10,7 +10,7 @@ The website starts a page at each main question. For a reading with several figu
 
 ## Assemble Chapter 1
 
-The [sequence](../lessons/chapter-01/parts.json) lists six individually reviewed readings. Run `python3 scripts/chapter_reading.py lessons/chapter-01 assemble` when they change. Give the assembled chapter and its illustrations to a new reader and record the trial in `reading.md`. Run `python3 scripts/chapter_reading.py lessons/chapter-01 finish FINGERPRINT` with the value printed at assembly. The build verifies the individual lessons, combined text, illustration order and chapter trial.
+Before drafting, reserve the chapter test with [prompt cues](../.github/skills/create-lesson/curriculum.md#2-decide-what-would-count-as-learning) for its two follow-up questions. Keep an existing reservation unchanged during a replay. The [sequence](../lessons/chapter-01/parts.json) lists six individually reviewed readings. Run `python3 scripts/chapter_reading.py lessons/chapter-01 assemble` when they change. Give the assembled chapter and its illustrations to a new reader and record the trial in `reading.md`. Use [the independent grader](../.github/skills/create-lesson/reader-evidence.md) on the three saved answers. Run `python3 scripts/reader_review.py lessons/chapter-01 prepare`, complete `integration-diagnosis.json` and inspect it with `python3 scripts/reader_review.py lessons/chapter-01 report`. Run `python3 scripts/chapter_reading.py lessons/chapter-01 finish FINGERPRINT` with the value printed at assembly. The build verifies the individual lessons, combined text, illustration order and chapter trial.
 
 ## Build from the repository root
 

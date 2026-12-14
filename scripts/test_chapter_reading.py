@@ -65,3 +65,17 @@ class ChapterReadingTest(unittest.TestCase):
                 (self.chapter / 'parts.json').write_text(json.dumps(parts))
                 with self.assertRaisesRegex(ValueError, 'distinct numbered'):
                     reading.collect(self.chapter)
+
+    def test_fresh_chapter_needs_diagnosis_even_with_old_grades(self):
+        (self.chapter / 'integration-diagnosis.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'independent chapter diagnosis'):
+            reading.record(self.chapter, *reading.collect(self.chapter), recording=True)
+
+    def test_replay_preserves_test_and_new_reservation_requires_cues(self):
+        (self.chapter / 'integration-grading.json').unlink()
+        proof = reading.record(self.chapter, *reading.collect(self.chapter), recording=True)
+        self.assertIn('integration-diagnosis.json', proof['trial'])
+        self.assertNotIn('integration-grading.json', proof['trial'])
+        (self.chapter / 'reading.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'prompt cue'):
+            reading.record(self.chapter, *reading.collect(self.chapter), recording=True)

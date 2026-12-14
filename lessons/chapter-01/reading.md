@@ -1,5 +1,7 @@
 # What am I choosing under the box?
 
+[What still needs work?](reader-findings.md) A separate review examined the same answers. The original results follow.
+
 [Read Chapter 1](README.md) · [Find the controls](where-to-look.md) · [Try the two files](evidence/) · [Part I](../../curriculum/)
 
 The [chapter reader](full-reader.md) followed a word in the first drawing. “Open” began as one possible choice and became part of the sentence the model would continue. They later used that idea to explain how supplying a missing line could change an answer. The [model reader](01-model-choice/illustrated-lesson/lesson-reader.md) still wanted help finding a suitable name for deeper reasoning. We added a pointer to GitHub's comparison to the web page and control reference.
