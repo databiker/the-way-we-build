@@ -6,7 +6,7 @@
 
 ## 1 · Decide what kind of answer is needed
 
-- **Concept.** Name it, explain it plainly, show how it works and let the reader try it in the tool they already use. Use an example from the task itself. For context, let the reader choose what goes into a request. Show the same instruction with different context and compare the results. Cover the example and read the explanation again. Can someone still tell what the idea means and why it matters?
+- **Concept or discipline.** Open with the mechanism. Identify the actual inputs and parts, and explicitly define the subject in the opening paragraphs. Teach the engineering choices and how to test them. For recurring agent work, distinguish the inputs that stay fixed, what changes per order, what the harness enforces and how the engineer will measure reliability across runs. Only then give one short example, drawn from the work being taught. Keep extended trials in supporting evidence.
 - **Practice.** When the reader wants to perform a task, start with their actual job and the judgment it requires. Recover what they noticed and what the next run could do. Use the practice project when it fits the question.
 
 Write the reader’s question before consulting the map. Ask the independent reviewer which concepts the reader must already know. If an example requires a second lesson in another field, replace it with a direct demonstration. An application can wait until the concept makes sense.
@@ -40,7 +40,7 @@ Book review covers all six questions below. Preserve the independent findings an
 
 | Review | Concrete evidence |
 | --- | --- |
-| Strategic fit | Read the draft without its title or curriculum ID. What question does the draft answer? Compare this with the reader’s words. For a concept, ask for its meaning, how it works and one implication. For a practice, locate the engineer’s choice. Make the reader perform the skill they came to learn. A task that tests a different subject needs a rewrite. |
+| Strategic fit | Read the draft without its title or curriculum ID. What question does the draft answer? Compare this with the reader’s words. For a concept, ask for its meaning, how it works and one implication. For a practice, locate the engineer’s choice. For a concept, check the sequence before scoring the example. Does the explanation stand on its own with the example removed? Make the reader perform the skill they came to learn. A task that tests a different subject needs a rewrite. |
 | Curriculum | Does the exercise require the assigned capability? Could a subject summary pass it? |
 | Technical | Check the mechanism against primary evidence. Where useful, vary one input. Separate observations from illustrative cases. |
 | Instruction | Can the reader explain a new instance and change course when one fact changes? |

@@ -220,7 +220,8 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson nav ol{overscroll-behavior:contain}
 #lesson :is(h1,h2,h3){scroll-margin-top:6rem}
 @media(min-width:1200px){#lesson h2{scroll-margin-top:7rem}}
-#lesson :is(a,summary):focus-visible{outline-color:#834415;outline-offset:2px}
+#lesson :is(a,summary):focus-visible,#chapter .go:focus-visible{outline-color:#834415;outline-offset:2px}
+#lesson button.plate:focus-visible{outline:3px solid #834415;outline-offset:1px}
 dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 @media(max-width:500px){#lesson nav{padding-inline:4%}#lesson nav ol{font-size:1.05rem}dialog p{font-size:.9rem}}
 .adjacent{display:grid;gap:.55em;max-width:30em;margin:1.25em auto 0;text-align:center;font:italic 1.1rem/1.4 Georgia,serif;color:#624319;text-wrap:balance}
@@ -342,7 +343,7 @@ zoom.onclick=full.onclick=event=>{
  if(enlarged) port.scrollTo(x*full.width-port.clientWidth/2,y*full.height-port.clientHeight/2);
 };
 document.querySelector('#close').onclick=()=>modal.close();
-const menu=document.querySelector('#lesson details');
+const menu=document.querySelector('#lesson nav details');
 const chapterLink=document.querySelector('.leaf .go');
 let bookmark=null, resuming=false;
 const headings=[...document.querySelectorAll('article h1[id],article h2[id]')];

@@ -14,16 +14,16 @@
   },
   "following_lessons": [
     {
-      "topic": "experiments/context-engineering/lesson-02",
-      "opening_paragraphs": 1,
+      "topic": "lessons/context-window",
+      "opening_paragraphs": 3,
       "row_headers": true,
       "art": {
-        "One title, two passages": "objects/cabinet",
-        "What if you call them dummy logins?": "objects/passage",
-        "What does the app actually send?": "objects/notes",
-        "Try one change": "characters/operator-thinking",
-        "Check your prediction": "objects/desk",
-        "Where to look next time": "characters/owl-shelf-curious"
+        "What loads first?": "objects/notes",
+        "Does the order matter?": "objects/passage",
+        "How does the context window work?": "objects/desk",
+        "Where should I put instructions?": "objects/cabinet",
+        "What should survive the next call?": "characters/owl-shelf-curious",
+        "How do I engineer the context?": "characters/operator-thinking"
       }
     }
   ]

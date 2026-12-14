@@ -44,9 +44,9 @@ If the idea came from your own work, use the note to capture the moment you step
 
 ## Create a lesson
 
-For a subject explanation, chapter or illustrated lesson, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](experiments/context-engineering/lesson-plan.md).
+For a subject explanation, chapter or illustrated lesson, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](lessons/context-window/lesson-plan.md) · [Read the illustrated context engineering lesson](lessons/context-window/illustrated-lesson/).
 
-Keep the reader’s question in their own words. Explain a concept directly. Show it in action with a familiar example that needs no separate background. For practical questions, start with the work itself. Then [choose the matching goal](.github/skills/create-lesson/book.md) from the [master curriculum](curriculum/map.csv). Check the [existing material](curriculum/audit.md) first. Each brief identifies what the reader inherits, builds and must demonstrate. See [the context window brief](curriculum/examples/W2.md).
+Keep the reader’s question in their own words. Explain the mechanism and its inputs first. Name the discipline early, teach the engineering decisions and finish with one short example. For practical questions, start with the work itself. Then [choose the matching goal](.github/skills/create-lesson/book.md) from the [master curriculum](curriculum/map.csv). Check the [existing material](curriculum/audit.md) first. Each brief identifies what the reader inherits, builds and must demonstrate. See [the context window brief](curriculum/examples/W2.md).
 
 Before drafting, [map the full explanation to learning goals](.github/skills/create-lesson/curriculum.md). Reserve evidence for each goal and check the text before illustrating. [Compare two drafts against the same inventory](experiments/context-engineering/lesson-02/curriculum/).
 
