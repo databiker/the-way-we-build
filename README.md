@@ -1,12 +1,21 @@
 # The Way We Build
 
-*An illustrated field guide to engineering with AI agents.*
+*An illustrated technical publication about AI engineering.*
 
 ## Why this book exists
 
-You open GitHub Copilot. There’s a box where you can type a request. Before you do, take a look around.
+How does a model use the information we give it? What changes when we add tools, switch models or increase the context window? How can we tell whether a change helps across many runs?
 
-There’s a model selected. There’s something called effort. You can choose where the work runs. You haven’t typed a word yet. Who made all these choices?
+We explain how AI systems work and the choices engineers can make. Look inside one model call, follow an action through the harness, then compare outcomes under different conditions. The illustrations show the mechanisms. Each article stands on its own.
+
+- [Context engineering](lessons/context-window/illustrated-lesson/) looks at what reaches a model, what takes space and what should carry forward.
+- [Anatomy of an agent harness](guides/anatomy-of-an-agent-harness/) shows who controls a run, which parts you can extend and what you can check.
+
+## Produce an article
+
+Start with the original GitHub questions. Group related questions when one explanation can answer them. [The article workflow](.github/skills/create-article/SKILL.md) moves through research, synthesis, writing, technical review, illustration, reader evaluation and publication preparation. Each submission waits for a decision. The original questions and requested comparisons stay visible through review.
+
+## Optional practice in Copilot
 
 **[Part I · What happens when I hit Go?](curriculum/#part-i--what-happens-when-i-hit-go)**
 
@@ -42,6 +51,8 @@ The later practice exercises follow the repair from the user’s complaint throu
 
 ## Request a guide
 
+A guide idea can contribute to an article. Selecting a question does not commit us to a separate page or illustration.
+
 Title the issue `[Guide idea] <question>` or `[Guide update] <question>`. Use three fields in the body.
 
 If the idea came from your own work, use the note to capture the moment you stepped in. What did you notice, and what would you want to happen next time?
@@ -54,7 +65,7 @@ If the idea came from your own work, use the note to capture the moment you step
 
 ## Create a lesson
 
-For a subject explanation, chapter or illustrated lesson, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](lessons/context-window/lesson-plan.md) · [Read the illustrated context engineering lesson](lessons/context-window/illustrated-lesson/).
+For a requested exercise, teaching sequence or existing lesson revision, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](lessons/context-window/lesson-plan.md) · [Read the illustrated context engineering lesson](lessons/context-window/illustrated-lesson/).
 
 Keep the reader’s question in their own words. Explain the mechanism and its inputs first. Name the discipline early, teach the engineering decisions and finish with one short example. For practical questions, start with the work itself. Then [choose the matching goal](.github/skills/create-lesson/book.md) from the [master curriculum](curriculum/map.csv). Check the [existing material](curriculum/audit.md) first. Each brief identifies what the reader inherits, builds and must demonstrate. See [the context window brief](curriculum/examples/W2.md).
 
@@ -66,7 +77,7 @@ The [website workflow](.github/skills/storybook-site/SKILL.md) renders the revie
 
 ## Create a guide
 
-For each guide, add or update one row in the [curriculum audit](curriculum/audit.md). Keep the three-field request above. The producer chooses the mapping. Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
+For an explicitly requested single-image guide, add or update one row in the [curriculum audit](curriculum/audit.md). Keep the three-field request above. The producer chooses the mapping. Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
 Follow the [visual guide](docs/visual-guide.md). Send the research and selected [reference artwork](design/README.md) to the illustrator.
 
@@ -85,4 +96,3 @@ Use the existing work-order branch when one exists. Otherwise, create a guide br
 1. Follow the [image transfer skill](.github/skills/transfer-image-asset/SKILL.md) to commit the verified publication PNG beside the guide’s README in `guides/<guide-id>/`. Link the image from that README and include the sources used.
 2. Verify that the committed image’s Git blob SHA matches the reviewed publication PNG’s Git blob SHA.
 3. Open a pull request against `main` (or the requested base), or update the existing PR for the guide. Show the finished illustration and return the PR link in the same response.
-

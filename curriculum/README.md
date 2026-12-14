@@ -1,5 +1,7 @@
 # The Way We Build
 
+This is the optional practice curriculum. [Engineering articles](../.github/skills/create-article/SKILL.md) take their scope and review criteria directly from their source questions. An exercise here can accompany an article after review.
+
 [Why this book exists](../README.md#why-this-book-exists) · [Questions in reading order](https://github.com/databiker/the-way-we-build/issues/393) · [Master map](map.csv)
 
 ## Part I · What happens when I hit Go?
