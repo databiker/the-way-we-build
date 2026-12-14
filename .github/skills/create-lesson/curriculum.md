@@ -1,6 +1,6 @@
 # From an explanation to a lesson
 
-First review [the engineering brief](book.md). Keep one named operator decision and project check in view through this subject audit.
+First review [the engineering brief](book.md). Keep the original reader question in view. Extract the central explanation before scoring the usefulness of an example. A concept lesson may stand alone. When teaching a method, give the reader control over the very thing being taught. For context engineering, change the input a model receives and compare the responses.
 
 Use [Gareth Manning’s coverage audit](references/education-agent-skills/coverage-audit.md) to compare two different inputs. The full explanation supplies requirements. The lesson supplies coverage. Use his [backwards design unit planner](references/education-agent-skills/backwards-design-unit-planner.md) to connect outcomes to evidence and teaching. The [pinned sources and terms](references/README.md) travel with the workflow. Use the adult reader and the chapter as the audience and scope.
 

@@ -45,6 +45,9 @@ class BookTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'research question'):
             flow.inspect(self.root, 'question')
         question.write_text(self.targets['W2']['research'])
+        with self.assertRaisesRegex(ValueError, 'reader question'):
+            flow.inspect(self.root, 'question')
+        question.write_text(self.targets['W2']['question'] + '\n' + self.targets['W2']['research'])
         flow.inspect(self.root, 'question')
         self.assertEqual(flow.inspect(self.root)[0], 'research')
         path.write_text(path.read_text() + 'Changed scope')
@@ -59,9 +62,16 @@ class BookTest(unittest.TestCase):
         with patch.object(book, 'read_map', return_value=self.targets):
             self.targets['I3']['check'] = 'A different outcome'
             self.assertEqual(flow.inspect(self.root)[0], 'question')
-            self.targets['W1']['artifact'] = 'A different handoff'
+            self.targets['W2']['requires'] = 'W1'
             with self.assertRaisesRegex(ValueError, 'Stale'):
                 flow.inspect(self.root)
+
+    def test_context_needs_no_project(self):
+        self.start()
+        note = (self.root / 'brief.md').read_text()
+        self.assertIn('What is context engineering, and how do I do it?', note)
+        self.assertIn('No earlier exercise required', note)
+        self.assertNotIn('T-17', note)
 
     def test_cannot_drop_brief_or_copy_legacy_flow(self):
         for manifest in (flow.MAPPED, flow.LEGACY):

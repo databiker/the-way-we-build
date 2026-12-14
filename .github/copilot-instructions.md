@@ -1,6 +1,6 @@
 # The Way We Build
 
-Read [Why this book exists](../README.md#why-this-book-exists) before choosing a topic or resuming a draft. Write for the engineer who steps in. Show what they noticed, what they could change for the next run and which judgment they should keep. The examples and curriculum can change as we learn.
+Read [Why this book exists](../README.md#why-this-book-exists) before choosing a topic or resuming a draft. Answer the reader’s actual question. Teach a concept directly before applying it. For a practical task, show what the engineer noticed and what they could change for the next run. The examples and curriculum can change as we learn.
 
 - Start with the reader’s question. After reading this guide, what can the operator understand well enough to make a better decision?
 - Challenge assumptions, including our own. Check claims against primary sources and cite the evidence.

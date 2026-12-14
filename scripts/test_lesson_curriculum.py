@@ -27,7 +27,8 @@ class MappingTest(unittest.TestCase):
                 if stage == 'brief':
                     path.write_text(path.read_text() + 'The case isolates a lookup error before the next handoff.')
                 elif stage == 'question':
-                    path.write_text(flow.book.read_map()['W2']['research'])
+                    target = flow.book.read_map()['W2']
+                    path.write_text(target['question'] + '\n' + target['research'])
                 else:
                     path.write_text(stage)
         self.goals = [['A', 'documentation', 'Trace a search', 'here', 'needed now'],

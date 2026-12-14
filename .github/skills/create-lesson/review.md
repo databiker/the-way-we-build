@@ -1,6 +1,6 @@
 # Review a lesson
 
-Start with the [book-level review](book.md) before researching an engineering lesson. At assembly, evaluate the operator decision against the original project task and report its outcome separately.
+Start with the [book-level review](book.md) before researching an engineering lesson. First ask a fresh reader what the lesson taught. Compare their answer with the original question before application testing. If the reader mainly learned the example, return to writing. Ask what the reader got to change. A context engineering lesson should let them change context. Report understanding and application separately.
 
 Use [pinned tools and licenses](references/). Keep one folder called `reviews/` beside the topic's `flow.json`. This [worked example](../../../experiments/context-engineering/reviews/) contains the handoffs. For a shorter request use only the relevant rows. A finished illustrated lesson uses all five.
 

@@ -73,6 +73,8 @@ def inspect(root, record=None):
             if stage == 'question' and target:
                 if not any(target['research'] in (root / p).read_text() for p in paths):
                     raise ValueError('Anchor the research question in the selected book brief')
+                if not any(target['question'] in (root / p).read_text() for p in paths):
+                    raise ValueError('Keep the reader question alongside the research question')
             if stage == 'curriculum':
                 curriculum.alignment(root, curriculum.inventory(root, flow))
                 if target:

@@ -44,9 +44,8 @@ def brief(code, targets=None):
     row = targets[code]
     inputs = [f"{item} · {targets[item]['artifact']}" for item in row['requires'].split()]
     lines = [f"# {code} · {row['question']}", row['chapter'],
-             "Help a maintainer operate an engineering agent factory from an issue to an independently reviewed change.",
-             "Project · Support ticket T-17 and its controls in curriculum/project/",
-             "Bring · " + (' / '.join(inputs) or 'The starter application and the user report'),
+             "Answer the reader’s question first. Use familiar examples only where they clarify the idea.",
+             "Bring · " + (' / '.join(inputs) or 'No earlier exercise required'),
              "Operator decision · " + row['decision'],
              "Produce · " + row['artifact'],
              "Demonstrate · " + row['check'],
