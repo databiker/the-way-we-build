@@ -103,3 +103,7 @@ Decisions against intent: retained foundational mechanism detail despite the edi
 ## Revision 6 · acceptance and stopping rule
 
 Targeted independent regression reviews of exact revision `6c8f3b3142d02262b265879b76840dcd498052e5` returned ACCEPT for technical (source-packet scope), editorial and both illustrations. A fresh reader independently identified the capability/dependability distinction; a separate grader passed all four reserved checks. See [round 3](reviews/round-3/) and [content-bound acceptance receipt](acceptance.json). The reader still asks about reasoning, independent checks and context selection: these are subsequent investigations, not blocking defects. Stop the chapter revision loop. The operator authorized publishing this chapter on Pages. This is an editorial baseline, not a claim of human validation, independent source retrieval by the reviewer, or four independently executed research skills.
+
+## Revision 7 · Workshop diagram
+
+The [system diagram](system.png) now serves as the [reference for in-page diagrams](../../../design/README.md#workshop-diagrams). Brass pipes carry the actual branches. A direct answer bypasses tool execution, both routes reach review and the retry pipe returns to the first step. The [diagram review](reviews/system-diagram.md) records the changes, independent readings and remaining phone-size limitation. The prior chapter and reader results remain the baseline for unchanged material.

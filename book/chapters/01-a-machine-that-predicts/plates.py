@@ -1,4 +1,4 @@
-"""Regenerate the two technical illustrations for Chapter 1 with DejaVu Serif."""
+"""Regenerate the token diagram with DejaVu Serif. The system diagram uses system.svg."""
 
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -79,7 +79,7 @@ def save(im, path):
     im.convert("RGB").save(path, optimize=True)
 
 
-def plates():
+def generation():
     im, d = frame(
         "A machine that predicts", "What changes at inference, and what stays fixed"
     )
@@ -129,69 +129,7 @@ def plates():
     arrow(d, [(161, 1203), (48, 1203), (48, 338), (66, 338)])
     center(d, 561, 1300, "Repeat until an end token or runtime stop.", 29, True)
     save(im, CH / "generation.png")
-    im, d = frame(
-        "From prediction to dependable work",
-        "The model is a component, not the entire system",
-    )
-    panel(d, (70, 203, 1052, 412))
-    art(im, "objects/notes", (92, 220, 365, 379))
-    d.text((397, 240), "1. Supply intent and context", font=font(31, True), fill=INK)
-    for i, s in enumerate(
-        ["Choose the information available", "to the model on this call."]
-    ):
-        d.text((397, 299 + i * 39), s, font=font(25), fill=INK)
-    arrow(d, [(561, 412), (561, 444)])
-    panel(d, (70, 444, 1052, 650))
-    art(im, "objects/model", (126, 453, 331, 637))
-    d.text((397, 480), "2. Produce a proposal", font=font(31, True), fill=INK)
-    for i, s in enumerate(
-        [
-            "The model generates an output",
-            "or a requested action.",
-            "Direct answer → check evidence",
-        ]
-    ):
-        d.text((397, 530 + i * 33), s, font=font(23), fill=INK)
-    arrow(d, [(561, 650), (561, 682)])
-    d.text((585, 650), "Tool request", font=font(19), fill=INK)
-    arrow(d, [(70, 548), (49, 548), (49, 1020), (70, 1020)])
-    panel(d, (70, 682, 1052, 890))
-    art(im, "objects/apron", (144, 694, 325, 877))
-    d.text((397, 716), "3. Control tool execution", font=font(31, True), fill=INK)
-    for i, s in enumerate(
-        [
-            "Check permission before acting.",
-            "Allowed → tool → observed result",
-            "Denied → record denial; no action",
-        ]
-    ):
-        d.text((397, 766 + i * 34), s, font=font(23), fill=INK)
-    arrow(d, [(561, 890), (561, 922)])
-    panel(d, (70, 922, 1052, 1130))
-    art(im, "characters/operator-inspecting", (132, 932, 337, 1117))
-    d.text((397, 957), "4. Check the evidence", font=font(31, True), fill=INK)
-    for i, s in enumerate(
-        ["Check answer, result or denial.", "Code, model or person vs criteria."]
-    ):
-        d.text((397, 1015 + i * 39), s, font=font(25), fill=INK)
-    arrow(d, [(561, 1130), (561, 1151), (231, 1151), (231, 1170)])
-    arrow(d, [(561, 1151), (561, 1170)])
-    arrow(d, [(561, 1151), (891, 1151), (891, 1170)])
-    panel(d, (70, 1170, 392, 1280), "#e0ead9")
-    panel(d, (400, 1170, 722, 1280), "#f4dfc9")
-    panel(d, (730, 1170, 1052, 1280), "#f4dfc9")
-    center(d, 231, 1189, "Accept", 29, True)
-    center(d, 231, 1233, "Criteria met", 22)
-    center(d, 561, 1189, "Hold", 29, True)
-    center(d, 561, 1233, "Fail or unsure; stop", 20)
-    center(d, 891, 1189, "Retry", 29, True)
-    center(d, 891, 1233, "Fail or unsure; retry safely", 19)
-    arrow(d, [(891, 1280), (891, 1300), (1070, 1300), (1070, 305), (1052, 305)])
-    center(
-        d, 561, 1330, "Hold or escalate when unresolved; retry with new evidence.", 21
-    )
-    save(im, CH / "system.png")
 
 
 if __name__ == "__main__":
-    plates()
+    generation()

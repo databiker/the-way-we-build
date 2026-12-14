@@ -83,15 +83,16 @@ button{font:inherit;cursor:pointer}
 .plate{display:block;padding:0;background:none;border:0;color:var(--brown);font-size:.85em;margin:3em auto 0;cursor:zoom-in}
 .plate img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;margin-bottom:.4em}
 article .caption{text-align:center;font-size:.93em;line-height:1.4;margin-top:0}
-dialog{padding:0;border:none;background:var(--navy);color:var(--paper);max-width:98vw;max-height:98dvh}
+dialog{padding:0;border:none;background:var(--navy);color:var(--paper);max-width:98vw;max-height:98vh;max-height:98dvh}
 dialog::backdrop{background:#0a172be8}
-dialog[open]{display:flex;flex-direction:column;width:96vw;height:96dvh}
+dialog[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;width:96vw;max-width:96%;height:96vh;height:96dvh}
 dialog header{display:flex;align-items:center;flex-wrap:wrap;font-size:1.05rem}
 dialog #close{margin-left:auto}
 dialog div{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
 dialog .wide{height:auto}
 dialog #key{max-height:25dvh;overflow:auto}
 @media(max-width:500px){dialog header button{padding-inline:10px}}
+@media(max-width:400px){dialog header button{font-size:15px;padding:10px 7px}}
 dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 dialog .large{height:auto;cursor:zoom-out}
 dialog button{color:inherit;border:none;padding:10px 20px;background:transparent}

@@ -4,7 +4,7 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 ## Brief the illustrator
 
-Choose the individual images that carry this page. Send those originals with the research and explain what each represents. For example, a page about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
+For an in-page diagram, start with the [workshop diagram reference](#workshop-diagrams). Choose the individual images that carry this page. Send those originals with the research and explain what each represents. For example, a page about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
 
 The reader is the operator. Let them see the evidence and make the decision. A pencil marking a work order or two records laid side by side can put them at the bench. Bring in [the Operator](#the-operator) when seeing what he chooses or changes helps the reader make that decision.
 
@@ -67,6 +67,18 @@ Send the illustrator the individual pose that fits the moment. Adapt the prop to
 ## Reading pages
 
 Use one storybook reading-page shell for the publication: section title, an illustrated header, the explanation and its in-body teaching figures, a short takeaway with the owl and scroll, then the page-turn controls. Paint a scene that shows the relationship the reader should notice on that page. Use the shared assets as visual references. Keep each original PNG in the chapter’s `scenes/` directory. The parchment, typography, borders, spacing, and takeaway treatment do not vary by subject. Decorative header art does not substitute for a mechanism diagram. Keep the takeaway in HTML text, not baked into artwork; it should preserve a central distinction supported by the section rather than add a new claim or force a practical recommendation. Each entry in `page-design.json` records the scene, its SHA-256 digest, alt text and takeaway. Preserve source content and review changes to takeaway wording against it.
+
+## Workshop diagrams
+
+Use [From prediction to dependable work](../book/chapters/01-a-machine-that-predicts/system.png) as the visual reference for diagrams inside a chapter. Send the finished image with the passage and the shared artwork for the subject. The [editable SVG](../book/chapters/01-a-machine-that-predicts/system.svg) shows how to assemble the illustration.
+
+[<img src="../book/chapters/01-a-machine-that-predicts/system.png" width="560" alt="Chapter 1 workshop diagram showing the direct answer, tool permission check, evidence review and safe retry loop">](../book/chapters/01-a-machine-that-predicts/system.png)
+
+Draw a page the Operator could open in the workshop manual. In this example, follow the brass pipe from the clockwork brain. A direct answer bypasses the apron. A tool request passes through the permission check. Both reach the Operator for review. Only the retry pipe returns to the work order.
+
+- Draw the relationship first. Use pipes for routes, junctions for branches and arrows for direction. Use the [gear bezel](objects/diagram-gear.png) to frame a meaningful step. Choose a different arrangement when the subject calls for a comparison or a cutaway.
+- Use the [stitched manual page](backgrounds/manual-page.png), dark serif headings, ink-blue labels and brass details to connect the diagram to the chapter. Keep labels, numbers and connections editable. Preserve the high-resolution master for zoom.
+- Check the paths at reading size. Ask a fresh reader to trace each branch, including where it stops. Check small labels on a phone and in the enlarged view.
 
 ## Draw the page
 

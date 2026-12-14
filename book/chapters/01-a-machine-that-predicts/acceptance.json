@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "candidate": "6c8f3b3142d02262b265879b76840dcd498052e5",
+  "candidate": "c17567074c7799c5ce32c9e2c2dd9f61fba26186",
   "disposition": "ACCEPT",
-  "scope": "Chapter opening baseline; independent model sessions; technical review against supplied primary-source packet; not independent human validation or full research skill execution.",
+  "scope": "Round 3 covers the baseline chapter and its four reader checks. The later focused review covers the revised system diagram and alt text. Independent model reviews, not human comprehension testing.",
   "artifacts": {
-    "book/chapters/01-a-machine-that-predicts/README.md": "ae223458f05d8650019c1b4a50b45d98b01e65d3b5c8065349010b4ddc9f25ed",
+    "book/chapters/01-a-machine-that-predicts/README.md": "6d40a24435a05822f7a6a47e73d3105e1d7d88e672256163e10951ac8d55e351",
     "book/chapters/01-a-machine-that-predicts/generation.png": "ab5c5c03f6bd37bea9a434d6b4b837bd356e7db02753d5397005becc41894009",
-    "book/chapters/01-a-machine-that-predicts/system.png": "a131e8f0ef27e51d3e98503602e4481ee0992549371f0b895b1be0ba6999863f",
+    "book/chapters/01-a-machine-that-predicts/system.png": "329db8a7d1c3cf267798138a48e6af685f876e9c28f95509c49c78723fe8fbcb",
     "design/places/workshop.png": "82eea45a26d2b2b69c23ac5d187dafd996d9e5f0837dccba3210106040fa6879"
   },
   "evidence": {
@@ -27,7 +27,8 @@
     "book/chapters/01-a-machine-that-predicts/reviews/round-3/technical.response.txt": "f1856c20b808198e568feab75d9e122f772b3bb4364cf86e238d64d390529c8f",
     "book/chapters/01-a-machine-that-predicts/reviews/round-3/visual.json": "055141c7d29d3884730b849d181eefdd52623ff8163b815020dcc94b163aadab",
     "book/chapters/01-a-machine-that-predicts/reviews/round-3/visual.prompt.txt": "101cee209b37fb8d7cb2484147c9cd10f473d1b6613914ff7a464bd562f978f8",
-    "book/chapters/01-a-machine-that-predicts/reviews/round-3/visual.response.txt": "3339337c4f4be4169f8badfd849ca218413e59582c2a9348330cb63865a943cd"
+    "book/chapters/01-a-machine-that-predicts/reviews/round-3/visual.response.txt": "3339337c4f4be4169f8badfd849ca218413e59582c2a9348330cb63865a943cd",
+    "book/chapters/01-a-machine-that-predicts/reviews/system-diagram.md": "f3c3b76b50bd5ce90b4a7160b0f0b72bccc9c4e12411d929d6158037c87b60ad"
   },
   "checks": {
     "technical": "ACCEPT",
@@ -35,5 +36,6 @@
     "visual": "ACCEPT",
     "reader_passed": 4,
     "reader_total": 4
-  }
+  },
+  "baseline_candidate": "6c8f3b3142d02262b265879b76840dcd498052e5"
 }
