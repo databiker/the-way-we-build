@@ -8,8 +8,13 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / 'curriculum/map.csv'
 FIELDS = 'id chapter requires question decision artifact check misconception research'.split()
-CHAPTERS = ['The Operator', 'The Worker', 'The Work', 'The Workshop',
-            'The Factory', 'Continuous Improvement']
+PART_ONE = ['Before I type anything',
+            'I hit Go',
+            'It’s doing things',
+            'What am I looking at?',
+            'What happens if I change something?']
+CHAPTERS = PART_ONE + ['The Operator', 'The Worker', 'The Work', 'The Workshop',
+                       'The Factory', 'Continuous Improvement']
 
 
 def read_map(path=None):

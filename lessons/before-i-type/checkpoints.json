@@ -1,0 +1,22 @@
+{
+  "brief": {
+    "brief.md": "3782ed9ed7ccf7c994c561f7a9abf4a8996f5a982cbf0064a08654094d22f5fb"
+  },
+  "question": {
+    "question.md": "c5fc78f4bd8d476ac66795bf921474363671d7a5d326ede8f30dc68734e405bd"
+  },
+  "research": {
+    "research.md": "4d8da5393b11afbf44dade57105835378304b2a1e29c1a5044b0a39dd97f97fe"
+  },
+  "synthesis": {
+    "synthesis.md": "13a32e82e4f119fd6fa28db4f9cfb9d9f956d148d3f50dcde537b622856d5863"
+  },
+  "documentation": {
+    "documentation.md": "035004fcf6e7d8a11cd478368c4e849ac92f1dafd1ced68f45119f2dbe044e84"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "98c14d5a69ffe98e2e75d52ceeb51ef224626822c96eb6cab41fa8d674f8bf0f",
+    "reviews/evals.json": "f43120b683673811c66e72edab20178fc5a044166badf5815d29a7e45b420f7e",
+    "reviews/controls.md": "09d4cabb124bf480f785d12eb4a079428d1eecf3f5c8ed40df98178084af3fd6"
+  }
+}
