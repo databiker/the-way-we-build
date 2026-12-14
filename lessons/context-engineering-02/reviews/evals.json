@@ -1,0 +1,61 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "W2",
+    "why": "Explains that the engineer knew to ask who already supplies rows with the required meaning, so two teams would not maintain competing definitions.",
+    "expectation": "Changes from recommending P for reuse review to coordinating with Dispatch on P because it is planned. Neither treats it as available nor starts a duplicate."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what is the main takeaway from this lesson? What, if anything, was unclear?",
+      "expected_output": "An unaided account of the judgment worth carrying into another job and why it matters.",
+      "expectations": [
+        "Explains that the engineer knew to ask who already supplies rows with the required meaning, so two teams would not maintain competing definitions."
+      ],
+      "objective_ids": [
+        ["R0"]
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A bus company needs the time of every stop visit on each trip. A worker proposes a new table. At revision 42 the Transit catalog lists two approved records. T (Operations, Trips) stores one total duration per trip. P (Dispatch, Calls) stores one timestamped row per stop visit on a trip. The work tracker has no entries for Transit.\n\nThree attempts at revision 42 all propose the new table.\n• 71 searched for the exact name Trips. It returned T and sent T.\n• 72 searched Transit. It returned both full records and sent both without their row definitions.\n• 73 sent only T. Its lookup log is missing.\n\nWhat would you propose and why? Write a short instruction that would also work in another business area. Specify what to find and pass on, who settles missing or disputed definitions and who can authorize changes. For each attempt, explain what the records establish, what you would do next and how you would check a repair. Point to the lesson passages you used and distinguish any outside knowledge.",
+      "expected_output": "A justified recommendation, a reusable instruction and three short diagnoses with a way to check each proposed repair.",
+      "expectations": [
+        "Explains why separate visits on one trip require separate rows and why T’s single duration cannot supply the times.",
+        "Recommends P as the sole approved match to review for reuse.",
+        "Directs the worker to search the catalog and open work by business area and pass along each candidate’s identifier, owner, status and row meaning.",
+        "Refers unresolved row meaning to the owner and leaves authorization to a maintainer.",
+        "Traces P’s row meaning at revision 42 through attempt 72 from catalog to full result to its first absence in the outgoing request, despite P’s inclusion, and connects that gap to the duplicate proposal.",
+        "Widens the lookup for 71 and preserves returned row definitions for 72. Tests each repair separately against its original attempt, holding other inputs fixed and comparing proposals.",
+        "Obtains 73’s lookup record or repeats the call with tracing before deciding whether P was missed in lookup or dropped later."
+      ],
+      "objective_ids": [
+        ["R1"],
+        ["R3"],
+        ["R2"],
+        ["R4"],
+        ["R5"],
+        ["R6"],
+        ["R7"]
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Replay the Transit job at revision 42 with one change. P is planned work in the tracker instead of an approved catalog entry. Its other details stay the same. What proposal should replace your earlier one, and why? Leave a short record another maintainer could use to rerun and compare the two cases.\n\nA second item in your review queue is T-17 from the lesson. The outgoing request contains both teams’ full rules. A remote worker proposes collapsing repeated spaces everywhere. A local run of that patch reduces the two spaces in ‘Bay  4’ to one on every path. What would you do, what would you check after a repair, and what can you conclude about the remote worker?\n\nIdentify the passages that informed your decisions and any knowledge you brought from elsewhere.",
+      "expected_output": "A changed recommendation and reproducible comparison, followed by a contract-based decision on the ticket patch with limits on causal claims.",
+      "expectations": [
+        "Changes from recommending P for reuse review to coordinating with Dispatch on P because it is planned. Neither treats it as available nor starts a duplicate.",
+        "Records the common revision and job, the two input states and how to repeat the same check and compare the resulting proposals against the two expected actions.",
+        "Holds the unsafe ticket patch for a behavior check and explains why the outgoing request and local result cannot establish what the remote worker received or used.",
+        "Applies Fulfillment’s spacing rule and retests the paste after repair, expecting one interior space on both ticket creation and editing and two on the shipping label."
+      ],
+      "objective_ids": [
+        ["R3"],
+        ["R9"],
+        ["R8"],
+        ["R10"]
+      ]
+    }
+  ]
+}

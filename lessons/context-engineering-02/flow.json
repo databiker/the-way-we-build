@@ -1,0 +1,39 @@
+{
+  "brief": [
+    "brief.md"
+  ],
+  "question": [
+    "question.md"
+  ],
+  "research": [
+    "research.md",
+    "replay.py",
+    "test_replay.py",
+    "worker.md",
+    "../../experiments/context-engineering/lesson-02/evidence.md",
+    "../../experiments/context-engineering/lesson-02/replay.py",
+    "../../curriculum/project/review/replay.py"
+  ],
+  "synthesis": [
+    "synthesis.md"
+  ],
+  "documentation": [
+    "documentation.md"
+  ],
+  "curriculum": [
+    "curriculum/requirements.csv",
+    "reviews/evals.json",
+    "reviews/controls.md"
+  ],
+  "plan": [
+    "lesson-plan.md",
+    "curriculum/design.md"
+  ],
+  "lesson": [
+    "section.md"
+  ],
+  "visuals": [
+    "visual-plan.md",
+    "placement.json"
+  ]
+}
