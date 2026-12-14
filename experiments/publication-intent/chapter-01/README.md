@@ -2,8 +2,6 @@
 
 *Why we are writing The Way We Build.*
 
-![The workshop, with a worker, tools, instructions and an inspection press.](../../../design/places/workshop.png)
-
 We have machines that can write software, interpret documents, investigate problems and produce things that previously required a person to do the work. We can describe what we want in language, give the machine access to information and tools, and watch it attempt the task.
 
 Sometimes the result is extraordinary. Sometimes it is wrong.
@@ -13,6 +11,8 @@ That would be a manageable limitation if all we wanted was a helpful conversatio
 A demonstration that a machine **can** do something is not evidence that we can **depend** on it to do that thing.
 
 That is the problem this publication exists to explore.
+
+![The workshop, with a worker, tools, instructions and an inspection press.](../../../design/places/workshop.png)
 
 ## A different kind of machine
 
@@ -28,15 +28,13 @@ It is worth understanding what that actually means.
 
 ## What is an LLM doing?
 
-![The clockwork model from our design language. It represents learned computation, not a literal depiction of neural network internals.](../../../design/objects/model.png)
+Before a model can respond, text is converted into small units called **tokens**. A token can be a word, part of a word, punctuation or another unit in the model's vocabulary. Each token is represented by an integer ID; inside the model, those IDs are mapped to numerical vectors.
 
-Before a model can respond, text is converted into small units called **tokens**. A token can be a word, part of a word, punctuation or another unit in the model's vocabulary.
+In a common architecture called a **transformer**, layers of learned mathematical operations transform those representations. A mechanism called attention lets the representation of one token incorporate information from other tokens it is allowed to attend to. Other operations transform those representations further. The result at the current position is a set of scores, one for each possible next token in the vocabulary.
 
-Inside the model, tokens are represented as numbers. In a common architecture called a **transformer**, layers of learned mathematical operations transform those representations. A mechanism called attention lets the representation of one token incorporate information from other tokens it is allowed to attend to. Other operations transform those representations further. The result at the current position is a set of scores, one for each possible next token in the vocabulary.
+These scores, called logits, can be converted into a probability distribution: probabilities that sum to one over the vocabulary. A generation procedure selects a token, adds it to the sequence and repeats until it stops. That is why earlier generated tokens can influence later ones, and why changing the supplied context can change the output even when the model's weights stay the same.
 
-These scores, called logits, can be converted into a probability distribution: relative likelihoods for possible continuations. A generation procedure selects a token, adds it to the sequence and repeats until it stops. That is why earlier generated tokens can influence later ones, and why changing the supplied context can change the output even when the model's weights stay the same.
-
-![The autoregressive generation loop: context and learned parameters determine scores for possible next tokens; a decoding procedure selects one, appends it, and repeats.](generation.svg)
+![The autoregressive generation loop: context and learned parameters determine scores for possible next tokens; a decoding procedure selects one, appends it, and repeats.](generation.png)
 
 This is the basic generation mechanism of an autoregressive language model. It does not describe every form of language model, the entire training pipeline or every feature of a modern AI product.
 
@@ -76,7 +74,7 @@ The model is not the whole machine we interact with.
 
 An application can assemble information for the model to use. It can expose tools that read files, run programs and make changes. It can preserve the state of a task between calls. It can check what actually happened, decide whether to continue and stop when something is wrong.
 
-![The boundary between model generation and the engineered system: the model proposes an output or action; the runtime executes allowed actions, gathers evidence, and checks the result.](system.svg)
+![The boundary between model generation and the engineered system: the model proposes an output or action; the runtime executes allowed actions, gathers evidence, and checks the result.](system.png)
 
 A model might propose a change to a piece of software. A tool can apply that change. A test can check specified behavior. The application can prevent deployment when the test fails.
 
@@ -92,7 +90,7 @@ The question is not hypothetical. Organizations developing and deploying these s
 
 OpenAI's February 2026 [harness engineering report](https://openai.com/index/harness-engineering/) describes an internal software project in which engineers concentrated on the environment, tools, constraints and feedback needed to enable coding agents. The case is useful evidence that model capability alone did not supply everything required for the work. It is one project's experience, not a universal claim about productivity.
 
-In November 2026, OpenAI [reported internal measurements](https://openai.com/index/research-acceleration-jagged-frontier/) of autonomous agent success across research tasks. The task-level estimates included 79% for monitoring training runs, 35% for launching training runs and 25% for inference and serving code. Those are results from a specific internal setting, not performance promises for other organizations or future models. But notice the difference between the categories: a single claim about how capable the agent is would conceal the very variation an engineer needs to understand.
+In November 2026, OpenAI [reported internal measurements](https://openai.com/index/research-acceleration-jagged-frontier/) of autonomous agent success across research tasks. The estimated autonomous success rates were 79% for monitoring training runs, 35% for launching training runs and 25% for writing inference and serving code. Those are results from a specific internal setting, not performance promises for other organizations or future models. But notice the difference between the categories: a single claim about how capable the agent is would conceal the very variation an engineer needs to understand.
 
 Dependability must therefore be defined against the work and its conditions. We need to know what counts as success, how often it occurs, what happens when it does not, and what consequences a mistake can have. A system might tolerate imperfect first attempts if it reliably detects and corrects them. Conversely, a high average success rate can be inadequate for a task where undetected failure has serious consequences.
 
