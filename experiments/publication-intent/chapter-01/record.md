@@ -55,3 +55,7 @@ Reserve before independent reader review: give the assembled chapter alone, with
 The stage trace shows how intent shaped actual choices, but not that it improved quality relative to the previous version. That requires fresh readers comparing both candidates under the same neutral questions. Keep this candidate on the draft PR. Do not publish or merge it.
 
 Factory finding: pinned skills on historical branches and unavailable execution runtimes make actual independent research execution hard to reproduce. Treat that as an engineering gap, not a reason to label manual work as full execution.
+
+### Mechanical validation
+
+Fresh sparse checkout of `97255c5e4917e188dbdd891469e16a8213681d8f`: all five local chapter links resolved (workshop, model, two diagrams, record); both SVG documents parsed with Python ElementTree and declared viewBoxes. Exit 0. These checks establish file integrity only, not rendering, independent comprehension or editorial quality.
