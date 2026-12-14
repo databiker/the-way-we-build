@@ -95,7 +95,6 @@ dialog #close{margin-left:auto}
 dialog div{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
 dialog .wide{height:auto}
 dialog #key{max-height:25dvh;overflow:auto}
-dialog button[aria-pressed=true]{color:var(--gold);text-decoration:underline}
 @media(max-width:500px){dialog header button{padding-inline:10px}}
 dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 dialog .large{height:auto;cursor:zoom-out}
@@ -221,6 +220,10 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson nav li+li{border-top:1px solid #c4924977}
 #lesson nav li:has(a[href="#try-one-change"]){border-top:2px solid var(--brown);margin-top:.4em}
 #lesson nav ol{overscroll-behavior:contain}
+#lesson nav .reading-aid{list-style:none;font-style:italic}
+#lesson nav .reading-aid:has([href="#before-you-hit-go"]){border-top:3px double var(--brass)}
+#lesson .lookup summary{scroll-margin-top:6rem}
+article h2.opening-subhead{font-size:1.27em}
 #lesson :is(h1,h2,h3){scroll-margin-top:6rem}
 @media(min-width:1200px){#lesson h2{scroll-margin-top:7rem}}
 #lesson :is(a,summary):focus-visible,#chapter .go:focus-visible{outline-color:#834415;outline-offset:2px}
@@ -254,7 +257,7 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 <p>{{subtitle}}</p>
 <div class="frame"><img src="art/places/factory.webp" alt="A sunlit wooden workshop filled with brass machinery, tools and shelves of drawings."></div>
 <a href="#chapter" class="open" aria-label="Open the guide">Open the guide</a>
-<div class="shortcuts"><a href="#lesson">Skip to lesson</a>{{library}}</div>
+<div class="shortcuts"><a href="#lesson">Skip to {{reading}}</a>{{library}}</div>
 </section>
 <section id="chapter" hidden>
 <div class="scene"><img src="art/places/workshop.webp" alt="A brass worker studies a drawing at a sunlit workshop desk."></div>
@@ -262,7 +265,7 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 <h1><small>{{number}}</small> {{chapter}}</h1>
 <img alt="" src="art/characters/robot.webp">
 <p>{{title}}</p>
-<a class="go" href="#lesson">Read lesson {{lesson_number}} <i class="arrow"></i></a>
+<a class="go" href="#lesson">Read {{reading}} <i class="arrow"></i></a>
 <div class="adjacent">{{adjacent}}</div></div>
 </section>
 <section id="lesson" hidden>
@@ -271,7 +274,7 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 <details hidden><summary>Sections</summary><ol></ol></details>
 <a href="#cover">Cover</a>
 </nav>
-<div class="folio">{{number}} &nbsp;·&nbsp; Lesson {{lesson_number}}</div>
+<div class="folio">{{number}}{{folio}}</div>
 <article>{{article}}</article>
 {{help}}
 {{ending}}
@@ -280,7 +283,7 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 </section>
 </main>
 <dialog aria-label="Illustration" aria-describedby="key">
-<header><button id="width" aria-pressed="false">Fit width</button><button id="zoom">Zoom in</button><button id="close">Close</button></header>
+<header><button id="width">Fit width</button><button id="zoom">Zoom in</button><button id="close">Close</button></header>
 <p id="key"></p>
 <p id="loading" role="status"></p><button id="retry" hidden>Retry diagram</button>
 <p id="pan" hidden>Scroll, swipe or focus the diagram and use the arrow keys.</p>
@@ -312,7 +315,6 @@ retryImage.onclick=()=>{
 function sizeDiagram(mode){
  full.className=mode;
  zoom.textContent=mode==='large'?'Fit diagram':'Zoom in';
- fitWidth.setAttribute('aria-pressed',String(mode==='wide'));
  fitWidth.textContent=mode==='wide'?'Fit diagram':'Fit width';
  pan.hidden=!mode;
  port.scrollTo(0,0);
@@ -384,8 +386,9 @@ zoom.onclick=full.onclick=event=>{
 document.querySelector('#close').onclick=()=>modal.close();
 const menu=document.querySelector('#lesson nav details');
 const chapterLink=document.querySelector('.leaf .go');
+const coverLink=document.querySelector('#cover a[href="#lesson"]');
 let bookmark=null, resuming=false;
-const headings=[...document.querySelectorAll('article h1[id],article h2[id]')];
+const headings=[...document.querySelectorAll('article h1[id],article h2[id]:not(.opening-subhead)')];
 const links=headings.map(heading=>{
  const link=document.createElement('a'),item=document.createElement('li');
  link.href='#'+heading.id;link.textContent=heading.textContent;
@@ -394,6 +397,16 @@ const links=headings.map(heading=>{
  else heading.replaceChildren(link.cloneNode(true));
  return link;
 });
+const lookup=document.getElementById('copilot-controls');
+if(lookup){
+ for(const [id,label] of [['before-you-hit-go','Before you hit Go'],[lookup.id,lookup.querySelector('summary').textContent]]){
+  if(!document.getElementById(id)) continue;
+  const item=document.createElement('li'),link=document.createElement('a');
+  item.className='reading-aid';
+  link.href='#'+id;link.textContent=label;
+  item.append(link);menu.querySelector('ol').append(item);
+ }
+}
 menu.hidden=!links.length;
 function readingHeading(){
  // A short final section can reach the end of the page before its title reaches the nav.
@@ -420,11 +433,12 @@ document.addEventListener('click',event=>{
  if(!menu.contains(event.target)) menu.open=false;
  const link=event.target.closest('a');
  if(!link) return;
- if(link.hash==='#chapter' && !document.getElementById('lesson').hidden){
+ if(['#chapter','#cover'].includes(link.hash) && !document.getElementById('lesson').hidden){
   bookmark=scrollY>100 ? {y:scrollY,heading:readingHeading()} : null;
-  chapterLink.firstChild.nodeValue=(bookmark?'Resume':'Read')+' lesson {{lesson_number}} ';
+  coverLink.textContent=(bookmark?'Resume':'Skip to')+' {{reading}}';
+  chapterLink.firstChild.nodeValue=(bookmark?'Resume':'Read')+' {{reading}} ';
  }
- resuming=link===chapterLink && !!bookmark;
+ resuming=(link===chapterLink || link===coverLink) && !!bookmark;
  remember();
  if(link.hash && link.hash===location.hash && link.pathname===location.pathname) {
   event.preventDefault();show(false);
@@ -440,7 +454,10 @@ window.addEventListener('pagehide',remember);
 function show(restore){
  modal.close();menu.open=false;
  const target=document.getElementById(location.hash.slice(1));
- const section=target?.matches('article :is(h1,h2,h3)') ? target : null;
+ const help=lookup && target===lookup;
+ if(help) lookup.open=true;
+ const section=help ? lookup.querySelector('summary') :
+   target?.matches('article :is(h1,h2,h3)') ? target : null;
  const id=section?'lesson':target && ['lesson','chapter'].includes(target.id)?target.id:'cover';
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==id);
  const title=document.querySelector('#'+id+' h1');
@@ -448,7 +465,8 @@ function show(restore){
  const resume=resuming && id==='lesson' && !section ? bookmark : null;
  resuming=false;
  const h=section||resume?.heading||title;
- h.tabIndex=-1;h.focus({preventScroll:true});
+ if(!help) h.tabIndex=-1;
+ h.focus({preventScroll:true});
  if(resume) scrollTo(0,resume.y);
  else if(restore && id==='lesson' && Number.isFinite(history.state?.y)){
   const saved=history.state;

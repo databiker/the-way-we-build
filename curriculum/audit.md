@@ -48,7 +48,13 @@ Each row gives the primary teaching destination. **Use** means teach the existin
 
 | Existing lesson | Target | Decision | What the review establishes |
 | --- | --- | --- | --- |
-| [What exactly have I opened?](../lessons/before-i-type/illustrated-lesson/README.md) | P1 | Use | Start with the empty box. Separate the model, the tools and the current settings before following a submission. |
+| [What exactly have I opened?](../lessons/chapter-01/01-window/illustrated-lesson/README.md) | B1 | Use | Tell a selection from evidence that a file was read. |
+| [What is GitHub Copilot?](../lessons/chapter-01/02-copilot/illustrated-lesson/README.md) | B2 | Use | Choose where to ask about a report and how to reopen the work. |
+| [What is a coding agent?](../lessons/chapter-01/03-agent/illustrated-lesson/README.md) | B3 | Use | Use the missing letter to explain how a tool result can change the next step. |
+| [What is a model?](../lessons/chapter-01/04-model/illustrated-lesson/README.md) | B4 | Use | Supply a missing local definition while keeping the model fixed. |
+| [What is a harness?](../lessons/chapter-01/05-harness/illustrated-lesson/README.md) | B5 | Use | Trace the approval decision, file read and possible return of text to the model. |
+| [What has already been configured for me?](../lessons/chapter-01/06-settings/illustrated-lesson/README.md) | B6 | Use | Find the wrong folder before asking the question. |
+| [Earlier combined opening](../lessons/before-i-type/illustrated-lesson/README.md) | P1 | Reference | Keep the earlier draft and its reader trial for comparison. |
 | [What does a model know?](../experiments/context-illustration-comparison/illustrated-lesson/README.md) | W2 | Adapt | The booking example separates access, inclusion and use. AI readers demonstrated 6/7 checks. Replace the central task with diagnosis of an actual proposed change. |
 | [Search lost the rule](../experiments/context-engineering/lesson-02/illustrated-lesson/README.md) | W2 | Reference | Preserve the search and ranking explanation. The source audit found 17/17 direct matches. A simulated reader met 13/17 checks. Neither measure tests whether a maintainer can identify the right repository intervention. |
 | [What is context engineering, and how do I do it?](../lessons/context-window/illustrated-lesson/README.md) | W2 | Use | Design the inputs a harness supplies and check reliability across work orders. |

@@ -10,7 +10,7 @@ There’s a model selected. There’s something called effort. You can choose wh
 
 **[Part I · What happens when I hit Go?](curriculum/#part-i--what-happens-when-i-hit-go)**
 
-1. [Before I type anything](lessons/before-i-type/illustrated-lesson/) · Read the illustrated opening.
+1. [Before I type anything](lessons/chapter-01/) · Six illustrated questions, from the empty window to the first request.
 2. I hit Go · Where does my request go? What else goes with it?
 3. It’s doing things · Why that file? Why that search? [Read the skill and search investigation](lessons/skill-loaded/illustrated-lesson/).
 4. What am I looking at? · How do I read the activity and the numbers?

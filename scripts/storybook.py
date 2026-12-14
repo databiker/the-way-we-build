@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 import markdown
+import chapter_reading
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +40,7 @@ def render(out, library=False, config=CONFIG):
         if details.get('lookup'):
             source = (ROOT / details['topic'] / details['lookup']).read_text(encoding='utf-8')
             question, note = source.strip().split('\n', 1)
-            help_text = ('<details class="lookup"><summary>'
+            help_text = ('<details class="lookup" id="copilot-controls"><summary>'
                          + escape(question.removeprefix('# ')) + '</summary>'
                          + markdown.markdown(note.strip()) + '</details>')
         if is_opening:
@@ -67,7 +68,9 @@ def render(out, library=False, config=CONFIG):
                       subtitle=escape(details.get('subtitle', 'A field guide to engineering work with AI')),
                       article=article, help=help_text,
                       ending=ending,
-                      lesson_number=str(number or 1), adjacent=''.join(links),
+                      reading='chapter' if is_opening else f'lesson {number}',
+                      folio='' if is_opening else f' &nbsp;·&nbsp; Lesson {number}',
+                      adjacent=''.join(links),
                       library='<a href="contents.html">All guides</a>' if library else '')
         html = re.sub(r'{{(\w+)}}', lambda m: fields[m[1]], template)
         (out / _page(number, opening)).write_text(html, encoding='utf-8')
@@ -83,12 +86,17 @@ def _page(number, opening):
 
 def _lesson(out, book, number):
     topic = (ROOT / book['topic']).resolve()
-    subprocess.run([sys.executable, str(ROOT / 'scripts/lesson_flow.py'),
-                    str(topic), 'check'], check=True)
-    flow = json.loads((topic / 'flow.json').read_text())
-    folder = (topic / flow['lesson'][0]).parent / 'illustrated-lesson'
-    source = (folder / 'README.md').read_text(encoding='utf-8')
-    review = json.loads((folder / 'lesson-review.json').read_text())
+    if book.get('parts'):
+        source, figures = chapter_reading.verified(topic)
+        folder = topic
+    else:
+        subprocess.run([sys.executable, str(ROOT / 'scripts/lesson_flow.py'),
+                        str(topic), 'check'], check=True)
+        flow = json.loads((topic / 'flow.json').read_text())
+        folder = (topic / flow['lesson'][0]).parent / 'illustrated-lesson'
+        source = (folder / 'README.md').read_text(encoding='utf-8')
+        review = json.loads((folder / 'lesson-review.json').read_text())
+        figures = None
     title = source.splitlines()[0].removeprefix('# ')
     article = markdown.markdown(source, extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
     out.mkdir(parents=True, exist_ok=True)
@@ -97,12 +105,16 @@ def _lesson(out, book, number):
 
     def diagram(match):
         name = match[1]
-        if not re.fullmatch(r'[\w-]+\.png', name):
+        if figures is not None:
+            if name not in figures:
+                raise ValueError('Unknown chapter illustration ' + name)
+        elif not re.fullmatch(r'[\w-]+\.png', name):
             raise ValueError('Expected a local reviewed illustration ' + name)
         images.append(hashlib.sha256((folder / name).read_bytes()).hexdigest())
         directory = 'plates/opening/' if number == 0 else (
             'plates/' if number == 1 else f'plates/lesson-{number}/')
-        path = directory + Path(name).stem + '.webp'
+        prefix = name.split('/')[0] + '/' if figures is not None else ''
+        path = directory + prefix + Path(name).stem + '.webp'
         w, h = export(folder / name, out / path, 2400)
         return f' loading="lazy" width="{w}" height="{h}" src="{path}"'
 
@@ -115,7 +127,8 @@ def _lesson(out, book, number):
     if book.get('row_headers'):
         article = re.sub(r'(<tr>\s*)<td>(.*?)</td>',
                          r'\1<th scope="row">\2</th>', article)
-    if images != review['images']:
+    expected = list(figures.values()) if figures is not None else review['images']
+    if images != expected:
         raise ValueError('The rendered illustrations differ from the approved sequence')
 
     def art(path, css):
@@ -134,7 +147,12 @@ def _lesson(out, book, number):
             return '<div class="divider" aria-hidden="true">✽</div>' + match[0]
         return art(path, 'vignette ' + Path(path).name) + match[0]
 
-    article = re.sub(r'<(h[23])[^>]*>(.*?)</\1>', decorate, article)
+    tags = 'h2' if figures is not None else 'h[23]'
+    article = re.sub(r'<(' + tags + r')[^>]*>(.*?)</\1>', decorate, article)
+    if figures is not None:
+        # The first question is the article title. Its own subhead follows an h1.
+        article = re.sub(r'<h3 (id="[^"]+")>(.*?)</h3>',
+                         r'<h2 class="opening-subhead" \1>\2</h2>', article, count=1)
     if headings:
         raise ValueError('Update artwork for renamed headings ' + str(list(headings)))
     lead = book.get('opening_paragraphs', 1)

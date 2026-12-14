@@ -39,8 +39,7 @@ class StorybookTest(unittest.TestCase):
     def test_cover_and_lesson(self):
         page = (self.out / 'index.html').read_text()
         topic = storybook.ROOT / json.loads(storybook.CONFIG.read_text())['opening']['topic']
-        lesson = (topic / json.loads((topic / 'flow.json').read_text())['lesson'][0]).parent
-        source = (lesson / 'illustrated-lesson/README.md').read_text()
+        source = (topic / 'README.md').read_text()
         self.assertIn('href="contents.html"', page)
         self.assertIn('href="#lesson"', page)
         self.assertIn('href="#chapter"', page)
@@ -50,17 +49,32 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('Before I type anything', page)
         self.assertIn('What exactly have I opened?', page)
         self.assertIn('id="before-you-hit-go"', page)
+        self.assertIn('id="copilot-controls"', page)
+        self.assertIn('<h2 class="opening-subhead" id="has-it-seen-my-files">', page)
+        self.assertNotIn('id="width" aria-pressed', page)
+        questions = json.loads((topic / 'parts.json').read_text())
+        self.assertEqual(len(questions), 6)
+        for part in questions:
+            title = (topic / part / 'section.md').read_text().splitlines()[0][2:]
+            self.assertIn(title, page)
+        self.assertIn('Read chapter', page)
         self.assertIn('worker.html#lesson', page)
         self.assertIn('issues/393', page)
         self.assertIn('issues/424', page)
         self.assertIn('id="retry"', page)
-        self.assertLess(page.index('<button id="preview"'), page.index('id="how-does-a-reply-turn-into-work"'))
+        self.assertLess(page.index('<button id="preview"'), page.index('id="what-is-github-copilot"'))
         self.assertEqual(page.count('src="art/places/workshop.webp"'), 1)
         self.assertIn('Start session in', page)
         self.assertLess(page.index('</article>'), page.index('Where do I look in Copilot?'))
         self.assertNotIn('three-guest', page)
-        self.assertEqual(page.count('<p class="caption">'), 1)
-        self.assertIn('plates/opening/01-copilot.webp', Links(self.out / 'index.html').targets)
+        self.assertEqual(page.count('<p class="caption">'), 6)
+        plates = [p for p in Links(self.out / 'index.html').targets if p.startswith('plates/')]
+        self.assertEqual(len(plates), 6)
+        self.assertEqual([Path(p).parent.name for p in plates], questions)
+        for plate in plates:
+            with Image.open(self.out / plate) as art:
+                self.assertEqual(art.format, 'WEBP')
+                art.load()
 
     def test_original_reading(self):
         page = (self.out / 'worker.html').read_text()
@@ -123,7 +137,7 @@ class StorybookTest(unittest.TestCase):
     def test_stale_second_lesson_blocks_chapter(self):
         import subprocess
         stale = self.out.parent / 'second-stale'
-        checks = [None, None, subprocess.CalledProcessError(1, 'check')]
+        checks = [None] * 7 + [subprocess.CalledProcessError(1, 'check')]
         with patch.object(storybook.subprocess, 'run', side_effect=checks):
             with self.assertRaises(subprocess.CalledProcessError):
                 storybook.render(stale)

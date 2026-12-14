@@ -1,6 +1,10 @@
 # The reading site
 
-The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html). The midnight-blue cover leads to Part I, Chapter 1, [Before I type anything](../lessons/before-i-type/illustrated-lesson/). The three earlier lessons remain linked as further reading. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
+The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html). The midnight-blue cover leads to Part I, Chapter 1, [Before I type anything](../lessons/chapter-01/). The three earlier lessons remain linked as further reading. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
+
+## Assemble Chapter 1
+
+The [sequence](../lessons/chapter-01/parts.json) lists six individually reviewed readings. Run `python3 scripts/chapter_reading.py lessons/chapter-01 assemble` when they change. Give the assembled chapter and its six illustrations to a new reader and record the trial in `reading.md`. Run `python3 scripts/chapter_reading.py lessons/chapter-01 finish FINGERPRINT` with the value printed at assembly. The build verifies the individual lessons, combined text, illustration order and chapter trial.
 
 ## Build from the repository root
 

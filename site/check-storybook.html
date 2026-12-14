@@ -50,6 +50,17 @@ frame.onload = async () => {
       doc.querySelector('#lesson nav > a:last-child').focus();
       check(!menu.open, 'close section list on keyboard exit');
       if (lesson === '1') {
+        check(menu.querySelectorAll('li:not(.reading-aid) a').length === 6, 'six questions in order');
+        menu.open = true;
+        menu.querySelector('a[href="#copilot-controls"]').click();
+        await paint();
+        check(doc.getElementById('copilot-controls').open, 'open control reference');
+        menu.open = true;
+        menu.querySelector('a[href="#before-you-hit-go"]').click();
+        await paint();
+        check(doc.activeElement.id === 'before-you-hit-go', 'focus checklist');
+        first.click();
+        await paint();
         const preview = doc.getElementById('preview');
         preview.focus();
         preview.click();
@@ -103,6 +114,13 @@ frame.onload = async () => {
       await paint();
       check(Math.abs(win.scrollY-position) < 2, 'restore reading position');
       check(doc.activeElement === heading, 'restore final section focus');
+      doc.querySelector('#lesson nav a[href="#cover"]').click();
+      await paint();
+      const shortcut = doc.querySelector('#cover a[href="#lesson"]');
+      check(shortcut.textContent.includes('Resume'), 'cover resume link');
+      shortcut.click();
+      await paint();
+      check(Math.abs(win.scrollY-position) < 2, 'resume from cover');
       lines.push(width + ' px passed · cover, chapter, lesson, section links, ' + plates.length + ' diagrams with width and zoom');
       result.textContent = lines.join('\n');
     }
