@@ -52,6 +52,9 @@ frame.onload = async () => {
       check(plates.length > 0, 'missing illustration buttons');
       for (const plate of plates) {
         plate.focus();
+        await paint();
+        check(plate.getBoundingClientRect().top >= doc.querySelector('#lesson nav').getBoundingClientRect().bottom + 4,
+          'diagram control clear of sticky navigation');
         plate.click();
         await paint();
         const dialog = doc.querySelector('dialog');

@@ -221,6 +221,7 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson :is(h1,h2,h3){scroll-margin-top:6rem}
 @media(min-width:1200px){#lesson h2{scroll-margin-top:7rem}}
 #lesson :is(a,summary):focus-visible,#chapter .go:focus-visible{outline-color:#834415;outline-offset:2px}
+#lesson button.plate{scroll-margin-top:6rem}
 #lesson button.plate:focus-visible{outline:3px solid #834415;outline-offset:1px}
 dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 @media(max-width:500px){#lesson nav{padding-inline:4%}#lesson nav ol{font-size:1.05rem}dialog p{font-size:.9rem}}
@@ -291,6 +292,10 @@ fitWidth.onclick=()=>sizeDiagram(full.classList.contains('wide')?'':'wide');
 document.querySelectorAll('article img[src^="plates/"]').forEach((pic,i)=>{
  const b=document.createElement('button');
  b.className='plate';
+ b.addEventListener('focus',()=>{
+  const top=document.querySelector('#lesson nav').getBoundingClientRect().bottom;
+  if(b.getBoundingClientRect().top<top+5) b.scrollIntoView({block:'start'});
+ });
  const caption=pic.closest('p')?.nextElementSibling;
  pic.replaceWith(b);b.append('View full diagram',pic);
  b.setAttribute('aria-label','View full diagram '+(i+1)+'. '+pic.alt);
@@ -358,7 +363,9 @@ const links=headings.map(heading=>{
 menu.hidden=!links.length;
 function markCurrentSection(){
  if(!menu.open) return;
- const current=headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
+ // A short final section can reach the end of the page before its title reaches the nav.
+ const atEnd=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+ const current=atEnd?headings.at(-1):headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
  links.forEach((link,i)=>{
   if(headings[i]===current) link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
