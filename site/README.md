@@ -19,7 +19,7 @@ Open [the local reader](http://127.0.0.1:8000/). The [Pages workflow](../.github
 ## Edit the opening chapter
 
 - [README.md](../book/chapters/01-a-machine-that-predicts/README.md) contains the text, sources and image references. [plates.py](../book/chapters/01-a-machine-that-predicts/plates.py) can regenerate the two figures using DejaVu Serif on Linux. Run it only when revising the figures. It replaces both chapter PNGs.
-- [page-design.json](../book/chapters/01-a-machine-that-predicts/page-design.json) maps each heading ID to one or two design assets and a takeaway. Review the mapping and wording after edits. Bind it to the current Markdown with the SHA-256 digest of the file bytes.
+- [page-design.json](../book/chapters/01-a-machine-that-predicts/page-design.json) maps each heading ID to a distinct [chapter scene](../book/chapters/01-a-machine-that-predicts/scenes/), alt text and a takeaway. Keep the original PNG in the chapter. The build checks its SHA-256 digest and the chapter’s Markdown digest, then exports an uncropped WebP for the reader. Review the artwork and wording in context before updating either digest.
 - For a draft run `python3 scripts/storybook.py --preview --out _preview`. The preview is visibly marked and skips acceptance. It still checks the page design. Serve it locally using the command above with `_preview`.
 - Follow the [review procedure](../.github/skills/create-publication/review.md). The [acceptance record](../book/chapters/01-a-machine-that-predicts/acceptance.json) binds the chapter, two diagrams, workshop image and final review evidence to their exact bytes. A changed file requires review before updating its entry. The [production record](../book/chapters/01-a-machine-that-predicts/record.md) describes the scope of those checks.
 
@@ -32,4 +32,4 @@ python3 -m unittest discover -s scripts
 cp site/check-storybook.html _site/
 ```
 
-With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all nine pages at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, menu, focus, resume and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.
+With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all nine pages at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, menu, focus, resume, illustration zoom and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.

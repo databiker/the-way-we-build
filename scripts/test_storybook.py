@@ -71,6 +71,57 @@ class StorybookTest(unittest.TestCase):
             ["plates/generation.webp", "plates/system.webp"],
         )
 
+    def test_chapter_scenes(self):
+        chapter = storybook.CHAPTER
+        pages = json.loads((chapter / "page-design.json").read_text())["pages"]
+        urls = [u for u in self.links.targets if u.startswith("art/reading/scenes/")]
+        self.assertEqual(len(set(urls)), len(pages))
+        self.assertEqual(
+            urls,
+            [
+                f"art/reading/{Path(p['illustration']).with_suffix('.webp')}"
+                for p in pages.values()
+            ],
+        )
+        self.assertEqual(
+            {p["illustration"] for p in pages.values()},
+            {
+                p.relative_to(chapter).as_posix()
+                for p in (chapter / "scenes").glob("*.png")
+            },
+        )
+        for page, url in zip(pages.values(), urls):
+            with Image.open(chapter / page["illustration"]) as source, Image.open(
+                self.out / url
+            ) as rendered:
+                self.assertAlmostEqual(
+                    source.width / source.height,
+                    rendered.width / rendered.height,
+                    delta=0.005,
+                )
+            self.assertIn(
+                f'src="{url}" alt="{storybook.escape(page["alt"])}"', self.page
+            )
+
+    def test_reject_invalid_scene(self):
+        chapter = storybook.CHAPTER
+        meta = json.loads((chapter / "page-design.json").read_text())
+        article = "".join(f'<h2 id="{key}">Page</h2>' for key in meta["pages"])
+        first, second, *_ = meta["pages"].values()
+        for change, reason in [
+            ({"alt": " "}, "alt text"),
+            ({"illustration": "../other.png"}, "Invalid page illustration"),
+            ({"sha256": "changed"}, "changed page illustration"),
+            (second, "Repeated page illustration"),
+        ]:
+            with self.subTest(reason=reason), patch.dict(first, change), patch.object(
+                storybook.json, "loads", return_value=meta
+            ), patch.object(storybook, "export", return_value=(1600, 682)):
+                with self.assertRaisesRegex(ValueError, reason):
+                    storybook.decorate_reading_pages(
+                        article, chapter, self.out.parent / "invalid"
+                    )
+
     def test_links_and_artwork_under_pages_prefix(self):
         for raw in set(self.links.targets):
             url = urlsplit(raw)

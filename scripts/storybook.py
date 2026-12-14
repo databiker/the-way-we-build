@@ -84,6 +84,7 @@ def export(source, target, size, quality, *, trim=False):
             image = image.crop(image.getbbox())
         image.thumbnail(size)
         image.save(target, "WEBP", quality=quality)
+        return image.size
 
 
 def decorate_reading_pages(article, chapter, out):
@@ -107,31 +108,32 @@ def decorate_reading_pages(article, chapter, out):
             export(ROOT / "design" / (name + ".png"), dest, (1280, 800), 91, trim=True)
         return dest.relative_to(out).as_posix()
 
-    bg = asset("backgrounds/background-refined")
+    seen = set()
     owl = asset("characters/owl-shelf-curious")
     scroll = asset("objects/takeaway-scroll")
     result = [parts[0]]
     for i in range(1, len(parts), 3):
         heading, key, body = parts[i : i + 3]
         item = pages[key]
-        art = item["art"]
+        scene = item.get("illustration", "")
+        alt = item.get("alt", "").strip()
         takeaway = item["takeaway"].strip()
-        if not 1 <= len(art) <= 2 or not takeaway or len(takeaway) > 250:
-            raise ValueError("Invalid page art or takeaway: " + key)
-        images = []
-        for name in art:
-            css = "scene-art" if name.startswith("places/") else "object-art"
-            alt = (
-                "The workshop, with a worker, tools, instructions and an inspection press."
-                if key == ids[0] and name == "places/workshop"
-                else ""
-            )
-            images.append(
-                f'<img class="{css}" src="{asset(name)}" alt="{alt}" loading="lazy">'
-            )
+        if not takeaway or len(takeaway) > 250:
+            raise ValueError("Invalid page takeaway: " + key)
+        if not re.fullmatch(r"scenes/[a-z0-9-]+\.png", scene) or not alt:
+            raise ValueError("Invalid page illustration or alt text: " + key)
+        path = chapter / scene
+        if not path.is_file() or digest(path) != item.get("sha256"):
+            raise ValueError("Missing or changed page illustration: " + key)
+        if item["sha256"] in seen:
+            raise ValueError("Repeated page illustration: " + key)
+        seen.add(item["sha256"])
+        url = f"art/reading/scenes/{path.stem}.webp"
+        width, height = export(path, out / url, (1600, 900), 91)
         figure = (
-            f'<figure class="reading-illustration" style="--reading-paper:url({bg})">'
-            f'{"".join(images)}</figure>'
+            '<figure class="reading-illustration">'
+            f'<img src="{url}" alt="{escape(alt)}" width="{width}" height="{height}" '
+            'loading="lazy"></figure>'
         )
         closing = (
             f'<aside class="page-takeaway" aria-label="Takeaway">'
@@ -170,7 +172,7 @@ def render(out, *, preview=False):
         if not path.is_file() or ROOT not in path.parents:
             raise ValueError(f"Invalid chapter illustration: {match[2]}")
         if path == WORKSHOP:
-            # The opening illustration is already shown as the page header.
+            # The workshop fills the facing page of the chapter spread.
             return ""
         url = f"plates/{path.stem}.webp"
         export(path, out / url, (1600, 1600), 93)
