@@ -92,9 +92,9 @@ OpenAI's February 2026 [harness engineering report](https://openai.com/index/har
 
 In November 2026, OpenAI [reported internal measurements](https://openai.com/index/research-acceleration-jagged-frontier/) of autonomous agent success across research tasks. The report estimates successful completion without human intervention for delegated tasks observed from August 1 to October 18, 2026, and finds substantially higher success for monitoring training runs than for writing inference and serving code. These are estimates from a specific internal setting; the kinds of tasks researchers choose to delegate can also affect the measurements. A single claim about agent capability would conceal the variation an engineer needs to understand.
 
-Dependability must therefore be defined against the work and its conditions. We need to know what counts as success, how often it occurs, what happens when it does not, and what consequences a mistake can have. A system might tolerate imperfect first attempts if it reliably detects and corrects them. Conversely, a high average success rate can be inadequate for a task where undetected failure has serious consequences.
+Dependability must therefore be defined against the work and its conditions. We need to define success, operating conditions, acceptable failure and when the system must decline or escalate. We also need evidence about how often success occurs and what consequences a mistake can have. A system might tolerate imperfect first attempts if it reliably detects and corrects them. But the checks, recovery steps and stopping rules themselves need evidence of effectiveness, especially against failures they might miss. Conversely, a high average success rate can be inadequate for a task where undetected failure has serious consequences.
 
-Researchers at [METR](https://metr.org/time-horizons/) estimate task-completion time horizons by fitting success probability against the duration a human expert would need for the task. Their 50% and 80% horizons describe different reliability thresholds over a suite of mainly software, machine learning and cybersecurity tasks, not general production reliability. A model or agent capable of completing a difficult task sometimes is not necessarily suitable for a system that must complete similar tasks consistently.
+Researchers at [METR](https://metr.org/time-horizons/) estimate task-completion time horizons by fitting success probability against the duration a human expert would need for the task. Their 50% and 80% horizons describe different reliability thresholds over a suite of mainly software, machine learning and cybersecurity tasks, not general production reliability.
 
 These investigations point toward a change in engineering attention: from what models are capable of, toward what systems we can build with them and what evidence would justify relying on those systems.
 
@@ -114,7 +114,7 @@ The experiments behind this publication are part of that investigation. We use A
 
 That is where we begin.
 
-The next question follows directly from the mechanism we have just seen. A model's weights are largely outside the application engineer's control at inference time, but its input is not. What does the model actually receive when we ask it to do work? Who decides what information is included, in what form, and when? What does a particular task require, and how would we know that missing or misleading information affected the result? What can context change, and what can't it guarantee?
+One immediate engineering question is what information we supply to the model. Its weights are largely outside the application engineer's control at inference time, but its input is not. What does a particular task require the model to know? Who selects that information, and how would we know that missing or misleading context affected the result?
 
 That is the question of context. We will investigate it next, not because it happens to be a term in an AI glossary, but because it is one of the first engineering levers available to us.
 

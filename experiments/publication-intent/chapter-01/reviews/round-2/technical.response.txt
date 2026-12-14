@@ -1,0 +1,13 @@
+No material technical inaccuracies, consequential missing distinctions, or citation mismatches found **against the supplied source packet**.
+
+| Severity | Candidate excerpt | Explanation and source evidence | Smallest correction |
+|---|---|---|---|
+| None | “forward function computes vocabulary scores … generation function … selects and appends tokens” | Matches pinned code: logits at lines 179/183; normalization, sampling and appending at 290–295. The candidate correctly distinguishes inspected implementation from an executed proprietary-model trace. | None. |
+| None | “substantially higher success for monitoring training runs than for writing inference and serving code” | Packet reports 79% versus 25%. Dates, success without human intervention, internal-setting limitations and delegation selection effects are represented accurately. Omitting the intermediate 35% launching-runs figure does not distort this comparison. | None. |
+| None | “50% and 80% horizons … not general production reliability” | Matches the packet’s fitted success-versus-expert-duration methodology and task domains. The candidate preserves the important distinction between benchmark task horizons and operational dependability. | None. |
+| Informational: evidence boundary | “an optimization procedure adjusts the weights” | Technically sound, but the supplied code excerpt shows loss computation, not backward propagation or optimizer updates. This is a limit of packet verification, not a contradiction or misleading citation: the candidate describes the linked forward/generation functions accurately. | None required; cite a training-loop excerpt if direct implementation evidence for weight updates is desired. |
+
+The GPT-3, instruction-following, decoding and harness-engineering descriptions also match the packet. The chapter appropriately separates token probability from truth, repeatability from correctness, and model output from externally checked outcomes.
+
+**ACCEPT — technical accuracy within source-packet cross-check scope.** No independent retrieval or execution was performed. Live link contents, image contents and the packet’s own authenticity were not independently verified.
+
