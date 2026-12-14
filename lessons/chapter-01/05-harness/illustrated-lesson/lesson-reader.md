@@ -1,3 +1,0 @@
-A harness is the software that coordinates the conversation between you, the model and its tools. It sends the model your question along with relevant instructions and details about which tools it can use and how to ask for them.
-
-The model’s first reply might be a request to read a file. The harness checks whether the read is allowed and asks you for approval if needed. If you decline, the tool never runs. If the read is allowed, the harness calls the tool, which tries to open the file. The harness can then send the model the text or an error like “file not found.” This back-and-forth can happen several times before you see an answer.

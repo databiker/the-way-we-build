@@ -1,0 +1,7 @@
+# Prepare a chapter illustration
+
+Read the [design language](../../../design/) and inspect the actual originals. Give the illustrator the relevant passage, evidence, one sentence describing what must become visible, and the selected reference images. Name the detail the reader should be able to follow. Show the mechanism in the subject itself. A familiar character or a decorative header alone may leave the important change invisible.
+
+Use an illustrated scene, a precise diagram or a combination according to the evidence. Keep labels and connections editable. Use real product captures only as supporting evidence. Preserve the approved source and record which references were actually available. Disclose any missing originals. Compare the result at phone and desktop sizes and run the [independent visual check](review.md).
+
+Store chapter-specific figures beside the text. Keep shared originals in `design/` and get approval before replacing them. For a generated or uploaded image, record the original path, byte count and `git hash-object --no-filters FILE`. Compare that hash with `git rev-parse HEAD:PATH` after committing. If the original is inaccessible, preserve the source and disclose the gap. The [original transfer procedure](https://github.com/databiker/the-way-we-build/blob/ba5b33a6bf22a4c044d1190919f9cd0b6c676bf0/.github/skills/transfer-image-asset/SKILL.md) documents a fallback for private staging. The site generates its own WebP derivatives during the build.

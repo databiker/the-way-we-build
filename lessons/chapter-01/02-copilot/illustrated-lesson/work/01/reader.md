@@ -1,1 +1,0 @@
-The two questions sound almost identical, but the words “our June report” change where I’d look for the answer. I’d use Copilot Chat to learn how companies usually count orders. To find out what we actually did in June, I’d start an agent session and pick the June folder on my computer under “Start session in.” I can do that without publishing the folder to GitHub.

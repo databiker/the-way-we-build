@@ -1,5 +1,0 @@
-An empty prompt can still have a model selected. It might be the app’s default or a preference I saved, and my organization might restrict which models appear. The menu alone can’t tell me who made that choice. I’d check the app’s settings and my organization’s policy. I’d also look under **Settings → Sessions** for instructions that apply across sessions and read the selected repository’s own instructions.
-
-I’d check the location menu to see where the tools will run, then **Start session in** and **Workspace**, if shown, to see which folder and copy they’ll use. In the picture, May is selected. Its `rules.txt` counts the order on May 31, when it was placed. I need the ship date, so I’d switch to June and ask for the exact wording from June’s `rules.txt` and its location. Under that rule the order counts on June 2.
-
-I’d check the mode to see how independently the agent can work and **Tool permissions** to see when it needs my approval. An agent might overlook a written instruction, but a permission check can stop a tool from running.

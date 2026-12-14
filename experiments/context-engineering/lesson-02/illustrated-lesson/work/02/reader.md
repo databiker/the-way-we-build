@@ -1,1 +1,0 @@
-Both runs leave out the exception, but for different reasons. Run A has room for both passages, yet the search only returns the rule. Run B finds both, but the app only has room for one. I’d check where the exception got lost before changing a setting. Run A needs a second search result, and Run B needs a 10-word limit.

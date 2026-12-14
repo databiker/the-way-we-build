@@ -1,6 +1,0 @@
-1. **Model:** Uses learned weights and current context to score possible next tokens; decoding selects and appends tokens to generate an output or proposed action. **Surrounding system:** Assembles context, exposes tools, controls execution, preserves task state, checks results and decides whether to continue or stop. See “What is an LLM doing?” and “The difference between a model and a system.”
-
-2. **No.** It establishes repeatability, not dependable correctness. “What does probabilistic mean?” explicitly says a model could produce the same incorrect answer every time.
-
-3. **Change the supplied context:** instructions, examples, evidence and other information available on a call. That can influence behavior without changing weights, but does **not** establish that instructions were followed or the result is correct. See the training/inference distinction and “What does probabilistic mean?” **Gap:** The chapter introduces this lever but leaves practical context selection and verification methods for later.
-

@@ -4,7 +4,7 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 ## Brief the illustrator
 
-Choose the individual images that carry this lesson. Send those originals with the research and explain what each represents. For example, a guide about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
+Choose the individual images that carry this page. Send those originals with the research and explain what each represents. For example, a page about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
 
 The reader is the operator. Let them see the evidence and make the decision. A pencil marking a work order or two records laid side by side can put them at the bench. Bring in [the Operator](#the-operator) when seeing what he chooses or changes helps the reader make that decision.
 
@@ -12,7 +12,7 @@ When the reader needs to follow a relationship, give the illustrator one sentenc
 
 When the owl has a practical insight, let it speak directly to the reader at the close. Choose a pose that fits the thought and make it clear who is speaking. A question like “What did you notice that the agent should check next time?” gives the reader something to try.
 
-At review, compare the recurring details with the individual originals. Follow the [image-only reading procedure](../README.md#create-a-guide) before calling the page ready. Record the images actually sent and their revisions in the pull request alongside the independent reading.
+At review, compare the recurring details with the individual originals. Follow the [image-only reading procedure](../.github/skills/create-publication/review.md) before calling the page ready. Record the images actually sent and their revisions in the pull request alongside the independent reading.
 
 ## The workshop
 
@@ -62,7 +62,7 @@ Keep the navy flower cap, large glasses and brown hoodie. The Operator is bald u
 | <img src="characters/operator-inspecting.png" width="150" alt="Operator examining a gear with a magnifying glass"> | <img src="characters/operator-explaining.png" width="150" alt="Operator holding a diagram and raising one finger"> | <img src="characters/operator-discovering.png" width="150" alt="Operator surprised by a flower sprouting from a gear"> |
 | Check a result against a requirement. | Show how the parts connect. | Notice an unexpected result. |
 
-Send the illustrator the individual pose that fits the moment. Adapt the prop to the work. For example, when the Worker folds a paper plane, the Operator can inspect the crease against the drawing. Keep both in view so the reader can judge the fold too. If several planes drift left, show him adding a center line to the template. The next time the Worker folds a plane, the guide is already there.
+Send the illustrator the individual pose that fits the moment. Adapt the prop to the work. For example, when the Worker folds a paper plane, the Operator can inspect the crease against the drawing. Keep both in view so the reader can judge the fold too. If several planes drift left, show him adding a center line to the template. The next time the Worker folds a plane, the center line is already there.
 
 ## Reading pages
 
@@ -70,7 +70,7 @@ Use one storybook reading-page shell for the publication: section title, an illu
 
 ## Draw the page
 
-The finished guides and design sheet below are optional references. Send any selected images with the research and creative instruction. Choose a layout that suits the question.
+The examples below are visual references for the book. Send any selected images with the research and creative instruction. Choose a layout that suits the question.
 
 - [The World of The Way We Build](references/the-world-of-the-way-we-build.png) establishes the recurring characters, objects and their meanings. Follow the gold flower from the work order to the desk, then see how specialized workshops share work under one factory roof.
 
@@ -80,21 +80,15 @@ The finished guides and design sheet below are optional references. Send any sel
 - [Anatomy of Context Engineering](references/anatomy-of-context-engineering.png) shows how subsystems work together over time. Follow a passage from the index to the desk, where it competes with recalled notes for space. See how a tool result changes the next call and where a missing fact could have dropped out.
 
 - **Finish.** Compare the main teaching objects with the owl at reading size. Give them the same care in ink contours, watercolor, lighting and texture. Use warm parchment, dark serif titles and ink-blue text. Keep labels, quantities and connectors editable when assembling a page.
-- **Background.** The template uses the [refined background](backgrounds/background-refined.png) with the corrected pen on the desk.
+- **Background.** The reader uses the [refined background](backgrounds/background-refined.png) with the corrected pen on the desk.
 - **Operator.** Choose [one pose](#the-operator) for the human action. Keep the evidence he’s looking at visible to the reader.
 - **Owl.** Choose the [default owl](characters/owl-shelf.png), [curious](characters/owl-shelf-curious.png) for a question, [alert](characters/owl-shelf-alert.png) for a detail, [excited](characters/owl-shelf-excited.png) for a discovery, [sleepy](characters/owl-shelf-sleepy.png) for reflection or [playful](characters/owl-shelf-playful.png) for an aside. All use the shelf viewport. The excited owl needs `transform="translate(127 40) scale(.91)"` for wing clearance. The cabinet already includes an owl, so omit the shelf when using it.
-- **Assembly.** The [template](template.svg) positions the background, shelf and [takeaway scroll](objects/takeaway-scroll.png). It defines the paper panel, connector and arrowhead. The [assembler](../scripts/assemble_guide.py) embeds the [fonts](fonts/), template assets and PNGs referenced relative to a guide’s SVG.
-
-## Credit a factory example
-
-When a guide teaches a specific workflow from Peli’s Agent Factory, give readers the source on the illustration itself. Use a scalloped golden factory-tour ticket reading **From Peli’s Agent Factory**, with **GitHub Next** and the workflow name underneath. Keep the wording legible at reading size. Label invented examples separately and link the original workflow and factory account in the guide. Reserve this ticket for guides built around a documented example from that factory. The ticket is our editorial credit.
-
-[See the ticket on the Duplicate Code Detector guide](../guides/when-does-matching-code-belong-together/when-does-matching-code-belong-together.png)
+- **Takeaway.** Pair the [scroll](objects/takeaway-scroll.png) with the owl. Keep the words selectable in the [reader](../site/storybook.html).
 
 ## Add an asset
 
-1. Check whether an existing image already serves the idea. Keep the finished page beside its guide and one-off inputs in that guide’s `source/` folder. Store each shared original here once.
+1. Check whether an existing image already serves the idea. Keep chapter-specific figures and their reproducible sources alongside the chapter. Store each shared original here once.
 2. Start with the actual reference images. Keep the recognizable detail, preserve original bytes and show the new artwork in context. For a recurring idea, show what changes when one detail changes.
-3. Follow the [visual review procedure](../docs/visual-guide.md#production-and-visual-acceptance). Record the source revisions, example and independent reading in the PR. Keep experiments and review renders there. Update this page with the asset’s use and limits. Get human approval before replacing shared art.
+3. Follow the [visual review procedure](../.github/skills/create-publication/review.md). Record the source revisions, example and independent reading in the PR. Keep experiments and review renders there. Update this page with the asset’s use and limits. Get human approval before replacing shared art.
 
 [Original assets](https://github.com/databiker/the-way-we-build/pull/163) · [Owl poses](https://github.com/databiker/the-way-we-build/issues/218) · [Pen correction](https://github.com/databiker/the-way-we-build/pull/241)

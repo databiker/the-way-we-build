@@ -22,10 +22,33 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - name: Install Markdown renderer
+      - name: Install book dependencies
         run: python3 -m pip install -r site/requirements.txt
-      - name: Build illustrated guides
-        run: python3 scripts/workshop_site.py --out _site
+      - name: Build verified book
+        run: python3 scripts/storybook.py --out _site
+      - name: Test the built reader at four widths
+        run: |
+          python3 -m pip install playwright==1.56.0
+          cp site/check-storybook.html _site/
+          python3 -m http.server 8010 --bind 127.0.0.1 --directory _site &
+          server=$!
+          trap 'kill "$server"; rm -f _site/check-storybook.html' EXIT
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          with sync_playwright() as runtime:
+              browser = runtime.chromium.launch(channel="chrome")
+              page = browser.new_page(viewport={"width": 1500, "height": 1080})
+              page.on("pageerror", lambda error: print(error, flush=True))
+              page.goto("http://127.0.0.1:8010/check-storybook.html")
+              result = page.locator("pre")
+              try:
+                  page.wait_for_function("() => /All widths passed|FAILED/.test(document.querySelector('pre').textContent)", timeout=45000)
+                  assert "All widths passed." in result.inner_text()
+              finally:
+                  print(result.inner_text())
+                  browser.close()
+          PY
       - name: Save site for review and deployment
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
@@ -45,6 +68,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy illustrated guides
+      - name: Deploy book
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

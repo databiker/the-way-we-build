@@ -1,190 +1,221 @@
-"""Render the Option D cover, chapter and verified illustrated lesson for Pages."""
+"""Build the verified book for Pages, or an explicitly marked local preview."""
+
 import argparse
 import hashlib
-from html import escape, unescape
+from html import escape
 import json
 from pathlib import Path
 import re
-import subprocess
-import sys
 
 import markdown
-import chapter_reading
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / 'site/storybook.json'
+CHAPTER = ROOT / "book/chapters/01-a-machine-that-predicts"
+REPO = "https://github.com/databiker/the-way-we-build"
+WORKSHOP = ROOT / "design/places/workshop.png"
 
 
-def export(source, target, size):
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_publication(chapter):
+    """Check the final review evidence and the exact inputs the reviewers saw."""
+    receipt = json.loads((chapter / "acceptance.json").read_text(encoding="utf-8"))
+    if receipt.get("schema") != 1 or receipt.get("disposition") != "ACCEPT":
+        raise ValueError("Publication is not accepted")
+    expected = dict(
+        technical="ACCEPT",
+        editorial="ACCEPT",
+        visual="ACCEPT",
+        reader_passed=4,
+        reader_total=4,
+    )
+    if receipt.get("checks") != expected:
+        raise ValueError("Publication acceptance checks incomplete")
+
+    artifacts = {
+        chapter / "README.md",
+        chapter / "generation.png",
+        chapter / "system.png",
+        WORKSHOP,
+    }
+    if set(receipt.get("artifacts", {})) != {
+        p.relative_to(ROOT).as_posix() for p in artifacts
+    }:
+        raise ValueError("Publication acceptance artifact set differs")
+
+    reviews = (
+        "technical",
+        "editorial",
+        "visual",
+        "reader-first",
+        "reader-application",
+        "grader",
+    )
+    required = {
+        f"{role}.{suffix}"
+        for role in reviews
+        for suffix in ("json", "prompt.txt", "response.txt")
+    }
+    evidence = receipt.get("evidence", {})
+    folders = {Path(name).parent for name in evidence}
+    if (
+        len(folders) != 1
+        or {Path(name).name for name in evidence} != required
+        or ROOT / next(iter(folders)).parent != chapter / "reviews"
+    ):
+        raise ValueError("Publication acceptance evidence missing")
+    for name, expected_hash in (receipt["artifacts"] | evidence).items():
+        path = (ROOT / name).resolve()
+        if (
+            ROOT not in path.parents
+            or not path.is_file()
+            or digest(path) != expected_hash
+        ):
+            raise ValueError(f"Stale publication acceptance: {name}")
+
+
+def export(source, target, size, quality, *, trim=False):
     target.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(source) as image:
-        image.thumbnail((size, size), Image.Resampling.LANCZOS)
-        image.save(target, 'WEBP', quality=92, method=5)
-        return image.size
+        if trim and image.mode == "RGBA":
+            image = image.crop(image.getbbox())
+        image.thumbnail(size)
+        image.save(target, "WEBP", quality=quality)
 
 
-def render(out, library=False, config=CONFIG):
-    book = json.loads(config.read_text(encoding='utf-8'))
-    reading = [book, *book.get('following_lessons', [])]
-    opening = book.get('opening')
-    lessons = [*([opening] if opening else []), *reading]
-    start = 0 if opening else 1
-    pages = {n: _lesson(out, lesson, n) for n, lesson in enumerate(lessons, start)}
-    template = (ROOT / 'site/storybook.html').read_text(encoding='utf-8')
-    for number, (title, article) in pages.items():
-        links = []
-        is_opening = number == 0
-        details = opening if is_opening else book
-        help_text = ''
-        if details.get('lookup'):
-            source = (ROOT / details['topic'] / details['lookup']).read_text(encoding='utf-8')
-            question, note = source.strip().split('\n', 1)
-            help_text = ('<details class="lookup" id="copilot-controls"><summary>'
-                         + escape(question.removeprefix('# ')) + '</summary>'
-                         + markdown.markdown(note.strip()) + '</details>')
-        if is_opening:
-            links.append('<a href="https://github.com/databiker/the-way-we-build/issues/393">'
-                         'Part I · Five chapters on GitHub</a>')
-            links.append('<a href="worker.html#lesson">Further reading · '
-                         + escape(pages[1][0]) + '</a>')
-        else:
-            if opening:
-                links.append('<a href="index.html#lesson">‹ Back to Part I</a>')
-            for other in (number - 1, number + 1):
-                if 1 <= other <= len(reading):
-                    label = f'‹ Lesson {other}' if other < number else f'Lesson {other} ›'
-                    heading = escape(pages[other][0])
-                    links.append(f'<a href="{_page(other, opening)}#lesson">{label} · {heading}</a>')
-        ending = ''
-        if is_opening:
-            ending = ('<p class="endnote"><a href="https://github.com/databiker/the-way-we-build/issues/424">'
-                      'Chapter 2 · I hit Go · Opening question on GitHub</a></p>')
-        elif number == len(reading):
-            ending = '<p class="endnote">You’ve reached the last available lesson in this chapter.</p>'
-        fields = dict(title=escape(title), chapter=escape(details['chapter']),
-                      number=escape(details.get('label', 'Chapter ' + details['number'])),
-                      short_title=escape(details.get('short_title', details['chapter'])),
-                      subtitle=escape(details.get('subtitle', 'A field guide to engineering work with AI')),
-                      article=article, help=help_text,
-                      ending=ending,
-                      reading='chapter' if is_opening else f'lesson {number}',
-                      folio='' if is_opening else f' &nbsp;·&nbsp; Lesson {number}',
-                      adjacent=''.join(links),
-                      library='<a href="contents.html">All guides</a>' if library else '')
-        html = re.sub(r'{{(\w+)}}', lambda m: fields[m[1]], template)
-        (out / _page(number, opening)).write_text(html, encoding='utf-8')
-    if book.get("publication_opening"):
-        from preview_publication import render as render_publication, verify_publication
-        verify_publication()
-        # Keep the previously reviewed opening, and preserve its original navigation.
-        (out / "index.html").rename(out / "copilot.html")
-        for name in ("worker.html", "lesson-2.html", "lesson-3.html"):
-            path = out / name
-            if path.exists():
-                path.write_text(path.read_text(encoding="utf-8").replace('href="index.html#lesson"', 'href="copilot.html#lesson"'), encoding="utf-8")
-        render_publication(out, published=True, library=library)
+def decorate_reading_pages(article, chapter, out):
+    """One page per heading, with the art and takeaway chosen for that page."""
+    meta = json.loads((chapter / "page-design.json").read_text(encoding="utf-8"))
+    if digest(chapter / "README.md") != meta.get("source_sha256"):
+        raise ValueError("Page takeaways require review against the current chapter")
+    pages = meta["pages"]
+    parts = re.split(r'(<h[123] id="([^"]+)">.*?</h[123]>)', article, flags=re.S)
+    ids = parts[2::3]
+    if not ids or len(ids) != len(set(ids)) or set(ids) != set(pages):
+        raise ValueError("Each reading page needs exactly one design entry")
+
+    def asset(name):
+        if not re.fullmatch(
+            r"(objects|characters|places|backgrounds)/[a-z0-9-]+", name
+        ):
+            raise ValueError("Invalid reading artwork: " + name)
+        dest = out / "art/reading" / (name + ".webp")
+        if not dest.exists():
+            export(ROOT / "design" / (name + ".png"), dest, (1280, 800), 91, trim=True)
+        return dest.relative_to(out).as_posix()
+
+    bg = asset("backgrounds/background-refined")
+    owl = asset("characters/owl-shelf-curious")
+    scroll = asset("objects/takeaway-scroll")
+    result = [parts[0]]
+    for i in range(1, len(parts), 3):
+        heading, key, body = parts[i : i + 3]
+        item = pages[key]
+        art = item["art"]
+        takeaway = item["takeaway"].strip()
+        if not 1 <= len(art) <= 2 or not takeaway or len(takeaway) > 250:
+            raise ValueError("Invalid page art or takeaway: " + key)
+        images = []
+        for name in art:
+            css = "scene-art" if name.startswith("places/") else "object-art"
+            alt = (
+                "The workshop, with a worker, tools, instructions and an inspection press."
+                if key == ids[0] and name == "places/workshop"
+                else ""
+            )
+            images.append(
+                f'<img class="{css}" src="{asset(name)}" alt="{alt}" loading="lazy">'
+            )
+        figure = (
+            f'<figure class="reading-illustration" style="--reading-paper:url({bg})">'
+            f'{"".join(images)}</figure>'
+        )
+        closing = (
+            f'<aside class="page-takeaway" aria-label="Takeaway">'
+            f'<img class="takeaway-owl" src="{owl}" alt="" loading="lazy">'
+            f'<div class="takeaway-copy"><div class="takeaway-label" '
+            f'style="--scroll-art:url({scroll})">Takeaway</div>'
+            f"<p>{escape(takeaway)}</p></div></aside>"
+        )
+        body = re.sub(r"<hr\s*/?>\s*$", "", body)
+        result.extend([heading, figure, body, closing])
+    return "".join(result)
 
 
-
-def _page(number, opening):
-    if number == 0:
-        return 'index.html'
-    if number == 1:
-        return 'worker.html' if opening else 'index.html'
-    return f'lesson-{number}.html'
-
-
-def _lesson(out, book, number):
-    topic = (ROOT / book['topic']).resolve()
-    if book.get('parts'):
-        source, figures = chapter_reading.verified(topic)
-        folder = topic
-    else:
-        subprocess.run([sys.executable, str(ROOT / 'scripts/lesson_flow.py'),
-                        str(topic), 'check'], check=True)
-        flow = json.loads((topic / 'flow.json').read_text())
-        folder = (topic / flow['lesson'][0]).parent / 'illustrated-lesson'
-        source = (folder / 'README.md').read_text(encoding='utf-8')
-        review = json.loads((folder / 'lesson-review.json').read_text())
-        figures = None
-    title = source.splitlines()[0].removeprefix('# ')
-    article = markdown.markdown(source, extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
+def render(out, *, preview=False):
+    chapter = CHAPTER
+    if not preview:
+        verify_publication(chapter)
+    if out.exists() and any(out.iterdir()):
+        raise ValueError(
+            "Choose an empty output directory to avoid publishing stale files"
+        )
     out.mkdir(parents=True, exist_ok=True)
-    headings = dict(book.get('art', {}))
-    images = []
 
-    def diagram(match):
-        name = match[1]
-        if figures is not None:
-            if name not in figures:
-                raise ValueError('Unknown chapter illustration ' + name)
-        elif not re.fullmatch(r'[\w-]+\.png', name):
-            raise ValueError('Expected a local reviewed illustration ' + name)
-        images.append(hashlib.sha256((folder / name).read_bytes()).hexdigest())
-        directory = 'plates/opening/' if number == 0 else (
-            'plates/' if number == 1 else f'plates/lesson-{number}/')
-        prefix = name.split('/')[0] + '/' if figures is not None else ''
-        path = directory + prefix + Path(name).stem + '.webp'
-        w, h = export(folder / name, out / path, 2400)
-        return f' loading="lazy" width="{w}" height="{h}" src="{path}"'
+    source = (chapter / "README.md").read_text(encoding="utf-8")
+    number, title = source.splitlines()[0].removeprefix("# ").split(" · ", 1)
+    source = source.replace("*Why we are writing The Way We Build.*\n\n", "", 1)
+    record = chapter / "record.md"
+    if not record.is_file():
+        raise ValueError("Missing chapter record")
+    source = source.replace(
+        "](record.md)", f"]({REPO}/blob/main/{record.relative_to(ROOT).as_posix()})"
+    )
 
-    # Transform only the lesson's images, before adding any decorative artwork.
-    article = re.sub(r'<img [^>]+>', lambda image: re.sub(
-        r' src="([^"]+)"', diagram, image[0]), article)
-    # Only the paragraph directly following a plate can be its caption.
-    article = re.sub(r'(<p><img [^>]+></p>\s*)<p>(?=<em>)',
-                     r'\1<p class="caption">', article)
-    if book.get('row_headers'):
-        article = re.sub(r'(<tr>\s*)<td>(.*?)</td>',
-                         r'\1<th scope="row">\2</th>', article)
-    expected = list(figures.values()) if figures is not None else review['images']
-    if images != expected:
-        raise ValueError('The rendered illustrations differ from the approved sequence')
+    def copy_image(match):
+        path = (chapter / match[2]).resolve()
+        if not path.is_file() or ROOT not in path.parents:
+            raise ValueError(f"Invalid chapter illustration: {match[2]}")
+        if path == WORKSHOP:
+            # The opening illustration is already shown as the page header.
+            return ""
+        url = f"plates/{path.stem}.webp"
+        export(path, out / url, (1600, 1600), 93)
+        return f"![{match[1]}]({url})"
 
-    def art(path, css):
-        if not re.fullmatch(r'(objects|characters|places)/[a-z0-9-]+', path):
-            raise ValueError('Invalid art path ' + path)
-        src = f'art/{path}.webp'
-        w, h = export(ROOT / f'design/{path}.png', out / src,
-                      1650 if path.startswith('places/') else 850)
-        return (f'<img loading="lazy" class="{css}" width="{w}" height="{h}" '
-                f'src="{src}" alt="">')
+    source = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", copy_image, source)
+    article = markdown.markdown(
+        source, extensions=["tables", "fenced_code", "sane_lists", "toc"]
+    )
+    article = re.sub(
+        r"(<p><img [^>]+></p>\s*)<p>(?=<em>)", r'\1<p class="caption">', article
+    )
+    article = decorate_reading_pages(article, chapter, out)
+    for name in ("places/factory", "places/workshop", "characters/robot"):
+        export(
+            ROOT / "design" / (name + ".png"),
+            out / "art" / (name + ".webp"),
+            (1650, 1650),
+            92,
+        )
 
-    def decorate(match):
-        heading = unescape(re.sub('<[^>]+>', '', match[2]))
-        path = headings.pop(heading, None)
-        if not path:
-            return '<div class="divider" aria-hidden="true">✽</div>' + match[0]
-        return art(path, 'vignette ' + Path(path).name) + match[0]
-
-    tags = 'h2' if figures is not None else 'h[23]'
-    article = re.sub(r'<(' + tags + r')[^>]*>(.*?)</\1>', decorate, article)
-    if figures is not None:
-        # The first question is the article title. Its own subhead follows an h1.
-        article = re.sub(r'<h3 (id="[^"]+")>(.*?)</h3>',
-                         r'<h2 class="opening-subhead" \1>\2</h2>', article, count=1)
-    if headings:
-        raise ValueError('Update artwork for renamed headings ' + str(list(headings)))
-    lead = book.get('opening_paragraphs', 1)
-    opening = article.split('<h2', 1)[0].split('</p>')
-    if not 0 < lead < len(opening):
-        raise ValueError('Place the workshop within the opening paragraphs')
-    offset = len('</p>'.join(opening[:lead])) + len('</p>')
-    workshop = art('places/workshop', 'workshop')
-    if book.get('preview') and images:
-        insert = '<button id="preview" hidden>' + escape(book['preview']) + '</button>'
-    else:
-        insert = workshop
-    article = article[:offset] + insert + article[offset:]
-    for path in ('places/factory', 'characters/robot'):
-        art(path, '')
-    return title, article
+    fields = dict(
+        title=escape(title),
+        number=escape(number) + (" · Preview" if preview else ""),
+        article=article,
+        preview=(
+            '<p class="endnote">Preview · acceptance unchecked</p>' if preview else ""
+        ),
+    )
+    template = (ROOT / "site/storybook.html").read_text(encoding="utf-8")
+    html = re.sub(r"{{(\w+)}}", lambda m: fields[m[1]], template)
+    (out / "index.html").write_text(html, encoding="utf-8")
+    # Give readers arriving at a retired URL a way back into the book.
+    (out / "404.html").write_text(
+        (ROOT / "site/404.html").read_text(encoding="utf-8"), encoding="utf-8"
+    )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--config', type=Path, default=CONFIG)
-    opts = parser.parse_args()
-    render(opts.out, config=opts.config)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="Skip acceptance for a marked local preview",
+    )
+    args = parser.parse_args()
+    render(args.out, preview=args.preview)

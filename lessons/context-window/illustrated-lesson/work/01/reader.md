@@ -1,3 +1,0 @@
-A little robot works at a desk that holds everything the model receives for one response. The filing cabinet is nearby, but the robot only gets to use a passage once someone copies it onto the desk. The flower on the folder and the matching page make that connection easy to follow.
-
-My takeaway is that **what the model sees can change at every step**. A tool can bring in fresh evidence. A summary can free up space and lose a detail. Even a fact on the desk can get overlooked. If an answer misses something important, I’d check whether the relevant passage made it onto the desk for that response.

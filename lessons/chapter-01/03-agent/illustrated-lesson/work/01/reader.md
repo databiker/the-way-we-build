@@ -1,1 +1,0 @@
-The agent tries to open `June/rule.txt` and gets a “No such file” error. It checks what’s in the folder, spots the extra “s” in `rules.txt`, and opens that file. That’s where it learns that an order counts when it ships. What stands out to me is that the agent can use the result of one step to decide what to try next, even when the first step fails.

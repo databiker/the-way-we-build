@@ -1,1 +1,0 @@
-Both runs show only the rule, but for different reasons. Run A has room for the exception, so I’d ask search for a second passage. Run B already found the exception, so I’d raise the app’s word limit to 10. My takeaway is to check where information went missing before changing a limit.
