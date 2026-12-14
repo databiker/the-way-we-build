@@ -1,0 +1,57 @@
+# Chapter 1 · Production record
+
+**Disposition: REVISE / independent acceptance pending.** The chapter and diagrams are candidate artifacts, not accepted publication. No curriculum target was required. The previous chapter is preserved.
+
+## 1. Commission / discovery
+
+Original request: write the opening chapter from the intent; why are we writing this at all? Previous pilot: What is an LLM?
+
+Golden rule: the opening should establish the problem that motivates the whole publication and explain the computational component that creates both the opportunity and the engineering challenge. It should not begin with a product interface or imply an exhaustive AI curriculum.
+
+Existing material inspected: [previous chapter](../../../lessons/chapter-01/README.md) and [opening section](../../../lessons/chapter-01/01-window/section.md), which begin with the Copilot interface. The earlier model explanation is useful but subordinate to that interface-led sequence. Reuse the distinction between model, runtime and tools; do not rewrite those existing lessons in place.
+
+## 2. Research
+
+Actual execution: one researcher, multiple direct web tracks, December 14, 2026. Read the four pinned research skill instructions (partial reads for Research Atlas, DeerFlow and Last30Days; Gemini instructions complete), plus repository synthesis and documentation writer instructions. These are **not four independently executed research skills**. The host has no discovered subagent tool; the available remote device has Python 3.10, no discovered Copilot/Codex/Claude executable or Transformers installation. Last30Days requires its own runtime and Python 3.12+; its engine was not run. No fabricated researcher reports or full landscape saturation claim. Use the following as manual evidence tracks.
+
+| Track | Primary findings | Limits / intent decision |
+| --- | --- | --- |
+| Landscape / foundational evidence | [GPT-3 paper](https://arxiv.org/abs/2005.14165), abstract; [InstructGPT](https://openai.com/index/instruction-following/), methods and results. In-context tasks can be elicited without weight changes; post-training improves instruction following. | Historical studies, not current model comparisons. Establish why learned behavior matters; defer brand rankings and training taxonomy. |
+| Mechanism / implementation | [HF generation tutorial](https://huggingface.co/docs/transformers/v4.34.0/llm_tutorial), Generate text; [decoding](https://huggingface.co/docs/transformers/v4.52.2/generation_strategies), greedy and sampling; [current text generation](https://huggingface.co/docs/transformers/llm_tutorial) shows tokenizer, generate, batch_decode. | Inspected documented API behavior; no executed model trace. Distinguish model scores, decoding and task correctness. |
+| System and reliability | [Anthropic](https://www.anthropic.com/research/building-effective-agents), sections 1–4; [OpenAI harness engineering](https://openai.com/index/harness-engineering/), engineering role and constraints; [METR](https://metr.org/time-horizons/), methodology; [hallucinations](https://openai.com/index/why-language-models-hallucinate/). | Practitioner cases and bounded evaluations; not universal production guarantees. Motivate the gap between capability and dependable work without claiming the model cannot reason. |
+| Recent frontier, manual search only | [OpenAI jagged frontier, Nov 18 2026](https://openai.com/index/research-acceleration-jagged-frontier/), introduction and task-level results; [eval-production behavior gaps, Nov 3](https://openai.com/safety-alignment/eval-production-behavior-gap/), outside 30 days, excluded from chapter. | First report is within 30 days and specific to OpenAI's internal work; no social source coverage. Keep one current example to motivate the question, not a news roundup. |
+
+## 3. Synthesis
+
+The primary contribution is the relationship between a model's flexibility and the engineering problem that flexibility creates. The model's learned parameters and current input determine possible outputs; runtime selection and orchestration turn them into proposed actions; independent evidence is required for task-level acceptance. Training, context, decoding, execution, and verification are distinct. The fact that a result is reproducible does not establish that it is correct.
+
+Evidence supports the claims within the cited settings. No evidence here establishes an absolute division between conventional software and ML, that all LLMs are decoder-only, that all production tasks need agents, or that a particular harness guarantees reliability. Exclude those claims.
+
+Golden rule decision: the chapter should go from purpose to mechanism and back to purpose. Avoid starting with tokens as an isolated lesson or narrowing into a fabricated project. Explain the mechanism first inside its own section and use real cases only to support the larger question.
+
+## 4. Documentation / plan
+
+Applied explanation-oriented structure from the existing documentation-writer skill (no separate service). Audience: curious practitioners, no ML expertise assumed. Outline: central problem → learned computation → generation → generalization and context → probability versus repeatability → model versus system → current evidence → scope of publication. No new curriculum mapping or exercise. No separate outline approval because the operator commissioned full execution.
+
+## 5. Visuals / assembly
+
+Reused the original approved workshop and model images directly from the repository. The clockwork object is explicitly a metaphor. Authored two literal SVG diagrams as a hybrid assembly (design guide allows literal diagrams). The generation figure uses schematic, unmeasured bars; the system figure illustrates one possible pattern, not a required architecture. No new generated artwork, no image transfer or independent style check claimed. Need visual review at reading size and neutral reader test before acceptance. The figures are stored with the draft. Chapter markdown is assembled; site publishing is intentionally not attempted for this candidate.
+
+## 6. Evaluation
+
+Author review only; not independent. Checks:
+- Direct answer to why the publication exists: yes, opening and final sections make the question explicit.
+- Mechanism: context, weights, next-token scores, selection and repeat are distinguished. Training and post-training are qualified.
+- Engineering significance: task-level reliability is distinguished from repeatability; model/runtime boundary and evidence are explained.
+- Prior coverage: previous opener inspected; new chapter changes the framing from product-led to question-led. Full inventory overlap review remains pending.
+- Source limits: case studies are scoped, no current benchmark rankings or measured experiment claimed.
+- Revision during self-review: added caveats about conventional software, probabilistic versus stochastic execution, model families and testing coverage; retained explicit simplicity principle.
+- Pending: independent source/practitioner/editor judgments, neutral reader explanation, independent visual review, full research skill execution, CI/site validation, operator acceptance.
+
+Reserve before independent reader review: give the assembled chapter alone, with no intent rubric or answer key. Ask what it is about and why it exists. Then ask the reader to explain the difference between the model and its surrounding system and whether identical incorrect answers would demonstrate reliability. Record verbatim responses, grade separately. Do not mark ready based on this proposed test.
+
+## 7. Feedback / delivery
+
+The stage trace shows how intent shaped actual choices, but not that it improved quality relative to the previous version. That requires fresh readers comparing both candidates under the same neutral questions. Keep this candidate on the draft PR. Do not publish or merge it.
+
+Factory finding: pinned skills on historical branches and unavailable execution runtimes make actual independent research execution hard to reproduce. Treat that as an engineering gap, not a reason to label manual work as full execution.

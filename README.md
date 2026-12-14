@@ -10,6 +10,10 @@ We investigate the principles, practices and emerging disciplines that make this
 
 **The golden rule: return to the intent at every step.** Before starting a stage and before handing off its output, ask how this work advances our understanding of the central question. Use the answer to make an actual decision about scope, evidence, emphasis, reuse, revision or whether to stop. If it does not advance the intent, reframe or stop. A foundational explanation can contribute understanding without a practical recommendation. Do not force novelty, a slogan, or an unrelated example. Keep the original reader question intact. Record consequential decisions in the existing work record, not a new ceremony.
 
+## Opening chapter · candidate
+
+[Chapter 1 · A machine that predicts](experiments/publication-intent/chapter-01/README.md) is the first draft developed under the golden rule. Independent acceptance is pending; earlier material remains available below.
+
 ## Reading paths
 
 The book and exercises below are curated reading paths, not constraints on the publication's investigation.
