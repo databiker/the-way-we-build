@@ -4,26 +4,28 @@
 
 ## Part I · What happens when I hit Go?
 
-Start with any request. The reader can follow the same one through all five chapters without writing code. Each chapter starts at a moment in the app. The issue links hold the questions we still have to work through.
+Start with the name under an empty message box. Once you choose a model, you can follow any request through the remaining chapters without writing code. Each chapter starts at a moment in the app. The issue links hold the questions we still have to work through.
 
 | Chapter | What the reader can follow | Reading and open questions |
 | --- | --- | --- |
-| P1 · Before I type anything | What have I opened? Who provides the model, the tools and the choices beside the empty box? | [Illustrated opening](../lessons/chapter-01/) · [Questions](https://github.com/databiker/the-way-we-build/issues/423) |
+| P1 · Before I type anything | What’s a model? How do I choose one? If I can switch models, what does Copilot do? | [Illustrated opening](../lessons/chapter-01/) · [Questions](https://github.com/databiker/the-way-we-build/issues/423) |
 | P2 · I hit Go | Who puts the request together, what reaches the model and what comes back? | [Questions](https://github.com/databiker/the-way-we-build/issues/424) · [More on context](../lessons/context-window/illustrated-lesson/) |
 | P3 · It’s doing things | Trace a file read, a search and the next decision. Which copy did it read? How did it know what to do with that file? | [Questions](https://github.com/databiker/the-way-we-build/issues/425) · [One investigation](../lessons/skill-loaded/illustrated-lesson/) |
 | P4 · What am I looking at? | Read a history entry, a usage total and the current window. What changes when I compact the conversation? | [Questions](https://github.com/databiker/the-way-we-build/issues/430) |
 | P5 · What happens if I change something? | Change a model, effort, window size, mode or input in isolation. What did the change actually affect? | [Questions](https://github.com/databiker/the-way-we-build/issues/405) |
 
-**Chapter 1 in six questions**
+**Chapter 1 in eight illustrated pages**
 
-1. [What exactly have I opened?](../lessons/chapter-01/01-window/illustrated-lesson/) · Tell a selection from evidence that a file was read.
-2. [What is GitHub Copilot?](../lessons/chapter-01/02-copilot/illustrated-lesson/) · Choose where to ask about a report and how to reopen the work.
-3. [What is a coding agent?](../lessons/chapter-01/03-agent/illustrated-lesson/) · Use the missing letter to explain how a tool result can change the next step.
-4. [What is a model?](../lessons/chapter-01/04-model/illustrated-lesson/) · Supply a missing local definition while keeping the model fixed.
-5. [What is a harness?](../lessons/chapter-01/05-harness/illustrated-lesson/) · Trace the approval decision, file read and possible return of text to the model.
-6. [What has already been configured for me?](../lessons/chapter-01/06-settings/illustrated-lesson/) · Find the wrong folder before asking the question.
+1. [What is a model?](../lessons/chapter-01/01-model-choice/illustrated-lesson/) · How does an LLM build a reply?
+2. [Why are there so many models?](../lessons/chapter-01/01-model-choice/illustrated-lesson/#why-are-there-so-many-models) · Who makes GPT, Claude and Gemini? What can a name tell me?
+3. [Which model should I choose?](../lessons/chapter-01/01-model-choice/illustrated-lesson/#which-model-should-i-choose) · What makes the work difficult? When is paying more worth it?
+4. [What exactly have I opened?](../lessons/chapter-01/01-window/illustrated-lesson/) · What do the other choices tell me? Has anything been read?
+5. [What is GitHub Copilot?](../lessons/chapter-01/02-copilot/illustrated-lesson/) · Where do I start? How do I come back?
+6. [What is a coding agent?](../lessons/chapter-01/03-agent/illustrated-lesson/) · What can it try after a failed read?
+7. [What is a harness?](../lessons/chapter-01/05-harness/illustrated-lesson/) · What happens to the model’s request to read a file?
+8. [What has already been configured for me?](../lessons/chapter-01/06-settings/illustrated-lesson/) · What would I check before I send a request?
 
-[Read straight through](../lessons/chapter-01/) · [Find the controls](../lessons/chapter-01/where-to-look.md) · [See the reader trial](../lessons/chapter-01/reading.md)
+[Turn the pages](https://databiker.github.io/the-way-we-build/#lesson) · [Read straight through](../lessons/chapter-01/) · [Find the controls](../lessons/chapter-01/where-to-look.md) · [See the reader trial](../lessons/chapter-01/reading.md)
 
 **When a file appears in Chapter 3**, begin with the path. The repository holds the project and its history. A worktree gives you files to work on. Read the file next. Markdown and YAML tell you how the text is written. A document, template, Copilot instruction, agent definition or skill can have a different job even when the format overlaps. Find the software that knows how to use it. Then return to the activity. What did the tool actually report?
 

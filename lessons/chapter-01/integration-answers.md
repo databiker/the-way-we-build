@@ -1,27 +1,34 @@
 ## Application
 
-I’d treat yesterday’s reply as a record of yesterday’s conversation. The file changed this morning, so I’d ask for a fresh read. “Where would I start?” gives that advice for a report revised overnight.
+Yesterday’s reply tells me what we discussed before the revision. I’d open **Start session in** and check the local folder path. If **Workspace** is available, I’d make sure the working copy is the one the team updated this morning. **This computer** tells me where file tools can run. **Interactive** tells me we can go back and forth. To approve each tool use, I’d check **Tool permissions** and select **Ask every time** before sending.
 
-Before sending, I’d check three things from “Before you hit Go.”
+If I’m already in the updated Returns folder, I’d ask, “Please read `rules.txt` again now. Under today’s rule, do exchanges count as returns? Quote the exact line and show the path you read. If you can’t read it, tell me what happened.” If I’m in the parent folder, I’d use `Returns/rules.txt` in that request. I’d check the requested path when approving the read and the returned text in the activity afterward.
 
-- **Location.** “This computer” is where the tools can run. I’d check that this is the computer with the revised file.
-- **Folder and copy.** I’d check “Start session in” and, if shown, “Workspace” for the copy the team updated. If I’m in the folder containing Returns, I’d use `Returns/rules.txt`. If I’m already inside Returns, I’d use `rules.txt`. “Where did the read stop?” explains how the wrong starting point can send a tool looking for a folder inside itself.
-- **Approval.** “Interactive” tells me we can work back and forth. I’d open “Tool permissions” and select “Ask every time” so I can approve each request.
+Given the successful read of today’s file, I can confirm that the tool returned “Exclude exchanges.” Copilot’s reply matches that line. For this question, the line supports excluding exchanges from returns, so I’d set yesterday’s answer aside. The match alone can’t show whether the harness passed that line to the model or whether the model relied on it. I also can’t tell from a one-line result whether there are other rules or exceptions elsewhere in the file.
 
-With Returns selected, I’d ask, “Please read `rules.txt` again now. What does today’s rule say about counting exchanges as returns? Quote the exact line and show me the path you read.” I’d check the requested action and path before approving it.
+### Passages I used
 
-I’d compare the successful read in the activity list with the reply. Given that it’s today’s file, I can confirm the tool returned “Exclude exchanges.” Copilot quoted that line accurately. It contradicts yesterday’s advice about counting exchanges as returns.
+- **Where would I start?** The closing paragraph about reopening a session calls for a fresh read after an overnight revision.
+- **Before you hit Go** separates the environment, folder and working copy, mode and approval settings.
+- **Where did the read stop?** The missing-file example explains the risk of repeating the folder name. The text-returned example leaves the model’s use of the result open.
+- **Has it seen my files?** The activity check covers the file location and the line actually returned.
+- **What is a harness?** The paragraph beginning “After the reply” explains how the harness can include a tool result in the next request to the model.
 
-I can’t tell from that one line whether another part of the file qualifies the rule, whether the model relied on the tool result to produce its reply, or whether the team’s report actually excludes exchanges. “Has it seen my files?” limits what I can confirm to the text I can see. “Where did the read stop?” distinguishes returning text from the model using it. “Whose name is under the box?” leaves a separate question about whether the report follows its written rule.
-
-I used no outside knowledge. The revision date, successful read and reply come from the scenario.
+I used the chapter and the facts in the question. I used no outside product knowledge.
 
 ## Changed condition
 
-The model could have received a notice that the read was blocked. This attempt supplied no text from today’s file. I can’t tell where “Exclude exchanges” came from, even though it sounds like a direct quote.
+The model might have received a notice that the read was blocked or failed. This attempt supplied no text from today’s file. “Exclude exchanges” could be a guess or come from other context. I can’t tell which from the reply.
 
-I’d check the activity list and the approval decision first. “Permission denied” alone doesn’t tell me whether I declined a prompt or the tool ran and encountered a restriction. I’d confirm the intended path and copy, keep “Ask every time” selected and, if the read is allowed, request a fresh read and approve it. If access stays blocked, I’d open today’s file myself if I have access or ask a teammate who can read it to confirm the wording and location. Until then, I’d report that today’s rule is unverified.
+I’d check the approval decision and the activity details for the requested path. If I declined the request, the harness stopped it before the tool ran. If I approved it and the tool returned “Permission denied,” I’d check whether I have access to the updated copy. The message alone doesn’t tell me where the denial occurred.
 
-“Where did the read stop?” explains what a blocked request can tell the model and why to check the approval decision first. “What is a harness?” separates the permission check from the tool’s attempt to open a file. “Has it seen my files?” tells me to check the successful read, path and returned text. “Where would I start?” explains why yesterday’s conversation can’t settle a question about a revised file.
+I’d keep **Ask every time** on. Once I’d confirmed the path and access, I’d request a fresh read, approve that specific request and compare the returned text with the answer. If I still couldn’t get a read, I’d check the updated file directly if I could, or ask someone with access to confirm the exact wording. Until then I’d report that today’s rule is unverified. Neither yesterday’s reply nor today’s unsupported answer settles it.
 
-The chapter doesn’t define the exact message “Permission denied.” I’m drawing on general file-access knowledge for the possibility that a tool could encounter a restriction after it starts. Asking a teammate is my own fallback.
+### Passages I used
+
+- **Where did the read stop?** The “Approval declined” paragraph says that the model may receive a notice and the attempt supplies no file lines. It directs me to check the approval decision.
+- **What is a harness?** The paragraph beginning “After the reply” puts the permission check before the tool call and explains how a result can go back to the model.
+- **Has it seen my files?** I’d look for a successful read, its location and the text that came back.
+- **Where would I start?** The last paragraph explains why I’d need a fresh read after a revision.
+
+The chapter describes a declined approval. The possibility that a tool could itself report an access denial after approval comes from general computing knowledge. Checking the file directly or asking a colleague is my own fallback. I’m assuming no particular Copilot behavior for the wording “Permission denied.”

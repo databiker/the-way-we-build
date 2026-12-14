@@ -6,7 +6,7 @@ The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option
 
 Chapter 1 shows one illustrated question at a time. Use **Previous**, **Next**, the arrow keys or **Sections**. Each heading keeps its own shareable address. A longer page may still scroll. A wide screen places the illustration beside the text. On a phone it appears in reading order. Return to the cover or chapter opener during the same visit to resume. Without scripting, all the questions remain readable.
 
-The website starts a page at each main question. For a reading with several figures, `page_breaks` lists the additional heading IDs that open a page. Each page needs one reviewed illustration and caption. The build fails on a missing heading, missing caption or ambiguous break.
+The website starts a page at each main question. For a reading with several figures, `page_breaks` lists the additional heading IDs that open a page. Each page needs one reviewed illustration and caption. Optional `page_notes` link a short reading aid to a heading ID. They appear below the caption and are separate from the tested manuscript. The build fails on a missing heading, missing caption or ambiguous break.
 
 ## Assemble Chapter 1
 

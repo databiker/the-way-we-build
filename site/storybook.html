@@ -270,6 +270,8 @@ article:has(.question){margin:1.1em auto 1.6em}
 .question .plate{margin:0 auto;width:100%}
 .question .plate img,.question figure img{width:100%;height:auto}
 .question .caption{font:italic 1rem/1.4 Georgia,serif;color:#654126;text-wrap:balance}
+.page-note{font-size:1.02rem;line-height:1.42;border-top:3px double #bc9558;padding-top:.65em;margin-top:1em;text-wrap:pretty}
+.page-note a{text-underline-offset:.14em}
 .follow>p:last-child{color:var(--green);font-style:italic}
 .turns{display:flex;justify-content:space-between;gap:1.5em;margin-top:1.5em;border-top:3px double #bc9558}
 .turns a{max-width:49%;padding:.95em 0;color:var(--green);text-decoration:none;
@@ -291,7 +293,7 @@ article:has(.question){margin:1.1em auto 1.6em}
  .question #preview:not([hidden]){display:none}
 }
 @media(min-width:960px) and (min-height:675px){
- .question figure{position:sticky;top:5.6rem}
+ .question figure:not(:has(.page-note)){position:sticky;top:5.6rem}
 }
 @media(max-width:430px){
  #lesson:has(.question) nav{font-size:1rem;gap:2px;padding-inline:3%}
@@ -571,7 +573,7 @@ function restorePlace(y,heading){
  if(heading.getBoundingClientRect().top>=top) return;
  const visible=[...pages[currentPage].querySelectorAll('h2,p,.turns a')].find(el=>{
   const box=el.getBoundingClientRect();
-  return box.top>=top && box.top<innerHeight && !el.closest('figure');
+  return box.top>=top && box.top<innerHeight && (!el.closest('figure') || el.closest('.page-note'));
  });
  if(visible){
   if(!visible.matches('a')) visible.tabIndex=-1;

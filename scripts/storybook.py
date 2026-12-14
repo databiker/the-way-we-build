@@ -84,7 +84,7 @@ def _page(number, opening):
     return f'lesson-{number}.html'
 
 
-def question_pages(article, breaks=()):
+def question_pages(article, breaks=(), notes=None):
     """Keep the reviewed order and original fragment IDs, with one question per turn."""
     for anchor in breaks:
         match = re.compile(r'<h3 id="' + re.escape(anchor) + r'">(.+?)</h3>')
@@ -113,13 +113,19 @@ def question_pages(article, breaks=()):
         rel, label = ('prev', '‹ Previous') if step < 0 else ('next', 'Next ›')
         return f'<a href="#{anchor}" rel="{rel}"><small>{label}</small>{name}</a>'
 
+    # Keep optional reading aids separate from the reviewed lesson and caption.
+    notes = dict(notes or {})
     blocks = []
     for i, (anchor, title, intro, figure, follow) in enumerate(pages):
+        note = notes.pop(anchor, '')
+        aid = (f'<aside class="page-note">{markdown.markdown(note)}</aside>' if note else '')
         blocks.append(
             f'<section class="question" aria-labelledby="{anchor}">\n'
             f'<div class="intro"><h1 id="{anchor}">{title}</h1>\n{intro}</div>\n'
-            f'<figure>{figure}</figure>\n<div class="follow">{follow}</div>\n'
+            f'<figure>{figure}{aid}</figure>\n<div class="follow">{follow}</div>\n'
             f'<div class="turns">{turn(i, -1)}{turn(i, 1)}</div>\n</section>')
+    if notes:
+        raise ValueError('Unknown page for reading aid ' + ', '.join(notes))
     return '\n'.join(blocks)
 
 
@@ -202,7 +208,7 @@ def _lesson(out, book, number):
         insert = workshop
     article = article[:offset] + insert + article[offset:]
     if figures is not None:
-        article = question_pages(article, book.get("page_breaks", ()))
+        article = question_pages(article, book.get("page_breaks", ()), book.get("page_notes"))
     for path in ('places/factory', 'characters/robot'):
         art(path, '')
     return title, article

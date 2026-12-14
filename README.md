@@ -4,13 +4,15 @@
 
 ## Why this book exists
 
-You open GitHub Copilot. There’s a box where you can type a request. Before you do, take a look around.
+I opened GitHub Copilot. I hadn’t typed a word yet. Just below the empty box, I could see the name of a model.
 
-There’s a model selected. There’s something called effort. You can choose where the work runs. You haven’t typed a word yet. Who made all these choices?
+I clicked it. There were more.
+
+**What am I choosing?** That question led to others. How does a model write a reply? Why are there so many? How do I know which one to use? And if I can swap the model and still be in Copilot, what does Copilot do?
 
 **[Part I · What happens when I hit Go?](curriculum/#part-i--what-happens-when-i-hit-go)**
 
-1. [Before I type anything](lessons/chapter-01/) · Six illustrated questions, from the empty window to the first request.
+1. [Before I type anything](lessons/chapter-01/) · Start with the model name and follow the questions it raises.
 2. I hit Go · Where does my request go? What else goes with it?
 3. It’s doing things · Why that file? Why that search? [Read the skill and search investigation](lessons/skill-loaded/illustrated-lesson/).
 4. What am I looking at? · How do I read the activity and the numbers?
@@ -20,7 +22,7 @@ There’s a model selected. There’s something called effort. You can choose wh
 
 ## What’s my job now?
 
-Start with the moment you had to step in. You knew where to find the rule the agent missed. You spotted a filter that changed the meaning of a total. You knew which check would catch it.
+Start with the moment you had to step in. You knew where to find the rule the agent missed. You noticed that two files with the same name were in different folders. You knew which check would catch it.
 
 **What did I contribute just now, and could I build that capability into the system?**
 

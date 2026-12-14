@@ -68,10 +68,10 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('Start session in', page)
         self.assertLess(page.index('</article>'), page.index('Where do I look in Copilot?'))
         self.assertNotIn('three-guest', page)
-        self.assertEqual(page.count('<p class="caption">'), 6)
+        self.assertEqual(page.count('<p class="caption">'), 8)
         plates = [p for p in Links(self.out / 'index.html').targets if p.startswith('plates/')]
-        self.assertEqual(len(plates), 6)
-        self.assertEqual([Path(p).parent.name for p in plates], questions)
+        self.assertEqual(len(plates), 8)
+        self.assertEqual([Path(p).parent.name for p in plates], [questions[0]] * 3 + questions[1:])
         for plate in plates:
             with Image.open(self.out / plate) as art:
                 self.assertEqual(art.format, 'WEBP')
@@ -82,8 +82,14 @@ class StorybookTest(unittest.TestCase):
         parts = re.findall(r'<section class="question" aria-labelledby="([^"]+)">(.*?)</section>',
                            page, re.S)
         ids = [anchor for anchor, _ in parts]
-        self.assertEqual(len(set(ids)), 6)
-        self.assertEqual(len(parts), 6)
+        self.assertEqual(len(set(ids)), 8)
+        self.assertEqual(len(parts), 8)
+        self.assertEqual(ids[:4], ['what-is-a-model', 'why-are-there-so-many-models',
+                                   'which-model-should-i-choose', 'what-exactly-have-i-opened'])
+        self.assertIn('id="whose-name-is-under-the-box"', parts[1][1])
+        self.assertIn('class="page-note"', parts[2][1])
+        self.assertIn('Deep reasoning and debugging', parts[2][1])
+        self.assertIn('class="page-note"', parts[3][1])
         for i, (anchor, body) in enumerate(parts):
             with self.subTest(question=anchor):
                 self.assertIn(f'<h1 id="{anchor}">', body)
@@ -116,6 +122,8 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('<h2 id="detail">Detail</h2>', pages)
         with self.assertRaisesRegex(ValueError, 'page break'):
             storybook.question_pages(source, ['unknown'])
+        with self.assertRaisesRegex(ValueError, 'reading aid'):
+            storybook.question_pages(source, ['next'], {'missing': 'Read this'})
 
     def test_original_reading(self):
         page = (self.out / 'worker.html').read_text()

@@ -7,8 +7,16 @@
     "label": "Part I · Chapter 1 · GitHub Copilot",
     "short_title": "Chapter 1",
     "subtitle": "Part I · What happens when I hit Go?",
-    "opening_paragraphs": 2,
-    "preview": "See the controls in GitHub Copilot",
+    "opening_paragraphs": 3,
+    "preview": "See how a model builds a reply",
+    "page_breaks": [
+      "why-are-there-so-many-models",
+      "which-model-should-i-choose"
+    ],
+    "page_notes": {
+      "which-model-should-i-choose": "Unfamiliar names? Find your task in [GitHub’s model comparison](https://docs.github.com/en/copilot/reference/ai-models/model-comparison), then match a full name to your menu. For a tough investigation, try **Deep reasoning and debugging**.",
+      "what-exactly-have-i-opened": "Back at the message box, we’ve chosen what will write a reply. Now let’s look at what can act on our files."
+    },
     "art": {},
     "parts": true
   },

@@ -1,39 +1,29 @@
-# Can I trust the rule I found?
+# What am I choosing under the box?
 
 [Read Chapter 1](README.md) · [Find the controls](where-to-look.md) · [Try the two files](evidence/) · [Part I](../../curriculum/)
 
-The most revealing moment came after the reader could already explain the model, the harness and the tool.
+The [chapter reader](full-reader.md) followed a word in the first drawing. “Open” began as one possible choice and became part of the sentence the model would continue. They later used that idea to explain how supplying a missing line could change an answer. The [model reader](01-model-choice/illustrated-lesson/lesson-reader.md) still wanted help finding a suitable name for deeper reasoning. We added a pointer to GitHub's comparison to the web page and control reference.
 
-> A read could succeed, the quote could be accurate, and I could still give you the wrong answer about June.
+## Six readings across eight pages
 
-The [final reader](full-reader.md) caught the selected May folder and asked for the location as well as the rule. They would still check the actual report before saying the order counted in June.
-
-## Six independent readings
-
-Each question went through research, synthesis, documentation, source mapping, planning, drafting, illustration and review. An independent book reviewer found direct passages for all 19 objectives due here. Each review links its source inventory, evidence and limitations. Earlier and later material stays separate from these objectives.
+The first reading has three illustrated questions. Each of the following five has one. The original controls and coding agent readings have new transitions and fresh trials. The Copilot, harness and settings readings retain their existing evidence. We kept the [previous edition and its results](https://github.com/databiker/the-way-we-build/tree/a53776e28e0f4952536661adbc626bc4d1a9381e/lessons/chapter-01/). See [the model review](01-model-choice/reviews/) for the distinction between the 12 objectives addressed in the text and the evidence demonstrated on 17 checks.
 
 | Question | Unaided | New task | One fact changes | What we saw |
 | --- | --- | --- | --- | --- |
+| [The model, the families and the choice](01-model-choice/reviews/) | 3/5 | 3/7 | 2/5 | The reader supplied the missing detail first. When it was already there and the error persisted, they tried another model. Some evidence was partial or based on prior knowledge. |
 | [The empty window](01-window/reviews/) | 0/1 | 3/3 | 2/2 | The reader noticed the settings and left a read unconfirmed. They called the input a message box without saying it was where to type a request. |
 | [GitHub Copilot](02-copilot/reviews/) | 1/1 | 1/1 | 3/3 | A general question became a question about the theatre’s own ticket report. The reader chose a local session and described returning to it. |
 | [The coding agent](03-agent/reviews/) | 2/2 | 2/2 | 2/2 | The reader distinguished an unsuccessful read, an authorized edit and a saved result. |
-| [The model](04-model/reviews/) | 1/1 | 3/3 | 2/2 | The reader withheld a deadline and questioned the answer once a contrary rule was supplied. |
 | [The harness](05-harness/reviews/) | 1/1 | 3/3 | 2/2 | The reader followed the request, then stopped at the refused call. |
 | [Inherited settings](06-settings/reviews/) | 1/1 | 5/5 | 1/1 | The reader corrected the wrong folder and kept the approval choice. |
-| **Checks met** | **6/7** | **17/17** | **12/12** | **35/36 across the final six readings.** |
+| **Checks met** | **8/11** | **17/21** | **12/15** | **37/47 across six independent readings.** |
 
-The opening miss remains a miss. The first sentence already says what the box is for. A useful next observation with a first-time human reader is where they would click to begin.
+## One reader across the chapter
 
-## One continuous reading
+A different reader saw the complete chapter with its eight images. They explained the connection between selection, the information supplied to a model, the program that handles requests and the evidence from a tool. They then had to reopen a conversation about a revised policy and deal with a denied read that appeared to give the same answer. Their [application and changed decision](integration-answers.md) met [all seven checks](integration-grading.json), including two for the unaided reading. Prior knowledge about operating system denials was excluded. This [original chapter test](integration-test.json) evaluates work with files. It does not measure the new model choice on a different job.
 
-A separate reader saw the whole chapter in order, with all six illustrations. They first explained it [without a test](full-reader.md). Next they had to reopen a conversation after a returns policy changed, then react to a denied read that produced the same apparent answer. Their [application and changed decision](integration-answers.md) met [all seven checks](integration-grading.json). They distinguished yesterday’s reply from today’s file, checked the working copy and approvals, and withheld the rule until they could verify it. Their explanation of an operating system denial drew on prior knowledge and was excluded from scoring.
+**Where readers paused.** Returning to the app felt like the beginning of a new lesson. The website margin now explains the shift from choosing a model to acting on files. The reader also pictured the two folders twice. They understood why someone inside June would need a shorter path once they reached the harness. That transition was an issue in [earlier trials](earlier/) too. Watch it in a human walkthrough. Ask where the request is typed as the controls reader left that detail implicit.
 
-**Where readers paused.** The [first reading](earlier/first-reading.md) asked where the lookup started. We added that the check begins one level above May and June. The [second reader](earlier/second-reading.md) saw the explanation after the picture. We moved the starting point before it. The final reader still reread that sentence, then correctly explained why someone already inside June would use just `rules.txt`. Keep that transition in the next human walkthrough. The [earlier answers](earlier/) are preserved separately. Only the current edition is counted.
+## Limits
 
-The book reviewer also checked the transition from the model to the harness. If you choose to leave a sentence out of the prompt, what could bring it in? A tool might return it, but a declined call or a wrong path changes the next decision. That judgment needs both readings.
-
-## What the checks can tell us
-
-The [chapter test](integration-test.json) and all six sets of criteria were [reserved before lesson planning](https://github.com/databiker/the-way-we-build/commit/566919f89c5616538f25a131e015976b88b49800). Readers and graders worked separately. Each reader saw just their reading and artwork first. The two subsequent questions were asked separately without feedback. The earlier combined [short draft](../before-i-type/illustrated-lesson/) had a different assessment. Its scores cannot be compared directly.
-
-These were AI readers. They show what those readers demonstrated under these prompts. Human learning remains untested. The [local file reads](evidence/) used two purpose-written text files. They establish the file results. They tell us nothing about an actual private report, which model was selected in a past session or the hidden sequence of a Copilot run.
+The [original assessments](https://github.com/databiker/the-way-we-build/commit/566919f89c5616538f25a131e015976b88b49800) and the [new model criteria](https://github.com/databiker/the-way-we-build/commit/1a79d2abceb71279839325fbf840c28d11080bba) were reserved before teaching. New readers received only their finished text and images before the two follow-up questions. Graders worked separately. These were AI readers. Their responses cannot establish human learning. Margin notes and the optional controls reference were outside the assessment. The [local reads](evidence/) establish the file results only. No comparison of running models took place.
