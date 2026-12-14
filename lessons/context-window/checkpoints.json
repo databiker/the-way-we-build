@@ -1,0 +1,27 @@
+{
+  "brief": {
+    "brief.md": "f9d5f189e83918be27c86874046856d90a991010432994a6a395bccd7847e360"
+  },
+  "question": {
+    "question.md": "e98e0e7c63217082b458954a6c1f83aa5c53b1f8964b3d4712751a42468f4ea0"
+  },
+  "research": {
+    "research.md": "656f62f2987967b98b7d1c9d1bd96b719f65df95018798265dd770a3c3de7620",
+    "inputs/README.md": "ae679e3abee37060998063b373cdf8408b68bd688a5a1166eb4a351a7e82daab",
+    "inputs/a.md": "dccdfdfaf2ba3053cdd469ae2b6c33a45c76349a9c760f2a14f909b760cc614b",
+    "inputs/b.md": "034d07d6b7dcfcd70f679871b18ade4fbac6b535dad67048d54c7a624a0f8cd2",
+    "inputs/c.md": "f0c7028fa30401f76802d3b3e25090aa05159f3afc13a099048854640717e3cf",
+    "../../guides/anatomy-of-context/README.md": "6ed07ca9598a79be490e664e3c8d94fc9fa38ad0fe4e10025098685b0fd2d5a7"
+  },
+  "synthesis": {
+    "synthesis.md": "b8155b6ca7d01de0fce147409e686f2a5d33801bb9bfe7b39ce9733edfe2b2cf"
+  },
+  "documentation": {
+    "documentation.md": "473058a98fd0733e3500e255c1c086972d5a9ab026675e7b0a6088885dea9702"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "dba5ca53adebc091bc51c4292f027a1486f4d1dc09592b97050297550126e98e",
+    "reviews/evals.json": "c09e1b35eb3c319178dad8da65385a4e006bd15cda15aa673fb074ba28018920",
+    "reviews/controls.md": "7d38178a376d44c23419eeb190430d9247372f9583063c26280a9831c8d031c9"
+  }
+}
