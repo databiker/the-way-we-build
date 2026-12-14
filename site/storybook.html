@@ -361,11 +361,14 @@ const links=headings.map(heading=>{
  return link;
 });
 menu.hidden=!links.length;
-function markCurrentSection(){
- if(!menu.open) return;
+function readingHeading(){
  // A short final section can reach the end of the page before its title reaches the nav.
  const atEnd=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
- const current=atEnd?headings.at(-1):headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
+ return atEnd?headings.at(-1):headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
+}
+function markCurrentSection(){
+ if(!menu.open) return;
+ const current=readingHeading();
  links.forEach((link,i)=>{
   if(headings[i]===current) link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
@@ -384,7 +387,7 @@ document.addEventListener('click',event=>{
  const link=event.target.closest('a');
  if(!link) return;
  if(link.hash==='#chapter' && !document.getElementById('lesson').hidden){
-  bookmark=scrollY>100 ? {y:scrollY,heading:headings.filter(h=>h.getBoundingClientRect().top<=140).at(-1)} : null;
+  bookmark=scrollY>100 ? {y:scrollY,heading:readingHeading()} : null;
   chapterLink.firstChild.nodeValue=(bookmark?'Resume':'Read')+' lesson {{lesson_number}} ';
  }
  resuming=link===chapterLink && !!bookmark;

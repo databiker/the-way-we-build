@@ -92,6 +92,7 @@ frame.onload = async () => {
       resume.click();
       await paint();
       check(Math.abs(win.scrollY-position) < 2, 'restore reading position');
+      check(doc.activeElement === heading, 'restore final section focus');
       lines.push(width + ' px passed · cover, chapter, lesson, section links, ' + plates.length + ' diagrams with width and zoom');
       result.textContent = lines.join('\n');
     }
