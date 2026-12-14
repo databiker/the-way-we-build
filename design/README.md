@@ -64,6 +64,10 @@ Keep the navy flower cap, large glasses and brown hoodie. The Operator is bald u
 
 Send the illustrator the individual pose that fits the moment. Adapt the prop to the work. For example, when the Worker folds a paper plane, the Operator can inspect the crease against the drawing. Keep both in view so the reader can judge the fold too. If several planes drift left, show him adding a center line to the template. The next time the Worker folds a plane, the guide is already there.
 
+## Reading pages
+
+Use one storybook reading-page shell for the publication: section title, an illustrated header, the explanation and its in-body teaching figures, a short takeaway with the owl and scroll, then the page-turn controls. Choose one or two existing assets that mean something to the section. The parchment, typography, borders, spacing, and takeaway treatment do not vary by subject. Decorative header art does not substitute for a mechanism diagram. Keep the takeaway in HTML text, not baked into artwork; it should preserve a central distinction supported by the section rather than add a new claim or force a practical recommendation. The chapter's `page-design.json` carries only artwork choices and takeaway text, not layout variants. Preserve source content and review changes to takeaway wording against it.
+
 ## Draw the page
 
 The finished guides and design sheet below are optional references. Send any selected images with the research and creative instruction. Choose a layout that suits the question.

@@ -38,3 +38,5 @@ Open [the local browser checks](http://127.0.0.1:8000/check-storybook.html), [ad
 The Pages workflow builds a review artifact on pull requests. A push to `main` or a manual run from `main` can publish [the public site](https://databiker.github.io/the-way-we-build/).
 
 The opening publication uses one reading page per section (including opening and sources). Turn pages using the bottom controls, the Pages menu, or left/right arrow keys when focus is not on an interactive control. The page URL identifies the section; longer pages scroll vertically without splitting illustrations. Earlier lessons retain continuous reading. The default browser checker exercises this page-based experience.
+
+Each publication reading page uses the same illustrated header and owl/scroll takeaway shell. Its chapter-local `page-design.json` maps every heading to approved art and a concise takeaway, bound to the source chapter hash. The renderer rejects incomplete or stale mappings. Do not create a separate template for each subject.

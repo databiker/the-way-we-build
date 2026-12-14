@@ -1,0 +1,67 @@
+{
+  "source_sha256": "ae223458f05d8650019c1b4a50b45d98b01e65d3b5c8065349010b4ddc9f25ed",
+  "pages": {
+    "chapter-1-a-machine-that-predicts": {
+      "art": [
+        "places/workshop"
+      ],
+      "takeaway": "A demonstration tells us what an AI can do. It does not yet tell us whether we can depend on it."
+    },
+    "a-different-kind-of-machine": {
+      "art": [
+        "objects/model",
+        "characters/robot"
+      ],
+      "takeaway": "With an LLM, we can describe a task to a learned system instead of programming every step it will perform."
+    },
+    "what-is-an-llm-doing": {
+      "art": [
+        "objects/token",
+        "objects/model"
+      ],
+      "takeaway": "The model uses learned weights and current context to predict tokens. At inference time, context can change without retraining the model."
+    },
+    "why-can-prediction-become-useful-work": {
+      "art": [
+        "objects/notes",
+        "objects/model"
+      ],
+      "takeaway": "A single learned model can respond to many tasks described in language. Whether it performs a particular task well is an empirical question."
+    },
+    "what-does-probabilistic-mean": {
+      "art": [
+        "objects/token",
+        "characters/operator-thinking"
+      ],
+      "takeaway": "Probabilistic predictions are not necessarily random executions. Repeating an incorrect answer does not make it correct."
+    },
+    "the-difference-between-a-model-and-a-system": {
+      "art": [
+        "characters/robot",
+        "objects/apron"
+      ],
+      "takeaway": "The model proposes; the surrounding system controls actions and examines evidence. Neither a completion claim nor a passing check proves more than the evidence supports."
+    },
+    "why-this-matters-now": {
+      "art": [
+        "characters/operator-inspecting",
+        "places/factory"
+      ],
+      "takeaway": "Dependability is specific to the work, its operating conditions and its consequences. The checks and recovery mechanisms need evidence too."
+    },
+    "what-are-we-trying-to-understand": {
+      "art": [
+        "objects/desk",
+        "objects/passage"
+      ],
+      "takeaway": "Context is an immediate engineering lever: what information does the task require, who selects it, and how do we tell whether it helps?"
+    },
+    "sources-and-further-reading": {
+      "art": [
+        "objects/cabinet",
+        "objects/passage"
+      ],
+      "takeaway": "Follow the evidence back to the original research and implementations. Keep their scope and limitations in view."
+    }
+  }
+}

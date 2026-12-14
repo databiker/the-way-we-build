@@ -109,6 +109,58 @@ def verify_publication():
         if ROOT not in path.parents or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError("Stale publication acceptance: "+name)
 
+def decorate_reading_pages(article, out):
+    """One reading page shell; per-heading art and takeaways are editorial data."""
+    meta=json.loads((CH/"page-design.json").read_text())
+    if hashlib.sha256((CH/"README.md").read_bytes()).hexdigest()!=meta.get("source_sha256"):
+        raise ValueError("Page takeaways require review against the current chapter")
+    pages=meta["pages"]
+    pattern=r'(<h([123]) id="([^"]+)">.*?</h[123]>)'
+    parts=re.split(pattern,article,flags=re.S)
+    ids=parts[3::4]
+    if len(ids)!=len(set(ids)) or set(ids)!=set(pages):
+        raise ValueError("Each reading page needs exactly one design entry")
+    def export_asset(name):
+        if not re.fullmatch(r'(objects|characters|places|backgrounds)/[a-z0-9-]+',name):
+            raise ValueError("Invalid reading artwork: "+name)
+        src=ROOT/"design"/(name+".png")
+        dest=out/"art"/"reading"/(name+".webp")
+        if not dest.exists():
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            with Image.open(src) as im:
+                im=im.convert("RGBA") if im.mode=="RGBA" else im.convert("RGB")
+                if im.mode=="RGBA":
+                    im=im.crop(im.getbbox())
+                im.thumbnail((1280,800))
+                im.save(dest,"WEBP",quality=91)
+        return dest.relative_to(out).as_posix()
+    bg=export_asset("backgrounds/background-refined")
+    owl=export_asset("characters/owl-shelf-curious")
+    scroll=export_asset("objects/takeaway-scroll")
+    result=[parts[0]]
+    for i in range(1,len(parts),4):
+        heading,level,id,body=parts[i:i+4]
+        item=pages[id]; art=item["art"]; takeaway=item["takeaway"].strip()
+        if not 1<=len(art)<=2 or not takeaway or len(takeaway)>250:
+            raise ValueError("Invalid page art or takeaway: "+id)
+        # The opening's original workshop picture becomes its header, not a duplicate.
+        if id==ids[0]:
+            body,n=re.subn(r'<p><img [^>]*src="art/places/workshop.webp"[^>]*/?></p>',"",body,count=1)
+            if n!=1:
+                raise ValueError("Missing original opening artwork")
+        imgs=[]
+        for name in art:
+            src=export_asset(name)
+            cls="scene-art" if name.startswith("places/") else "object-art"
+            alt="The workshop, with a worker, tools, instructions and an inspection press." if id==ids[0] and name=="places/workshop" else ""
+            imgs.append(f'<img class="{cls}" src="{src}" alt="{escape(alt,quote=True)}" loading="lazy">')
+        figure=f'<figure class="reading-illustration" style="--reading-paper:url({bg})">{"".join(imgs)}</figure>'
+        closing=f'<aside class="page-takeaway" aria-label="Takeaway"><img class="takeaway-owl" src="{owl}" alt="" loading="lazy"><div class="takeaway-copy"><div class="takeaway-label" style="--scroll-art:url({scroll})">Takeaway</div><p>{escape(takeaway)}</p></div></aside>'
+        # A horizontal rule before Sources belongs with the page boundary, not the takeaway.
+        body=re.sub(r'<hr\s*/?>\s*$','',body)
+        result.extend([heading,figure,body,closing])
+    return "".join(result)
+
 def render(out, published=False, library=False):
     if published:
         verify_publication()
@@ -127,8 +179,8 @@ def render(out, published=False, library=False):
     source=source.replace("](record.md)","](https://github.com/databiker/the-way-we-build/blob/main/experiments/publication-intent/chapter-01/record.md)")
     article=markdown.markdown(source,extensions=["tables","fenced_code","sane_lists","toc"])
     article=article.replace('src="art/places/workshop.webp"', 'src="art/places/workshop.webp" class="workshop"')
-    article=re.sub(r"(<h2[^>]*>)",r'<div class="divider" aria-hidden="true">✽</div>\1',article)
     article=re.sub(r'(<p><img [^>]+></p>\s*)<p>(?=<em>)',r'\1<p class="caption">',article)
+    article=decorate_reading_pages(article,out)
     for name in ("places/factory","places/workshop","characters/robot"):
         dest=out/"art"/(name+".webp");dest.parent.mkdir(parents=True,exist_ok=True)
         with Image.open(ROOT/"design"/(name+".png")) as img:
