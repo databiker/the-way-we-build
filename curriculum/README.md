@@ -2,9 +2,17 @@
 
 [Why this book exists](../README.md#why-this-book-exists) · The ticket repair is one way to explore the operator’s changing role. The same question travels to a data pipeline, a code review or the production of this book.
 
+## Start with a question you actually have
+
+If you have just watched a coding agent work, begin with [the reader’s questions](https://github.com/databiker/the-way-we-build/issues/393). You can enter from an activity line, an unfamiliar setting or a decision about whether to trust an answer. The [skill and search lesson](../lessons/skill-loaded/illustrated-lesson/) assumes no Git, programming or installation experience.
+
+Start with [what a coding agent is](https://github.com/databiker/the-way-we-build/issues/394) and [what you still own](https://github.com/databiker/the-way-we-build/issues/395). Come back to the second question when you can trace one answer, when you can check a proposed change and when you have to decide whether to let that process run again. The linked issues are open questions, not completed chapters.
+
+## Practice on a shared project
+
 A support agent pastes a ticket title. It wraps onto two lines. The automated check is green. Would you accept the change?
 
-[Try the case](project/) · [Inspect the evidence](project/review/) · [See all 18 targets](map.csv) · [Audit the existing book](audit.md) · [Commission a lesson](../.github/skills/create-lesson/book.md)
+[Try the case](project/) · [Inspect the evidence](project/review/) · [See all 19 targets](map.csv) · [Audit the existing book](audit.md) · [Commission a lesson](../.github/skills/create-lesson/book.md)
 
 **The reader is the operator.** By the end, another maintainer should be able to take your repository, give it an eligible issue and obtain a tested, independently reviewed change or a justified decision to stop. You should be able to recover a failed handoff, show what improved, and decide whether to keep the automation.
 
@@ -23,7 +31,7 @@ This is the proposed production order. The [four-section published catalog](../s
 | Chapter | Decisions in reading order | What passes to the next chapter |
 | --- | --- | --- |
 | 1 · The Operator | **O1** Reproduce the user’s problem. **O2** Divide the work among scanner, agent and maintainer. **O3** Decide whether it should recur. | An incident note, delegation boundaries and an initial measurement. |
-| 2 · The Worker | **W1** Investigate a match. **W2** Understand the context window. **W3** Start a fresh session without inheriting a conclusion. | A list of candidate changes with source locations, evidence and unresolved questions. |
+| 2 · The Worker | **W1** Investigate a match. **W2** Understand the context window. **W4** Follow a skill from discovery to the evidence it calls for. **W3** Start a fresh session without inheriting a conclusion. | A list of candidate changes with source locations, evidence and unresolved questions. |
 | 3 · The Work | **T1** Scope the issue. **T2** Design a test that catches two different wrong fixes. **T3** Decide what would count as complete. | A work order with acceptance cases, non-goals and a review standard. |
 | 4 · The Workshop | **S1** Put instructions and checks where they will take effect. **S2** Restrict the destination and permitted operations. **S3** Reproduce a change from a clean copy. | A prepared branch, a repeatable command, a candidate patch and a receipt. |
 | 5 · The Factory | **F1** Select an eligible request. **F2** Hand off the exact revision for independent review. **F3** Recover after a write without duplicating it. | A reusable route from issue to reviewed change, with a record of what happened on retry. |
@@ -37,6 +45,7 @@ flowchart TD
     O2 --> O3["O3 Baseline"]
     O2 --> W1["W1 Compare code"]
     W2["W2 Understand context"]
+    W4["W4 Trace a skill and a tool result"]
     W1 --> T1["T1 Scope the issue"]
     W2 --> W3["W3 Recheck state"]
     W2 --> T2["T2 Challenge fixes"]
@@ -64,7 +73,7 @@ The diagram omits edges already implied through another step. The map and its or
 
 ## Entry checks
 
-The project assumes a little Git, Python and review vocabulary. These are inferred prerequisites. Test them with readers before making them required background. A reader can follow the worked review without installing anything.
+These checks are for the hands-on project. You can read the investigation and the worked review without installing anything. The [Git sequence](https://github.com/databiker/the-way-we-build/issues/407) begins with a folder and ends with a proposed change. The [Python question](https://github.com/databiker/the-way-we-build/issues/115) covers reading the commands. Until these foundations are taught and tested, record those assumptions when reporting project results.
 
 <details><summary>The branch moved since yesterday. What should a reviewer ask for?</summary>
 

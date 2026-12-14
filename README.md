@@ -4,23 +4,27 @@
 
 ## Why this book exists
 
-Many of us learned engineering by building databases, pipelines and applications.
+You can know exactly why a number on a report looks wrong and still have no idea what a coding agent just did to investigate it.
 
-Increasingly, we find ourselves engineering **how those things get built**.
+You gave it a question. It opened a file, loaded a skill and searched Microsoft Learn. A few minutes later you have an answer. Which part came from the file? What did the skill contribute? What would you need to see before you put that answer in front of somebody else?
 
-You give an agent a piece of work. Halfway through, you step in. You know where the team keeps a rule the agent missed. You spot a change that would break another team’s workflow. You know why a passing test leaves the most important question unanswered.
+**You already know how to trace a number back to its source. You can learn to trace the agent’s work, too.**
 
-That moment is worth a second look.
+[Follow one real investigation](lessons/skill-loaded/illustrated-lesson/) or [start with the questions behind this book](https://github.com/databiker/the-way-we-build/issues/393). You can begin here without having used Git or written code.
+
+## What’s my job now?
+
+Start with the moment you had to step in. You knew where to find the rule the agent missed. You spotted a filter that changed the meaning of a total. You knew which check would catch it.
 
 **What did I contribute just now, and could I build that capability into the system?**
 
-Sometimes you can make the rule easier to find. Sometimes you can turn what you noticed into a test. And sometimes two teams need to settle what the rule should be. The most useful thing you can teach the agent in that situation is when to stop and ask.
+Sometimes you can make the rule easier to find. Sometimes you can turn what you noticed into a test. Sometimes two people disagree about what should count. That decision is still theirs to make.
 
-That’s the work of the **operator**. You decide what the product should do for someone, what to delegate and how you’ll know the result helped. You build the **workshop** where agents get their tools, instructions and examples. When you connect those pieces so the next request can move from an idea to a checked result, you’re building an **agent factory**.
+In this book we call you the **operator** when you decide what to delegate, how the work should happen and what evidence you’ll accept. The tools, instructions and examples you put together form your **workshop**. When you arrange for the next request to go through a repeatable process with checks and a way to stop for help, you’re building an **agent factory**.
 
 **We are integrators.** We look for what others have built, credit them, learn why it works and try it on our own problems. This field guide is a record of what we’re discovering along the way, including the things we tried and changed our minds about.
 
-## Would you approve the change?
+## Practice reviewing a change
 
 [**Build an engineering agent factory**](curriculum/) · [Try the ticket repair](curriculum/project/) · [Compare two 8/9 fixes](curriculum/project/review/) · [Audit the existing material](curriculum/audit.md)
 

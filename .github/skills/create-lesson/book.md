@@ -4,6 +4,8 @@
 
 **Keep the reader’s question as the subject.** The [purpose of the book](../../../README.md#why-this-book-exists) explains why the subject matters. A reader asking how a concept works deserves a direct answer, even if the book’s long-term goal is to help them build a factory.
 
+Write for a data analyst who can question a result and may never have seen Git. Start from [the reader’s own questions](https://github.com/databiker/the-way-we-build/issues/393). Record the point where they lost track of what was happening. Define each new term beside something they can inspect. For an unfamiliar activity, ask what the software supplied, what the model could choose, what a tool returned and what remains unknown. Give the reader a decision that changes the next run. Separate what they can influence from what they can enforce. An unexplained prerequisite belongs in the reading path.
+
 ## 1 · Decide what kind of answer is needed
 
 - **Concept or discipline.** Open with the mechanism. Identify the actual inputs and parts, and explicitly define the subject in the opening paragraphs. Teach the engineering choices and how to test them. For recurring agent work, distinguish the inputs that stay fixed, what changes per order, what the harness enforces and how the engineer will measure reliability across runs. Only then give one short example, drawn from the work being taught. Keep extended trials in supporting evidence.

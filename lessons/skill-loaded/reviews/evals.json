@@ -1,0 +1,47 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "W4",
+    "expectation": "Accepts the copying capability because the passage says Ledger can copy a rate, but holds the 7% claim because the passage gives no evidence about yesterday’s invoice."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what question did the lesson answer? Explain how it works and what you would do differently.",
+      "expected_output": "An unaided explanation of the two events in the reader’s question and what they mean for trust in the answer.",
+      "files": [],
+      "expectations": [
+        "Explains that loading makes instructions available to the model for its response, leaving both execution and verification unproven.",
+        "Connects the notebook question to the public skill’s guidance on looking up Microsoft code as a plausible reason to search Microsoft Learn."
+      ],
+      "objective_ids": [["C2"], ["C4"]]
+    },
+    {
+      "id": 2,
+      "prompt": "In a fictional accounts app you ask, “Can Ledger copy a tax rate from a named sheet? Did yesterday’s invoice use 7% from Rates?” The catalogue describes invoice-review as “Check invoices and Ledger calculations.” Its public instructions recommend searching Ledger Help for product features. The activity excerpt shows “Loaded invoice-review” then “Search Ledger Help — copy rate from named sheet”. It ends there.\n\nTrace how your request could lead to those entries, including which files are needed when and who does what. Did the public instructions cause the search? What can you tell about any result and its use? Which claims would you publish? Where would you check for a confirmed failure to select the skill or a blocked search? Cite the relevant lesson passages and flag any outside knowledge.",
+      "expected_output": "A short trace, a publication decision for each claim and separate checks for two possible faults.",
+      "files": [],
+      "expectations": [
+        "Matches the invoice task to the catalogue description before reading the skill instructions and leaves optional files for when they are needed.",
+        "Traces the software’s description of the search tool and its input, the model’s request, the software’s access decision and the tool’s search if allowed.",
+        "Rejects certainty about the cause, giving an alternative trigger and noting that the installed instructions may differ from the public copy.",
+        "Stops at the query and holds both claims, separating a possible return from its inclusion in the model’s next input and its influence on the answer.",
+        "Checks skill availability and description for a selection failure, and search tool access and permissions for a blocked search."
+      ],
+      "objective_ids": [["C1"], ["C3"], ["C5"], ["C6"], ["C7"]]
+    },
+    {
+      "id": 3,
+      "prompt": "The same activity excerpt now shows one more item, a returned passage from official Ledger Help. “Ledger can copy a tax rate from a named sheet. An invoice can replace that rate before calculating tax.”\n\nWhat would you publish now, and why? Write the next instruction, separating what belongs in every review from what to check in this one. Which outcomes would you count over repeated reviews, including ones where the sources cannot settle the question? Cite the relevant lesson passages and flag any outside knowledge.",
+      "expected_output": "A revised decision tied to the wording, a usable follow-up and a way to assess repeated decisions.",
+      "files": [],
+      "expectations": [
+        "Accepts the copying capability because the passage says Ledger can copy a rate, but holds the 7% claim because the passage gives no evidence about yesterday’s invoice.",
+        "Seeks the rate defined in Rates at the time, any later replacement and evidence of the value actually used in yesterday’s calculation.",
+        "Writes a standing evidence rule with a fallback for missing support and a separate request asking whether yesterday’s invoice used 7% from Rates.",
+        "Counts supported answers, unsupported answers and justified requests for more evidence separately across reviews."
+      ],
+      "objective_ids": [["C8"], ["C9"], ["C10"], ["C11"]]
+    }
+  ]
+}
