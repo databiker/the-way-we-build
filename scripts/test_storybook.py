@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
 
 from PIL import Image
 
@@ -70,6 +71,23 @@ class StorybookTest(unittest.TestCase):
             [url for url in self.links.targets if url.startswith("plates/")],
             ["plates/generation.webp", "plates/system.webp"],
         )
+
+    def test_workshop_diagram(self):
+        chapter = storybook.CHAPTER
+        svg = ET.parse(chapter / "system.svg")
+        sources = {
+            (chapter / node.attrib["{http://www.w3.org/1999/xlink}href"]).resolve()
+            for node in svg.iter("{http://www.w3.org/2000/svg}image")
+        }
+        self.assertTrue(sources)
+        for asset in sources:
+            self.assertTrue(
+                asset.is_relative_to(storybook.ROOT / "design") and asset.is_file(),
+                asset,
+            )
+        with Image.open(self.out / "plates/system.webp") as plate:
+            self.assertEqual(plate.width, 2400)
+            self.assertAlmostEqual(plate.width / plate.height, 1122 / 1402, delta=0.001)
 
     def test_chapter_scenes(self):
         chapter = storybook.CHAPTER
@@ -166,6 +184,7 @@ class StorybookTest(unittest.TestCase):
             "generation.png",
             "system.png",
             "reviews/round-3/grader.response.txt",
+            "reviews/system-diagram.md",
         ):
             with self.subTest(name=name):
 

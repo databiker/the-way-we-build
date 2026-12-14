@@ -55,17 +55,13 @@ def verify_publication(chapter):
         "grader",
     )
     required = {
-        f"{role}.{suffix}"
+        (chapter / "reviews/round-3" / f"{role}.{suffix}").relative_to(ROOT).as_posix()
         for role in reviews
         for suffix in ("json", "prompt.txt", "response.txt")
     }
+    required.add((chapter / "reviews/system-diagram.md").relative_to(ROOT).as_posix())
     evidence = receipt.get("evidence", {})
-    folders = {Path(name).parent for name in evidence}
-    if (
-        len(folders) != 1
-        or {Path(name).name for name in evidence} != required
-        or ROOT / next(iter(folders)).parent != chapter / "reviews"
-    ):
+    if set(evidence) != required:
         raise ValueError("Publication acceptance evidence missing")
     for name, expected_hash in (receipt["artifacts"] | evidence).items():
         path = (ROOT / name).resolve()
@@ -175,7 +171,11 @@ def render(out, *, preview=False):
             # The workshop fills the facing page of the chapter spread.
             return ""
         url = f"plates/{path.stem}.webp"
-        export(path, out / url, (1600, 1600), 93)
+        if path == chapter / "system.png":
+            # Keep the fine labels legible when readers zoom the workshop diagram.
+            export(path, out / url, (2400, 3000), 95)
+        else:
+            export(path, out / url, (1600, 1600), 93)
         return f"![{match[1]}]({url})"
 
     source = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", copy_image, source)
