@@ -44,11 +44,11 @@ This is the basic generation mechanism of an autoregressive language model. It d
 
 The distinction matters because it gives us a new way to influence a computation. We can change the information supplied to a model without retraining it.
 
-This isn't just a metaphor. In the open [GPT-2 reference implementation in llm.c](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py#L162-L190), the forward function accepts token IDs, constructs token and position representations, passes them through transformer layers and computes vocabulary scores. If training targets are present, it calculates a loss. The separate [generation function](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py#L273-L296) turns the scores into a distribution, samples and appends the selected token. The code makes the division between the learned model and the procedure that uses it visible. Modern implementations may optimize or extend these steps; this is a readable implementation, not a trace of a proprietary assistant.
+The open [GPT-2 reference implementation in llm.c](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py#L162-L190) makes the distinction visible: its forward function computes vocabulary scores, while the separate [generation function](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py#L273-L296) selects and appends tokens. This is implementation evidence, not an executed trace of a proprietary assistant.
 
 ## Why can prediction become useful work?
 
-Predicting a continuation sounds like a surprisingly modest mechanism for a machine that can generate software or analyze a document.
+Predicting a continuation sounds like a surprisingly modest mechanism for a machine that can generate software or analyze a document. Predicting varied training text rewards learning patterns in the relationships and procedures expressed in it. When a prompt describes a task, a continuation can itself be a useful artifact, such as code or an analysis. Neither the training objective nor a plausible continuation guarantees understanding or successful execution.
 
 In 2020, the researchers behind GPT-3 demonstrated that the same trained model could perform a range of tasks by receiving instructions or examples as text, without updating its weights for each task. Results varied: some tasks worked well, others did not. Later work on instruction following demonstrated that additional training could make models better at responding to human requests.
 
@@ -78,7 +78,7 @@ An application can assemble information for the model to use. It can expose tool
 
 A model might propose a change to a piece of software. A tool can apply that change. A test can check specified behavior. The application can prevent deployment when the test fails.
 
-The model's statement that the work is finished is not equivalent to the evidence produced by the test. Even passing tests is only evidence about what those tests cover.
+The model's statement that the work is finished is not equivalent to the evidence produced by the test. Even passing tests is only evidence about what those tests cover. Some work has no decisive automated check: code, another model or a person might examine the evidence, and any of them can miss errors. Where a check is incomplete or shares the producing model's blind spots, a dependable system may need to limit use, seek further review or record the result as unresolved.
 
 This is where the engineer has leverage. We can influence how the model approaches work, provide the capabilities it needs, constrain the actions it can take and independently check the consequences.
 
@@ -90,11 +90,11 @@ The question is not hypothetical. Organizations developing and deploying these s
 
 OpenAI's February 2026 [harness engineering report](https://openai.com/index/harness-engineering/) describes an internal software project in which engineers concentrated on the environment, tools, constraints and feedback needed to enable coding agents. The case is useful evidence that model capability alone did not supply everything required for the work. It is one project's experience, not a universal claim about productivity.
 
-In November 2026, OpenAI [reported internal measurements](https://openai.com/index/research-acceleration-jagged-frontier/) of autonomous agent success across research tasks. The estimated autonomous success rates were 79% for monitoring training runs, 35% for launching training runs and 25% for writing inference and serving code. Those are results from a specific internal setting, not performance promises for other organizations or future models. But notice the difference between the categories: a single claim about how capable the agent is would conceal the very variation an engineer needs to understand.
+In November 2026, OpenAI [reported internal measurements](https://openai.com/index/research-acceleration-jagged-frontier/) of autonomous agent success across research tasks. The report estimates successful completion without human intervention for delegated tasks observed from August 1 to October 18, 2026, and finds substantially higher success for monitoring training runs than for writing inference and serving code. These are estimates from a specific internal setting; the kinds of tasks researchers choose to delegate can also affect the measurements. A single claim about agent capability would conceal the variation an engineer needs to understand.
 
 Dependability must therefore be defined against the work and its conditions. We need to know what counts as success, how often it occurs, what happens when it does not, and what consequences a mistake can have. A system might tolerate imperfect first attempts if it reliably detects and corrects them. Conversely, a high average success rate can be inadequate for a task where undetected failure has serious consequences.
 
-Researchers at [METR](https://metr.org/time-horizons/) explicitly measure task completion as a probability of success over a suite of tasks. They distinguish different reliability thresholds. A model or agent capable of completing a difficult task sometimes is not necessarily suitable for a system that must complete similar tasks consistently.
+Researchers at [METR](https://metr.org/time-horizons/) estimate task-completion time horizons by fitting success probability against the duration a human expert would need for the task. Their 50% and 80% horizons describe different reliability thresholds over a suite of mainly software, machine learning and cybersecurity tasks, not general production reliability. A model or agent capable of completing a difficult task sometimes is not necessarily suitable for a system that must complete similar tasks consistently.
 
 These investigations point toward a change in engineering attention: from what models are capable of, toward what systems we can build with them and what evidence would justify relying on those systems.
 
@@ -108,13 +108,13 @@ These questions lead us into context engineering, harness engineering, tools, st
 
 We are not trying to assemble the most complicated agent. Nor are we trying to memorize every new framework. We are trying to understand what makes a system worth depending on.
 
-The experiments behind this publication are part of that investigation. We use AI to help produce it, and we encounter the same challenge: a good result once does not establish a good production process. Our failures and evidence are material for learning, not proof that we have solved the problem.
+The experiments behind this publication are part of that investigation. We use AI to help produce it, and our failures and evidence are material for learning, not proof that we have solved the problem.
 
 **How do we turn machines that predict into systems that produce work we can depend on?**
 
 That is where we begin.
 
-The next question follows directly from the mechanism we have just seen. A model's weights are largely outside the application engineer's control at inference time, but its input is not. What does the model actually receive when we ask it to do work? Who decides what information is included, in what form, and when? What can that information change, and what can't it guarantee?
+The next question follows directly from the mechanism we have just seen. A model's weights are largely outside the application engineer's control at inference time, but its input is not. What does the model actually receive when we ask it to do work? Who decides what information is included, in what form, and when? What does a particular task require, and how would we know that missing or misleading information affected the result? What can context change, and what can't it guarantee?
 
 That is the question of context. We will investigate it next, not because it happens to be a term in an AI glossary, but because it is one of the first engineering levers available to us.
 
@@ -127,8 +127,8 @@ That is the question of context. We will investigate it next, not because it hap
 - Hugging Face, [Generation with LLMs, v4.34.0](https://huggingface.co/docs/transformers/v4.34.0/llm_tutorial), “Generate text”: conditional next-token distribution and generation loop; [Generation strategies, v4.52.2](https://huggingface.co/docs/transformers/v4.52.2/generation_strategies): greedy selection and sampling.
 - OpenAI (2022), [Aligning language models to follow instructions](https://openai.com/index/instruction-following/), results and limitations.
 - OpenAI (2025), [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/), training and evaluation incentives for guessing.
-- Anthropic (2024), [Building effective agents](https://www.anthropic.com/research/building-effective-agents), system components and simplicity; the page notes that its tooling has since evolved.
+- Anthropic (2024), [Building effective agents](https://www.anthropic.com/research/building-effective-agents), system components and simplicity; the page notes that its tooling has since evolved (see its introductory note).
 - OpenAI (2026), [Harness engineering](https://openai.com/index/harness-engineering/), and [Research acceleration: The jagged frontier](https://openai.com/index/research-acceleration-jagged-frontier/), specific internal cases.
-- METR (2026 snapshot), [Task-completion time horizons](https://metr.org/time-horizons/), methodological details and limitations. The snapshot is no longer actively updated.
+- METR (September 8, 2026 snapshot), [Task-completion time horizons](https://metr.org/time-horizons/), methodological details and limitations. The snapshot is no longer actively updated.
 
 [Research and production record](record.md)
