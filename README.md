@@ -4,13 +4,19 @@
 
 ## Why this book exists
 
-You can know exactly why a number on a report looks wrong and still have no idea what a coding agent just did to investigate it.
+You open GitHub Copilot. There’s a box where you can type a request. Before you do, take a look around.
 
-You gave it a question. It opened a file, loaded a skill and searched Microsoft Learn. A few minutes later you have an answer. Which part came from the file? What did the skill contribute? What would you need to see before you put that answer in front of somebody else?
+There’s a model selected. There’s something called effort. You can choose where the work runs. You haven’t typed a word yet. Who made all these choices?
 
-**You already know how to trace a number back to its source. You can learn to trace the agent’s work, too.**
+**[Part I · What happens when I hit Go?](curriculum/#part-i--what-happens-when-i-hit-go)**
 
-[Follow one real investigation](lessons/skill-loaded/illustrated-lesson/) or [start with the questions behind this book](https://github.com/databiker/the-way-we-build/issues/393). You can begin here without having used Git or written code.
+1. [Before I type anything](lessons/before-i-type/illustrated-lesson/) · Read the illustrated opening.
+2. I hit Go · Where does my request go? What else goes with it?
+3. It’s doing things · Why that file? Why that search? [Read the skill and search investigation](lessons/skill-loaded/illustrated-lesson/).
+4. What am I looking at? · How do I read the activity and the numbers?
+5. What happens if I change something? · Keep the request. Change one choice.
+
+[Follow the open questions](https://github.com/databiker/the-way-we-build/issues/393). You can start without having used Git or written code. If you’ve traced a surprising number back to its source, you already know how to begin.
 
 ## What’s my job now?
 
@@ -24,13 +30,13 @@ In this book we call you the **operator** when you decide what to delegate, how 
 
 **We are integrators.** We look for what others have built, credit them, learn why it works and try it on our own problems. This field guide is a record of what we’re discovering along the way, including the things we tried and changed our minds about.
 
-## Practice reviewing a change
+## Later practice · reviewing a change
 
 [**Build an engineering agent factory**](curriculum/) · [Try the ticket repair](curriculum/project/) · [Compare two 8/9 fixes](curriculum/project/review/) · [Audit the existing material](curriculum/audit.md)
 
 In one version of the practice exercise, a proposed fix repairs two ticket forms. It applies the same cleanup to shipping labels. You know why the warehouse needs those extra spaces. How could you make that knowledge available to the next worker? How would you catch the mistake if the worker missed it anyway?
 
-The proposed six chapters follow the repair from the user’s complaint through the workshop, review and a second work order. You can start at the review desk without a computer science background.
+The later practice exercises follow the repair from the user’s complaint through the workshop, review and a second work order. You can start at the review desk without a computer science background.
 
 [Read the illustrated field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
 

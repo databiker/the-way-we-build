@@ -1,32 +1,48 @@
-# Build an engineering agent factory
+# The Way We Build
 
-[Why this book exists](../README.md#why-this-book-exists) · The ticket repair is one way to explore the operator’s changing role. The same question travels to a data pipeline, a code review or the production of this book.
+[Why this book exists](../README.md#why-this-book-exists) · [Questions in reading order](https://github.com/databiker/the-way-we-build/issues/393) · [Master map](map.csv)
 
-## Start with a question you actually have
+## Part I · What happens when I hit Go?
 
-If you have just watched a coding agent work, begin with [the reader’s questions](https://github.com/databiker/the-way-we-build/issues/393). You can enter from an activity line, an unfamiliar setting or a decision about whether to trust an answer. The [skill and search lesson](../lessons/skill-loaded/illustrated-lesson/) assumes no Git, programming or installation experience.
+Start with any request. The reader can follow the same one through all five chapters without writing code. Each chapter starts at a moment in the app. The issue links hold the questions we still have to work through.
 
-Start with [what a coding agent is](https://github.com/databiker/the-way-we-build/issues/394) and [what you still own](https://github.com/databiker/the-way-we-build/issues/395). Come back to the second question when you can trace one answer, when you can check a proposed change and when you have to decide whether to let that process run again. The linked issues track questions for future chapters.
+| Chapter | What the reader can follow | Reading and open questions |
+| --- | --- | --- |
+| P1 · Before I type anything | What have I opened? Who provides the model, the tools and the choices beside the empty box? | [Illustrated opening](../lessons/before-i-type/illustrated-lesson/) · [Questions](https://github.com/databiker/the-way-we-build/issues/423) |
+| P2 · I hit Go | Who puts the request together, what reaches the model and what comes back? | [Questions](https://github.com/databiker/the-way-we-build/issues/424) · [More on context](../lessons/context-window/illustrated-lesson/) |
+| P3 · It’s doing things | Trace a file read, a search and the next decision. Which copy did it read? How did it know what to do with that file? | [Questions](https://github.com/databiker/the-way-we-build/issues/425) · [One investigation](../lessons/skill-loaded/illustrated-lesson/) |
+| P4 · What am I looking at? | Read a history entry, a usage total and the current window. What changes when I compact the conversation? | [Questions](https://github.com/databiker/the-way-we-build/issues/430) |
+| P5 · What happens if I change something? | Change a model, effort, window size, mode or input in isolation. What did the change actually affect? | [Questions](https://github.com/databiker/the-way-we-build/issues/405) |
+
+**When a file appears in Chapter 3**, begin with the path. The repository holds the project and its history. A worktree gives you files to work on. Read the file next. Markdown and YAML tell you how the text is written. A document, template, Copilot instruction, agent definition or skill can have a different job even when the format overlaps. Find the software that knows how to use it. Then return to the activity. What did the tool actually report?
+
+The map tracks prerequisites. P1 leads to P2. From P2 a reader can investigate an action in P3 or read the meters in P4. P5 draws on both. Only the opening is a chapter draft here. The other links point to notes and existing readings that can help us write the rest.
+
+*If I can change what this thing knows, what it can reach, what it can do and how it checks its work, what could I build around it?*
+
+## After Part I
+
+Return to [what my job is now](https://github.com/databiker/the-way-we-build/issues/395). The following practice sequence is available when the reader wants to work on a shared project.
 
 ## Practice on a shared project
 
 A support agent pastes a ticket title. It wraps onto two lines. The automated check is green. Would you accept the change?
 
-[Try the case](project/) · [Inspect the evidence](project/review/) · [See all 19 targets](map.csv) · [Audit the existing book](audit.md) · [Commission a lesson](../.github/skills/create-lesson/book.md)
+[Try the case](project/) · [Inspect the evidence](project/review/) · [See all targets](map.csv) · [Audit the existing book](audit.md) · [Commission a lesson](../.github/skills/create-lesson/book.md)
 
 **The reader is the operator.** By the end, another maintainer should be able to take your repository, give it an eligible issue and obtain a tested, independently reviewed change or a justified decision to stop. You should be able to recover a failed handoff, show what improved, and decide whether to keep the automation.
 
-A factory is useful when the next piece of work can follow that same path. In this book the product is a support application. The factory is the repeatable way the team changes it. A human owns the decision to accept a change.
+A factory is useful when the next piece of work can follow that same path. In this exercise the product is a support application. The factory is the repeatable way the team changes it. A human owns the decision to accept a change.
 
-## Begin at the review desk
+## Begin the project at the review desk
 
 Run [T-17](project/ISSUE.md) in a prepared workshop. The scanner groups both ticket forms with shipping labels. The three functions do the same thing today. Only two belong to the Support team. There are two tempting repairs. One leaves a caller behind. The other breaks a different team’s promise. Both pass eight of nine checks.
 
-First inspect a finished run. Then take the process apart and rebuild it. The work order and its user are present before we teach any model mechanics. Measure the initial result on day one. Revisit it after changing how the factory works.
+First inspect a finished run. Then take the process apart and rebuild it. Measure the initial result on day one. Revisit it after changing how the factory works.
 
-## One project in six chapters
+## One project in six practice areas
 
-This is the proposed production order. The [four-section published catalog](../site/reading-order.json) remains available while the book is being developed. A target describes a decision the reader must be able to make. It may take one or several pages.
+This sequence is local to the practice project. The [four-section published catalog](../site/reading-order.json) remains available while the book is being developed. A target describes a decision the reader must be able to make. It may take one or several pages.
 
 | Chapter | Decisions in reading order | What passes to the next chapter |
 | --- | --- | --- |
@@ -104,7 +120,7 @@ The proposal is available for review. A merge, deployment and a check of the use
 
 A high score on a context quiz cannot substitute for a working handoff. Independent and extending require an observed run and a review record. The [local trials](project/review/) cover two implementations, independent review and recovery from a missing note. A hosted factory, concurrent retries and a human learner trial remain open.
 
-## What to produce first
+## Practice materials to revisit
 
 1. **O1** opens on the misleading green check. Show the operator holding the change, reproducing the user’s problem and asking for evidence. [Opening brief](examples/O1.md).
 2. **O2 and W1** build on [Peli’s scanner and agent](../guides/when-does-matching-code-belong-together/). Use the actual scanner output and ask which functions may safely share a change. Establish O3’s baseline before unattended work.

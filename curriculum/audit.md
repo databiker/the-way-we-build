@@ -4,7 +4,7 @@
 
 The starting inventory is [the lesson branch at cedd88e](https://github.com/databiker/the-way-we-build/tree/cedd88e6effabb70c0027a5a8d0663d7fff33aef). The [catalog](../site/reading-order.json) has 14 main readings and 17 related guides in four sections. Two assembled lessons are separate. A book reviewer identified the operator’s decisions before looking at these titles and then read the 31 guide pages, both assembled lessons and their reviews. This is a curriculum audit. It does not certify every claim, pixel or link to an external resource.
 
-**The gap is doing the work.** A reader could already follow an issue to a PR and explain why delivery left review outstanding. The collection did not give them a common codebase where they could reproduce a user problem, challenge a plausible patch and pass the result to someone else. Start there. Preserve the excellent evidence in the guide-production stories as a second domain.
+**The gap is doing the work.** A reader could already follow an issue to a PR and explain why delivery left review outstanding. The collection did not give them a common codebase where they could reproduce a user problem, challenge a plausible patch and pass the result to someone else. Use that project after Part I. Preserve the excellent evidence in the guide-production stories as a second domain.
 
 ## How to use the inventory
 
@@ -48,6 +48,7 @@ Each row gives the primary teaching destination. **Use** means teach the existin
 
 | Existing lesson | Target | Decision | What the review establishes |
 | --- | --- | --- | --- |
+| [What exactly have I opened?](../lessons/before-i-type/illustrated-lesson/README.md) | P1 | Use | Start with the empty box. Separate the model, the tools and the current settings before following a submission. |
 | [What does a model know?](../experiments/context-illustration-comparison/illustrated-lesson/README.md) | W2 | Adapt | The booking example separates access, inclusion and use. AI readers demonstrated 6/7 checks. Replace the central task with diagnosis of an actual proposed change. |
 | [Search lost the rule](../experiments/context-engineering/lesson-02/illustrated-lesson/README.md) | W2 | Reference | Preserve the search and ranking explanation. The source audit found 17/17 direct matches. A simulated reader met 13/17 checks. Neither measure tests whether a maintainer can identify the right repository intervention. |
 | [What is context engineering, and how do I do it?](../lessons/context-window/illustrated-lesson/README.md) | W2 | Use | Design the inputs a harness supplies and check reliability across work orders. |

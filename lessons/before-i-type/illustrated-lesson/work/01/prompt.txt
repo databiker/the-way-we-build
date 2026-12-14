@@ -1,0 +1,9 @@
+Before I type anything
+
+Prepare the opening plate for The Way We Build from the adjacent brief.md. Assemble an editable SVG for a 1122 × 1402 portrait PNG. Use the book’s Liberation Serif, warm paper, blue ink, green headings and brass fittings. Keep this first encounter with the controls light enough to read on a phone.
+
+Show a simplified GitHub Copilot composer with a caret, the placeholder “Ask anything…” and plenty of blank space. Put This computer, Model and Interactive below the empty field. Leave out accounts, versions, file contents and any suggestion that a tool ran. Let the thinking Operator look toward the empty box.
+
+Trace three static brass lines from those exact labels. Set the clockwork brain beneath Model and explain the choice of what generates the reply. Set the two remaining controls side by side with their separate questions. This computer tells us where file tools can run. Which folder? Interactive means working back and forth. When will it ask permission? Direct readers to Tool permissions.
+
+Close with the curious owl and a reminder that these choices do not show whether Copilot read a file. Keep the originals linked at their natural proportions. Draw the field, type, leaders and paper directly in SVG. Render with Inkscape, inspect the whole plate and check it again at phone width.
