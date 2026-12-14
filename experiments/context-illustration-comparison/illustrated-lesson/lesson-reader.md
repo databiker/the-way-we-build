@@ -1,3 +1,0 @@
-Training helps the model interpret “at most.” The app has to supply yesterday’s limit on the call that produces the answer. I’d trace the exact sentence from the lookup through that call. If the sentence disappeared, I’d check where it dropped out. If it reached the model, I’d repeatedly ask about four guests while changing only the limit from three to five. A consistent switch from no to yes would suggest the model used the rule. I’d also test whether moving the sentence helps.
-
-In the second illustration, I initially read “Tool finds requirements” as a completed search. The surrounding text cleared that up. The result card just says “Revised requirements,” so I couldn’t see whether the three-guest sentence made it through.

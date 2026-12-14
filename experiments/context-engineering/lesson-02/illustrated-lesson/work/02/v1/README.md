@@ -1,1 +1,0 @@
-This candidate passed the reading. The design critic flagged that the size of one slip might suggest unequal word counts, so the artist revised the comparison before publication. The original files are archived unchanged here. To rerender this version, use copies at the original work/02 level in a disposable checkout so the relative artwork paths resolve.

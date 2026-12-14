@@ -1,3 +1,0 @@
-My main takeaway was that Copilot is the app. The model generates replies and can request actions, the harness checks permissions, and tools do the work. Before typing, I’d check the folder separately from **This computer** and tool approvals separately from **Interactive**. To verify a file was read, I’d look for the path and text returned by a successful read.
-
-The distinction was clear. My only practical question was where to find the folder path, **Tool permissions**, and the result of a file read in the actual interface. The illustration tells me what to look for but doesn’t show those locations.

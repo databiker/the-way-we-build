@@ -1,5 +1,0 @@
-Draw the embedded teaching figure “Who opens the file?” for a reader following one approved file read on a phone. Use the original apron as the harness and the clockwork brain as the model. Place the question and tool details over an arrow to the model. Show the request to read June/rules.txt on an arrow back to the harness.
-
-Let the harness check permission. End the declined path before the tool runs. Continue the approved path into a tool call. Show that the tool opens the file and returns “Count the order when it ships.” to the harness. Pair the passage artwork with the exact words. Show how the harness can pass the text to the model on the next call with a return arrow.
-
-Compose a 1122 × 1402 editable SVG on warm #f8efda paper. Use Liberation Serif, #1d5549 green, deep navy and brass. Keep all lettering editable and preserve the original transparent artwork. Export the complete page to 01-harness.png with Inkscape.

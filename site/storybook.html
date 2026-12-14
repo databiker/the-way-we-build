@@ -72,7 +72,6 @@ nav,footer{display:flex;justify-content:space-between;align-items:center;padding
 nav a:last-child{color:var(--gold);font-style:italic}
 article{max-width:660px;width:88%;margin:70px auto}
 article h1{font-size:clamp(39px,5vw,68px);text-align:center;margin:0 -15% .55em}
-.workshop{width:132%;margin:0 -16% 1em;display:block;outline:2px solid var(--gold);outline-offset:-9px}
 h2{font-size:1.9em;margin:2.3em 0 .7em}
 h3{font-size:1.33em;margin:1.85em 0 .6em;color:var(--brown)}
 li::marker{color:var(--brown)}
@@ -80,9 +79,6 @@ table{border-collapse:collapse;font-size:.91em;line-height:1.43}
 th,td{padding:.7em;text-align:left;vertical-align:top;border-bottom:1px solid #bb9258}
 th{background:var(--navy);color:var(--paper)}
 article a{color:var(--brown)}
-.model,.operator-thinking,.desk{width:225px;float:left;margin:0 0 0 -265px}
-.desk{float:right;margin:0 -275px 0 0;width:255px}
-.owl-shelf-curious{display:block;width:68%;margin:3em auto -2em}
 button{font:inherit;cursor:pointer}
 .plate{display:block;padding:0;background:none;border:0;color:var(--brown);font-size:.85em;margin:3em auto 0;cursor:zoom-in}
 .plate img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;margin-bottom:.4em}
@@ -102,7 +98,6 @@ dialog button{color:inherit;border:none;padding:10px 20px;background:transparent
 body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none}
 @media(max-width:920px){
-.workshop{width:110%;margin:0 -5% 1em}
 article h1{margin-inline:0}
 }
 @media(max-width:740px){
@@ -127,9 +122,6 @@ dialog div:focus-visible,dialog button:focus-visible{outline:3px solid var(--gol
 dialog button{min-height:46px}dialog button:hover{color:var(--gold)}
 dialog .large{width:clamp(150%,800px,220%);max-width:none}
 @media(max-width:740px){
-.model,.desk,.operator-thinking{float:none;display:block;margin:2em auto -1.25em;width:40%}
-.desk{width:65%}
-.owl-shelf-curious{width:95%;margin-bottom:-1em}
 table{table-layout:fixed;width:100%;font-size:clamp(15px,4.15vw,18px);overflow-wrap:anywhere}
 nav,footer{gap:14px}
 nav a:last-child,footer a:last-child{text-align:right}
@@ -146,18 +138,9 @@ nav a:last-child,footer a:last-child{text-align:right}
 #lesson footer{border-top:3px double #bc9558;border-bottom:none}
 article{margin:2.4em auto 3em}
 article h1,h2{color:var(--navy)}
-.workshop{border-radius:50% 50% 5px 5px / 18% 18% 5px 5px;outline:3px double #f4cc78;outline-offset:-7px;box-shadow:0 3px 7px #61341633}
 h2{margin:0 auto .85em;text-align:center;color:#1c453b}
 
 article>p:first-of-type:first-letter{font-family:'URW Bookman',Georgia,serif;color:#874015;text-shadow:2px 2px #eac77a}
-.divider{display:flex;align-items:center;justify-content:center;gap:16px;font-size:1.45em;line-height:1.1;color:#a46519;margin:2em auto .65em;clear:both}
-.divider:before,.divider:after{content:'';height:3px;border-block:1px solid #bd975b;width:24%;transform:skewX(-38deg)}
-.vignette{display:block;margin:2.6em auto .9em;width:36%;height:auto}
-.cabinet{width:24%}
-.operator-thinking{float:none;display:block;width:24%;margin:3em auto .6em}
-.owl-shelf-curious{margin:3em auto .65em;width:55%}
-.model,.desk{float:none;display:block;width:28%;margin:2.4em auto .35em}
-.desk{width:46%}
 h3{text-align:center;margin-top:.4em}
 table{background:#fffcf066;border-block:3px double #ae813d}
 th{background:#e9ce93a6;color:#57381e;font-style:italic}
@@ -170,30 +153,18 @@ tbody th[scope=row]{background:transparent;color:var(--ink);font-style:normal;fo
 .plate img{margin-top:.55em;box-shadow:0 4px 14px #683d1325;margin-bottom:.8em;max-height:none}
 .plate:hover{text-decoration:underline}
 article p:has(.plate){margin-bottom:.55em}
-@media(min-width:1200px){
- .model,.desk,.vignette,.operator-thinking{float:left;width:208px;margin:0 0 0 -245px}
- .desk,.passage,.operator-thinking{float:right;margin:0 -245px 0 0}
- .cabinet,.operator-thinking{width:175px}
- h3{text-align:left;margin-top:2em}.model,.desk{transform:translateY(1em)}
- .vignette+h2,.operator-thinking+h2{margin-top:2.5em;text-align:left}
- .vignette,.operator-thinking{transform:translateY(2.5em)}
-}
 @media(max-width:740px){
  #lesson{font-size:19px}
  #lesson nav,#lesson footer{font-size:16px;gap:10px}
  #lesson nav:before{font-size:19px}
  article{margin-top:1.65em}
  article h1{font-size:clamp(32px,8.9vw,48px);line-height:1.15}
- .model,.operator-thinking,.cabinet{width:36%}
- .desk,.notes,.passage{width:56%}
- .owl-shelf-curious{width:80%}
  .plate{width:110%;margin:2em -5% 0}
  .open{max-width:96%;padding-inline:.75em}
 }
 @media(max-width:355px){.flower:before,.flower:after{width:44px}}
 @media(prefers-reduced-motion:reduce){.open{transition:none}}
 article h2::after{content:"";display:block;width:3.1rem;border-bottom:3px double #b78a43;margin:.55em auto 0}
-@media(min-width:1200px){.vignette+h2:after,.operator-thinking+h2:after{margin-left:0}}
 @media(max-width:355px){.open{font-size:17px}}
 .shortcuts{display:flex;gap:1.3rem;justify-content:center;font:italic 1rem Georgia,serif;margin-top:.65em}
 .shortcuts a{min-height:44px;display:flex;align-items:center;padding:.7em 0;text-underline-offset:.3em}
@@ -205,11 +176,9 @@ article blockquote p{margin-block:.6em}
 @media(max-width:500px){article td,article th{padding:.5em;font-size:1em}}
 @media(max-width:380px){.shortcuts{gap:.8rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.workshop{height:auto;max-width:100%;margin:1em auto 1.35em;aspect-ratio:1.9;object-fit:cover;object-position:center 54%}
 
 article h2 a{color:inherit;text-decoration:none}
 article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
-@media(max-width:600px){.workshop{max-width:110%;margin-inline:-5%;aspect-ratio:1.5}}
 #lesson nav{position:sticky;top:0;z-index:3;background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;gap:6px}
 #lesson nav>a:last-child{justify-self:end}
 #lesson nav summary{padding:.65em .3em;cursor:pointer}
@@ -218,12 +187,7 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson nav li a{display:flex;align-items:center;min-height:44px;padding:.42em 0;line-height:1.25}
 #lesson nav li a[aria-current]{font-weight:bold}
 #lesson nav li+li{border-top:1px solid #c4924977}
-#lesson nav li:has(a[href="#try-one-change"]){border-top:2px solid var(--brown);margin-top:.4em}
 #lesson nav ol{overscroll-behavior:contain}
-#lesson nav .reading-aid{list-style:none;font-style:italic}
-#lesson nav .reading-aid:has([href="#before-you-hit-go"]){border-top:3px double var(--brass)}
-#lesson .lookup summary{scroll-margin-top:6rem}
-article h2.opening-subhead{font-size:1.27em}
 #lesson :is(h1,h2,h3){scroll-margin-top:6rem}
 @media(min-width:1200px){#lesson h2{scroll-margin-top:7rem}}
 #lesson :is(a,summary):focus-visible,#chapter .go:focus-visible{outline-color:#834415;outline-offset:2px}
@@ -232,19 +196,9 @@ article h2.opening-subhead{font-size:1.27em}
 dialog p:empty{display:none}
 dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 @media(max-width:500px){#lesson nav{padding-inline:4%}#lesson nav ol{font-size:1.05rem}dialog p{font-size:.9rem}}
-.adjacent{display:grid;gap:.55em;max-width:30em;margin:1.25em auto 0;text-align:center;font:italic 1.1rem/1.4 Georgia,serif;color:#624319;text-wrap:balance}
-.adjacent a{display:block;padding:.65em}
-.adjacent:empty{display:none}
-#lesson .lookup{width:88%;max-width:660px;margin:0 auto 2em;color:var(--ink);font-size:.94em}
-.lookup summary{padding:.6em 0;cursor:pointer;color:var(--brown);font-weight:bold}
-.lookup li+li{margin-top:.5em}
-#preview{background:none;border:0;min-height:44px;color:#72401b;text-decoration:underline;text-underline-offset:.2em}
-#preview:not([hidden]){display:block;margin:0 auto 1em}
 #retry{text-decoration:underline}
 .leaf img{height:min(32svh,29vw)}
-.leaf .adjacent{font-size:1rem;max-width:23em}
 .leaf p{line-height:1.32}
-#lesson .adjacent{width:88%;margin:0 auto 2em;border-top:3px double #bd975b;padding-top:.8em}
 #lesson .folio{text-align:center;font:italic 1.1rem Georgia,serif;color:var(--brown);margin-top:2rem}
 @media(max-width:760px){.leaf img{height:19svh}}
 @media(max-width:400px){#lesson table{font-size:16px}article td,article th{padding:.45em .3em}}
@@ -255,7 +209,6 @@ main[data-page-turn] article{max-width:720px;margin:1.5em auto 0;position:relati
 main[data-page-turn] .page-leaf{min-height:45svh}
 main[data-page-turn] .page-leaf h2,main[data-page-turn] .page-leaf h3{margin:0 auto 1.1em;text-align:center}
 main[data-page-turn] .page-leaf h2{font-size:clamp(1.6em,4vw,2.1em);line-height:1.15}
-main[data-page-turn] .page-leaf .divider{margin:0 auto .65em}
 main[data-page-turn] .page-leaf h1{margin-bottom:.8em}
 main[data-page-turn] .page-leaf p:first-of-type:first-letter{float:none;font-size:inherit;text-shadow:none;color:inherit;padding:0;line-height:inherit}
 main[data-page-turn] .page-leaf:first-child>p:first-of-type:first-letter{float:left;font:3.6em/.9 'URW Bookman',Georgia,serif;color:#874015;text-shadow:2px 2px #eac77a;padding:.05em .1em 0 0}
@@ -287,36 +240,33 @@ main[data-page-turn] .page-turner a[aria-disabled="true"]{visibility:hidden}
 @media(max-width:500px){main[data-page-turn] article{margin-top:1em}main[data-page-turn] .page-turner{gap:.35rem;grid-template-columns:1fr auto 1fr}main[data-page-turn] .page-turner a{font-size:.9rem;padding:.5rem .15rem}main[data-page-turn] .page-turner .page-number{font-size:.8rem}}
 </style>
 <noscript><style>main>section[hidden]{display:block!important}article img{max-width:100%;height:auto}</style></noscript>
-<main>
+<main data-page-turn>
 <section class="binding" id="cover">
 <span class="flower" aria-hidden="true">✽</span>
 <h1>The Way We Build</h1>
-<p>{{subtitle}}</p>
+<p>Engineering dependable systems with probabilistic AI</p>
 <div class="frame"><img src="art/places/factory.webp" alt="A sunlit wooden workshop filled with brass machinery, tools and shelves of drawings."></div>
-<a href="#chapter" class="open" aria-label="Open the guide">Open the guide</a>
-<div class="shortcuts"><a href="#lesson">Skip to {{reading}}</a>{{library}}</div>
+<a href="#chapter" class="open" aria-label="Open the book">Open the book</a>
+<div class="shortcuts"><a href="#lesson">Skip to chapter</a></div>
 </section>
 <section id="chapter" hidden>
 <div class="scene"><img src="art/places/workshop.webp" alt="A brass worker studies a drawing at a sunlit workshop desk."></div>
 <div class="leaf"><a class="back" href="#cover"><i class="arrow"></i> Cover</a>
-<h1><small>{{number}}</small> {{chapter}}</h1>
+<h1><small>{{number}}</small> {{title}}</h1>
 <img alt="" src="art/characters/robot.webp">
-<p>{{title}}</p>
-<a class="go" href="#lesson">Read {{reading}} <i class="arrow"></i></a>
-<div class="adjacent">{{adjacent}}</div></div>
+<a class="go" href="#lesson">Read chapter <i class="arrow"></i></a>
+</div>
 </section>
 <section id="lesson" hidden>
 <nav aria-label="Reading">
-<a href="#chapter">‹ {{short_title}}</a>
-<details hidden><summary>Sections</summary><ol></ol></details>
+<a href="#chapter">‹ {{number}}</a>
+<details hidden><summary>Pages</summary><ol></ol></details>
 <a href="#cover">Cover</a>
 </nav>
-<div class="folio">{{number}}{{folio}}</div>
+<div class="folio">{{number}}</div>
 <article>{{article}}</article>
-{{help}}
-{{ending}}
-<div class="adjacent">{{adjacent}}</div>
-<footer><a href="#chapter">‹ {{short_title}}</a><a href="#cover">Return to cover</a></footer>
+{{preview}}
+<footer><a href="#chapter">‹ {{number}}</a><a href="#cover">Return to cover</a></footer>
 </section>
 </main>
 <dialog aria-label="Illustration" aria-describedby="key">
@@ -374,11 +324,6 @@ document.querySelectorAll('article img[src^="plates/"]').forEach((pic,i)=>{
   key.hidden=!key.textContent;
   sizeDiagram('');modal.showModal();key.scrollTop=0;
  };
- const preview=i===0 && document.getElementById('preview');
- if(preview){
-  preview.hidden=false;
-  preview.onclick=b.onclick;
- }
  let retry,status;
  function unavailable(){
   if(retry){
@@ -425,38 +370,30 @@ const menu=document.querySelector('#lesson nav details');
 const chapterLink=document.querySelector('.leaf .go');
 const coverLink=document.querySelector('#cover a[href="#lesson"]');
 let bookmark=null, resuming=false;
-const paged=document.querySelector('main').hasAttribute('data-page-turn');
-const headings=[...document.querySelectorAll(paged?'article h1[id],article h2[id]:not(.opening-subhead),article h3[id]':'article h1[id],article h2[id]:not(.opening-subhead)')];
-let leaves=[],pageIndex=0,turner=null;
-if(paged){
- const article=document.querySelector('article');
- let current=null;
- for(const child of [...article.children]){
-  if(headings.includes(child)){
-   const divider=child.previousElementSibling?.matches('.divider')?child.previousElementSibling:null;
-   current=document.createElement('div');
-   current.className='page-leaf';current.setAttribute('aria-labelledby',child.id);
-   article.insertBefore(current,child);
-   if(divider)current.append(divider);
-   leaves.push(current);
-  }
-  if(current)current.append(child);
+const article=document.querySelector('article');
+const headings=[...article.querySelectorAll('h1[id],h2[id],h3[id]')];
+const leaves=[];
+let pageIndex=0;
+for(const child of [...article.children]){
+ if(headings.includes(child)){
+  const leaf=document.createElement('div');
+  leaf.className='page-leaf';
+  leaf.setAttribute('aria-labelledby',child.id);
+  article.insertBefore(leaf,child);
+  leaves.push(leaf);
  }
- // A divider preceding a heading was already moved to the prior leaf.
- for(let i=1;i<leaves.length;i++){
-  const prior=leaves[i-1],divider=prior.lastElementChild;
-  if(divider?.matches('.divider,hr'))leaves[i].prepend(divider);
- }
- turner=document.createElement('div');turner.className='page-turner';turner.setAttribute('role','navigation');turner.setAttribute('aria-label','Turn pages');
- turner.innerHTML='<a class="previous-page"><strong>‹ Previous page</strong><span></span></a><span class="page-number"></span><a class="next-page"><strong>Turn the page ›</strong><span></span></a>';
- article.after(turner);
- const summary=menu.querySelector('summary');summary.textContent='Pages';
+ if(leaves.length)leaves.at(-1).append(child);
 }
-function displayPage(index,animate=true){
- if(!paged)return;
+const turner=document.createElement('div');
+turner.className='page-turner';
+turner.setAttribute('role','navigation');
+turner.setAttribute('aria-label','Turn pages');
+turner.innerHTML='<a class="previous-page"><strong>‹ Previous page</strong><span></span></a><span class="page-number"></span><a class="next-page"><strong>Turn the page ›</strong><span></span></a>';
+article.after(turner);
+function displayPage(index){
  const previous=pageIndex;pageIndex=Math.max(0,Math.min(leaves.length-1,index));
  leaves.forEach((leaf,i)=>{leaf.hidden=i!==pageIndex;leaf.classList.remove('turning')});
- if(animate&&previous!==pageIndex)leaves[pageIndex].classList.add('turning');
+ if(previous!==pageIndex)leaves[pageIndex].classList.add('turning');
  const title=i=>i===0?'Opening':headings[i].textContent;
  const prev=turner.querySelector('.previous-page'),next=turner.querySelector('.next-page');
  prev.href=pageIndex===0?'#chapter':'#'+headings[pageIndex-1].id;
@@ -466,8 +403,6 @@ function displayPage(index,animate=true){
  next.querySelector('span').textContent=title(pageIndex===leaves.length-1?0:pageIndex+1);
  turner.querySelector('.page-number').textContent=(pageIndex+1)+' / '+leaves.length;
  document.querySelector('#lesson .folio').textContent='{{number}} · Page '+(pageIndex+1)+' of '+leaves.length;
- const adjacent=document.querySelector('#lesson .adjacent');
- adjacent.hidden=pageIndex!==leaves.length-1;
 }
 const links=headings.map(heading=>{
  const link=document.createElement('a'),item=document.createElement('li');
@@ -477,33 +412,16 @@ const links=headings.map(heading=>{
  else heading.replaceChildren(link.cloneNode(true));
  return link;
 });
-const lookup=document.getElementById('copilot-controls');
-if(lookup){
- for(const [id,label] of [['before-you-hit-go','Before you hit Go'],[lookup.id,lookup.querySelector('summary').textContent]]){
-  if(!document.getElementById(id)) continue;
-  const item=document.createElement('li'),link=document.createElement('a');
-  item.className='reading-aid';
-  link.href='#'+id;link.textContent=label;
-  item.append(link);menu.querySelector('ol').append(item);
- }
-}
 menu.hidden=!links.length;
-function readingHeading(){
- if(paged)return headings[pageIndex];
- // A short final section can reach the end of the page before its title reaches the nav.
- const atEnd=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
- return atEnd?headings.at(-1):headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
-}
 function markCurrentSection(){
  if(!menu.open) return;
- const current=readingHeading();
+ const current=headings[pageIndex];
  links.forEach((link,i)=>{
   if(headings[i]===current) link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
  });
 }
 menu.addEventListener('toggle',markCurrentSection);
-window.addEventListener('scroll',markCurrentSection,{passive:true});
 menu.addEventListener('focusout',event=>{
  if(event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open=false;
 });
@@ -515,9 +433,9 @@ document.addEventListener('click',event=>{
  const link=event.target.closest('a');
  if(!link) return;
  if(['#chapter','#cover'].includes(link.hash) && !document.getElementById('lesson').hidden){
-  bookmark=(paged ? pageIndex>0||scrollY>100 : scrollY>100) ? {y:scrollY,heading:readingHeading()} : null;
-  coverLink.textContent=(bookmark?'Resume':'Skip to')+' {{reading}}';
-  chapterLink.firstChild.nodeValue=(bookmark?'Resume':'Read')+' {{reading}} ';
+  bookmark=(pageIndex>0||scrollY>100) ? {y:scrollY,heading:headings[pageIndex]} : null;
+  coverLink.textContent=(bookmark?'Resume':'Skip to')+' chapter';
+  chapterLink.firstChild.nodeValue=(bookmark?'Resume':'Read')+' chapter ';
  }
  resuming=(link===chapterLink || link===coverLink) && !!bookmark;
  remember();
@@ -528,45 +446,38 @@ document.addEventListener('click',event=>{
 function remember(){
  if(!document.getElementById('lesson').hidden){
   const link=document.activeElement.closest('article a');
-  history.replaceState({y:scrollY,link:link?.href,page:paged?pageIndex:undefined},'');
+  history.replaceState({y:scrollY,link:link?.href,page:pageIndex},'');
  }
 }
 window.addEventListener('pagehide',remember);
 function show(restore){
  modal.close();menu.open=false;
  const target=document.getElementById(location.hash.slice(1));
- const help=lookup && target===lookup;
- if(help) lookup.open=true;
- const section=help ? lookup.querySelector('summary') :
-   target?.matches('article :is(h1,h2,h3)') ? target : null;
+ const section=target?.matches('article :is(h1,h2,h3)') ? target : null;
  const id=section?'lesson':target && ['lesson','chapter'].includes(target.id)?target.id:'cover';
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==id);
  const title=document.querySelector('#'+id+' h1');
  document.title=id==='cover'?'The Way We Build':title.textContent+' · The Way We Build';
  const resume=resuming && id==='lesson' && !section ? bookmark : null;
  resuming=false;
- if(paged && id==='lesson'){
+ if(id==='lesson'){
   const index=section?headings.indexOf(section):resume?headings.indexOf(resume.heading):0;
   displayPage(index);
   const h=headings[pageIndex];h.tabIndex=-1;h.focus({preventScroll:true});
   if(resume)scrollTo(0,resume.y);
-  else if(restore && Number.isFinite(history.state?.y) && history.state?.page===pageIndex)scrollTo(0,history.state.y);
+  else if(restore && Number.isFinite(history.state?.y) && history.state?.page===pageIndex){
+   const saved=history.state;
+   if(saved.link) [...article.querySelectorAll('a')].find(a=>a.href===saved.link)?.focus({preventScroll:true});
+   scrollTo(0,saved.y);
+  }
   else scrollTo(0,0);
   markCurrentSection();return;
  }
- const h=section||resume?.heading||title;
- if(!help) h.tabIndex=-1;
- h.focus({preventScroll:true});
- if(resume) scrollTo(0,resume.y);
- else if(restore && id==='lesson' && Number.isFinite(history.state?.y)){
-  const saved=history.state;
-  if(saved.link) [...document.querySelectorAll('article a')].find(a=>a.href===saved.link)?.focus({preventScroll:true});
-  scrollTo(0,saved.y);
- }
- else if(section) h.scrollIntoView();
- else scrollTo(0,0);
+ title.tabIndex=-1;
+ title.focus({preventScroll:true});
+ scrollTo(0,0);
 }
-if(paged)document.addEventListener('keydown',event=>{
+document.addEventListener('keydown',event=>{
  if(document.getElementById('lesson').hidden||modal.open||menu.open||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest('a,button,summary,input,textarea,select,[contenteditable]'))return;
  if(event.key==='ArrowRight'&&pageIndex<leaves.length-1){event.preventDefault();remember();location.hash=headings[pageIndex+1].id;}
  if(event.key==='ArrowLeft'&&pageIndex>0){event.preventDefault();remember();location.hash=headings[pageIndex-1].id;}

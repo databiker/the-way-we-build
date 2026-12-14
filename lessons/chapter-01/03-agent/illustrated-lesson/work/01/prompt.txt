@@ -1,7 +1,0 @@
-One missing letter
-
-Show how a tool result can guide an agent’s next request. In this example the agent tries to read June/rule.txt and gets “No such file.” It lists the files in June, spots rules.txt and reads June/rules.txt. The file says “Count the order when it ships.” Keep the task to reading and listing files.
-
-Draw a portrait figure for the illustrated lesson. Follow the three requests down the page beside the brass robot. Align the two appearances of the missing s, highlight and underline each, and set the returned sentence on the original loose page.
-
-Use the approved transparent artwork in design/characters/robot.png and design/objects/passage.png. Keep all wording editable in Liberation Serif on #f8efda paper. Use #1d5549 for requests, deep navy for results and brass for the reading path. Export 01-retry.png at 1122 × 1402. Check the example on a phone-sized rendering.

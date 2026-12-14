@@ -1,0 +1,197 @@
+"""Regenerate the two technical illustrations for Chapter 1 with DejaVu Serif."""
+
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+CH = Path(__file__).resolve().parent
+ROOT = CH.parents[2]
+W, H = 1122, 1402
+INK = "#304538"
+BRASS = "#a9793e"
+CREAM = "#f8edda"
+DARK = "#223d35"
+FONT = Path("/usr/share/fonts/truetype/dejavu")
+
+
+def font(n, b=False):
+    return ImageFont.truetype(
+        str(FONT / ("DejaVuSerif-Bold.ttf" if b else "DejaVuSerif.ttf")), n
+    )
+
+
+def art(im, name, box):
+    p = ROOT / "design" / (name + ".png")
+    with Image.open(p) as src:
+        a = src.convert("RGBA")
+        a = a.crop(a.getbbox())
+        a.thumbnail((box[2] - box[0], box[3] - box[1]), Image.Resampling.LANCZOS)
+        im.alpha_composite(
+            a,
+            (
+                box[0] + (box[2] - box[0] - a.width) // 2,
+                box[1] + (box[3] - box[1] - a.height) // 2,
+            ),
+        )
+
+
+def center(d, x, y, s, n=28, b=False, color=INK):
+    d.text((x, y), s, font=font(n, b), fill=color, anchor="mt")
+
+
+def lines(d, x, y, ss, n=25, space=36):
+    for i, s in enumerate(ss):
+        center(d, x, y + i * space, s, n)
+
+
+def frame(title, sub):
+    im = Image.new("RGBA", (W, H), CREAM)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((23, 23, W - 23, H - 23), radius=30, outline=BRASS, width=3)
+    d.rounded_rectangle((34, 34, W - 34, H - 34), radius=24, outline="#dcc49b", width=2)
+    center(d, W // 2, 57, title, 46, True)
+    center(d, W // 2, 122, sub, 26)
+    d.line((65, 173, W - 65, 173), fill=BRASS, width=2)
+    return im, d
+
+
+def panel(d, box, fill="#fff7e7"):
+    d.rounded_rectangle(box, radius=20, fill=fill, outline="#c8ad82", width=2)
+
+
+def arrow(d, points):
+    d.line(points, fill="#55755e", width=6, joint="curve")
+    import math
+
+    x, y = points[-1]
+    xx, yy = points[-2]
+    a = math.atan2(y - yy, x - xx)
+    d.polygon(
+        [
+            (x, y),
+            (x - 19 * math.cos(a - 0.52), y - 19 * math.sin(a - 0.52)),
+            (x - 19 * math.cos(a + 0.52), y - 19 * math.sin(a + 0.52)),
+        ],
+        fill="#55755e",
+    )
+
+
+def save(im, path):
+    im.convert("RGB").save(path, optimize=True)
+
+
+def plates():
+    im, d = frame(
+        "A machine that predicts", "What changes at inference, and what stays fixed"
+    )
+    panel(d, (66, 205, 520, 473))
+    panel(d, (602, 205, 1056, 473))
+    art(im, "objects/desk", (95, 215, 490, 380))
+    art(im, "objects/model", (705, 216, 952, 380))
+    center(d, 293, 380, "Current context", 31, True)
+    lines(d, 293, 418, ["The | sky | is", "Illustrative token split"], 22, 28)
+    center(d, 829, 380, "Trained weights", 31, True)
+    lines(d, 829, 423, ["Weights fixed at inference"], 23)
+    arrow(d, [(293, 473), (293, 540)])
+    arrow(d, [(829, 473), (829, 540)])
+    panel(d, (161, 540, 961, 797))
+    center(d, 561, 565, "Transformer computation", 32, True)
+    lines(
+        d,
+        561,
+        616,
+        [
+            "Token representations → learned layers",
+            "Each position can attend to earlier",
+            "positions and its own position.",
+        ],
+        25,
+        37,
+    )
+    center(d, 561, 738, "Vocabulary scores (logits)", 30, True)
+    arrow(d, [(561, 797), (561, 838)])
+    d.text((590, 804), "Softmax: normalize scores", font=font(18), fill=INK)
+    panel(d, (161, 838, 961, 1110))
+    center(d, 561, 860, "Next-token distribution", 32, True)
+    for i, (label, val) in enumerate(
+        [(" blue", 0.50), (" gray", 0.30), (" clear", 0.20)]
+    ):
+        y = 920 + i * 48
+        d.text((190, y), repr(label), font=font(25, True), fill=INK)
+        d.rounded_rectangle(
+            (335, y, 335 + int(val * 640), y + 29), radius=8, fill="#708c70"
+        )
+        d.text((675, y), f"{val:.0%}", font=font(23), fill=INK)
+    center(d, 561, 1072, "Toy vocabulary and probabilities; not measured", 22)
+    arrow(d, [(561, 1110), (561, 1140)])
+    panel(d, (161, 1140, 961, 1265))
+    center(d, 561, 1157, "Decode: choose or sample", 31, True)
+    center(d, 561, 1207, "Append: The | sky | is | blue", 25)
+    arrow(d, [(161, 1203), (48, 1203), (48, 338), (66, 338)])
+    center(d, 561, 1300, "Repeat until an end token or runtime stop.", 29, True)
+    save(im, CH / "generation.png")
+    im, d = frame(
+        "From prediction to dependable work",
+        "The model is a component, not the entire system",
+    )
+    panel(d, (70, 203, 1052, 412))
+    art(im, "objects/notes", (92, 220, 365, 379))
+    d.text((397, 240), "1. Supply intent and context", font=font(31, True), fill=INK)
+    for i, s in enumerate(
+        ["Choose the information available", "to the model on this call."]
+    ):
+        d.text((397, 299 + i * 39), s, font=font(25), fill=INK)
+    arrow(d, [(561, 412), (561, 444)])
+    panel(d, (70, 444, 1052, 650))
+    art(im, "objects/model", (126, 453, 331, 637))
+    d.text((397, 480), "2. Produce a proposal", font=font(31, True), fill=INK)
+    for i, s in enumerate(
+        [
+            "The model generates an output",
+            "or a requested action.",
+            "Direct answer → check evidence",
+        ]
+    ):
+        d.text((397, 530 + i * 33), s, font=font(23), fill=INK)
+    arrow(d, [(561, 650), (561, 682)])
+    d.text((585, 650), "Tool request", font=font(19), fill=INK)
+    arrow(d, [(70, 548), (49, 548), (49, 1020), (70, 1020)])
+    panel(d, (70, 682, 1052, 890))
+    art(im, "objects/apron", (144, 694, 325, 877))
+    d.text((397, 716), "3. Control tool execution", font=font(31, True), fill=INK)
+    for i, s in enumerate(
+        [
+            "Check permission before acting.",
+            "Allowed → tool → observed result",
+            "Denied → record denial; no action",
+        ]
+    ):
+        d.text((397, 766 + i * 34), s, font=font(23), fill=INK)
+    arrow(d, [(561, 890), (561, 922)])
+    panel(d, (70, 922, 1052, 1130))
+    art(im, "characters/operator-inspecting", (132, 932, 337, 1117))
+    d.text((397, 957), "4. Check the evidence", font=font(31, True), fill=INK)
+    for i, s in enumerate(
+        ["Check answer, result or denial.", "Code, model or person vs criteria."]
+    ):
+        d.text((397, 1015 + i * 39), s, font=font(25), fill=INK)
+    arrow(d, [(561, 1130), (561, 1151), (231, 1151), (231, 1170)])
+    arrow(d, [(561, 1151), (561, 1170)])
+    arrow(d, [(561, 1151), (891, 1151), (891, 1170)])
+    panel(d, (70, 1170, 392, 1280), "#e0ead9")
+    panel(d, (400, 1170, 722, 1280), "#f4dfc9")
+    panel(d, (730, 1170, 1052, 1280), "#f4dfc9")
+    center(d, 231, 1189, "Accept", 29, True)
+    center(d, 231, 1233, "Criteria met", 22)
+    center(d, 561, 1189, "Hold", 29, True)
+    center(d, 561, 1233, "Fail or unsure; stop", 20)
+    center(d, 891, 1189, "Retry", 29, True)
+    center(d, 891, 1233, "Fail or unsure; retry safely", 19)
+    arrow(d, [(891, 1280), (891, 1300), (1070, 1300), (1070, 305), (1052, 305)])
+    center(
+        d, 561, 1330, "Hold or escalate when unresolved; retry with new evidence.", 21
+    )
+    save(im, CH / "system.png")
+
+
+if __name__ == "__main__":
+    plates()

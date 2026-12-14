@@ -1,1 +1,0 @@
-The same model gets the June question twice. On its own, the question leaves open whether the order date or the shipping date matters. Once we give the model our rule, it can say to count orders that ship in June. I’d include the rule when I ask. That gives the model the context it needs for this answer without retraining it.

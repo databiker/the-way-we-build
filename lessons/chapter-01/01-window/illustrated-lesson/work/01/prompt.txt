@@ -1,1 +1,0 @@
-Reuse the exact approved original illustration in lessons/before-i-type/illustrated-lesson/01-copilot.png. The full design specification and original export instructions are linked in references.md. Check the digest before reviewing it in this new setting.

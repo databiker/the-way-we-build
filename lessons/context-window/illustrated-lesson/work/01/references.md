@@ -1,1 +1,0 @@
-[Original guide](../../../../../guides/anatomy-of-context/) at 218d455. Git blob fbc05c994b61d0172afccb8be7c5acf25b9de71f. The original and the plate share SHA-256 b274c36ba49237d10efc12eb8282f65b36ec4a5a5a96d8692f7fa7a441039538.

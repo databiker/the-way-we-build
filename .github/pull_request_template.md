@@ -1,7 +1,7 @@
-<!-- Link the work order if one exists. Use Closes #N only if this PR resolves it. -->
+<!-- Link the question or work order when applicable. Use Closes #N only for a resolved issue. -->
 
-## Changes
+## How does this serve the book?
 
-## Validation
+## What changed?
 
-## Limitations and follow-up
+## What did you verify, and what remains uncertain?

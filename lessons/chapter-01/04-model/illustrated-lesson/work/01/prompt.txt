@@ -1,7 +1,0 @@
-Same model, one new line
-
-Use the illustration brief in brief.md. Draw an embedded comparison for the model lesson. Keep the page light enough for a phone reader to compare two requests at a glance.
-
-Ask “When do we count an order in June?” once. Put the book’s original clockwork brain above a brass fork. Keep the same question and model in both branches. On the left the counting rule is missing, so the model might ask which date counts. On the right add “Count the order when it ships.” Underline the word “ships” and show how the model could use that date to answer. Label both replies as possibilities. Keep the change in context separate from training.
-
-Use a 1122 × 1402 portrait page, warm #f8efda paper, Liberation Serif, #1d5549 green headings and #182f4b navy text. Retain editable type and link the transparent original in the SVG. Export the page as 01-model.png in Inkscape.
