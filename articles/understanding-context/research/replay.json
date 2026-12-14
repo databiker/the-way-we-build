@@ -1,0 +1,144 @@
+{
+  "scope": "Offline, scripted proposal. Bytes apply only to tool result content.",
+  "trials": [
+    {
+      "limit": 1,
+      "byte_budget": 160,
+      "returned": [
+        505
+      ],
+      "included": [
+        505
+      ],
+      "bytes_used": 134,
+      "second_request_sha256": "84f7b1a120ac50341db9be1dd6ee1b38fdd5a5a591e2652d6abe46594fb99c60"
+    },
+    {
+      "limit": 1,
+      "byte_budget": 320,
+      "returned": [
+        505
+      ],
+      "included": [
+        505
+      ],
+      "bytes_used": 134,
+      "second_request_sha256": "84f7b1a120ac50341db9be1dd6ee1b38fdd5a5a591e2652d6abe46594fb99c60"
+    },
+    {
+      "limit": 2,
+      "byte_budget": 160,
+      "returned": [
+        505,
+        577
+      ],
+      "included": [
+        505
+      ],
+      "bytes_used": 134,
+      "second_request_sha256": "84f7b1a120ac50341db9be1dd6ee1b38fdd5a5a591e2652d6abe46594fb99c60"
+    },
+    {
+      "limit": 2,
+      "byte_budget": 320,
+      "returned": [
+        505,
+        577
+      ],
+      "included": [
+        505,
+        577
+      ],
+      "bytes_used": 238,
+      "second_request_sha256": "ce5956aaa5bea88647350c08fcb0385c8bb5abc4412b925cf6a76e2f02c5f934"
+    }
+  ],
+  "first_request": {
+    "tools": [
+      {
+        "name": "read_questions",
+        "description": "Read selected objectives from questions.md.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "ids"
+          ]
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "More room sounds better. When will it help, and what will stay the same?"
+      }
+    ]
+  },
+  "second_request_with_both": {
+    "tools": [
+      {
+        "name": "read_questions",
+        "description": "Read selected objectives from questions.md.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "ids"
+          ]
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "More room sounds better. When will it help, and what will stay the same?"
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "trace_1",
+            "name": "read_questions",
+            "input": {
+              "ids": [
+                505,
+                577
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "trace_1",
+            "content": "#505 Explain input/output budgets, truncation, errors, compaction and retrieval strategies; show how different harnesses may respond.\n#577 Distinguish advertised token limits from measured performance across lengths, positions and tasks.\n"
+          }
+        ]
+      }
+    ]
+  },
+  "timing": {
+    "constraint_from_431": "Record speed, quality and usage only where measured.",
+    "first_present_early": 1,
+    "first_present_late": 2,
+    "second_requests_equal": true
+  }
+}
