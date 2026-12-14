@@ -31,6 +31,38 @@ frame.onload = async () => {
         await paint();
         check(doc.documentElement.scrollWidth <= width, view + ' overflow at ' + width);
       }
+      if(doc.querySelector('main[data-page-turn]')){
+        const pages=[...doc.querySelectorAll('.page-leaf')], next=doc.querySelector('.next-page'), prev=doc.querySelector('.previous-page');
+        const count=()=>doc.querySelector('.page-number').textContent;
+        const visible=()=>pages.filter(page=>!page.hidden);
+        check(pages.length===9, 'nine publication pages');
+        check(count()==='1 / 9' && visible().length===1, 'opening page');
+        for(let i=0;i<pages.length;i++){
+          check(visible()[0]===pages[i] && visible().length===1, 'only current page is visible');
+          check(count()===(i+1)+' / 9', 'page number');
+          check(doc.documentElement.scrollWidth<=width, 'page overflow '+(i+1));
+          for(const plate of pages[i].querySelectorAll('.plate')){
+            plate.focus();plate.click();await paint();
+            const dialog=doc.querySelector('dialog');
+            check(dialog.open,'open page diagram');
+            await dialog.querySelector('img').decode();
+            doc.getElementById('width').click();doc.getElementById('zoom').click();await paint();
+            check(dialog.querySelector('img.large'),'page diagram zoom');
+            doc.getElementById('close').click();check(!dialog.open&&doc.activeElement===plate,'restore diagram focus');
+          }
+          if(i<pages.length-1){next.click();await paint();check(win.scrollY===0,'turn starts at page top');}
+        }
+        prev.click();await paint();check(count()==='8 / 9','previous page');
+        const menu=doc.querySelector('nav details');menu.open=true;await paint();
+        menu.querySelectorAll('a')[2].click();await paint();check(count()==='3 / 9','page menu link');
+        check(doc.activeElement===pages[2].querySelector('h2'),'page heading focus');
+        doc.querySelector('#lesson nav a').click();await paint();
+        doc.querySelector('.leaf .go').click();await paint();check(count()==='3 / 9','resume page');
+        win.location.hash='lesson';await paint();
+        lines.push(width+' px passed · all nine pages, turn controls, menu, resume and diagrams');
+        result.textContent=lines.join('\n');
+        continue;
+      }
       const other = ['1', 'copilot', '2'].includes(lesson) ? 'worker.html' : 'lesson-2.html';
       for (const place of ['#chapter', '#lesson']) {
         check(doc.querySelector(place + ' .adjacent a[href="' + other + '#lesson"]'), place + ' lesson navigation');

@@ -136,6 +136,7 @@ def render(out, published=False, library=False):
     fields=dict(title="A machine that predicts",chapter="A machine that predicts",number="Chapter 1" if published else "Chapter 1 · Candidate",short_title="Chapter 1",subtitle="Engineering dependable systems with probabilistic AI",article=article,help="",ending="" if published else '<p class="endnote">Candidate preview · independent acceptance pending.</p>',reading="chapter",folio="",adjacent='<a href="worker.html#lesson">Further reading · Understanding context</a><a href="copilot.html#lesson">Earlier reading · Before I type anything</a>' if published else "",library='<a href="contents.html">All guides</a>' if library else "")
     template=(ROOT/"site/storybook.html").read_text()
     html=re.sub(r"{{(\w+)}}",lambda m:fields[m[1]],template)
+    html=html.replace("<main>", "<main data-page-turn>", 1)
     (out/"index.html").write_text(html)
     print("Candidate preview:",out/"index.html")
 if __name__=="__main__":
