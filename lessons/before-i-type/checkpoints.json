@@ -1,0 +1,42 @@
+{
+  "brief": {
+    "brief.md": "3782ed9ed7ccf7c994c561f7a9abf4a8996f5a982cbf0064a08654094d22f5fb"
+  },
+  "question": {
+    "question.md": "c5fc78f4bd8d476ac66795bf921474363671d7a5d326ede8f30dc68734e405bd"
+  },
+  "research": {
+    "research.md": "4d8da5393b11afbf44dade57105835378304b2a1e29c1a5044b0a39dd97f97fe"
+  },
+  "synthesis": {
+    "synthesis.md": "13a32e82e4f119fd6fa28db4f9cfb9d9f956d148d3f50dcde537b622856d5863"
+  },
+  "documentation": {
+    "documentation.md": "035004fcf6e7d8a11cd478368c4e849ac92f1dafd1ced68f45119f2dbe044e84"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "98c14d5a69ffe98e2e75d52ceeb51ef224626822c96eb6cab41fa8d674f8bf0f",
+    "reviews/evals.json": "f43120b683673811c66e72edab20178fc5a044166badf5815d29a7e45b420f7e",
+    "reviews/controls.md": "09d4cabb124bf480f785d12eb4a079428d1eecf3f5c8ed40df98178084af3fd6"
+  },
+  "plan": {
+    "lesson-plan.md": "b48467fab8c44a668b7b1dafee691d0593e48dff76736ef380d77ffb80baab87",
+    "curriculum/design.md": "0e3dbf506cad365dbcdd4be6ea892b733407686622dbcaf13be8a44783f4013d"
+  },
+  "lesson": {
+    "section.md": "921586aa122ed38484de1d1a98d36f414401ec788bb38fada151237e562314b8",
+    "curriculum/coverage.csv": "0b1240873189849bbb6c42c386e45dc980cab09d352554d38e791e3f64765053"
+  },
+  "visuals": {
+    "visual-plan.md": "c8e8c5497d268684ece3b71bf58dfb9514a21c3906b28a5f0d312cad1f157ce4",
+    "placement.json": "11b5fb7ae05d13810969139bb35d2f2eea12edb7c35d2a9e6d7fe842b29b09c8"
+  },
+  "review": {
+    "README.md": "3a3f6498bab3d803307a8e75e63fe0e333231849cb6e696fc5c38b28dc9f3054",
+    "claims.csv": "ce9347a3feed7679322e73b325b81ea0940626bc3300ba5a01297fc6b3482174",
+    "evals.json": "f43120b683673811c66e72edab20178fc5a044166badf5815d29a7e45b420f7e",
+    "application.md": "4bff15e9ccf7e04955146f594924176377559f9ac2f4aacc88427e545daaf523",
+    "grading.json": "13600c09e60a772584403efbf415fe87b10e7dbecc8ffb3dfbcde8aaf02587b6",
+    "lesson-review.json": "48335b24f413f72de347298a44810108c9eb6c83faf0d0567240a875ec189376"
+  }
+}

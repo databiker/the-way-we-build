@@ -1,0 +1,19 @@
+# Illustration prompt
+
+The following is the complete illustration brief from [brief.md](brief.md). The composition uses the original artwork in [references.md](references.md) and editable SVG text.
+
+## 1. What can you tell from the two lines?
+
+**Purpose** — Make the reader see what each event contributes. The skill can supply a procedure. In a common tool loop the model requests a search and the harness decides if the search tool may run. The visible query does not include the returned evidence. A passage can inform a later answer only once supplied to the model. Two adjacent entries do not establish what caused the search.
+
+**Material** — The activity shows a load of `microsoft-code-reference` and a Microsoft Learn query about Fabric notebook `%run`. Keep the query abbreviated. No result is visible in the excerpt. Ask what passage supports the answer. Make the limit of the actual record obvious. No fictional UI, command-line exercise or second example.
+
+**Design** — Precise illustrated diagram. Use the book’s existing transparent art, serif type, parchment and ink for a portrait field-guide page. Show the mechanism and leave the reader with a decision. Keep the labels editable. Show the missing passage as an open question. Use no generated imagery for technical information.
+
+**Filename** — `01-skill.png`
+
+## Page specifications
+
+Compose a 1122 × 1402 portrait diagram. Set the two events side by side and leave their causal relationship open. Show the model in a close-up beside the robot’s head. Point to the apron for the harness. Mark an empty space on the desk for the passage that the record leaves out. Let the curious owl ask the reader which passage supports the answer.
+
+Use the original images at `design/characters/robot.png`, `design/objects/model.png`, `design/objects/desk.png` and `design/characters/owl-shelf-curious.png`. Keep the labels large and legible.

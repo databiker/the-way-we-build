@@ -1,0 +1,12 @@
+{
+  "asset": "01-copilot.png",
+  "image": "df443201b7f1bdfe879e65a85207029bfd9db275f3f80c36654344251d5f5cbd",
+  "brief": "b5dba6b160cf2dcf03bbc8b88f152f52afba881291425e28f0f85db797bdb686",
+  "reviews": {
+    "reader.md": "fae4b09499b85ff7b215f54e3177208444edcc0b7a6de007666c6890d94c1d64",
+    "critique.md": "1d8a821a2adff9b39373c9ecdbcad4d9ad8e84f3251ed23f8369bff5e0ff0dd6"
+  },
+  "alt": "An empty Copilot message box with Model, Interactive and This computer selected. The drawing asks which folder is in use and when a tool needs permission.",
+  "caption": "In this simplified view, you can see what’s selected before you can see what Copilot did.",
+  "decision": "The reader distinguished all three choices from evidence of a file read."
+}

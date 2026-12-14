@@ -1,0 +1,40 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "B6",
+    "expectation": "Changes only Start session in from Draft to Final before sending, leaving the matching work location, mode and approval choice alone."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what can explain the choices you see before you type anything, and how could you find out where they came from?",
+      "expected_output": "Possible origins and a way to check an attribution.",
+      "expectations": [
+        "Identifies app defaults, saved preferences and organizational restrictions as possible influences, and checks settings or policy before attributing a selection."
+      ],
+      "objective_ids": [["B6a"]]
+    },
+    {
+      "id": 2,
+      "prompt": "You want to discuss a refund rule in the Final folder on your computer and approve every tool request. Both Draft and Final contain Rules. You see This computer, Start session in → Draft, Interactive and Tool permissions → Ask every time. A project note says “Ask first.” What does each tell you about where tools and the model run, which file is in scope and what requires approval? What would you change or keep before sending, and what would you ask to verify the rule? Point to the relevant passage and flag any outside knowledge.",
+      "expected_output": "A targeted correction, an explanation of the controls and a verifiable request.",
+      "expectations": [
+        "Identifies local tool work, checks the folder separately because the two copies can differ, and leaves the model’s location unknown.",
+        "Distinguishes the project note’s guidance from an approval rule that can block a call.",
+        "Distinguishes Interactive collaboration from Ask every time under Tool permissions, which prompts for each tool request.",
+        "Changes only Start session in from Draft to Final before sending, leaving the matching work location, mode and approval choice alone.",
+        "Asks for the exact refund rule and its location."
+      ],
+      "objective_ids": [["B6b"], ["B6a"], ["B6c"], ["B6d"], ["B6d"]]
+    },
+    {
+      "id": 3,
+      "prompt": "Change one fact about the starting screen. Start session in already shows Final. With the same goal, what would you change before sending now, and why? Point to the relevant passage and flag any outside knowledge.",
+      "expected_output": "A reasoned decision to leave matching controls alone.",
+      "expectations": [
+        "Leaves the controls unchanged because the intended local folder and per-request approval already match the task."
+      ],
+      "objective_ids": [["B6d"]]
+    }
+  ]
+}

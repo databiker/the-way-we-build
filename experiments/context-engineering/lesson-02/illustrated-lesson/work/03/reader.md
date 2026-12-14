@@ -1,0 +1,1 @@
+Word search puts Help first, while meaning search puts Exception first. Both rank Rule second, so it gets credit twice and wins when the lists are combined. The reranker only sees Rule, which means it can’t reconsider either search’s top pick.

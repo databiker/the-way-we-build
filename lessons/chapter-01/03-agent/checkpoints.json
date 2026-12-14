@@ -1,0 +1,42 @@
+{
+  "brief": {
+    "brief.md": "9e0528cd6f7598ad109990496b6523738770b53a4be2b70c607ba3cc96705133"
+  },
+  "question": {
+    "question.md": "8feb4ea3d202e5271606d2f94c93c35c592f44d8d9f116f36f8a957a28ad3b87"
+  },
+  "research": {
+    "research.md": "1376f7610fcd693b211bd751c803a53e214d0a2d9332417f58d8ad95ec09452c"
+  },
+  "synthesis": {
+    "synthesis.md": "a82758e6bbd6e90eb06de2e9e8403ac302e1ab83971360b570a97e91a1f8ad7d"
+  },
+  "documentation": {
+    "documentation.md": "89908b490b19ad27fbabecdeda9554005fdbe0409adc9b37edbf8e4af50d0f25"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "f5367bce5c173025b0d439afd41aab59a320ddf163c44fd1a355f4cd2e131ad0",
+    "reviews/evals.json": "b9f2e3b7a67403bd494a2d5ca71bfc9d4d4a8d0e149b7e492e48aa0b12dcb5a6",
+    "reviews/controls.md": "3077b09327323ff9d713045bfd3ec41ff7ecd7f5b1c81ae5c40d7cb3ac316fcf"
+  },
+  "plan": {
+    "lesson-plan.md": "7368832c098e14e0db8e70999509da89b92f732bbe6427282782f8a66bbba478",
+    "curriculum/design.md": "3be678a501609f5cead5b51e2b1550233025bffe45848b259a50b2df33a9b2f0"
+  },
+  "lesson": {
+    "section.md": "fb964185fa391e8457a635551233d893593ce8c4e939f9423e660a7a6d629e02",
+    "curriculum/coverage.csv": "29956372ae20fa3d7d7c3f518234feb27221da3d80d078c7740fa1e308187dca"
+  },
+  "visuals": {
+    "visual-plan.md": "8aa1b39496c6dffcdfb7868165f08137af6288647d3b246ae672064e04a67496",
+    "placement.json": "7171889997ca28f795f2c38eba22cf6f4b09601863b4f6eb7a08f862e1c8b0ff"
+  },
+  "review": {
+    "README.md": "d31d24420df0e586ec7925b178b2329d1ddacce11451f4115c258cb96798f76a",
+    "claims.csv": "d15758d6a249d59b52ff6752f85229f6a33281cb664488a0483b7109594c1e74",
+    "evals.json": "b9f2e3b7a67403bd494a2d5ca71bfc9d4d4a8d0e149b7e492e48aa0b12dcb5a6",
+    "application.md": "2015ab4aaed2d4e7a1b3cae0b8cf270cd25f08d64a1dffe5e4885c69e72bbb69",
+    "grading.json": "bab884cee0bbca8b06164071ad2eeb402d90fca41b628b736184077895a17189",
+    "lesson-review.json": "54965081f597c82c86352293a51297a355562fb0f88e5c32dba5a3094d42e97f"
+  }
+}

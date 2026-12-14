@@ -1,0 +1,42 @@
+{
+  "brief": {
+    "brief.md": "525f8718277374a39a0c8b1d3c7d5d3738f14c53d56abbe57358d7cdce8f37ef"
+  },
+  "question": {
+    "question.md": "427ef17f246c5c8d8fc9c0534d45c1dd79fbb19fe2395bf9f6294ae194faf1f3"
+  },
+  "research": {
+    "research.md": "e76dda836880c7a7e6bafe5cf5804600e260fb231c6b19a4d169c91da18daee7"
+  },
+  "synthesis": {
+    "synthesis.md": "b5c2986f43ba2c5f71205132e72a82f49f11251f39e9181fe60e15412fa65fbf"
+  },
+  "documentation": {
+    "documentation.md": "5c9c21f558f00a3dfcba466182fdc941bf235655bf42bef08349b29e3b3d9dde"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "5edbf719a1d8fd5f01e3c2baf577025483e0f63c7dc2550571a1c5c73f254148",
+    "reviews/evals.json": "23ebe760b1c4d42b08acac810cf8d15d831324825a626717b9aa9d7d15a2fc0d",
+    "reviews/controls.md": "f624fb064f8852e31a5d9702c4e586657ca3290660922ad2899b2d1227921361"
+  },
+  "plan": {
+    "lesson-plan.md": "fd83a836cb529f80059508ad417a764b93f22048f0b1cdfb3c0bf55bb89455f5",
+    "curriculum/design.md": "6a03864d4a39998b0b2844e5b6fc98f90acac1af874c216dc153ee6831c145be"
+  },
+  "lesson": {
+    "section.md": "317ea83ae80d2c8443a88eec8169ca3d123e368637c07dc97dd049d66eff68f9",
+    "curriculum/coverage.csv": "27dd4fe7c6cedcd5eccf22f69b5edd5b9b69832084cf6c957ac29ee8ed9ff7fd"
+  },
+  "visuals": {
+    "visual-plan.md": "15bd5e6a745c453324fd5935b2b4c5cc7efc9d295db3fba3b72bb1148da76393",
+    "placement.json": "feb8ae0f1571db2547c7443f5fdc980de1913688fc2dac44968f42166cc07b84"
+  },
+  "review": {
+    "README.md": "0ff3079be8ced4302929d65fdbf989e63e8fbc3df2b44ea0d58ffd9d2ae2fe03",
+    "claims.csv": "26ab22de1a43156d89aa2547e95cdc8cd927699c90e56b3f600a4734b44cb801",
+    "evals.json": "23ebe760b1c4d42b08acac810cf8d15d831324825a626717b9aa9d7d15a2fc0d",
+    "application.md": "dca86854a97502fb35c3136d338b8c44fc48e97f6f678dc6dccd59795141937a",
+    "grading.json": "ec6139be196f024f04167f05a89587606b85f897706666810549e85e03e136a4",
+    "lesson-review.json": "0ec5a96e45271b3d40edbc0e362b255fafb790bba61a1f13406e49e3fde38f7c"
+  }
+}

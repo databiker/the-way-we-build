@@ -1,0 +1,46 @@
+{
+  "question": {
+    "../question.md": "6ad763be26d1b7b4941f86e58c2f2effecc63ec5eb71dc8cced0f3741fe1ef61"
+  },
+  "research": {
+    "../../../research/context-engineering/README.md": "cba66fe8d834e47a8f3c21b5b07d369cdf3c0e5411350fda89526cf228e26989",
+    "../../gemini-deep-research/context-engineering/README.md": "136af9aa6ecd98691907766d705fb7b5770aa4af8c510180f6b2f267a1331500",
+    "../../last30days/context-engineering/README.md": "f170aa3509d1dcf791c8c5ca24c9b9ad17984ab4c72ed2528a96994ecef649a6",
+    "../../deerflow-deep-research/context-engineering/README.md": "9eba036aa307008e4772b6e20e9935000ddd1a33b72fb72b62d087fbba3d0526",
+    "../../research-atlas/context-engineering/README.md": "b1ae69406f2facbfad2683348bf2bb989c850e0a00a890f504b109683d72f49f",
+    "replay.py": "838b3d8f5eb16f6a49efbf6b6fa20e99c8282666c7d34a8001e7d1e7a9166587",
+    "rank_example.py": "a175d9ca42b52a535d3c26791942052b6484327fe4f84c5e33338a2c40326d57"
+  },
+  "synthesis": {
+    "../../knowledge-synthesis/context-engineering/README.md": "80230b2fe1cde003a9004c157ec60e9058e449e26bacc44e28f20e8bb4bd3159",
+    "evidence.md": "c46ad374f66cc7ede6d40532312cce76efc78aca95b4a41591bbeba6f2a2e44e"
+  },
+  "documentation": {
+    "../README.md": "692ee73f065628750a911eb5bf67cc1439ffacf6fa705b2be9d698e92b5d4f10"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "d8b1ee04342a9702e51dab961937cc3dc4ae7313867244df6e52aa21fce1c817",
+    "reviews/evals.json": "7425bc5e9f1321db30d36a35d4e069b92ba1eda975a66c904e999b1edf18584d",
+    "reviews/controls.md": "717d99eec58aa6f51dad87f10c97068c8d5fe34bfe27dbaf7e1ad9865fa033e0"
+  },
+  "plan": {
+    "../lesson-plan.md": "b07d27619b6b1d2bf2f08f85c822bebb40eca96b488da94b79d1aad4c1bba27e",
+    "curriculum/design.md": "0d5b91cba87e5b18f85d4ff22facd2d4a67bf34b85ac3ea19b00eef05867612c"
+  },
+  "lesson": {
+    "section.md": "f54fdce837acb8e211e83f9e066096946a58d037b6dce583427ff8aad5648a6a",
+    "curriculum/coverage.csv": "dd1b8cc2caaaef0ce39df3000cf03db5ad0df47d6a73bc7d8ce7fff396f5774b"
+  },
+  "visuals": {
+    "visual-plan.md": "15eedb6ad31b3678bd7073918cd2c3bb1b7e801d604673f87417dc2749454852",
+    "placement.json": "9b8262e78022e9248d79233195cbf1e3c0a7307ea7a47c13aa9a2cfe85368ece"
+  },
+  "review": {
+    "README.md": "ac5287d9b84da5370ed021577132b94312659042667a99ccd52a864706b54a5a",
+    "claims.csv": "201541fdd6b9d846232801a799d235dc0598d7db4861f5122250a51dbb72ae49",
+    "evals.json": "7425bc5e9f1321db30d36a35d4e069b92ba1eda975a66c904e999b1edf18584d",
+    "application.md": "36fb4831f9da93f9ec9e3b5cc1fc3da477f237bfb958b44e43e81f4ea4ff2759",
+    "grading.json": "1025d78b33fcebbf9bbf54290faab4c763c3617bb4ac11e6b9019e1057e48e8e",
+    "lesson-review.json": "121fd83f52f201323af471aac192654793b5e8294921e9c7cd3f3d15c35c54c9"
+  }
+}

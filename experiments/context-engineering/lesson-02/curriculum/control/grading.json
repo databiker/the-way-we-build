@@ -1,0 +1,128 @@
+{
+  "expectations": [
+    {
+      "text": "Explains how the same words can reach the model when search leaves out a qualification or when the application receives it and leaves it out. Identifies the returned material as the way to tell.",
+      "passed": true,
+      "evidence": "Answer 1, paragraphs 2–3. The reader traces the exception through the search results to the exact request. In A, search returned only the definition with five words still free. In B, both came back and the definition consumed all five words. The returned passages distinguish two identical selections."
+    },
+    {
+      "text": "Distinguishes showing which words survived selection from showing that a model used them, explaining why the selection test cannot establish the latter.",
+      "passed": true,
+      "evidence": "Answer 1, paragraphs 4–5. The reader checks for both sentences in the request, then says the experiment “stopped before calling a model” and proposes changing just the exception to see whether the answer flips. This separates evidence selection from model behavior."
+    },
+    {
+      "text": "Justifies a word lookup for the literal identifier P52 by locating it in the text of both current hits A and C.",
+      "passed": true,
+      "evidence": "Answer 2, “Reproduce the ranking.” The reader locates “the literal label P52 in A and C,” quotes both lines in the table and contrasts B, which lacks that label."
+    },
+    {
+      "text": "Explains how the system can connect strobe with B's different wording by comparing numerical representations of meaning for the query and passage.",
+      "passed": false,
+      "evidence": "Answer 2, “Reproduce the ranking.” The reader says the meaning lookup connects “strobe” to “flash” and notes that the supplied ranks omit internal scoring. No explanation describes numerical representations for either the query or B, or a comparison between them."
+    },
+    {
+      "text": "Reconstructs the lab shortlist by combining the two ranks into A = 3, B = 2 and C = 1, with A and B advancing.",
+      "passed": true,
+      "evidence": "Answer 2, ranking table. The reader adds 2 + 1 for A, 0 + 2 for B and 1 + 0 for C and advances A and B. The reader attributes the lists and point rule to the incident prompt."
+    },
+    {
+      "text": "Uses the current-guide filter to rule out the old P52 hit and accounts for the missing live match B by its place behind A at a one-card cutoff.",
+      "passed": true,
+      "evidence": "Answer 2, opening, ranking, live repair and editor sections. The reader scopes the replay to edition 6, checks for exclusion of the old flash permission and explains why the old wording makes edition selection important. A and B reached the live sorter and only A survived its one-card limit, placing B below the cutoff. The reader avoids inferring the earlier live ranks."
+    },
+    {
+      "text": "Derives the room left after the other request contents and reconciles it with both returns. The lab fits only A of two cards, while live has room for two but receives only A.",
+      "passed": true,
+      "evidence": "Answer 2, “Find the loss and change one limit.” In the lab 2 + 2 + 1 consumes five of six units, so only A fits despite both being returned. Live, 2 + 1 + 1 leaves two units, with one unused because only A returned."
+    },
+    {
+      "text": "Identifies the 1 May effective date on the returned card as missing even though A's text is present in the outgoing evidence.",
+      "passed": true,
+      "evidence": "Answer 2 opens with edition 6 “effective 1 May.” It then compares both outgoing strings with the cards and says A’s text and P52 survived but there is “no separate card location or effective date in that text.”"
+    },
+    {
+      "text": "Chooses room for a second line in the lab and a second returned card live, explaining why swapping those fixes leaves each run short of B.",
+      "passed": true,
+      "evidence": "Answer 2, lab and live repairs. Seven total units leave two for evidence in the lab. The reader explains why a larger return could not help there by stating that B already arrived and A used the last unit. Live, the reader raises the return limit to two and explicitly says that more request space would still leave only A."
+    },
+    {
+      "text": "Weighs the precision of isolating the P52 line against separating it from the restriction that a larger passage could keep beside it.",
+      "passed": false,
+      "evidence": "Answer 2, “Editor’s suggestions.” The reader recognizes that a whole guide keeps A and B together and might exceed the allowance. The word lookup section identifies literal matches, but the reader never weighs the retrieval precision gained by isolating a specific line against losing its adjacent qualification. The cost comparison covers only part of the tradeoff."
+    },
+    {
+      "text": "Predicts that a current-guide word lookup for flash alone can find B while losing A, since A lacks that word.",
+      "passed": true,
+      "evidence": "Answer 2, ranking table and “Editor’s suggestions.” The table contrasts A’s “P52 permits photography.” with B’s “Flash is forbidden.” The reader predicts a flash-only lookup would find B and lose A’s permission, and identifies the other literal flash match in the excluded old edition."
+    },
+    {
+      "text": "Proposes repeating the same question after each repair and checking the actual outgoing wording of both the permission and the flash restriction.",
+      "passed": true,
+      "evidence": "Answer 2, “Verify the repair.” The reader repeats the same question with only the indicated limit changed in each run, records the exact outgoing request and requires “P52 permits photography. Flash is forbidden.”"
+    },
+    {
+      "text": "Withdraws the live limit fix as sufficient. Where the sorter could previously promote B, it can now promote C but cannot produce B, even if both cards are returned.",
+      "passed": false,
+      "evidence": "Answer 3, opening. The reader retracts the live limit fix, says returning both would add closing time and explains why no ordering can supply B. The reader says the sorter already put the more relevant card first. The answer never contrasts its former ability to promote B with its current ability to promote C."
+    },
+    {
+      "text": "Locates B's last verified live-path evidence in the source and its first observed absence at the sorter input. Identifies a missing intermediate record that could narrow the gap and leaves the exact cause unresolved.",
+      "passed": true,
+      "evidence": "Answer 3, opening, recovery and investigation steps 1–3. The reader locates the restriction immediately below A in edition 6 and treats B’s presence on the searchable cards as unverified. The first observed absence is at sorter input. The reader asks for separate live lookup lists and the combined ranking, rejects a word-only diagnosis based on coincidence and distinguishes a replay from the original record."
+    },
+    {
+      "text": "Before blaming the query, checks the edition actually available to the search service and whether this visitor's access permitted it.",
+      "passed": false,
+      "evidence": "Answer 3, investigation steps 1–2. The reader checks the actual searchable cards against the current guide and the live edition and date settings before checking query terms. No step checks the visitor’s access rights."
+    },
+    {
+      "text": "Traces B's wording from the authoritative line through extracted text to the actual indexed passage to distinguish an earlier loss from a search miss.",
+      "passed": false,
+      "evidence": "Answer 3, investigation step 1. The reader compares the current guide directly with the searchable cards. The intermediate extracted text is missing, so the proposed checks cannot isolate extraction loss from a later indexing problem."
+    },
+    {
+      "text": "Uses A's saved source position to fetch the adjacent line from the same edition and recover the flash restriction.",
+      "passed": true,
+      "evidence": "Answer 3, “Recover the wording now.” The reader uses the returned A card’s location to open P52, verifies edition 6 effective 1 May, fetches the line immediately below A and includes “Flash is forbidden.” alongside the permission."
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 5,
+    "total": 17,
+    "pass_rate": 0.7059
+  },
+  "claims": [
+    {
+      "claim": "The demonstration stops before a model call.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Answer 1’s account agrees with “Where to look next time,” which says the experiment stops at selection and never calls a model."
+    },
+    {
+      "claim": "Even the three known lines would exceed both original evidence allowances when treated as one whole passage.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Answer 2 applies the whole-passage rule in “Try one change.” Three one-unit lines exceed both the one-unit lab remainder and two-unit live remainder."
+    },
+    {
+      "claim": "The original live lookup path cannot be reconstructed from A and C alone.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "The corrected live record starts at sorter input. As answer 3 notes, the lab’s word list matching that pair supplies no earlier live record."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Reconstructs the lab shortlist by combining the two ranks into A = 3, B = 2 and C = 1, with A and B advancing.",
+        "reason": "The application supplies the lists, point values and rule for advancing two cards. The correct arithmetic demonstrates execution of that rule. A separate question about why a candidate advances across two lists would better distinguish understanding of rank combination from following supplied arithmetic."
+      },
+      {
+        "assertion": "Withdraws the live limit fix as sufficient. Where the sorter could previously promote B, it can now promote C but cannot produce B, even if both cards are returned.",
+        "reason": "A better relevance sort would plausibly keep A ahead of closing time. Ask what reorderings are possible in each trace as well as which ordering is useful. That distinguishes a reader who recognizes the candidate boundary from one who thinks the sorter must keep A first."
+      }
+    ],
+    "overall": "The two handoff failures and changed trace elicit observable decisions. Some application details come directly from the test. This single reading measures demonstrated performance and cannot establish how much the lesson taught or how other readers would respond."
+  }
+}

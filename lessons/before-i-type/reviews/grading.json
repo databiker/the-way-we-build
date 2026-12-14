@@ -1,0 +1,129 @@
+{
+  "expectations": [
+    {
+      "text": "Distinguishes the Copilot app the reader opened from the model the app can use.",
+      "passed": true,
+      "evidence": "lesson-reader.md, paragraph 1. “Copilot is the app. The model generates replies and can request actions” assigns different roles to the product and the generator."
+    },
+    {
+      "text": "Explains that the app can already have settings for a task before anyone types.",
+      "passed": false,
+      "evidence": "lesson-reader.md, paragraph 1. “Before typing, I’d check the folder separately from This computer and tool approvals separately from Interactive” identifies useful checks. The reader never explains that Copilot may already have made or retained selections for the task while the box is empty."
+    },
+    {
+      "text": "Describes starting a session in Copilot where a coding agent can pursue a task over several steps using tools.",
+      "passed": true,
+      "evidence": "application.md, Application, bullet 2. The reader starts “a session with a coding agent,” asks about counts.txt, traces the tool call and says the model can “answer or try another step” once the result comes back."
+    },
+    {
+      "text": "Reads Auto as leaving model selection to the service and the identity of the model for a reply open.",
+      "passed": false,
+      "evidence": "application.md, Application, bullet 1 and closing note. “Auto lets Copilot choose a model” explains delegation. The reader leaves out what Auto reveals about which model produced a particular reply. Their stated uncertainty concerns where the model runs, a separate question."
+    },
+    {
+      "text": "Identifies at least two visible selections and explains why their source is uncertain by giving a plausible way a choice could already be in place.",
+      "passed": false,
+      "evidence": "application.md, Application, bullet 1. The reader interprets Auto, This computer and Interactive and says “I can’t tell who chose those settings.” They give no possible source, such as an app default or a saved preference, to explain that uncertainty."
+    },
+    {
+      "text": "Locates file work on this computer, leaves the model’s location open and checks that Stock is the selected folder before sending.",
+      "passed": true,
+      "evidence": "application.md, Application, bullet 1. “File tools can run here” locates file work. The reader says they cannot tell where the model runs and would bring the hidden folder path into view to “confirm it points to Stock.”"
+    },
+    {
+      "text": "Reads Interactive as working back and forth and looks to the separate tool permissions to find out when approval is needed.",
+      "passed": true,
+      "evidence": "application.md, Application, bullet 1. Interactive means “we can work back and forth.” The reader leaves the approval rule undecided and would check Tool permissions."
+    },
+    {
+      "text": "Distinguishes the model that can propose a read from the surrounding software that checks permission and can run the file tool.",
+      "passed": true,
+      "evidence": "application.md, Application, bullet 2. “The model can request a file read. The harness checks permissions, asks me if necessary, and calls the file tool if allowed.” The reader identifies both the decision and who carries it out."
+    },
+    {
+      "text": "Explains how the surrounding software prepares input for the model and can include a successful tool result in the input from which the model generates an answer.",
+      "passed": true,
+      "evidence": "application.md, Application, bullet 2. “The harness puts together what the model receives.” After the tool returns text or an error, the harness “can pass that back to the model, which can answer or try another step.” This connects the file contents to the next response."
+    },
+    {
+      "text": "Leaves the read unconfirmed and asks for a successful read showing the path to Stock/counts.txt and the text returned.",
+      "passed": true,
+      "evidence": "application.md, Application, bullet 3. “I can’t tell whether it’s read the file yet.” The reader asks for a successful read showing both Stock/counts.txt and the text returned."
+    },
+    {
+      "text": "Uses the matching path and returned text to confirm a read of line 1 while leaving the other 29 lines unconfirmed.",
+      "passed": true,
+      "evidence": "application.md, Changed condition, reader paragraph 1. The reader matches Stock/counts.txt to “Count includes returns.” They confirm line 1 only and say they cannot tell whether the tool read the other 29 lines."
+    },
+    {
+      "text": "Leaves open whether the model relied on the returned line to reach an answer.",
+      "passed": true,
+      "evidence": "application.md, Changed condition, reader paragraph 1. The reader explicitly leaves open “whether the model received that first line, or whether it used it to reach an answer.”"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 3,
+    "total": 12,
+    "pass_rate": 0.75
+  },
+  "phase_summary": {
+    "unaided": {
+      "passed": 1,
+      "failed": 1,
+      "total": 2,
+      "pass_rate": 0.5
+    },
+    "application": {
+      "passed": 6,
+      "failed": 2,
+      "total": 8,
+      "pass_rate": 0.75
+    },
+    "changed_condition": {
+      "passed": 2,
+      "failed": 0,
+      "total": 2,
+      "pass_rate": 1.0
+    }
+  },
+  "operator": {
+    "target": "P1",
+    "expectation": "Distinguishes the model that can propose a read from the surrounding software that checks permission and can run the file tool.",
+    "passed": true,
+    "evidence": "application.md, Application, bullet 2. “The model can request a file read. The harness checks permissions, asks me if necessary, and calls the file tool if allowed.” The reader identifies both the decision and who carries it out."
+  },
+  "claims": [
+    {
+      "claim": "The diagram identifies what to check but leaves the actual locations of the folder path, permissions control and read result unclear.",
+      "type": "quality",
+      "verified": true,
+      "evidence": "The simplified PNG shows three controls. Its captions direct the reader to look for the folder path and check Tool permissions. Neither appears as a control in the drawing, and the drawing contains no read result. This supports the question in lesson-reader.md, paragraph 2."
+    },
+    {
+      "claim": "The reader inferred the meaning of Auto from the lesson’s description of delegated model choice.",
+      "type": "process",
+      "verified": true,
+      "evidence": "The note under Application identifies this inference. The opening of README.md says “let Copilot choose one for you.” The diagram uses the placeholder Model. The test supplies the label Auto."
+    },
+    {
+      "claim": "The evidence confirms the first line returned by the tool and leaves the model’s use of it unresolved.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "The changed prompt specifies a successful read and one line returned. The reader quotes that line. The limits match the closing report example in Before you hit Go."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Reads Auto as leaving model selection to the service and the identity of the model for a reply open.",
+        "reason": "The prompt asks where the model runs and gives no specific reply to identify. Ask which model, if any, the reader could name for a particular reply from Auto alone. That would separate knowledge of delegation from knowledge of reply identity."
+      },
+      {
+        "assertion": "Identifies at least two visible selections and explains why their source is uncertain by giving a plausible way a choice could already be in place.",
+        "reason": "“Can you tell who picked them?” allows a correct short answer that omits the reason. Ask how a selection could already be in place to elicit a possible source without naming one."
+      }
+    ],
+    "overall": "The reader distinguishes requesting work from authorizing and performing it, and revises the file judgment when evidence changes. The unaided reply shows useful checks but leaves preselection implicit. Two application answers supply only part of the required explanation. The lesson gives possible sources for settings in Who picked all this? The omissions show what this one simulated reader did not demonstrate. The exercise does not establish whether readers can find the controls in a live app or how a wider audience would perform."
+  }
+}

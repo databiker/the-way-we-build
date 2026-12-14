@@ -1,0 +1,42 @@
+{
+  "brief": {
+    "brief.md": "bf872440bb52ac3ea56dac2c095d24a197ecf4fc1207d1f33000207b2128fb37"
+  },
+  "question": {
+    "question.md": "d11723957f6688230e079f98e3e4fd928d2adc41e6fb2ed9bb2d79d20f4d6c92"
+  },
+  "research": {
+    "research.md": "9cd35063eb47a6523906f04b87871f1a4216c4af0570a02dc642c27de6d1fbca"
+  },
+  "synthesis": {
+    "synthesis.md": "ee5f9a6a31acc47cbd2a700ebabc69218bf51cd42fc283a08043680b06785a75"
+  },
+  "documentation": {
+    "documentation.md": "e75644289c19d99d6b55ce62f36d7695264b529fcdb1166c86a8f80638724c98"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "2461fccc73c9d89e0a2490c0b3e5a2954717a3de9dd7f86b196910406b733709",
+    "reviews/evals.json": "69ca0e6a53baa8c61635c59475a6be881831f643c5771241df207ec66121f7f6",
+    "reviews/controls.md": "21a56f5a6892abd076caa2958f270c78a31774712975ec12450997ed623f31bb"
+  },
+  "plan": {
+    "lesson-plan.md": "ce7b9918e8175f31cfc5fc5af41836fae2453cae3cf77226d6e19c5f6f8c9106",
+    "curriculum/design.md": "825ca1f8c516f9d2c997f8950a64c02cabd7c3c1dc4faa6e3efef5892c5b3f4a"
+  },
+  "lesson": {
+    "section.md": "96130d48518c92d18f4046fc07377b84fe976b83fbb9b92edc39ce259216b7e7",
+    "curriculum/coverage.csv": "3c999c797ced24865f26aa7766bdbd3b93ba1e15d0c192f1cee3f4c7f3119238"
+  },
+  "visuals": {
+    "visual-plan.md": "c8e8c5497d268684ece3b71bf58dfb9514a21c3906b28a5f0d312cad1f157ce4",
+    "placement.json": "f9a87d3f0b32ff73360c0dfb48b5773bd657853aaa8e501bb15790c624b257ba"
+  },
+  "review": {
+    "README.md": "75a09e15b52d72a3a6206c10b402299d7fc0357d576aa593f1d479fc8f769dbf",
+    "claims.csv": "8951dd927c50e3a4661e4e3a0c9dfd6f1c1fdeee445bc1779f6286432016511d",
+    "evals.json": "69ca0e6a53baa8c61635c59475a6be881831f643c5771241df207ec66121f7f6",
+    "application.md": "d3cf90abbd1d2857929122cefbda0814835ffbfbc3bf8858b29aca89535713cd",
+    "grading.json": "785e809a7a6b72ff5a1788e94ce8a8b9ea98e1aa7824d6162a5cebb1fa03fed7",
+    "lesson-review.json": "58590397a0b8a84ba90bdc1faff69c879f83aeb4a6cf55e9ed6195d7ad80d587"
+  }
+}

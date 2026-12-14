@@ -1,0 +1,39 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "B4",
+    "expectation": "Contrasts requesting Claude by name with letting the service choose, and looks for a model identifier on the original response before attributing it."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what is a model and how does it produce a response?",
+      "expected_output": "A plain account of what shapes the output and what the model can produce.",
+      "expectations": [
+        "Explains how patterns learned in training and information supplied for this response combine to generate a reply or a tool request."
+      ],
+      "objective_ids": [["B4a"]]
+    },
+    {
+      "id": 2,
+      "prompt": "Copilot on Auto says returns are due in 14 days. Our private shop rule is only in a local file that was never supplied. A colleague suggests choosing Anthropic’s Claude. Why is it in a GitHub app? How would that choice differ from Auto, and how could you tell which model gave the original answer? What would you do about the rule before retrying, and why? Point to the relevant passage and flag any outside knowledge.",
+      "expected_output": "Separate the model choice, evidence for the first response and the missing input.",
+      "expectations": [
+        "Distinguishes Anthropic developing Claude from GitHub offering access through Copilot.",
+        "Contrasts requesting Claude by name with letting the service choose, and looks for a model identifier on the original response before attributing it.",
+        "Supplies the rule directly or verifies a read of it, explaining that a model selection alone does not provide the local text."
+      ],
+      "objective_ids": [["B4c"], ["B4c"], ["B4b"]]
+    },
+    {
+      "id": 3,
+      "prompt": "Change one fact. The original input already included the shop’s exact rule, “Returns are due in 30 days.” How would you assess the same 14-day answer now? Why could adding a rule change an answer even if the model’s training stayed the same? Point to the relevant passage and flag any outside knowledge.",
+      "expected_output": "Check a specific conflict and explain the limits of changing the input.",
+      "expectations": [
+        "Rejects 14 days against the supplied 30-day rule and identifies a failure to follow available information.",
+        "Explains that a rule changes the input for this response without retraining the model or guaranteeing correct use."
+      ],
+      "objective_ids": [["B4b"], ["B4b"]]
+    }
+  ]
+}

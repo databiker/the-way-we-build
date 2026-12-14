@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1122" height="1402" viewBox="0 0 1122 1402" role="img" aria-labelledby="title summary">
+  <title id="title">Who opens the file?</title>
+  <desc id="summary">The harness sends a question and tool details to the model. The model asks the harness to read June/rules.txt. A declined request stops before the read. If approved, a tool reads the file and returns its text to the harness. The harness can send that text to the model on the next call.</desc>
+  <defs>
+    <style>
+      text {font-family:"Liberation Serif",serif; font-size:48px; fill:#192f43}
+      .heading {fill:#1d5549;font-size:104px;font-weight:bold}
+      .actor {font-size:59px;font-weight:bold;fill:#1d5549}
+      .step {font-size:49px;font-weight:bold;fill:#1d5549}
+      .quote {font-style:italic;font-size:55px}
+      .route {fill:none;stroke:#1d5549;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+      .stop {fill:none;stroke:#895414;stroke-width:7;stroke-linecap:round}
+    </style>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" viewBox="0 0 34 34" refX="31" refY="17" orient="auto">
+      <path d="M2 2 L32 17 2 32 8 17Z" fill="#1d5549"/>
+    </marker>
+  </defs>
+  <rect width="1122" height="1402" fill="#f8efda"/>
+  <g id="exchange" text-anchor="middle">
+    <text class="heading" x="561" y="115">Who opens the file?</text>
+    <image xlink:href="../../../../../../design/objects/apron.png" x="60" y="163" width="204" height="306"/>
+    <image xlink:href="../../../../../../design/objects/model.png" x="836" y="183" width="252" height="252"/>
+    <text class="actor" x="162" y="525">Harness</text>
+    <text class="actor" x="962" y="525">Model</text>
+    <text x="556" y="211">Question and</text>
+    <text x="556" y="264">tool details</text>
+    <path class="route" marker-end="url(#arrow)" d="M296 294H809"/>
+    <text x="556" y="378">Request to read</text>
+    <text class="quote" x="556" y="434">June/rules.txt</text>
+    <path class="route" marker-end="url(#arrow)" d="M810 461H296"/>
+  </g>
+  <g id="permission">
+    <path class="route" marker-end="url(#arrow)" d="M162 558V773"/>
+    <path class="stop" d="M162 687H222 M222 668V706"/>
+    <path d="M162 658L191 687 162 716 133 687Z" stroke="#744316" stroke-width="5" fill="#efb74d"/>
+    <text class="step" x="248" y="635">The harness checks permission.</text>
+    <text x="248" y="702"><tspan fill="#804714" font-weight="bold">If declined,</tspan> the read stops here.</text>
+    <text x="248" y="787"><tspan fill="#1d5549" font-weight="bold">If approved,</tspan> the harness calls the tool.</text>
+  </g>
+  <g id="file-read">
+    <text x="82" y="897">The <tspan font-weight="bold">tool</tspan> opens <tspan font-style="italic">June/rules.txt</tspan> and returns</text>
+    <text x="82" y="953">this text to the harness.</text>
+    <image xlink:href="../../../../../../design/objects/passage.png" x="72" y="1002" width="262" height="159"/>
+    <text font-style="italic" style="font-size:62px" x="375" y="1062">“Count the order</text>
+    <text font-style="italic" style="font-size:62px" x="375" y="1130">when it ships.”</text>
+  </g>
+  <g id="next-call">
+    <path class="route" marker-end="url(#arrow)" d="M764 1272H910Q1044 1272 1044 1138V760C1044 655 976 676 976 556"/>
+    <text x="82" y="1258">The <tspan font-weight="bold" fill="#1d5549">harness</tspan> can pass this text</text>
+    <text x="82" y="1318">to the <tspan font-weight="bold" fill="#1d5549">model</tspan> on the next call.</text>
+  </g>
+</svg>

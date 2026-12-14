@@ -1,0 +1,42 @@
+{
+  "brief": {
+    "brief.md": "22db00486a60e21511646d570976745d9ab66558d7b9d306f2b574758b490161"
+  },
+  "question": {
+    "question.md": "17f5003918105d209be7c6c3abf64ddc79818020ee5c200496ccb0eadc6401fb"
+  },
+  "research": {
+    "research.md": "6c126a46bea173a8269c25a2e047c006ace7b06cd1d16b9817ac07812eef42c0"
+  },
+  "synthesis": {
+    "synthesis.md": "30a7508c2e6b2db40260d5e4cae865cca627cb71b5f1245c5cbf8ca4bf534dac"
+  },
+  "documentation": {
+    "documentation.md": "a9be538990d818e6e0f7b73a55672adca57ffb1b55e9a2455dc77a9aa89ec059"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "9337d988fc85bedb6242eef2563343135c594c18bd87c9d806a310110b8fb2fb",
+    "reviews/evals.json": "c89fb4f57010de8688ad0169d59ccd9190cbb557a19b38181bae26f30e2147ed",
+    "reviews/controls.md": "cb80de455fec247621261e4256b916123a7b7db35d725bfa94611269d5376c4d"
+  },
+  "plan": {
+    "lesson-plan.md": "7e4643b1b95651a661ff8c61a66c494712519ca33f28d410bcb1ded923a21903",
+    "curriculum/design.md": "6738d1e8e5278a3bbb3468eb5894e978ffa068ef6b830ac7cc843027a7056c71"
+  },
+  "lesson": {
+    "section.md": "72ee1c755ee1446c01cfd4eca1cc910c2c8b98b5c32c8b73c72098dc2e56fd0e",
+    "curriculum/coverage.csv": "4c8a1ccd3b9f90b798779318a2ba36a974f914b95be65b44725d4d103c11b220"
+  },
+  "visuals": {
+    "visual-plan.md": "eb85eece43771f55fe0155b901ccab012428fb380915ea65309224e0ce8f2957",
+    "placement.json": "530c813e7a61ba0f7504da1d3f7f7154409318f993fe6400300b268ccf0ed835"
+  },
+  "review": {
+    "README.md": "b8a2b59f781321f4e36f21037d70b9c279c4fa79adac1584aedab12c84849dd5",
+    "claims.csv": "1bf43dbc32864e3cd9e1a31ec93dfc1d80bafbd28ea933ebc2793f9ed9b39733",
+    "evals.json": "c89fb4f57010de8688ad0169d59ccd9190cbb557a19b38181bae26f30e2147ed",
+    "application.md": "e0b47c1b96b23a9e02523bdb177e74d671945b6905b4c7604de1b3bcdaff9b70",
+    "grading.json": "0a6b67ae27352c33a7945c2156120d4372a9abbe035f8c1c0e81eea7bda5c27b",
+    "lesson-review.json": "42054b759f4e9cb0f421826e770248db693f366e12dd661e9e36726df9b8b48b"
+  }
+}

@@ -1,5 +1,6 @@
 """Track the inputs for one lesson. Editorial decisions stay with the author."""
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -7,11 +8,21 @@ import subprocess
 import sys
 
 from lesson_review import review_inputs
+import lesson_curriculum as curriculum
+import factory_curriculum as book
 
-DEFAULT = dict(question=['question.md'], research=['research.md'],
+LEGACY = dict(question=['question.md'], research=['research.md'],
                synthesis=['synthesis.md'], documentation=['documentation.md'],
                plan=['lesson-plan.md'], lesson=['section.md'],
                visuals=['visual-plan.md', 'placement.json'])
+
+MAPPED = {**LEGACY, 'curriculum': curriculum.RESERVATION,
+           'plan': ['lesson-plan.md', curriculum.DESIGN]}
+DEFAULT = {'brief': ['brief.md'], **MAPPED}
+# Only these two experiments predate the book brief. They retain their recorded reviews.
+EXAMPLES = {book.ROOT / 'experiments/context-engineering',
+            book.ROOT / 'experiments/context-engineering/lesson-02'}
+STAGES = ('brief', 'question', 'research', 'synthesis', 'documentation', 'curriculum', 'plan', 'lesson', 'visuals')
 
 
 def write(path, value):
@@ -20,15 +31,33 @@ def write(path, value):
 
 def inspect(root, record=None):
     flow = json.loads((root / 'flow.json').read_text())
-    if set(flow) != set(DEFAULT):
-        raise ValueError('Expected stages ' + ', '.join(DEFAULT))
     lock = root / 'checkpoints.json'
     old = json.loads(lock.read_text()) if lock.exists() else {}
+    # Previously approved lessons keep their old evidence. A mapped lesson
+    # cannot silently downgrade by dropping a key from its manifest.
+    historical = (root.resolve() in EXAMPLES and 'brief' not in old and 'brief' not in flow
+                  and not (root / 'brief.md').exists())
+    if not historical and flow.get('brief') != DEFAULT['brief']:
+        raise ValueError('A new lesson needs a book brief. Use init --target ID')
+    legacy = (historical and set(flow) == set(LEGACY) and 'curriculum' not in old
+              and not (root / 'curriculum').exists())
+    expected = MAPPED if historical else DEFAULT
+    if not legacy and (set(flow) != set(expected) or flow['curriculum'] != curriculum.RESERVATION
+                       or curriculum.DESIGN not in flow['plan']):
+        raise ValueError('Use the curriculum and plan paths from lesson_flow.py init')
     current = {}
-    for stage in DEFAULT:
+    stages = STAGES
+    if historical:
+        stages = LEGACY if legacy else STAGES[1:]
+    if record and record not in stages:
+        raise ValueError('This historical example has no such checkpoint. Start a fresh topic.')
+    target = None
+    for stage in stages:
         paths = flow[stage]
         if not isinstance(paths, list) or not paths or not all(isinstance(p, str) for p in paths):
             raise ValueError('Expected file paths for ' + stage)
+        if stage == 'lesson' and not legacy:
+            paths = [*paths, curriculum.AUDIT]
         files = {}
         for name in paths:
             p = root / name
@@ -38,6 +67,21 @@ def inspect(root, record=None):
                 return stage, paths
             files[name] = hashlib.sha256(p.read_bytes()).hexdigest()
         current[stage] = files
+        if not legacy and (stage == record or old.get(stage) == files):
+            if stage == 'brief':
+                target = book.check_brief(root)
+            if stage == 'question' and target:
+                if not any(target['research'] in (root / p).read_text() for p in paths):
+                    raise ValueError('Anchor the research question in the selected book brief')
+                if not any(target['question'] in (root / p).read_text() for p in paths):
+                    raise ValueError('Keep the reader question alongside the research question')
+            if stage == 'curriculum':
+                curriculum.alignment(root, curriculum.inventory(root, flow))
+                if target:
+                    book.check_transfer(root, target)
+            if stage == 'lesson':
+                curriculum.audit(root / curriculum.AUDIT, curriculum.inventory(root, flow),
+                                 (root / paths[0]).read_text())
         if stage == record:
             # Explicitly recording an earlier stage invalidates downstream decisions
             # only when the inputs have changed.
@@ -61,13 +105,22 @@ def main():
     parser.add_argument('folder', type=Path)
     parser.add_argument('action', choices=['init', 'status', 'record', 'check'])
     parser.add_argument('stage', nargs='?', choices=[*DEFAULT, 'review'])
+    parser.add_argument('--target', help='Engineering capability from curriculum/map.csv for init')
     args = parser.parse_args()
+    if args.target and args.action != 'init':
+        parser.error('--target is only for init')
     root = args.folder
     if args.action == 'init':
+        if not args.target:
+            parser.error('Select an engineering capability with init --target ID')
+        document = book.brief(args.target)
         root.mkdir(parents=True, exist_ok=True)
+        if (root / 'brief.md').exists():
+            raise ValueError('An existing brief needs review before initialization')
         with (root / 'flow.json').open('x') as f:
-            json.dump(DEFAULT, f, indent=2)
+            json.dump({k: DEFAULT[k] for k in STAGES}, f, indent=2)
             f.write('\n')
+        (root / 'brief.md').write_text(document, encoding='utf-8')
     if args.action == 'record':
         if not args.stage:
             parser.error('record requires a stage')
@@ -84,6 +137,13 @@ def main():
         lock = root / 'checkpoints.json'
         checkpoints = json.loads(lock.read_text())
         inputs = review_inputs(root, Path(paths[0]))
+        if 'brief' in checkpoints:
+            target = book.check_brief(root)
+            criterion = book.check_transfer(root, target)
+            grades = json.loads((root / 'reviews/grading.json').read_text())
+            result = next(g for g in grades['expectations'] if g['text'] == criterion)
+            print(target['id'], 'demonstrated' if result['passed'] else 'not demonstrated',
+                  result['evidence'])
         if recording:
             checkpoints['review'] = inputs
             write(lock, checkpoints)
@@ -94,5 +154,5 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
+    except (OSError, csv.Error, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
         raise SystemExit(str(exc)) from exc

@@ -1,6 +1,6 @@
 # The Way We Build
 
-Write for the operator, the person who engineers how work gets done with AI.
+Read [Why this book exists](../README.md#why-this-book-exists) before choosing a topic or resuming a draft. Answer the reader’s actual question. Explain the mechanism first, show the actual inputs and define the subject early. Teach the engineering decisions before one short closing example. For a practical task, show what the engineer noticed and what they could change for the next run. The examples and curriculum can change as we learn.
 
 - Start with the reader’s question. After reading this guide, what can the operator understand well enough to make a better decision?
 - Challenge assumptions, including our own. Check claims against primary sources and cite the evidence.
@@ -9,6 +9,8 @@ Write for the operator, the person who engineers how work gets done with AI.
 - Make hidden mechanisms visible. Show what changes between steps and why. Explain technical details in everyday language.
 - Look for the insight that changes how the reader sees the subject. Let the evidence determine whether it’s surprising.
 - Check understanding with a fresh reader who sees only the illustration. Use recurring misunderstandings as evidence when proposing improvements to the production process.
+
+Before research for a book lesson, select the [engineering decision](../curriculum/map.csv), check the [inventory](../curriculum/audit.md) and [review the brief](skills/create-lesson/book.md). For each new or changed guide, maintain its inventory row alongside the guide. A source-coverage score alone cannot establish that an operator can perform the task.
 
 For lessons, use the [lesson workflow](skills/create-lesson/SKILL.md) and [review handoffs](skills/create-lesson/review.md). Look for an existing skill, agent or template before adding a new one. Keep upstream sources, revisions and licenses with the integration.
 

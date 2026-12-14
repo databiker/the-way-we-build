@@ -1,0 +1,1 @@
+The log shows a skill loading, then a Microsoft Learn search query. We can’t tell whether the skill prompted the search, whether it ran, or what the model saw. I’d look for the passage returned to the model and check whether it supports the answer.

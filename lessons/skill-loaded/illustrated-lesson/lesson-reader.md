@@ -1,0 +1,5 @@
+The lesson answered a question I’d have after seeing Copilot load a skill and immediately search Microsoft Learn. What changed, and how much can I infer from those two entries?
+
+Copilot can match my request to a skill’s name and description, then give the model the full instructions. Those instructions might suggest checking Learn. The model can request a search, and the surrounding software, called the harness, checks permission and runs the tool if allowed. A returned passage can inform the answer only if the harness passes it back to the model. The two entries leave open what prompted the search, what came back, and whether it influenced the answer.
+
+I’d ask Copilot to show the passage or code behind each conclusion and flag what remains unknown. For example, the Fabric documentation establishes that a notebook can use variables from another notebook it successfully runs with `%run` in the same workspace. To verify yesterday’s report, I’d ask Copilot to inspect the versions that ran, trace any changes to the variable, and find a run record confirming the value used. Without that record, I’d leave the value unconfirmed.

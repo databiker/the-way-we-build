@@ -1,0 +1,45 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "W2",
+    "expectation": "Writes a usable follow-up to edit “I um think uh so” using the current list, restores “Keep every other word in order”, checks the edit against both sources and asks for the list if unavailable."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what did this lesson teach you? How does it work, and what would you do differently?",
+      "expected_output": "An unaided explanation of the idea and its practical consequence.",
+      "files": [],
+      "expectations": [
+        "Distinguishes the information available for this response from the limit on what fits, and explains how both the user and the app shape the next input."
+      ],
+      "objective_ids": [["C1"]]
+    },
+    {
+      "id": 2,
+      "prompt": "You use an AI agent to clean up voice notes. Your chat shows “Delete only words on my current skip list. Keep every other word in order” and several rejected rewrites. To fit, the app sends just “We edit voice notes”, a file reader description and your follow-up “Do this one too — I um think uh so”. Only the file skip.txt tells which words to delete. Today it lists just “um”.\n\nWhat can the agent tell now? Write its standing instructions and your replacement follow-up. Justify what you keep, shorten, fetch or drop. Cover a failed read. The next call has a 2,000-token window and 1,500 tokens of input plus a 200-token file result. How much reply space is left, and what could reduce it? Predict the edit. Cite the lesson and flag any outside knowledge.",
+      "expected_output": "An input design, a trace across the file read, a budget and a predicted edit.",
+      "files": [],
+      "expectations": [
+        "Traces the surviving topic and new note to the sent input, identifying the exact editing rule lost from the visible chat.",
+        "Explains why the reader description reveals no list entries and when the returned text becomes usable and costs space.",
+        "Separates reusable behavior from this task and justifies preserving the exact constraint, fetching the changing list, condensing history and excluding rejected drafts.",
+        "Writes a usable follow-up to edit “I um think uh so” using the current list, restores “Keep every other word in order”, checks the edit against both sources and asks for the list if unavailable.",
+        "Subtracts both input costs to leave at most 300 tokens for generation and explains a reason the visible reply could be shorter.",
+        "Predicts “I think uh so” because only “um” is listed."
+      ],
+      "objective_ids": [["C3"], ["C4"], ["C5"], ["C6"], ["C2"], ["C7"]]
+    },
+    {
+      "id": 3,
+      "prompt": "Now skip.txt lists only “uh”. Describe a fresh comparison and predict the second edit. Suppose both runs return “I think uh so”. Check each reply and explain what this one comparison can establish. Cite the lesson and flag any outside knowledge.",
+      "expected_output": "A controlled comparison, revised prediction and bounded judgment of both replies.",
+      "files": [],
+      "expectations": [
+        "Keeps the note and instructions fixed in fresh runs, changes only the list and predicts “I um think so”.",
+        "Accepts the first reply and rejects the second for dropping “um” and retaining “uh”, explaining why one pair cannot establish reliability."
+      ],
+      "objective_ids": [["C7"], ["C7"]]
+    }
+  ]
+}

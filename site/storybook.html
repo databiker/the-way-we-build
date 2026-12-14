@@ -86,11 +86,17 @@ article a{color:var(--brown)}
 button{font:inherit;cursor:pointer}
 .plate{display:block;padding:0;background:none;border:0;color:var(--brown);font-size:.85em;margin:3em auto 0;cursor:zoom-in}
 .plate img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;margin-bottom:.4em}
-article p:has(> em:only-child){text-align:center;font-size:.93em;line-height:1.4;margin-top:0}
+article .caption{text-align:center;font-size:.93em;line-height:1.4;margin-top:0}
 dialog{padding:0;border:none;background:var(--navy);color:var(--paper);max-width:98vw;max-height:98dvh}
 dialog::backdrop{background:#0a172be8}
-dialog div{overflow:auto;max-height:calc(96dvh - 92px);overscroll-behavior:contain}
-dialog img{display:block;width:96vw;height:calc(96dvh - 92px);object-fit:contain;cursor:zoom-in}
+dialog[open]{display:flex;flex-direction:column;width:96vw;height:96dvh}
+dialog header{display:flex;align-items:center;flex-wrap:wrap;font-size:1.05rem}
+dialog #close{margin-left:auto}
+dialog div{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+dialog .wide{height:auto}
+dialog #key{max-height:25dvh;overflow:auto}
+@media(max-width:500px){dialog header button{padding-inline:10px}}
+dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 dialog .large{height:auto;cursor:zoom-out}
 dialog button{color:inherit;border:none;padding:10px 20px;background:transparent}
 body:has(dialog[open]){overflow:hidden}
@@ -119,7 +125,7 @@ article>p:first-of-type:first-letter{float:left;font-size:3.6em;line-height:.9;p
 article>p:nth-last-child(2):has(>strong:only-child){font-size:1.26em;color:var(--navy);line-height:1.38}
 dialog div:focus-visible,dialog button:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
 dialog button{min-height:46px}dialog button:hover{color:var(--gold)}
-dialog .large{width:clamp(980px,128vw,2200px);max-width:none}
+dialog .large{width:clamp(150%,800px,220%);max-width:none}
 @media(max-width:740px){
 .model,.desk,.operator-thinking{float:none;display:block;margin:2em auto -1.25em;width:40%}
 .desk{width:65%}
@@ -158,8 +164,10 @@ th{background:#e9ce93a6;color:#57381e;font-style:italic}
 tbody tr:nth-child(2n){background:#edcc8a1f}
 article>p:nth-last-child(2):has(>strong:only-child){text-align:center;border-block:3px double #bc9558;padding:1em .25em;text-wrap:balance}
 article>p:last-child{text-align:center;font-style:italic}
-.plate{width:100%;text-decoration:none;font-style:italic;font-weight:400;min-height:44px}
-.plate img{box-shadow:0 4px 14px #683d1325;margin-bottom:.8em;max-height:none}
+tbody th[scope=row]{background:transparent;color:var(--ink);font-style:normal;font-weight:bold}
+.endnote{margin:0 auto 1em;width:88%;text-align:center;font-size:.9em;color:var(--brown);text-wrap:balance}
+.plate{width:100%;text-decoration:underline;font-weight:600;min-height:44px}
+.plate img{margin-top:.55em;box-shadow:0 4px 14px #683d1325;margin-bottom:.8em;max-height:none}
 .plate:hover{text-decoration:underline}
 article p:has(.plate){margin-bottom:.55em}
 @media(min-width:1200px){
@@ -191,6 +199,9 @@ article h2::after{content:"";display:block;width:3.1rem;border-bottom:3px double
 .shortcuts a{min-height:44px;display:flex;align-items:center;padding:.7em 0;text-underline-offset:.3em}
 article{overflow-wrap:anywhere}
 article table{width:100%;table-layout:fixed}
+article code{overflow-wrap:anywhere;font-size:.86em;color:#214973}
+article blockquote{margin:1.6em 0;padding:.2em .9em;border-inline-start:3px solid #aa7937;background:#fff8e580}
+article blockquote p{margin-block:.6em}
 @media(max-width:500px){article td,article th{padding:.5em;font-size:1em}}
 @media(max-width:380px){.shortcuts{gap:.8rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -204,102 +215,216 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson nav summary{padding:.65em .3em;cursor:pointer}
 #lesson nav summary:hover{text-decoration:underline}
 #lesson nav ol{position:absolute;left:50%;transform:translateX(-50%);top:100%;width:min(93vw,32rem);max-height:70svh;overflow:auto;padding:.6em 1em .6em 2.65em;margin:0;background:var(--paper);border:1px solid var(--brass);box-shadow:0 5px 12px #32160224;font-style:normal}
-#lesson nav li a{display:flex;align-items:center;padding:.42em 0;line-height:1.25}
+#lesson nav li a{display:flex;align-items:center;min-height:44px;padding:.42em 0;line-height:1.25}
 #lesson nav li a[aria-current]{font-weight:bold}
 #lesson nav li+li{border-top:1px solid #c4924977}
+#lesson nav li:has(a[href="#try-one-change"]){border-top:2px solid var(--brown);margin-top:.4em}
+#lesson nav ol{overscroll-behavior:contain}
+#lesson nav .reading-aid{list-style:none;font-style:italic}
+#lesson nav .reading-aid:has([href="#before-you-hit-go"]){border-top:3px double var(--brass)}
+#lesson .lookup summary{scroll-margin-top:6rem}
+article h2.opening-subhead{font-size:1.27em}
 #lesson :is(h1,h2,h3){scroll-margin-top:6rem}
 @media(min-width:1200px){#lesson h2{scroll-margin-top:7rem}}
-#lesson :is(a,summary):focus-visible{outline-color:#834415;outline-offset:2px}
+#lesson :is(a,summary):focus-visible,#chapter .go:focus-visible{outline-color:#834415;outline-offset:2px}
+#lesson button.plate{scroll-margin-top:6rem}
+#lesson button.plate:focus-visible{outline:3px solid #834415;outline-offset:1px}
+dialog p:empty{display:none}
 dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 @media(max-width:500px){#lesson nav{padding-inline:4%}#lesson nav ol{font-size:1.05rem}dialog p{font-size:.9rem}}
+.adjacent{display:grid;gap:.55em;max-width:30em;margin:1.25em auto 0;text-align:center;font:italic 1.1rem/1.4 Georgia,serif;color:#624319;text-wrap:balance}
+.adjacent a{display:block;padding:.65em}
+.adjacent:empty{display:none}
+#lesson .lookup{width:88%;max-width:660px;margin:0 auto 2em;color:var(--ink);font-size:.94em}
+.lookup summary{padding:.6em 0;cursor:pointer;color:var(--brown);font-weight:bold}
+.lookup li+li{margin-top:.5em}
+#preview{background:none;border:0;min-height:44px;color:#72401b;text-decoration:underline;text-underline-offset:.2em}
+#preview:not([hidden]){display:block;margin:0 auto 1em}
+#retry{text-decoration:underline}
+.leaf img{height:min(32svh,29vw)}
+.leaf .adjacent{font-size:1rem;max-width:23em}
+.leaf p{line-height:1.32}
+#lesson .adjacent{width:88%;margin:0 auto 2em;border-top:3px double #bd975b;padding-top:.8em}
+#lesson .folio{text-align:center;font:italic 1.1rem Georgia,serif;color:var(--brown);margin-top:2rem}
+@media(max-width:760px){.leaf img{height:19svh}}
+@media(max-width:400px){#lesson table{font-size:16px}article td,article th{padding:.45em .3em}}
 </style>
 <noscript><style>main>section[hidden]{display:block!important}article img{max-width:100%;height:auto}</style></noscript>
 <main>
 <section class="binding" id="cover">
 <span class="flower" aria-hidden="true">✽</span>
 <h1>The Way We Build</h1>
-<p>A field guide to engineering work with AI</p>
+<p>{{subtitle}}</p>
 <div class="frame"><img src="art/places/factory.webp" alt="A sunlit wooden workshop filled with brass machinery, tools and shelves of drawings."></div>
 <a href="#chapter" class="open" aria-label="Open the guide">Open the guide</a>
-<div class="shortcuts"><a href="#lesson">Skip to lesson</a>{{library}}</div>
+<div class="shortcuts"><a href="#lesson">Skip to {{reading}}</a>{{library}}</div>
 </section>
 <section id="chapter" hidden>
 <div class="scene"><img src="art/places/workshop.webp" alt="A brass worker studies a drawing at a sunlit workshop desk."></div>
 <div class="leaf"><a class="back" href="#cover"><i class="arrow"></i> Cover</a>
-<h1><small>Chapter {{number}}</small> {{chapter}}</h1>
+<h1><small>{{number}}</small> {{chapter}}</h1>
 <img alt="" src="art/characters/robot.webp">
 <p>{{title}}</p>
-<a class="go" href="#lesson">Read the lesson <i class="arrow"></i></a></div>
+<a class="go" href="#lesson">Read {{reading}} <i class="arrow"></i></a>
+<div class="adjacent">{{adjacent}}</div></div>
 </section>
 <section id="lesson" hidden>
 <nav aria-label="Reading">
-<a href="#chapter">‹ {{chapter}}</a>
+<a href="#chapter">‹ {{short_title}}</a>
 <details hidden><summary>Sections</summary><ol></ol></details>
 <a href="#cover">Cover</a>
 </nav>
+<div class="folio">{{number}}{{folio}}</div>
 <article>{{article}}</article>
-<footer><a href="#chapter">‹ {{chapter}}</a><a href="#cover">Return to cover</a></footer>
+{{help}}
+{{ending}}
+<div class="adjacent">{{adjacent}}</div>
+<footer><a href="#chapter">‹ {{short_title}}</a><a href="#cover">Return to cover</a></footer>
 </section>
 </main>
-<dialog aria-label="Illustration"><button id="zoom">Zoom in</button><button id="close">Close</button><p id="pan" hidden>Scroll or swipe to move around the diagram.</p><div tabindex="0" role="region" aria-label="Diagram" aria-describedby="pan"></div></dialog>
+<dialog aria-label="Illustration" aria-describedby="key">
+<header><button id="width">Fit width</button><button id="zoom">Zoom in</button><button id="close">Close</button></header>
+<p id="key"></p>
+<p id="loading" role="status"></p><button id="retry" hidden>Retry diagram</button>
+<p id="pan" hidden>Scroll, swipe or focus the diagram and use the arrow keys.</p>
+<div tabindex="0" role="region" aria-label="Diagram" aria-describedby="pan"></div>
+</dialog>
 <script>
 
 
 const modal=document.querySelector('dialog'),full=new Image(),zoom=document.querySelector('#zoom');
-modal.querySelector('div').append(full);
+const fitWidth=document.querySelector('#width'),key=document.querySelector('#key');
+const port=modal.querySelector('div');
+port.append(full);
+const loading=modal.querySelector('#loading'),retryImage=modal.querySelector('#retry');
+function loadDiagram(source,description){
+ loading.textContent='Opening diagram…';
+ retryImage.hidden=true;
+ full.alt=description;
+ full.src=source;
+}
+full.onload=()=>{loading.textContent=''};
+full.onerror=()=>{
+ loading.textContent='Diagram unavailable. '+full.alt;
+ retryImage.hidden=false;
+};
+retryImage.onclick=()=>{
+ modal.querySelector('#close').focus();
+ loadDiagram(full.src,full.alt);
+};
+function sizeDiagram(mode){
+ full.className=mode;
+ zoom.textContent=mode==='large'?'Fit diagram':'Zoom in';
+ fitWidth.textContent=mode==='wide'?'Fit diagram':'Fit width';
+ pan.hidden=!mode;
+ port.scrollTo(0,0);
+}
+fitWidth.onclick=()=>sizeDiagram(full.classList.contains('wide')?'':'wide');
 document.querySelectorAll('article img[src^="plates/"]').forEach((pic,i)=>{
  const b=document.createElement('button');
  b.className='plate';
- pic.replaceWith(b);b.append(pic,'View full diagram');
- b.setAttribute('aria-label','View full diagram '+(i+1)+'. '+pic.alt);
+ b.addEventListener('focus',()=>{
+  const top=document.querySelector('#lesson nav').getBoundingClientRect().bottom;
+  if(b.getBoundingClientRect().top<top+5) b.scrollIntoView({block:'start'});
+ });
+ const caption=pic.closest('p')?.nextElementSibling;
+ pic.replaceWith(b);b.append('Open diagram to zoom',pic);
+ b.setAttribute('aria-label','Open diagram to zoom '+(i+1)+'. '+pic.alt);
 
  b.onclick=()=>{
-  full.className='';full.src=pic.src;full.alt=pic.alt;
-  zoom.textContent='Zoom in';pan.hidden=true;modal.showModal();full.parentElement.scrollTo(0,0);
+  loadDiagram(pic.src,pic.alt);
+  key.textContent=caption?.matches('.caption')?caption.textContent:'';
+  key.hidden=!key.textContent;
+  sizeDiagram('');modal.showModal();key.scrollTop=0;
  };
- function unavailable(){
-  const note=document.createElement('span'),retry=document.createElement('button');
-  note.textContent='Diagram unavailable. '+pic.alt+' ';
-  retry.textContent='Retry';
-  retry.onclick=()=>{
-   note.replaceWith(b);pic.src=pic.src;b.focus();
-  };
-  note.append(retry);b.replaceWith(note);
+ const preview=i===0 && document.getElementById('preview');
+ if(preview){
+  preview.hidden=false;
+  preview.onclick=b.onclick;
  }
+ let retry,status;
+ function unavailable(){
+  if(retry){
+   status.textContent='Still unavailable. '+pic.alt+' ';
+   return;
+  }
+  const focused=document.activeElement===b;
+  status=document.createElement('span');status.setAttribute('role','status');
+  status.textContent='Diagram unavailable. '+pic.alt+' ';
+  retry=document.createElement('button');retry.textContent='Retry';
+  b.replaceWith(status,retry);
+  if(focused) retry.focus();
+  retry.onclick=()=>{
+   status.textContent='Loading diagram…';
+   pic.loading='eager';
+   pic.src=pic.src;
+  };
+ }
+ pic.addEventListener('load',()=>{
+  if(!retry) return;
+  const focused=document.activeElement===retry;
+  status.textContent='Diagram loaded.';
+  retry.replaceWith(b);retry=null;
+  if(focused) b.focus();
+  const message=status;
+  setTimeout(()=>message.remove(),1800);
+ });
  pic.addEventListener('error',unavailable);
  if(pic.complete && !pic.naturalWidth) unavailable();
 });
 const pan=document.querySelector('#pan');
 zoom.onclick=full.onclick=event=>{
- const box=full.getBoundingClientRect(),port=full.parentElement;
+ const box=full.getBoundingClientRect();
  const scale=Math.min(box.width/full.naturalWidth,box.height/full.naturalHeight);
  const fraction=(offset,size,drawn)=>Math.max(0,Math.min(1,(offset-(size-drawn)/2)/drawn));
  const x=event.target===full ? fraction(event.offsetX,box.width,full.naturalWidth*scale) : .5;
  const y=event.target===full ? fraction(event.offsetY,box.height,full.naturalHeight*scale) : 0;
- const enlarged=full.classList.toggle('large');
- zoom.textContent=enlarged?'Fit diagram':'Zoom in';
- pan.hidden=!enlarged;
+ const enlarged=!full.classList.contains('large');
+ sizeDiagram(enlarged?'large':'');
  if(enlarged) port.scrollTo(x*full.width-port.clientWidth/2,y*full.height-port.clientHeight/2);
- else port.scrollTo(0,0);
 };
 document.querySelector('#close').onclick=()=>modal.close();
-const menu=document.querySelector('#lesson details');
-const headings=[...document.querySelectorAll('article h2[id]')];
+const menu=document.querySelector('#lesson nav details');
+const chapterLink=document.querySelector('.leaf .go');
+const coverLink=document.querySelector('#cover a[href="#lesson"]');
+let bookmark=null, resuming=false;
+const headings=[...document.querySelectorAll('article h1[id],article h2[id]:not(.opening-subhead)')];
 const links=headings.map(heading=>{
  const link=document.createElement('a'),item=document.createElement('li');
  link.href='#'+heading.id;link.textContent=heading.textContent;
  item.append(link);menu.querySelector('ol').append(item);
- heading.replaceChildren(link.cloneNode(true));
+ if(heading.matches('h1')) link.textContent='Opening';
+ else heading.replaceChildren(link.cloneNode(true));
  return link;
 });
+const lookup=document.getElementById('copilot-controls');
+if(lookup){
+ for(const [id,label] of [['before-you-hit-go','Before you hit Go'],[lookup.id,lookup.querySelector('summary').textContent]]){
+  if(!document.getElementById(id)) continue;
+  const item=document.createElement('li'),link=document.createElement('a');
+  item.className='reading-aid';
+  link.href='#'+id;link.textContent=label;
+  item.append(link);menu.querySelector('ol').append(item);
+ }
+}
 menu.hidden=!links.length;
-menu.addEventListener('toggle',()=>{
+function readingHeading(){
+ // A short final section can reach the end of the page before its title reaches the nav.
+ const atEnd=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+ return atEnd?headings.at(-1):headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
+}
+function markCurrentSection(){
  if(!menu.open) return;
- const current=headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1);
+ const current=readingHeading();
  links.forEach((link,i)=>{
   if(headings[i]===current) link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
  });
+}
+menu.addEventListener('toggle',markCurrentSection);
+window.addEventListener('scroll',markCurrentSection,{passive:true});
+menu.addEventListener('focusout',event=>{
+ if(event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open=false;
 });
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape' && menu.open){menu.open=false;menu.querySelector('summary').focus()}
@@ -308,6 +433,12 @@ document.addEventListener('click',event=>{
  if(!menu.contains(event.target)) menu.open=false;
  const link=event.target.closest('a');
  if(!link) return;
+ if(['#chapter','#cover'].includes(link.hash) && !document.getElementById('lesson').hidden){
+  bookmark=scrollY>100 ? {y:scrollY,heading:readingHeading()} : null;
+  coverLink.textContent=(bookmark?'Resume':'Skip to')+' {{reading}}';
+  chapterLink.firstChild.nodeValue=(bookmark?'Resume':'Read')+' {{reading}} ';
+ }
+ resuming=(link===chapterLink || link===coverLink) && !!bookmark;
  remember();
  if(link.hash && link.hash===location.hash && link.pathname===location.pathname) {
   event.preventDefault();show(false);
@@ -323,14 +454,21 @@ window.addEventListener('pagehide',remember);
 function show(restore){
  modal.close();menu.open=false;
  const target=document.getElementById(location.hash.slice(1));
- const section=target?.matches('article :is(h1,h2,h3)') ? target : null;
+ const help=lookup && target===lookup;
+ if(help) lookup.open=true;
+ const section=help ? lookup.querySelector('summary') :
+   target?.matches('article :is(h1,h2,h3)') ? target : null;
  const id=section?'lesson':target && ['lesson','chapter'].includes(target.id)?target.id:'cover';
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==id);
  const title=document.querySelector('#'+id+' h1');
  document.title=id==='cover'?'The Way We Build':title.textContent+' · The Way We Build';
- const h=section||title;
- h.tabIndex=-1;h.focus({preventScroll:true});
- if(restore && id==='lesson' && Number.isFinite(history.state?.y)){
+ const resume=resuming && id==='lesson' && !section ? bookmark : null;
+ resuming=false;
+ const h=section||resume?.heading||title;
+ if(!help) h.tabIndex=-1;
+ h.focus({preventScroll:true});
+ if(resume) scrollTo(0,resume.y);
+ else if(restore && id==='lesson' && Number.isFinite(history.state?.y)){
   const saved=history.state;
   if(saved.link) [...document.querySelectorAll('article a')].find(a=>a.href===saved.link)?.focus({preventScroll:true});
   scrollTo(0,saved.y);
@@ -340,5 +478,13 @@ function show(restore){
 }
 window.addEventListener('hashchange',()=>show(true));
 show(true);
+// A cross-document fragment jump can reset focus after the first render.
+window.addEventListener('pageshow',event=>{
+ if(event.persisted || location.hash!=='#lesson') return;
+ requestAnimationFrame(()=>{
+  if(document.activeElement===document.body && location.hash==='#lesson')
+   document.querySelector('#lesson h1').focus({preventScroll:true});
+ });
+});
 </script>
 </html>

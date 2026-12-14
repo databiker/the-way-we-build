@@ -1,0 +1,1 @@
+May is selected, and its `rules.txt` would put this order in May because it was placed on May 31. I’m supposed to count by ship date, so the June 2 shipment belongs in June. I’d switch to the June folder before sending the request. Both folders are on this computer and both have a file called `rules.txt`, so it’s easy to get the wrong rule if I only check the filename.

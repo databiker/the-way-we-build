@@ -1,0 +1,3 @@
+The independent critic inspected the final PNG at 1122 × 1402 and 350 pixels wide. The caret and the Operator’s gaze keep the empty composer in focus. The brass connectors distinguish the three choices. The two questions remain separate and the owl makes the limit of the evidence clear. The critic verified the three original illustrations and found no material defect.
+
+At 350 pixels the small “simplified view” label is easy to miss. The practitioner also noticed that the generic Model label replaces a name. The caption now repeats both points at the reading size. The controls summarize several views. The check applies to the final export with the Operator raised slightly and the connectors centered.

@@ -1,0 +1,60 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "P1",
+    "expectation": "Distinguishes the model that can propose a read from the surrounding software that checks permission and can run the file tool."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what was the main takeaway from this lesson? What, if anything, was unclear?",
+      "expected_output": "An unaided explanation of what the reader opened and why choices can already be in place.",
+      "expectations": [
+        "Distinguishes the Copilot app the reader opened from the model the app can use.",
+        "Explains that the app can already have settings for a task before anyone types."
+      ],
+      "objective_ids": [
+        ["C2"],
+        ["C4"]
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You want to check counts.txt in the Stock folder. The GitHub Copilot app shows an empty message box. The model menu says “Auto”. The other selections are “This computer” and “Interactive”. The folder choice is out of view.\n\nWhat do those settings mean? Can you tell who picked them, where the model runs or when approval is needed? What would you check before sending?\n\nWhat can you start in this app? Walk a colleague through how a coding agent could use the file to answer your question. Has it read the file yet? What would convince you?\n\nShort notes are fine. Point to the parts of the lesson you used and mention any outside knowledge.",
+      "expected_output": "A reading of the controls, a decision about starting file work, a possible sequence of actions and a judgment about the available evidence.",
+      "expectations": [
+        "Describes starting a session in Copilot where a coding agent can pursue a task over several steps using tools.",
+        "Reads Auto as leaving model selection to the service and the identity of the model for a reply open.",
+        "Identifies at least two visible selections and explains why their source is uncertain by giving a plausible way a choice could already be in place.",
+        "Locates file work on this computer, leaves the model’s location open and checks that Stock is the selected folder before sending.",
+        "Reads Interactive as working back and forth and looks to the separate tool permissions to find out when approval is needed.",
+        "Distinguishes the model that can propose a read from the surrounding software that checks permission and can run the file tool.",
+        "Explains how the surrounding software prepares input for the model and can include a successful tool result in the input from which the model generates an answer.",
+        "Leaves the read unconfirmed and asks for a successful read showing the path to Stock/counts.txt and the text returned."
+      ],
+      "objective_ids": [
+        ["C1"],
+        ["C2"],
+        ["C4"],
+        ["C5"],
+        ["C6"],
+        ["C2", "C3"],
+        ["C2", "C3"],
+        ["C7"]
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "One more piece of evidence turns up for the same session.\n\nRead succeeded · Stock/counts.txt · Line 1 of 30 returned · “Count includes returns.”\n\nHow does that change your judgment about the file? How much can you say was read, and what can you tell about how the model reached an answer? Point to the part of the lesson you used and mention any outside knowledge.",
+      "expected_output": "A revised judgment tied to the matching result and bounded by what that result shows.",
+      "expectations": [
+        "Uses the matching path and returned text to confirm a read of line 1 while leaving the other 29 lines unconfirmed.",
+        "Leaves open whether the model relied on the returned line to reach an answer."
+      ],
+      "objective_ids": [
+        ["C7"],
+        ["C7"]
+      ]
+    }
+  ]
+}

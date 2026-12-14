@@ -175,4 +175,10 @@ def build(out=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="Build into a new directory after checking")
-    build(parser.parse_args().out)
+    args = parser.parse_args()
+    if args.out is None:
+        # The existing guide-validation job checks the inventory before publication.
+        from factory_curriculum import check_audit, read_map
+        counts = check_audit(read_map())
+        print(f'Curriculum accounts for {counts[0]} guides and {counts[1]} illustrated lessons')
+    build(args.out)

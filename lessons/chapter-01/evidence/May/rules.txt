@@ -1,0 +1,1 @@
+Count the order when the customer places it.

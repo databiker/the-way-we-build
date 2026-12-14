@@ -1,0 +1,42 @@
+{
+  "brief": {
+    "brief.md": "a5b50e6ad97ae90b48546923847870460f6bd4fba422dbae2cacd609666f3c0a"
+  },
+  "question": {
+    "question.md": "d6f67ba5c24b7832a1fcee46de76c21f635b5efcf6857e879b709c94896ec35f"
+  },
+  "research": {
+    "research.md": "ef1d35fc8d316e4a763f4c3c5da5947561ae2cac24e80701cfd17a8c22eb15bc"
+  },
+  "synthesis": {
+    "synthesis.md": "0677db2461dff3e4053595500ce5008641df52d255fb569b917df66b229be516"
+  },
+  "documentation": {
+    "documentation.md": "d7b0c2e4e1480a32b3125456741cb7a58a21efbca2e1d6a77a80e900f3fd9fa7"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "dec8154706f60d61ba2e2412215dc6bbad9a499f21de9b754c0c378fcc0c9b56",
+    "reviews/evals.json": "c6cb96e8fcf110533f5d20dd8cf87c1b7ce877c7d79c22f9c3f2271f7be8bdeb",
+    "reviews/controls.md": "295acf989f7a28bbbd5204ac01cf8c181861f67ae811f58b7fa2f7e62df45ba3"
+  },
+  "plan": {
+    "lesson-plan.md": "ab642feeb0d74053ca9e9cd2c6d6a335cca96be4d85e316e0b561f6d991235b6",
+    "curriculum/design.md": "2f9676df73197d284deebd760bc92fa2830fe1ba280a41e3f9121887cb3dee7d"
+  },
+  "lesson": {
+    "section.md": "f5d8943c9ae47f5f0736ce8bad88ca8b3df0ae6d5b96435d8308ca78b952cccb",
+    "curriculum/coverage.csv": "b473d9fa76c12be73cdb7c57d5fd642b23d63b8f24af0c262353bc7bf5b5f6fd"
+  },
+  "visuals": {
+    "visual-plan.md": "981e165c8b210f52ae7f4f69cfa5f4c085ea11bd2f33280536410b9529e9d1e1",
+    "placement.json": "11b5fb7ae05d13810969139bb35d2f2eea12edb7c35d2a9e6d7fe842b29b09c8"
+  },
+  "review": {
+    "README.md": "b6a0252a1335ea6d9949428d9758cb7f6d3b6dd406fd40e1fc4b7bfcee274fb6",
+    "claims.csv": "6142831c58e73bc661cd156757b02d8f12617d37c872f71729150eb4f36cc518",
+    "evals.json": "c6cb96e8fcf110533f5d20dd8cf87c1b7ce877c7d79c22f9c3f2271f7be8bdeb",
+    "application.md": "b066af1cb2a68db6b88abab600329e2d5c890c65285c5deee406d1a007daf64a",
+    "grading.json": "ede62796f0d89f0f9f32e7a186d05d63e1a264403481fd99979dd404b2c8c33b",
+    "lesson-review.json": "85d28641a9f090c031a324ff64f48f1ca8b3461f449e98eb87a5ff86ef3b9b39"
+  }
+}

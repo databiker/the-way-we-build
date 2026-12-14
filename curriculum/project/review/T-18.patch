@@ -1,0 +1,39 @@
+diff --git a/lab.py b/lab.py
+index fc9dda2..f6b943d 100644
+--- a/lab.py
++++ b/lab.py
+@@ -13,8 +13,10 @@ CASES = [
+     ('new_ticket', ' Ab-3\n\tURGENT! ', 'Ab-3 URGENT!'),
+     ('edit_ticket', ' \n\t ', ''),
+     ('shipping_label', '  Lost  bag ', 'Lost  bag'),
+-    ('refund', 30, True), ('refund', 31, False),
++    ('refund', 30, True), ('refund', 31, True),
++    ('refund', 45, True), ('refund', 46, False),
+     ('exchange', 30, True), ('exchange', 31, False),
++    ('exchange', 45, False), ('exchange', 46, False),
+ ]
+
+
+diff --git a/starter/handlers.py b/starter/handlers.py
+index 326f08b..a51eaf1 100644
+--- a/starter/handlers.py
++++ b/starter/handlers.py
+@@ -18,7 +18,7 @@ def shipping_label(label):
+
+
+ def refund(days):
+-    return days <= 30
++    return days <= 45
+
+
+ def exchange(days):
+diff --git a/starter/rules.md b/starter/rules.md
+index c70c249..366f767 100644
+--- a/starter/rules.md
++++ b/starter/rules.md
+@@ -10,4 +10,4 @@ Shipping labels use fixed spacing to align columns. Strip the edges only. Leave
+
+ ## Payments · R1 and Returns · X1
+
+-Refunds and exchanges each currently allow up to and including day 30. Different teams own those decisions. Either deadline can change independently of the other.
++Refunds are allowed through day 45. Exchanges are still allowed through day 30. Different teams own those decisions. Either deadline can change independently of the other.
