@@ -1,7 +1,7 @@
-"""Build the unaccepted opening chapter preview with the existing Option D template.
-Never use this route for public publication; it does not assert reader acceptance.
-"""
+"""Render the opening publication with Option D; public rendering requires bound acceptance."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import re
 from html import escape
@@ -91,7 +91,27 @@ def plates():
     arrow(d,[(891,1280),(891,1300),(1070,1300),(1070,305),(1052,305)])
     center(d,561,1330,"Hold or escalate when unresolved; retry with new evidence.",21)
     save(im,CH/"system.png")
-def render(out):
+def verify_publication():
+    receipt=json.loads((CH/"acceptance.json").read_text())
+    if receipt.get("schema") != 1 or receipt.get("disposition") != "ACCEPT":
+        raise ValueError("Publication is not accepted")
+    expected={"technical":"ACCEPT","editorial":"ACCEPT","visual":"ACCEPT","reader_passed":4,"reader_total":4}
+    if receipt.get("checks") != expected:
+        raise ValueError("Publication acceptance checks incomplete")
+    required={str(p.relative_to(ROOT)) for p in (CH/"README.md", CH/"generation.png", CH/"system.png", ROOT/"design/places/workshop.png")}
+    if set(receipt.get("artifacts",{})) != required:
+        raise ValueError("Publication acceptance artifact set differs")
+    evidence=receipt.get("evidence",{})
+    if len(evidence)!=18:
+        raise ValueError("Publication acceptance evidence missing")
+    for name,digest in (receipt["artifacts"] | evidence).items():
+        path=(ROOT/name).resolve()
+        if ROOT not in path.parents or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+            raise ValueError("Stale publication acceptance: "+name)
+
+def render(out, published=False, library=False):
+    if published:
+        verify_publication()
     out.mkdir(parents=True,exist_ok=True)
     source=(CH/"README.md").read_text()
     source=source.replace("*Why we are writing The Way We Build.*\n\n", "", 1)
@@ -104,7 +124,7 @@ def render(out):
             img.thumbnail((1600,1600));img.save(dest,"WEBP",quality=93)
         return "!["+match[1]+"]("+name+")"
     source=re.sub(r"!\[([^\]]*)\]\(([^)]+)\)",copy_image,source)
-    source=source.replace("](record.md)","](https://github.com/databiker/the-way-we-build/blob/publication-intent-llm-pilot/experiments/publication-intent/chapter-01/record.md)")
+    source=source.replace("](record.md)","](https://github.com/databiker/the-way-we-build/blob/main/experiments/publication-intent/chapter-01/record.md)")
     article=markdown.markdown(source,extensions=["tables","fenced_code","sane_lists","toc"])
     article=article.replace('src="art/places/workshop.webp"', 'src="art/places/workshop.webp" class="workshop"')
     article=re.sub(r"(<h2[^>]*>)",r'<div class="divider" aria-hidden="true">✽</div>\1',article)
@@ -113,7 +133,7 @@ def render(out):
         dest=out/"art"/(name+".webp");dest.parent.mkdir(parents=True,exist_ok=True)
         with Image.open(ROOT/"design"/(name+".png")) as img:
             img.thumbnail((1650,1650));img.save(dest,"WEBP",quality=92)
-    fields=dict(title="A machine that predicts",chapter="A machine that predicts",number="Chapter 1 · Candidate",short_title="Chapter 1",subtitle="Engineering dependable systems with probabilistic AI",article=article,help="",ending='<p class="endnote">Candidate preview · independent acceptance pending.</p>',reading="chapter",folio="",adjacent="",library="")
+    fields=dict(title="A machine that predicts",chapter="A machine that predicts",number="Chapter 1" if published else "Chapter 1 · Candidate",short_title="Chapter 1",subtitle="Engineering dependable systems with probabilistic AI",article=article,help="",ending="" if published else '<p class="endnote">Candidate preview · independent acceptance pending.</p>',reading="chapter",folio="",adjacent='<a href="worker.html#lesson">Further reading · Understanding context</a><a href="copilot.html#lesson">Earlier reading · Before I type anything</a>' if published else "",library='<a href="contents.html">All guides</a>' if library else "")
     template=(ROOT/"site/storybook.html").read_text()
     html=re.sub(r"{{(\w+)}}",lambda m:fields[m[1]],template)
     (out/"index.html").write_text(html)

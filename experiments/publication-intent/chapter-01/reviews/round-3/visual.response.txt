@@ -1,0 +1,8 @@
+**Illustration 1** communicates autoregressive generation: current context and fixed trained weights feed computation, producing next-token probabilities; decoding appends a token and repeats until an end token or runtime stop.
+
+**Illustration 2** communicates the surrounding control system: supply context, generate a proposal, authorize tool use when needed, check evidence, then accept, hold, or conditionally retry. Together, they distinguish the model’s prediction mechanism from dependable system operation.
+
+**Illustration 1 — ACCEPT.** Clear hierarchy and readable labels. Separate input arrows, consistent toy-token progression, accurate causal-attention wording, and explicit stopping make the mechanism understandable. The decorative artwork supports rather than obscures the flow. No material defects.
+
+**Illustration 2 — ACCEPT.** The direct-answer bypass reaches evidence checking without tool execution. Denial explicitly means no action and remains reviewable. Hold stops; retry loops back, qualified by safety and new evidence. Branch arrows are traceable, text is readable, and the footer has adequate clearance. No material defects.
+

@@ -31,7 +31,7 @@ frame.onload = async () => {
         await paint();
         check(doc.documentElement.scrollWidth <= width, view + ' overflow at ' + width);
       }
-      const other = ['1', '2'].includes(lesson) ? 'worker.html' : 'lesson-2.html';
+      const other = ['1', 'copilot', '2'].includes(lesson) ? 'worker.html' : 'lesson-2.html';
       for (const place of ['#chapter', '#lesson']) {
         check(doc.querySelector(place + ' .adjacent a[href="' + other + '#lesson"]'), place + ' lesson navigation');
       }
@@ -49,7 +49,7 @@ frame.onload = async () => {
         'current section while menu is open');
       doc.querySelector('#lesson nav > a:last-child').focus();
       check(!menu.open, 'close section list on keyboard exit');
-      if (lesson === '1') {
+      if (lesson === 'copilot') {
         check(menu.querySelectorAll('li:not(.reading-aid) a').length === 6, 'six questions in order');
         menu.open = true;
         menu.querySelector('a[href="#copilot-controls"]').click();
@@ -129,6 +129,6 @@ frame.onload = async () => {
     result.textContent = lines.concat('FAILED at ' + frame.width + ' px · ' + error).join('\n');
   }
 };
-frame.src = lesson === 'worker' ? 'worker.html' : ['2', '3'].includes(lesson) ? 'lesson-' + lesson + '.html' : 'index.html';
+frame.src = lesson === 'worker' ? 'worker.html' : ['2', '3'].includes(lesson) ? 'lesson-' + lesson + '.html' : lesson === 'copilot' ? 'copilot.html' : 'index.html';
 </script>
 </html>

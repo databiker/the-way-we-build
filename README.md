@@ -10,9 +10,9 @@ We investigate the principles, practices and emerging disciplines that make this
 
 **The golden rule: return to the intent at every step.** Before starting a stage and before handing off its output, ask how this work advances our understanding of the central question. Use the answer to make an actual decision about scope, evidence, emphasis, reuse, revision or whether to stop. If it does not advance the intent, reframe or stop. A foundational explanation can contribute understanding without a practical recommendation. Do not force novelty, a slogan, or an unrelated example. Keep the original reader question intact. Record consequential decisions in the existing work record, not a new ceremony.
 
-## Opening chapter · candidate
+## Opening chapter
 
-[Chapter 1 · A machine that predicts](experiments/publication-intent/chapter-01/README.md) is our opening chapter candidate. The operator endorsed the intellectual direction of [its first revision](https://github.com/databiker/the-way-we-build/blob/97255c5e4917e188dbdd891469e16a8213681d8f/experiments/publication-intent/chapter-01/README.md) on December 14, 2026. Use it as an editorial reference for purpose, depth and connection to the engineering problem, not as a mandatory outline, style template or source of truth. The current revision is still under review; earlier material remains available below.
+[Chapter 1 · A machine that predicts](experiments/publication-intent/chapter-01/README.md) is our opening chapter and first accepted editorial baseline. The operator endorsed the intellectual direction of [its first revision](https://github.com/databiker/the-way-we-build/blob/97255c5e4917e188dbdd891469e16a8213681d8f/experiments/publication-intent/chapter-01/README.md) on December 14, 2026. Use it as an editorial reference for purpose, depth and connection to the engineering problem, not as a mandatory outline, style template or source of truth. [Read it in the storybook](https://databiker.github.io/the-way-we-build/#lesson). Earlier material remains available below.
 
 ## Reading paths
 
