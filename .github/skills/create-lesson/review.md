@@ -1,5 +1,11 @@
 # Review a lesson
 
+## Publication editorial check
+
+At every review handoff apply the [golden rule](../../../README.md#why-this-book-exists). Use the existing editor, not a new role. First obtain an unaided account of what the artifact communicates; preserve reader blinding. Then compare with the original question, intent, evidence and prior coverage. Record concrete evidence for: direct answer; accurate mechanism; contribution to understanding dependable AI systems; meaningful addition or correction rather than duplication. Foundational understanding is enough. Reject a related but distracting example or slogan in place of substance. Record ACCEPT, REVISE or BLOCKED and the earliest stage to revisit. A self-review is not independent evidence. For a general publication apply the relevant source, practitioner and reader checks without imposing curriculum-specific tests. Apply the same check to the final artifact before delivery.
+
+## Structured lesson review
+
 Start with the [book-level review](book.md) before researching an engineering lesson. Before commissioning art, read the explanation without the example. Return to writing if it fails to explain the mechanism, actual inputs, engineering choices or checks on its own. Put the complete reader question and draft together for the editor. Separately ask a fresh reader what the lesson taught. Compare their answer with the original question before application testing. If the reader mainly learned the example, return to writing. Ask what the reader got to change. A context engineering lesson should let them change context. For recurring work ask what stays fixed, what changes per work order, what the harness can check and what would demonstrate reliability. Report understanding and application separately.
 
 Use [pinned tools and licenses](references/). Keep one folder called `reviews/` beside the topic's `flow.json`. This [worked example](../../../experiments/context-engineering/reviews/) contains the handoffs. For a shorter request use only the relevant rows. A finished illustrated lesson uses all five.

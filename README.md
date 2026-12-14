@@ -1,8 +1,18 @@
 # The Way We Build
 
-*An illustrated field guide to engineering with AI agents.*
+*An illustrated technical publication exploring how we engineer dependable systems with probabilistic AI.*
 
 ## Why this book exists
+
+**How do we turn machines that predict into systems that produce work we can depend on?**
+
+We investigate the principles, practices and emerging disciplines that make this possible through primary research, engineering practice and our own experiments. Model behavior, context, harnesses, tools, state, memory, evaluation and observability are parts of the answer, not a checklist of subjects to cover.
+
+**The golden rule: return to the intent at every step.** Before starting a stage and before handing off its output, ask how this work advances our understanding of the central question. Use the answer to make an actual decision about scope, evidence, emphasis, reuse, revision or whether to stop. If it does not advance the intent, reframe or stop. A foundational explanation can contribute understanding without a practical recommendation. Do not force novelty, a slogan, or an unrelated example. Keep the original reader question intact. Record consequential decisions in the existing work record, not a new ceremony.
+
+## Reading paths
+
+The book and exercises below are curated reading paths, not constraints on the publication's investigation.
 
 You open GitHub Copilot. There’s a box where you can type a request. Before you do, take a look around.
 
@@ -52,6 +62,10 @@ If the idea came from your own work, use the note to capture the moment you step
 
 **Note** — I’m particularly interested in where agent judgment ends and deterministic execution begins.
 
+## Create a publication
+
+For a foundational explainer, research investigation or experiment report, follow the [publication route](.github/skills/create-lesson/SKILL.md#publication-route). Discovery prioritizes questions, emerging evidence and meaningful corrections by the golden rule. General publications do not need curriculum targets. Use existing research, synthesis, writing, review and visual methods. The production factory is itself a source of experiments; distinguish observed results from hypotheses.
+
 ## Create a lesson
 
 For a subject explanation, chapter or illustrated lesson, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](lessons/context-window/lesson-plan.md) · [Read the illustrated context engineering lesson](lessons/context-window/illustrated-lesson/).
@@ -66,7 +80,7 @@ The [website workflow](.github/skills/storybook-site/SKILL.md) renders the revie
 
 ## Create a guide
 
-For each guide, add or update one row in the [curriculum audit](curriculum/audit.md). Keep the three-field request above. The producer chooses the mapping. Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
+Check prior coverage and the golden rule for each guide. Maintain the [curriculum audit](curriculum/audit.md) for guides serving the reading path; general publications need no target. Keep the three-field request above. Follow the [editorial principles](.github/copilot-instructions.md). Start with the linked source. Use the note to focus the explanation and research the question independently using reliable primary sources. Show how the subject works and what that understanding helps the reader decide. For the example above, trace a real issue from the agent’s judgment to the code that applies a label. Cite your sources in the guide.
 
 Follow the [visual guide](docs/visual-guide.md). Send the research and selected [reference artwork](design/README.md) to the illustrator.
 

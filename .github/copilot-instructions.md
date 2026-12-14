@@ -10,7 +10,9 @@ Read [Why this book exists](../README.md#why-this-book-exists) before choosing a
 - Look for the insight that changes how the reader sees the subject. Let the evidence determine whether it’s surprising.
 - Check understanding with a fresh reader who sees only the illustration. Use recurring misunderstandings as evidence when proposing improvements to the production process.
 
-Before research for a book lesson, select the [engineering decision](../curriculum/map.csv), check the [inventory](../curriculum/audit.md) and [review the brief](skills/create-lesson/book.md). For each new or changed guide, maintain its inventory row alongside the guide. A source-coverage score alone cannot establish that an operator can perform the task.
+Apply the [golden rule](../README.md#why-this-book-exists) at entry and handoff of every stage, including discovery, research, synthesis, writing, planning, visuals, review and delivery. Carry the question and intent in each fresh worker handoff, except a deliberately blinded reader or evaluator; preserve the blind test and apply intent when interpreting its result. Record what the intent changed or why the output advances it. A generic alignment claim is not evidence. Stop or reframe work that does not contribute. No new role or repeated form is required.
+
+Before research for a book lesson, select the [engineering decision](../curriculum/map.csv), check the [inventory](../curriculum/audit.md) and [review the brief](skills/create-lesson/book.md). Maintain the inventory row for guides serving the structured reading path; general publications require no curriculum target. A source-coverage score alone cannot establish that an operator can perform the task.
 
 For lessons, use the [lesson workflow](skills/create-lesson/SKILL.md) and [review handoffs](skills/create-lesson/review.md). Look for an existing skill, agent or template before adding a new one. Keep upstream sources, revisions and licenses with the integration.
 
