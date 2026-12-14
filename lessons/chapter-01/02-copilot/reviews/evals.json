@@ -1,0 +1,38 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "B2",
+    "expectation": "Starts an agent session with the local Tickets folder because the answer now depends on those files, without requiring publication to GitHub."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what did the page teach you about GitHub Copilot and how it fits with GitHub?",
+      "expected_output": "A newcomer’s explanation of the help available and where a project can live.",
+      "expectations": [
+        "Distinguishes Copilot’s AI help with software from GitHub’s ability to host project files and their history."
+      ],
+      "objective_ids": [["B2a"]]
+    },
+    {
+      "id": 2,
+      "prompt": "A theatre keeps its ticket reports in a Tickets folder on one computer. I just want to ask what “sold out” usually means. Where would you start in the Copilot app and why? Point to the passage you used and mention any outside knowledge you relied on.",
+      "expected_output": "A starting point suited to a general question.",
+      "expectations": [
+        "Chooses a chat because the general meaning can be explained without opening the theatre’s files."
+      ],
+      "objective_ids": [["B2b"]]
+    },
+    {
+      "id": 3,
+      "prompt": "Only the question changes. Why does our report mark Friday as sold out? Where would you start now, and would you have to publish anything to GitHub? Tomorrow, how would you get back to the investigation and check whether the answer still holds? Point to the passage you used and mention any outside knowledge you relied on.",
+      "expected_output": "A way into the local investigation and a way to verify the answer when resuming.",
+      "expectations": [
+        "Starts an agent session with the local Tickets folder because the answer now depends on those files, without requiring publication to GitHub.",
+        "Finds the saved investigation through the sidebar or Manage sessions.",
+        "Confirms the folder and checks the current report before relying on the saved reply."
+      ],
+      "objective_ids": [["B2b"], ["B2c"], ["B2c"]]
+    }
+  ]
+}

@@ -26,8 +26,9 @@ class BookTest(unittest.TestCase):
             flow.main()
 
     def test_opening_requires_no_practice_project(self):
-        self.assertEqual(list(self.targets)[:5], ['P1', 'P2', 'P3', 'P4', 'P5'])
+        self.assertEqual([k for k in self.targets if k.startswith('P')][:5], ['P1', 'P2', 'P3', 'P4', 'P5'])
         self.assertEqual(self.targets['P1']['requires'], '')
+        self.assertEqual(list(self.targets)[1:7], ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'])
         self.assertEqual(self.targets['P5']['requires'].split(), ['P3', 'P4'])
         self.start('P1')
         note = (self.root / 'brief.md').read_text()

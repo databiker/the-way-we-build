@@ -1,0 +1,39 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "B1",
+    "expectation": "Leaves the read of stock.txt open because the selections and empty field give no record of a completed read."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what did the page teach you about the window you opened before typing anything?",
+      "expected_output": "A plain explanation of the Copilot request box and why choices can already appear.",
+      "expectations": [
+        "Identifies the empty field as the place to enter a request in Copilot and recognizes that its controls can already be set."
+      ],
+      "objective_ids": [["B1a"]]
+    },
+    {
+      "id": 2,
+      "prompt": "Under an empty Copilot box a shopkeeper sees a model name and “Interactive”. She wonders if Copilot has already read stock.txt. What do the two labels tell her? Can she settle the file question from this view, and what evidence would settle it? Point to the passage you used and mention any outside knowledge you relied on.",
+      "expected_output": "Two observations about the setup and a way to answer the open question about the file.",
+      "expectations": [
+        "Explains that the model selection concerns what generates a reply and Interactive is the mode for working back and forth.",
+        "Leaves the read of stock.txt open because the selections and empty field give no record of a completed read.",
+        "Looks for a successful read identifying stock.txt and showing the text returned."
+      ],
+      "objective_ids": [["B1a"], ["B1b"], ["B1b"]]
+    },
+    {
+      "id": 3,
+      "prompt": "One more record becomes visible. It says “Read stock.txt succeeded” and shows only line 1, “Tea, 16 boxes”. The shopkeeper says the whole file must have shaped a later reply. How would you revise your answer about the read and her conclusion? Point to the passage you used and mention any outside knowledge you relied on.",
+      "expected_output": "A revised claim bounded by the visible result, with a separate judgment about the reply.",
+      "expectations": [
+        "Now confirms a read of line 1 while leaving the rest of the file unverified.",
+        "Leaves open whether even the returned line influenced the later reply."
+      ],
+      "objective_ids": [["B1b", "B1c"], ["B1c"]]
+    }
+  ]
+}

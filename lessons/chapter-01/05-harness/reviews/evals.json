@@ -1,0 +1,39 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "B5",
+    "expectation": "Traces the user’s goal to a model request to read Shifts, the harness checking approval, the file tool reading and the harness possibly passing the result to the model."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In your own words, what is a harness and what does it do during a session?",
+      "expected_output": "A plain explanation of its role on both sides of a reply.",
+      "expectations": [
+        "Describes software that prepares the model’s input, including available tools, and handles proposed actions after a reply."
+      ],
+      "objective_ids": [["B5a"]]
+    },
+    {
+      "id": 2,
+      "prompt": "You ask who covers Saturday. A request to read the Shifts file appears and you approve it. Trace who does what from your question to a possible next reply. If the tool returns a name, what is still uncertain? If it reports “file not found” instead, what could reach the model and what would you check? Point to the relevant passage and flag any outside knowledge.",
+      "expected_output": "An approved read, two possible results and a diagnostic check.",
+      "expectations": [
+        "Traces the user’s goal to a model request to read Shifts, the harness checking approval, the file tool reading and the harness possibly passing the result to the model.",
+        "Leaves open whether a returned name was passed on and used in the answer.",
+        "Recognizes that an approved attempt can return an error instead of file text, that the error can reach the model and that the path warrants checking."
+      ],
+      "objective_ids": [["B5b"], ["B5c"], ["B5c"]]
+    },
+    {
+      "id": 3,
+      "prompt": "Change just your decision. You refuse the same request. Where does this attempt stop, what could reach the model now and what would you check first? Point to the relevant passage and flag any outside knowledge.",
+      "expected_output": "A specific stop point and a check appropriate to a refusal.",
+      "expectations": [
+        "Stops this call at the harness’s permission check before the file tool reads and looks at approval or permission rules first.",
+        "Allows a denial to reach the model but rules out receiving the file contents from this attempt."
+      ],
+      "objective_ids": [["B5b", "B5c"], ["B5c"]]
+    }
+  ]
+}
