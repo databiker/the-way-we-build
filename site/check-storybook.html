@@ -41,6 +41,10 @@ frame.onload = async () => {
           check(visible()[0]===pages[i] && visible().length===1, 'only current page is visible');
           check(count()===(i+1)+' / 9', 'page number');
           check(doc.documentElement.scrollWidth<=width, 'page overflow '+(i+1));
+          check(pages[i].querySelectorAll('.reading-illustration').length===1, 'one illustrated header per page');
+          check(pages[i].querySelectorAll('.page-takeaway').length===1, 'one takeaway per page');
+          check(pages[i].querySelector('.takeaway-copy p').textContent.trim().length>0,'takeaway text');
+          for(const image of pages[i].querySelectorAll('.reading-illustration img, .page-takeaway img')){await image.decode();check(image.naturalWidth>0,'reading artwork loads');}
           for(const plate of pages[i].querySelectorAll('.plate')){
             plate.focus();plate.click();await paint();
             const dialog=doc.querySelector('dialog');
