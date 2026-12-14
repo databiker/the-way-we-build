@@ -222,8 +222,11 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson nav ol{overscroll-behavior:contain}
 #lesson nav .reading-aid{list-style:none;font-style:italic}
 #lesson nav .reading-aid:has([href="#before-you-hit-go"]){border-top:3px double var(--brass)}
+#lesson nav .reading-aid:has([href="#before-you-hit-go"])::before{content:"Quick reference";display:block;
+ font:bold .97rem Georgia,serif;letter-spacing:.03em;color:var(--brown);padding-top:.8em}
+#lesson nav .key-hint{list-style:none;padding:.85em 0;color:var(--brown);font-size:1rem}
+@media(pointer:coarse){.key-hint{display:none}}
 #lesson .lookup summary{scroll-margin-top:6rem}
-article h2.opening-subhead{font-size:1.27em}
 #lesson :is(h1,h2,h3){scroll-margin-top:6rem}
 @media(min-width:1200px){#lesson h2{scroll-margin-top:7rem}}
 #lesson :is(a,summary):focus-visible,#chapter .go:focus-visible{outline-color:#834415;outline-offset:2px}
@@ -248,6 +251,60 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 #lesson .folio{text-align:center;font:italic 1.1rem Georgia,serif;color:var(--brown);margin-top:2rem}
 @media(max-width:760px){.leaf img{height:19svh}}
 @media(max-width:400px){#lesson table{font-size:16px}article td,article th{padding:.45em .3em}}
+
+/* A chapter turns one question at a time. The original reading order stays
+   intact in a single column, in print and when scripting is unavailable. */
+#lesson:has(.question){min-height:100svh}
+#lesson:has(.question) nav{max-width:1240px;padding-inline:4%;font-style:normal}
+#lesson:has(.question) nav>a{font-weight:bold;color:var(--green);font-style:normal}
+#lesson:has(.question) nav>a:first-child{justify-self:start}
+#lesson:has(.question) nav summary{white-space:nowrap}
+#lesson:has(.question) nav summary span{font-variant-numeric:tabular-nums;color:var(--brown)}
+#lesson:has(.question) .folio{margin:1.45em auto 0}
+article:has(.question){margin:1.1em auto 1.6em}
+.question h1{margin:0 0 .55em;font-size:clamp(2rem,3.7vw,3.35rem)}
+.question h2{font-size:1.36em;margin:1.2em auto .7em;letter-spacing:-.02em}
+.intro>p:first-of-type::first-letter{float:left;font:3.3em/.9 Georgia,serif;padding:.04em .1em 0 0;color:#874015}
+.question figure{margin:1.2em auto;max-width:515px}
+.question figure p{margin:0}
+.question .plate{margin:0 auto;width:100%}
+.question .plate img,.question figure img{width:100%;height:auto}
+.question .caption{font:italic 1rem/1.4 Georgia,serif;color:#654126;text-wrap:balance}
+.follow>p:last-child{color:var(--green);font-style:italic}
+.turns{display:flex;justify-content:space-between;gap:1.5em;margin-top:1.5em;border-top:3px double #bc9558}
+.turns a{max-width:49%;padding:.95em 0;color:var(--green);text-decoration:none;
+ font:bold 1.08rem/1.35 Georgia,serif;text-wrap:balance}
+.turns a[rel=next],.turns .continue{margin-left:auto;text-align:right}
+.turns a:hover{text-decoration:underline}
+.turns small{display:block;font:italic 1rem/1.6 Georgia,serif;color:var(--brown)}
+@media(min-width:960px){
+ article:has(.question){width:89%;max-width:1200px}
+ .question{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  column-gap:6%;align-items:start;font-size:clamp(1.15rem,1.47vw,1.32rem);line-height:1.54}
+ .question h1,.question h2{text-align:left}
+ .question h2{margin-top:.45em}
+ .question h2::after{margin-left:0}
+ .question .intro,.question .follow{grid-column:1}
+ .question figure{grid-column:2;grid-row:1 / 3;
+  width:min(100%,max(320px,80svh - 11rem));margin:0 auto}
+ .question .turns{grid-column:1 / -1}
+ .question #preview:not([hidden]){display:none}
+}
+@media(min-width:960px) and (min-height:675px){
+ .question figure{position:sticky;top:5.6rem}
+}
+@media(max-width:430px){
+ #lesson:has(.question) nav{font-size:1rem;gap:2px;padding-inline:3%}
+ #lesson:has(.question) nav summary{padding-inline:.12em}
+ .turns{gap:.85em}
+ .turns a{font-size:1rem}
+}
+@media print{
+ main>#lesson[hidden],#lesson .question[hidden],#lesson .question{display:block!important}
+ main>#cover,main>#chapter,#lesson nav,.turns,#lesson footer,#preview{display:none!important}
+ .question+.question{break-before:page}
+ .question figure{break-inside:avoid;position:static}
+}
 </style>
 <noscript><style>main>section[hidden]{display:block!important}article img{max-width:100%;height:auto}</style></noscript>
 <main>
@@ -385,30 +442,73 @@ zoom.onclick=full.onclick=event=>{
 };
 document.querySelector('#close').onclick=()=>modal.close();
 const menu=document.querySelector('#lesson nav details');
+const reader=document.getElementById('lesson');
 const chapterLink=document.querySelector('.leaf .go');
 const coverLink=document.querySelector('#cover a[href="#lesson"]');
+const opener=document.querySelector('.leaf p');
+const firstTitle=opener.textContent;
 let bookmark=null, resuming=false;
-const headings=[...document.querySelectorAll('article h1[id],article h2[id]:not(.opening-subhead)')];
+const pages=[...reader.querySelectorAll('article .question')];
+const headings=pages.length ? pages.map(page=>page.querySelector('h1')) :
+ [...reader.querySelectorAll('article h1[id],article h2[id]')];
+const previous=menu.previousElementSibling, next=menu.nextElementSibling;
+let currentPage=0;
 const links=headings.map(heading=>{
  const link=document.createElement('a'),item=document.createElement('li');
  link.href='#'+heading.id;link.textContent=heading.textContent;
  item.append(link);menu.querySelector('ol').append(item);
- if(heading.matches('h1')) link.textContent='Opening';
- else heading.replaceChildren(link.cloneNode(true));
+ if(!pages.length){
+  if(heading.matches('h1')) link.textContent='Opening';
+  else heading.replaceChildren(link.cloneNode(true));
+ }
  return link;
 });
 const lookup=document.getElementById('copilot-controls');
-if(lookup){
- for(const [id,label] of [['before-you-hit-go','Before you hit Go'],[lookup.id,lookup.querySelector('summary').textContent]]){
+const count=document.createElement('span');
+if(pages.length){
+ menu.querySelector('summary').append(count);
+ const aids=[['before-you-hit-go','Before you hit Go']];
+ if(lookup) aids.push([lookup.id,lookup.querySelector('summary').textContent]);
+ aids.push(['chapter','Chapter opener'],['cover','Book cover']);
+ for(const [id,label] of aids){
   if(!document.getElementById(id)) continue;
   const item=document.createElement('li'),link=document.createElement('a');
   item.className='reading-aid';
   link.href='#'+id;link.textContent=label;
   item.append(link);menu.querySelector('ol').append(item);
  }
+ const hint=document.createElement('li');
+ hint.className='key-hint';
+ hint.textContent='Use the left and right arrow keys to turn pages.';
+ menu.querySelector('ol').append(hint);
+ const continuation=reader.querySelector('.endnote a');
+ if(continuation){
+  const note=continuation.parentElement;
+  pages.at(-1).querySelector('.turns').append(continuation);
+  note.remove();
+ }
 }
 menu.hidden=!links.length;
+function turnTo(index){
+ currentPage=index;
+ const last=index===pages.length-1;
+ pages.forEach((page,i)=>page.hidden=i!==index);
+ count.textContent=' · '+(index+1)+' of '+pages.length;
+ previous.href=index ? links[index-1].hash : '#chapter';
+ previous.textContent=index ? '‹ Previous' : '‹ {{short_title}}';
+ next.href=last ? (lookup ? '#'+lookup.id : '#chapter') : links[index+1].hash;
+ next.textContent=last ? (lookup ? 'Controls' : 'Chapter') : 'Next ›';
+ if(index) previous.setAttribute('aria-keyshortcuts','ArrowLeft');
+ else previous.removeAttribute('aria-keyshortcuts');
+ if(!last) next.setAttribute('aria-keyshortcuts','ArrowRight');
+ else next.removeAttribute('aria-keyshortcuts');
+ for(const element of reader.querySelectorAll(':scope > .lookup,:scope > .adjacent,:scope > .endnote')){
+  element.hidden=!last;
+ }
+ markCurrentSection();
+}
 function readingHeading(){
+ if(pages.length) return headings[currentPage];
  // A short final section can reach the end of the page before its title reaches the nav.
  const atEnd=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
  return atEnd?headings.at(-1):headings.filter(h=>h.getBoundingClientRect().top<=130).at(-1)||headings[0];
@@ -428,13 +528,26 @@ menu.addEventListener('focusout',event=>{
 });
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape' && menu.open){menu.open=false;menu.querySelector('summary').focus()}
+ if(!pages.length || reader.hidden || modal.open || menu.open || event.defaultPrevented ||
+    event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat ||
+    window.getSelection()?.isCollapsed===false ||
+    event.target.closest('input,textarea,select,[contenteditable]')) return;
+ const step=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;
+ if(step && pages[currentPage+step]){
+  event.preventDefault();
+  (step>0?next:previous).click();
+ }
 });
 document.addEventListener('click',event=>{
  if(!menu.contains(event.target)) menu.open=false;
  const link=event.target.closest('a');
- if(!link) return;
- if(['#chapter','#cover'].includes(link.hash) && !document.getElementById('lesson').hidden){
-  bookmark=scrollY>100 ? {y:scrollY,heading:readingHeading()} : null;
+ if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+ if(['#chapter','#cover'].includes(link.hash) && !reader.hidden){
+  bookmark=scrollY>100 || currentPage ? {y:scrollY,heading:readingHeading()} : null;
+  if(pages.length){
+   chapterLink.href=coverLink.href=bookmark ? '#'+bookmark.heading.id : '#lesson';
+   opener.textContent=bookmark ? bookmark.heading.textContent : firstTitle;
+  }
   coverLink.textContent=(bookmark?'Resume':'Skip to')+' {{reading}}';
   chapterLink.firstChild.nodeValue=(bookmark?'Resume':'Read')+' {{reading}} ';
  }
@@ -445,12 +558,26 @@ document.addEventListener('click',event=>{
  }
 });
 function remember(){
- if(!document.getElementById('lesson').hidden){
-  const link=document.activeElement.closest('article a');
-  history.replaceState({y:scrollY,link:link?.href},'');
+ if(!reader.hidden){
+  const link=document.activeElement.closest('article a,nav>a');
+  history.replaceState({y:scrollY,link:link?.href,sticky:!!link?.closest('nav'),fragment:location.hash},'');
  }
 }
 window.addEventListener('pagehide',remember);
+function restorePlace(y,heading){
+ scrollTo(0,y);
+ if(!pages.length) return;
+ const top=menu.parentElement.getBoundingClientRect().bottom;
+ if(heading.getBoundingClientRect().top>=top) return;
+ const visible=[...pages[currentPage].querySelectorAll('h2,p,.turns a')].find(el=>{
+  const box=el.getBoundingClientRect();
+  return box.top>=top && box.top<innerHeight && !el.closest('figure');
+ });
+ if(visible){
+  if(!visible.matches('a')) visible.tabIndex=-1;
+  visible.focus({preventScroll:true});
+ }
+}
 function show(restore){
  modal.close();menu.open=false;
  const target=document.getElementById(location.hash.slice(1));
@@ -460,20 +587,27 @@ function show(restore){
    target?.matches('article :is(h1,h2,h3)') ? target : null;
  const id=section?'lesson':target && ['lesson','chapter'].includes(target.id)?target.id:'cover';
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==id);
- const title=document.querySelector('#'+id+' h1');
+ if(id==='lesson' && pages.length){
+  const page=help ? pages.at(-1) : section?.closest('.question');
+  turnTo(page ? pages.indexOf(page) : 0);
+ }
+ const title=id==='lesson' && pages.length ? headings[currentPage] : document.querySelector('#'+id+' h1');
  document.title=id==='cover'?'The Way We Build':title.textContent+' · The Way We Build';
- const resume=resuming && id==='lesson' && !section ? bookmark : null;
+ const resume=resuming && id==='lesson' ? bookmark : null;
  resuming=false;
  const h=section||resume?.heading||title;
  if(!help) h.tabIndex=-1;
  h.focus({preventScroll:true});
- if(resume) scrollTo(0,resume.y);
- else if(restore && id==='lesson' && Number.isFinite(history.state?.y)){
+ if(resume) restorePlace(resume.y,h);
+ else if(restore && id==='lesson' && history.state?.fragment===location.hash && Number.isFinite(history.state?.y)){
   const saved=history.state;
-  if(saved.link) [...document.querySelectorAll('article a')].find(a=>a.href===saved.link)?.focus({preventScroll:true});
-  scrollTo(0,saved.y);
+  restorePlace(saved.y,h);
+  if(saved.link){
+   const anchors=reader.querySelectorAll(saved.sticky?'nav>a':'article a');
+   [...anchors].find(a=>a.href===saved.link && a.getClientRects().length)?.focus({preventScroll:true});
+  }
  }
- else if(section) h.scrollIntoView();
+ else if(section && !(pages.length && section===title)) h.scrollIntoView();
  else scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>show(true));

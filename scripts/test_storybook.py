@@ -1,5 +1,6 @@
 """Exercise the production Pages build and its reviewed lesson."""
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
@@ -50,7 +51,7 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('What exactly have I opened?', page)
         self.assertIn('id="before-you-hit-go"', page)
         self.assertIn('id="copilot-controls"', page)
-        self.assertIn('<h2 class="opening-subhead" id="has-it-seen-my-files">', page)
+        self.assertIn('<h2 id="has-it-seen-my-files">', page)
         self.assertNotIn('id="width" aria-pressed', page)
         questions = json.loads((topic / 'parts.json').read_text())
         self.assertEqual(len(questions), 6)
@@ -75,6 +76,46 @@ class StorybookTest(unittest.TestCase):
             with Image.open(self.out / plate) as art:
                 self.assertEqual(art.format, 'WEBP')
                 art.load()
+
+    def test_question_pages_have_one_plate_and_link_to_their_neighbors(self):
+        page = (self.out / 'index.html').read_text()
+        parts = re.findall(r'<section class="question" aria-labelledby="([^"]+)">(.*?)</section>',
+                           page, re.S)
+        ids = [anchor for anchor, _ in parts]
+        self.assertEqual(len(set(ids)), 6)
+        self.assertEqual(len(parts), 6)
+        for i, (anchor, body) in enumerate(parts):
+            with self.subTest(question=anchor):
+                self.assertIn(f'<h1 id="{anchor}">', body)
+                self.assertEqual(body.count('<h1 '), 1)
+                self.assertEqual(body.count('<figure>'), 1)
+                self.assertEqual(body.count('src="plates/'), 1)
+                self.assertEqual(body.count('class="caption"'), 1)
+                self.assertNotIn('<h3', body)
+                expected = {}
+                if i:
+                    expected[ids[i - 1]] = 'prev'
+                if i + 1 < len(ids):
+                    expected[ids[i + 1]] = 'next'
+                self.assertEqual(dict(re.findall(r'href="#([^"]+)" rel="(prev|next)"', body)),
+                                 expected)
+        for name in ['worker.html', 'lesson-2.html', 'lesson-3.html']:
+            self.assertNotIn('class="question"', (self.out / name).read_text())
+
+    def test_question_pages_reject_missing_figures(self):
+        with self.assertRaisesRegex(ValueError, 'captioned illustration'):
+            storybook.question_pages('<h1 id="example">A question</h1><p>Plain text</p>')
+
+    def test_additional_breaks_keep_text_and_illustrations_together(self):
+        plate = '<p><img src="plate.png"></p><p class="caption">Caption</p>'
+        source = ('<h1 id="first">First</h1>' + plate + '<h3 id="next">Next</h3>'
+                  '<p>Look again.</p>' + plate + '<h3 id="detail">Detail</h3>')
+        pages = storybook.question_pages(source, ['next'])
+        self.assertEqual(pages.count('<section '), 2)
+        self.assertIn('<h1 id="next">Next</h1>', pages)
+        self.assertIn('<h2 id="detail">Detail</h2>', pages)
+        with self.assertRaisesRegex(ValueError, 'page break'):
+            storybook.question_pages(source, ['unknown'])
 
     def test_original_reading(self):
         page = (self.out / 'worker.html').read_text()
