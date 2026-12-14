@@ -10,7 +10,7 @@ Read [Why this book exists](../README.md#why-this-book-exists) before choosing a
 - Look for the insight that changes how the reader sees the subject. Let the evidence determine whether it’s surprising.
 - Check understanding with a fresh reader who sees only the illustration. Use recurring misunderstandings as evidence when proposing improvements to the production process.
 
-Before opening the map, recover what the engineer would tell a colleague when stepping in. Ask which part of that advice would still help on a different job. Turn that into the reader’s question. Then select the [engineering decision](../curriculum/map.csv), check the [inventory](../curriculum/audit.md) and [review the brief](skills/create-lesson/book.md). For each new or changed guide, maintain its inventory row alongside the guide. A source-coverage score alone cannot establish that an operator can perform the task.
+Before research for a book lesson, select the [engineering decision](../curriculum/map.csv), check the [inventory](../curriculum/audit.md) and [review the brief](skills/create-lesson/book.md). For each new or changed guide, maintain its inventory row alongside the guide. A source-coverage score alone cannot establish that an operator can perform the task.
 
 For lessons, use the [lesson workflow](skills/create-lesson/SKILL.md) and [review handoffs](skills/create-lesson/review.md). Look for an existing skill, agent or template before adding a new one. Keep upstream sources, revisions and licenses with the integration.
 

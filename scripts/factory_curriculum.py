@@ -37,17 +37,6 @@ def read_map(path=None):
     return targets
 
 
-# A short field note belongs to the existing brief. Keep the map as a check
-# on transfer, so it cannot silently choose the story for every lesson.
-PROMPTS = (
-    'Where did you step in, and what was at stake?',
-    'What did you know to look for, and how did it change your decision?',
-    'What could the next run do without you, and when should it ask?',
-    'What question would the engineer ask?',
-    'Why this belongs here',
-)
-
-
 def brief(code, targets=None):
     targets = targets or read_map()
     if code not in targets:
@@ -56,14 +45,14 @@ def brief(code, targets=None):
     inputs = [f"{item} · {targets[item]['artifact']}" for item in row['requires'].split()]
     lines = [f"# {code} · {row['question']}", row['chapter'],
              "Help a maintainer operate an engineering agent factory from an issue to an independently reviewed change.",
-             "Practice project · curriculum/project/ can supply the opening or a transfer check.",
+             "Project · Support ticket T-17 and its controls in curriculum/project/",
              "Bring · " + (' / '.join(inputs) or 'The starter application and the user report'),
              "Operator decision · " + row['decision'],
              "Produce · " + row['artifact'],
              "Demonstrate · " + row['check'],
              "Challenge · " + row['misconception'],
              "Research question · " + row['research'],
-             *("## " + prompt for prompt in PROMPTS)]
+             "## Why this belongs here"]
     return '\n\n'.join(lines) + '\n\n'
 
 
@@ -74,16 +63,12 @@ def check_brief(root):
         raise ValueError('Use a book brief from factory_curriculum.py --brief ID')
     code = header[1]
     targets = read_map()
-    prefix, _ = brief(code, targets).split('## ' + PROMPTS[0], 1)
-    if not text.startswith(prefix):
+    expected = brief(code, targets)
+    if not text.startswith(expected):
         raise ValueError(f'Stale or changed book target. Reconcile with factory_curriculum.py --brief {code}')
-    parts = re.split(r'^## (.+)$', text[len(prefix):], flags=re.M)
-    if parts[1:2*len(PROMPTS):2] != list(PROMPTS):
-        raise ValueError('Keep the field questions and reviewer rationale from the generated brief')
-    answers = [value.strip() for value in parts[2:2*len(PROMPTS)+1:2]]
-    if not all(answers):
-        raise ValueError('Complete the field note and reviewer rationale in brief.md')
-    return {**targets[code], 'reader_question': answers[3]}
+    if not text[len(expected):].strip():
+        raise ValueError('Add the book reviewer’s rationale and the existing material to reuse in brief.md')
+    return targets[code]
 
 
 def check_transfer(root, target):
@@ -95,9 +80,6 @@ def check_transfer(root, target):
     expectation = link.get('expectation')
     if expectation not in criteria:
         raise ValueError('Link the operator decision to a reserved application or changed-condition expectation')
-    why = link.get('why')
-    if why not in tests['evals'][0]['expectations']:
-        raise ValueError('Reserve an unaided explanation of why the engineer intervened')
     return expectation
 
 

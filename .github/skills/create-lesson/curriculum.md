@@ -1,6 +1,6 @@
 # From an explanation to a lesson
 
-First review [the engineering brief](book.md). Keep the engineer’s intervention, next job and project check in view. Include the cost of the missed judgment and the capability the next job should inherit in the learning goals. Separate the search reference from the current decision when only a subset changes the action.
+First review [the engineering brief](book.md). Keep one named operator decision and project check in view through this subject audit.
 
 Use [Gareth Manning’s coverage audit](references/education-agent-skills/coverage-audit.md) to compare two different inputs. The full explanation supplies requirements. The lesson supplies coverage. Use his [backwards design unit planner](references/education-agent-skills/backwards-design-unit-planner.md) to connect outcomes to evidence and teaching. The [pinned sources and terms](references/README.md) travel with the workflow. Use the adult reader and the chapter as the audience and scope.
 

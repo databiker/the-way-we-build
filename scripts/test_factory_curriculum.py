@@ -45,9 +45,6 @@ class BookTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'research question'):
             flow.inspect(self.root, 'question')
         question.write_text(self.targets['W2']['research'])
-        with self.assertRaisesRegex(ValueError, 'reader question'):
-            flow.inspect(self.root, 'question')
-        question.write_text(self.targets['W2']['research'] + '\n' + book.check_brief(self.root)['reader_question'])
         flow.inspect(self.root, 'question')
         self.assertEqual(flow.inspect(self.root)[0], 'research')
         path.write_text(path.read_text() + 'Changed scope')
@@ -77,30 +74,13 @@ class BookTest(unittest.TestCase):
         path.mkdir()
         tests = {'evals': [{'expectations': [text]} for text in ('explain', 'apply', 'change')]}
         for target, claim in [('W1', 'apply'), ('W2', 'explain'), ('W2', 'missing'), ('W2', 'apply')]:
-            tests['operator'] = {'target': target, 'expectation': claim, 'why': 'explain'}
+            tests['operator'] = {'target': target, 'expectation': claim}
             flow.write(path / 'evals.json', tests)
             if target == 'W2' and claim == 'apply':
                 self.assertEqual(book.check_transfer(self.root, self.targets['W2']), 'apply')
             else:
                 with self.assertRaises(ValueError):
                     book.check_transfer(self.root, self.targets['W2'])
-
-    def test_application_does_not_replace_unaided_purpose(self):
-        path = self.root / 'reviews'
-        path.mkdir()
-        for why in [None, 'apply', 'change']:
-            flow.write(path / 'evals.json', {
-                'operator': {'target': 'W2', 'expectation': 'apply', 'why': why},
-                'evals': [{'expectations': [t]} for t in ['explain', 'apply', 'change']]})
-            with self.assertRaisesRegex(ValueError, 'unaided'):
-                book.check_transfer(self.root, self.targets['W2'])
-
-    def test_rationale_alone_cannot_replace_field_note(self):
-        self.start()
-        path = self.root / 'brief.md'
-        path.write_text(path.read_text() + 'This topic matters.')
-        with self.assertRaisesRegex(ValueError, 'field note'):
-            flow.inspect(self.root, 'brief')
 
     def test_prerequisites_and_ids(self):
         path = self.root / 'map.csv'

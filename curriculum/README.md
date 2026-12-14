@@ -23,7 +23,7 @@ This is the proposed production order. The [four-section published catalog](../s
 | Chapter | Decisions in reading order | What passes to the next chapter |
 | --- | --- | --- |
 | 1 · The Operator | **O1** Reproduce the user’s problem. **O2** Divide the work among scanner, agent and maintainer. **O3** Decide whether it should recur. | An incident note, delegation boundaries and an initial measurement. |
-| 2 · The Worker | **W1** Investigate a match. **W2** Teach a worker where to look and trace a missing rule. **W3** Start a fresh session without inheriting a conclusion. | A list of candidate changes with source locations, evidence and unresolved questions. |
+| 2 · The Worker | **W1** Investigate a match. **W2** Locate a missing rule. **W3** Start a fresh session without inheriting a conclusion. | A list of candidate changes with source locations, evidence and unresolved questions. |
 | 3 · The Work | **T1** Scope the issue. **T2** Design a test that catches two different wrong fixes. **T3** Decide what would count as complete. | A work order with acceptance cases, non-goals and a review standard. |
 | 4 · The Workshop | **S1** Put instructions and checks where they will take effect. **S2** Restrict the destination and permitted operations. **S3** Reproduce a change from a clean copy. | A prepared branch, a repeatable command, a candidate patch and a receipt. |
 | 5 · The Factory | **F1** Select an eligible request. **F2** Hand off the exact revision for independent review. **F3** Recover after a write without duplicating it. | A reusable route from issue to reviewed change, with a record of what happened on retry. |
@@ -99,6 +99,6 @@ A high score on a context quiz cannot substitute for a working handoff. Independ
 
 1. **O1** opens on the misleading green check. Show the operator holding the change, reproducing the user’s problem and asking for evidence. [Opening brief](examples/O1.md).
 2. **O2 and W1** build on [Peli’s scanner and agent](../guides/when-does-matching-code-belong-together/). Use the actual scanner output and ask which functions may safely share a change. Establish O3’s baseline before unattended work.
-3. **W2** turns the earlier search experiment into optional supporting material. The reader gives a migration worker a way to find existing work, then investigates an overbroad change to a shipping label. [Engineering brief](examples/W2.md).
+3. **W2** turns the earlier search experiment into optional supporting material. The reader investigates why the agent changed a shipping label and chooses a justified repair. [Engineering brief](examples/W2.md).
 
 The [audit](audit.md) gives every existing page a destination. The [methods and licenses](../.github/skills/create-lesson/references/README.md#designing-the-engineering-field-guide) identify the original work. This curriculum adapts Gareth Manning’s educational materials for engineering and is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -71,10 +71,8 @@ def inspect(root, record=None):
             if stage == 'brief':
                 target = book.check_brief(root)
             if stage == 'question' and target:
-                questions = [(root / p).read_text() for p in paths]
-                for field, label in [('research', 'research question'), ('reader_question', 'reader question')]:
-                    if not any(target[field] in doc for doc in questions):
-                        raise ValueError('Carry the ' + label + ' forward from the book brief')
+                if not any(target['research'] in (root / p).read_text() for p in paths):
+                    raise ValueError('Anchor the research question in the selected book brief')
             if stage == 'curriculum':
                 curriculum.alignment(root, curriculum.inventory(root, flow))
                 if target:
@@ -141,11 +139,9 @@ def main():
             target = book.check_brief(root)
             criterion = book.check_transfer(root, target)
             grades = json.loads((root / 'reviews/grading.json').read_text())
-            why = json.loads((root / 'reviews/evals.json').read_text())['operator']['why']
-            for label, text in [('Unaided purpose', why), ('Application', criterion)]:
-                result = next(g for g in grades['expectations'] if g['text'] == text)
-                print(target['id'], label, 'demonstrated' if result['passed'] else 'not demonstrated',
-                      result['evidence'])
+            result = next(g for g in grades['expectations'] if g['text'] == criterion)
+            print(target['id'], 'demonstrated' if result['passed'] else 'not demonstrated',
+                  result['evidence'])
         if recording:
             checkpoints['review'] = inputs
             write(lock, checkpoints)
