@@ -10,6 +10,9 @@ Checked 13 December 2026. The photographed desktop app supplied the observation.
 - **J** · [Hugging Face, text generation](https://huggingface.co/docs/transformers/llm_tutorial), generation. A generated token extends the sequence for the next prediction. This is a conceptual description of ordinary autoregressive generation. Displayed words need not match token boundaries.
 - **K** · [GitHub, context management](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management), what counts toward context. Instructions, messages and returned results can contribute to the input on one call. Their presence doesn't guarantee their use.
 - **E** · [GitHub, the agent loop](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/agent-loop), model and tool interactions. A response can request an operation. The software around the model handles execution. The SDK illustrates the relationship without disclosing private app internals.
+- **R** · [GitHub Chat application card](https://docs.github.com/en/copilot/responsible-use/chat), training data and limitations. GitHub describes training on text and code, as well as the possibility of incorrect suggestions. This supports the general explanation without revealing any particular model’s training corpus.
+- **L** · [Google ML glossary, inference](https://developers.google.com/machine-learning/glossary#inference), LLM definition. Applying the trained model to produce a response is inference.
+- **V** · [Earlier view of activity details](../../before-i-type/research.md), observation F. A view can expose returned text. The conditional advice covers the case where a label is all the reader sees.
 
 ## Reading names and making choices
 

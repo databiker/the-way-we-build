@@ -28,4 +28,4 @@ To change the file, the agent needs a tool that can edit it and permission to us
 
 Now suppose the response says, “I’d change the wording.” That’s a suggestion. If it says, “I changed the wording,” I’d open the saved file and compare it with the original. A successful read still leaves the edit unconfirmed.
 
-So which part of this system came up with the idea to try again?
+The model can suggest trying again. What takes that suggestion, checks whether it’s allowed and actually calls the tool?

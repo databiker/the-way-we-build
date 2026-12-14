@@ -1,0 +1,1 @@
+After “You can,” the model could choose “change” or “open.” It picks “open,” then uses “You can open” to predict “the.” My takeaway is that each choice shapes what’s likely to come next, so the same opening can lead to different replies.

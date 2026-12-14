@@ -1,0 +1,7 @@
+Draw “One piece at a time” for a reader learning how a language model continues a reply. Show that a chosen piece becomes part of the input to the next prediction. Use a worked example that readers can follow at phone width.
+
+Assemble the figure in an editable 1122 × 1402 SVG. Use warm ivory #f8efda paper, forest #1d5549 headings, navy #182f49 type and brass arrows. Set all text in Liberation Serif. Center the title at 108 px. Link design/objects/model.png at its original aspect ratio in a 392 × 392 viewport at (65, 170). To its right set “The model uses each new piece of the reply to predict the next one.” in three lines at 59 px.
+
+Use one branching sequence with each successive reply starting at x = 84. Label “You can” as “Reply so far”. Under “Two possibilities”, take a dashed branch to “change” and a solid brass branch to “open”. Sweep a brass arrow from the chosen “open” to the same word in “You can open”. Label this line “New starting point”. Follow a second brass arrow to “the” under “Next possibility”. Curve down to the final “the” in “You can open the…”. Set the replies at 96 px bold and the labels at 48 px italic. Color the new addition forest green. Return earlier words to navy in the following line. Use the words as illustrative pieces. Omit token counts, probabilities, step numbers, panels and logos.
+
+Keep the editable source in work/01/01-prediction.svg. Render the full page to 01-prediction.png at 1122 × 1402 RGB with lossless compression. Inspect the result at 320 pixels wide.

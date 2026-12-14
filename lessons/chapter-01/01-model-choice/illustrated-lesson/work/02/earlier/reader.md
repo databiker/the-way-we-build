@@ -1,0 +1,1 @@
+GitHub Copilot is the app where I can choose among OpenAI’s GPT, Anthropic’s Claude, and Google’s Gemini families. If I see Haiku, Sonnet, or Opus in the menu, I’d recognize them as three different models in the same Claude family.

@@ -1,0 +1,12 @@
+{
+  "asset": "01-prediction.png",
+  "image": "2ad7dc7917c0ad7608d691daf6ed911412a094019cd6f263ac7bb87a135a0902",
+  "brief": "5571fc5400b0e6bd732091193ddb42eb4a2b4d3616ead2d6443646e3dda97204",
+  "reviews": {
+    "reader.md": "fae3acdbb0670358add493f543d02ff582682d0e1dab53289b9aac70c0a82743",
+    "critique.md": "0d454ce0fe93567c1e879d05d35ceee2484043c1f2450d3314f7ff1c6100b62a"
+  },
+  "alt": "After “You can”, two possible continuations are “change” and “open”. Choosing “open” makes “You can open” the new starting point for predicting “the”.",
+  "caption": "Follow “open” into the next line. The words illustrate the process. A word can span several tokens.",
+  "decision": "The isolated reader followed the selected word back into the next prediction. The critic could distinguish the two paths at phone width."
+}

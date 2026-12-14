@@ -4,11 +4,11 @@ I open the GitHub Copilot app and there is the name of a model below the empty b
 
 ## What makes it a large language model?
 
-LLM stands for large language model. The word large refers in part to the vast number of adjustable numerical values inside it, called parameters. During training, software repeatedly adjusts these values so the model gets better at predicting pieces of language from examples, including code. The resulting numbers and the calculations that use them are what let a model respond to a sentence it has never seen. [P, I, T]
+LLM stands for large language model. The word large refers in part to the vast number of adjustable numerical values inside it, called parameters. During training, software repeatedly adjusts these values so the model gets better at predicting pieces of language from examples, including code. The resulting numbers and the calculations that use them are what let a model respond to a sentence it has never seen. [P, I, T, R]
 
-When I use the trained model, it receives context, the material available for this particular response. My question may arrive along with instructions, earlier messages and results returned from files. Using a trained model to make a prediction is called inference. Supplying another line can change a reply without changing the learned parameters. [K, P]
+When I use the trained model, it receives context, the material available for this particular response. My question may arrive along with instructions, earlier messages and results returned from files. Using a trained model to make a prediction is called inference. Supplying another line can change a reply without changing the learned parameters. [K, P, L]
 
-For text generation, the model processes small pieces called tokens. A token might be a word, part of a word or punctuation. It estimates how likely different tokens are to come next given the input. A token is selected and added to the sequence. The next prediction can take account of that choice as well as the earlier material. Repeating the operation can generate paragraphs, code or a request for software to do something. A request to read a file and the successful result of that read are separate events. A plausible answer can be wrong. [I, T, J, E]
+For text generation, the model processes small pieces called tokens. A token might be a word, part of a word or punctuation. It estimates how likely different tokens are to come next given the input. A token is selected and added to the sequence. The next prediction can take account of that choice as well as the earlier material. Repeating the operation can generate paragraphs, code or a request for software to do something. A request to read a file and the successful result of that read are separate events. A plausible answer can be wrong. [I, T, J, E, R, V]
 
 ## Why are there so many names?
 

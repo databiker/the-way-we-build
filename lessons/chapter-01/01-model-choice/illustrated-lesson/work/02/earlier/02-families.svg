@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1122" height="1402" viewBox="0 0 1122 1402" role="img" aria-labelledby="title desc">
+  <title id="title">The names in the menu</title>
+  <desc id="desc">In an app such as GitHub Copilot, you might see OpenAI’s GPT family, Anthropic’s Claude family and Google’s Gemini family. Haiku, Sonnet and Opus are three members of the Claude family.</desc>
+  <defs>
+    <style>
+      text { font-family: "Liberation Serif", serif; text-anchor: middle; fill: #1b3349; }
+      .headline { fill: #1d5549; font-size: 94px; font-weight: bold; }
+      .level { fill: #85571d; font-size: 55px; font-style: italic; }
+      .name { font-size: 68px; font-weight: bold; }
+      .family { fill: #1d5549; font-weight: bold; font-size: 74px; }
+      .shaft { fill: none; stroke: #85571d; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+      .sheen { fill: none; stroke: #e0ad50; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <g id="pin">
+      <circle r="12" fill="#e0ad50" stroke="#85571d" stroke-width="4"/>
+      <circle r="5" fill="#85571d"/>
+    </g>
+    <g id="arrow" fill="#85571d">
+      <path d="M -14,-16 Q 0,-10 14,-16 L 0,9 Z"/>
+    </g>
+    <path id="app-fork" d="M 561,294 V 319 M 561,401 V 427 M 404,358 H 222 Q 193,358 193,387 V 427 M 718,358 H 900 Q 929,358 929,387 V 427"/>
+    <path id="pairs" d="M 193,522 V 654 M 561,522 V 548 M 561,626 V 654 M 929,522 V 654"/>
+    <path id="family-fork" d="M 561,771 V 803 M 561,888 V 928 M 302,845 H 222 Q 193,845 193,874 V 928 M 820,845 H 900 Q 929,845 929,874 V 928"/>
+    <image id="clockwork-model" xlink:href="../../../../../../design/objects/model.png"
+           width="272" height="272" preserveAspectRatio="xMidYMid meet"/>
+  </defs>
+  <rect id="ivory" width="1122" height="1402" fill="#f8efda"/>
+  <g id="menu">
+    <text class="headline" x="561" y="119">The names in the menu</text>
+    <text class="level" x="561" y="202">Example app</text>
+    <text class="name" x="561" y="282">GitHub Copilot</text>
+  </g>
+  <g id="developers" transform="translate(0 23)">
+    <use xlink:href="#app-fork" class="shaft"/>
+    <use xlink:href="#app-fork" class="sheen"/>
+    <use xlink:href="#pin" x="561" y="294"/>
+    <use xlink:href="#arrow" x="193" y="427"/>
+    <use xlink:href="#arrow" x="561" y="427"/>
+    <use xlink:href="#arrow" x="929" y="427"/>
+    <text class="level" x="561" y="375">Developers</text>
+    <text class="name" x="193" y="501">OpenAI</text>
+    <text class="name" x="561" y="501">Anthropic</text>
+    <text class="name" x="929" y="501">Google</text>
+  </g>
+  <g id="model-families" transform="translate(0 40)">
+    <use xlink:href="#pairs" class="shaft"/>
+    <use xlink:href="#pairs" class="sheen"/>
+    <use xlink:href="#pin" x="193" y="522"/>
+    <use xlink:href="#pin" x="561" y="522"/>
+    <use xlink:href="#pin" x="929" y="522"/>
+    <use xlink:href="#arrow" x="193" y="654"/>
+    <use xlink:href="#arrow" x="561" y="654"/>
+    <use xlink:href="#arrow" x="929" y="654"/>
+    <text class="level" x="561" y="604">Model families</text>
+    <text class="family" x="193" y="738">GPT</text>
+    <text class="family" x="561" y="738">Claude</text>
+    <text class="family" x="929" y="738">Gemini</text>
+  </g>
+  <g id="claude-members" transform="translate(0 40)">
+    <use xlink:href="#family-fork" class="shaft"/>
+    <use xlink:href="#family-fork" class="sheen"/>
+    <use xlink:href="#pin" x="561" y="771"/>
+    <use xlink:href="#arrow" x="193" y="928"/>
+    <use xlink:href="#arrow" x="561" y="928"/>
+    <use xlink:href="#arrow" x="929" y="928"/>
+    <text class="level" x="561" y="862">Three Claude models</text>
+    <g id="haiku">
+      <text class="name" x="193" y="1010">Haiku</text>
+      <use xlink:href="#clockwork-model" x="57" y="1043"/>
+    </g>
+    <g id="sonnet">
+      <text class="name" x="561" y="1010">Sonnet</text>
+      <use xlink:href="#clockwork-model" x="425" y="1043"/>
+    </g>
+    <g id="opus">
+      <text class="name" x="929" y="1010">Opus</text>
+      <use xlink:href="#clockwork-model" x="793" y="1043"/>
+    </g>
+  </g>
+</svg>

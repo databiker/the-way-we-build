@@ -1,0 +1,167 @@
+{
+  "expectations": [
+    {
+      "text": "Identifies GitHub Copilot as the app and the selected model as the trained system that generates a reply using learned patterns and the material supplied now.",
+      "passed": true,
+      "evidence": "illustrated-lesson/lesson-reader.md — The reader identifies GitHub as the app maker and says selecting Sonnet changes “which model I’m asking to write the reply.” The trained model uses the numbers it learned to predict from the question, its own words and “whatever else Copilot supplied.”"
+    },
+    {
+      "text": "Expands LLM as large language model and connects its size to its many adjustable numerical values.",
+      "passed": false,
+      "evidence": "illustrated-lesson/lesson-reader.md — The reader describes “a lot of numbers inside the model” that software adjusts. The answer never expands LLM or explains what “large” refers to."
+    },
+    {
+      "text": "Explains how training adjusts those values on examples to improve predictions, allowing the model to handle new wording.",
+      "passed": false,
+      "evidence": "illustrated-lesson/lesson-reader.md — Software “adjusts a lot of numbers inside the model as it practices predicting the next bit of text.” This describes training in part. The reader leaves out how practice on examples lets the model handle previously unseen wording."
+    },
+    {
+      "text": "Describes tokens as pieces of text and traces two steps of generation, estimating likely next pieces and using the selected piece as part of the input for the next prediction.",
+      "passed": true,
+      "evidence": "illustrated-lesson/lesson-reader.md — The reader calls tokens bits of text, explains how the model estimates what could come next, then traces “open” being selected and “You can open” becoming the input to the next prediction."
+    },
+    {
+      "text": "Gives a starting choice for a particular kind of work and justifies it by the difficulty or ease of checking that work.",
+      "passed": true,
+      "evidence": "illustrated-lesson/lesson-reader.md — The reader would “use a fast model to shorten a button label I can check immediately” and try deeper reasoning when two parts of a form could cause a double submission."
+    },
+    {
+      "text": "Pairs GPT with OpenAI, Claude with Anthropic and Gemini with Google.",
+      "passed": false,
+      "evidence": "reviews/application.md, Application — All three pairings are correct, but the reader explicitly says “I already knew the three company and family pairings.” The illustration confirms them without establishing new learning."
+    },
+    {
+      "text": "Explains that a family includes related versions or variants that can serve different needs and that developers use separate numbering schemes, so numbers cannot rank models across families.",
+      "passed": false,
+      "evidence": "reviews/application.md, Application — The reader locates Sonnet, Haiku and Opus in Claude, recognizes release numbers and rejects ranking across companies. The answer leaves out why variants can suit different needs and how developers set their own release numbers."
+    },
+    {
+      "text": "Distinguishes requesting a named model from letting Copilot choose through Auto.",
+      "passed": true,
+      "evidence": "reviews/application.md, Application — “Auto lets Copilot pick” is contrasted with “Even if I chose a model myself” when explaining how to check a particular reply."
+    },
+    {
+      "text": "Checks the details of this particular response for model attribution and explains that the menu cannot establish what file contents reached the model.",
+      "passed": false,
+      "evidence": "reviews/application.md, Application — The reader would check “the details on the particular reply” and leave an unidentified model unknown. They discuss the empty read separately but never explain the menu’s limits as evidence of file contents."
+    },
+    {
+      "text": "Recognizes that the read request produced no usable text and explains why a plausible Saturday suggestion can conflict with the actual note.",
+      "passed": true,
+      "evidence": "reviews/application.md, Application — The reader explains that “the note request supplied no cancellation text,” so Jo and Lee fit Saturday on availability alone. They identify the connection between the empty result and the repeated plausible suggestion as the lesson’s contribution."
+    },
+    {
+      "text": "Supplies the cancellation or gets the note successfully returned before relying on another answer, explaining why switching models alone cannot reliably recover a private fact.",
+      "passed": true,
+      "evidence": "reviews/application.md, Application — The reader would give the same model “Saturday is cancelled” alongside availability, subject to permission to share it. The reason is explicit. “Switching models would still leave the fact missing.”"
+    },
+    {
+      "text": "Predicts that the same trained model could now rule out Saturday because it makes predictions from the question plus the newly supplied line, without changing its learned values.",
+      "passed": false,
+      "evidence": "reviews/application.md, Application — The reader predicts Sunday after adding the cancellation and explains that the new fact “changes the context the model uses to generate its reply.” This answer leaves untested whether they understand that the learned values stay fixed."
+    },
+    {
+      "text": "With the closure already supplied and the same mistake recurring, tries a different model on the same facts and explains why combining the constraints now warrants that trial.",
+      "passed": true,
+      "evidence": "reviews/application.md, Changed condition — The reader explains that despite receiving the cancellation every time, the model “keeps choosing a day that the note rules out,” so they would try another model on “the same request, availability and note.” The reason for the trial is repeated failure to apply the closure when scheduling with both constraints available. The reader credits the last section for this distinction."
+    },
+    {
+      "text": "Checks the new answer against both the cancellation and individual availability, requiring Sunday with Jo and Kim.",
+      "passed": false,
+      "evidence": "reviews/application.md, Changed condition — The reader excludes Saturday, checks each person and correctly requires Jo and Kim on Sunday. They explicitly say “I already knew how to check the schedule,” so this correct check cannot establish what the lesson taught."
+    },
+    {
+      "text": "Distinguishes the rate from the charge for all tokens across attempts, including retries, and explains when a higher rate could pay off for a checked result.",
+      "passed": false,
+      "evidence": "reviews/application.md, Changed condition — The reader would count credits across attempts and pay more if the time saved justified it. They never distinguish the rate per token from the charge for all input and output tokens across those attempts."
+    },
+    {
+      "text": "Compares models on several familiar schedules, defining success in advance and keeping each schedule’s request, evidence, settings and check the same across models.",
+      "passed": false,
+      "evidence": "reviews/application.md, Changed condition — The reader proposes “a few jobs from a typical week” and gives a check for one schedule. Several familiar schedules are untested. The reader also identifies the need for the same inputs and grading rules as prior knowledge."
+    },
+    {
+      "text": "Weighs correct results, time, corrections and usage through an acceptable answer when choosing the weekly default.",
+      "passed": true,
+      "evidence": "reviews/application.md, Changed condition — The reader would record first-pass success, unresolved failures and “all the credits, elapsed time and hands-on corrections” needed to finish correctly, then use job frequency and weekly savings to decide when to use each model."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 9,
+    "total": 17,
+    "pass_rate": 0.470588
+  },
+  "phases": [
+    {
+      "eval_id": 1,
+      "source": "illustrated-lesson/lesson-reader.md",
+      "passed": 3,
+      "failed": 2,
+      "total": 5
+    },
+    {
+      "eval_id": 2,
+      "source": "reviews/application.md, Application",
+      "passed": 3,
+      "failed": 4,
+      "total": 7
+    },
+    {
+      "eval_id": 3,
+      "source": "reviews/application.md, Changed condition",
+      "passed": 2,
+      "failed": 3,
+      "total": 5
+    }
+  ],
+  "claims": [
+    {
+      "claim": "The reader’s account of the first picture follows its selected continuation.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "01-prediction.png shows “change” as an alternative and carries “open” into “You can open” before predicting “the.”"
+    },
+    {
+      "claim": "The middle branch of the menu illustration supports the reader’s interpretation of Sonnet.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "02-families.png links Anthropic to Claude and branches to Haiku, Sonnet and Opus."
+    },
+    {
+      "claim": "The reader locates the missing-fact advice at the bottom of the task illustration.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "03-choosing.png ends with “Missing a fact? Give it to the model first.”"
+    },
+    {
+      "claim": "A more expensive model would save enough work to justify its cost on these tasks.",
+      "type": "quality",
+      "verified": false,
+      "evidence": "The changed-condition answer treats this as a hypothesis. The reader proposes a comparison and reports no measured runs."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "The unaided reader still needs help identifying a deeper-reasoning model among unfamiliar names."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Checks the details of this particular response for model attribution and explains that the menu cannot establish what file contents reached the model.",
+        "reason": "The question asks who answered and supplies the read result. A reader can answer both parts without explaining what the menu alone establishes about files. Ask what evidence the selected name supplies about the note."
+      },
+      {
+        "assertion": "Compares models on several familiar schedules, defining success in advance and keeping each schedule’s request, evidence, settings and check the same across models.",
+        "reason": "The weekly comparison prompt leaves the type of work open, while this criterion requires several schedules. Specify a weekly scheduling job to distinguish an unsuitable test from a reasonable choice of mixed tasks."
+      },
+      {
+        "reason": "The reader reports uncertainty about choosing among unfamiliar names. A short menu with model descriptions would test whether they can apply the task categories to a concrete selection."
+      }
+    ],
+    "overall": "One simulated reader changed the intervention when the note began reaching the model. Several failures reflect incomplete elicitation or declared prior knowledge. This result cannot establish audience-wide effectiveness."
+  }
+}
