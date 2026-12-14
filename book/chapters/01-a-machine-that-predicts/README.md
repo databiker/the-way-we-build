@@ -74,7 +74,7 @@ The model is not the whole machine we interact with.
 
 An application can assemble information for the model to use. It can expose tools that read files, run programs and make changes. It can preserve the state of a task between calls. It can check what actually happened, decide whether to continue and stop when something is wrong.
 
-![The boundary between model generation and the engineered system: the model proposes an output or action; the runtime executes allowed actions, gathers evidence, and checks the result.](system.png)
+![The system supplies a goal and context. The model can answer directly or request a tool. The system checks permission before acting and records the result or denial. Check the answer, result or denial against the criteria. Accept when met, hold or escalate on failure or doubt, or safely retry with new evidence.](system.png)
 
 A model might propose a change to a piece of software. A tool can apply that change. A test can check specified behavior. The application can prevent deployment when the test fails.
 
