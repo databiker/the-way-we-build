@@ -30,5 +30,13 @@
   "visuals": {
     "visual-plan.md": "981e165c8b210f52ae7f4f69cfa5f4c085ea11bd2f33280536410b9529e9d1e1",
     "placement.json": "11b5fb7ae05d13810969139bb35d2f2eea12edb7c35d2a9e6d7fe842b29b09c8"
+  },
+  "review": {
+    "README.md": "b6a0252a1335ea6d9949428d9758cb7f6d3b6dd406fd40e1fc4b7bfcee274fb6",
+    "claims.csv": "6142831c58e73bc661cd156757b02d8f12617d37c872f71729150eb4f36cc518",
+    "evals.json": "c6cb96e8fcf110533f5d20dd8cf87c1b7ce877c7d79c22f9c3f2271f7be8bdeb",
+    "application.md": "b066af1cb2a68db6b88abab600329e2d5c890c65285c5deee406d1a007daf64a",
+    "grading.json": "ede62796f0d89f0f9f32e7a186d05d63e1a264403481fd99979dd404b2c8c33b",
+    "lesson-review.json": "85d28641a9f090c031a324ff64f48f1ca8b3461f449e98eb87a5ff86ef3b9b39"
   }
 }

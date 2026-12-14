@@ -1,0 +1,5 @@
+GitHub is where a team can keep project files, track changes and work together. GitHub Copilot is the AI assistant GitHub offers to help me understand code, write it and tackle tasks. I can use it alongside the code I’m editing or start with a question in the desktop app.
+
+What clicked for me is that I can ask Copilot about files on my computer without publishing them to GitHub. If I’m curious about when companies typically count an order, I can just ask in Copilot Chat. If I want to know whether our June report counts an order when it’s placed or when it ships, I’d start an agent session and choose the June folder under **Start session in**. That gives Copilot the files it needs to check how our report works.
+
+I could also choose a repository, which holds a project’s files and the history of changes that Git tracks. I can group related sessions in Projects and reopen a session later to see what we discussed. If the report has changed since then, I’d ask Copilot to check the files again before relying on the old answer.

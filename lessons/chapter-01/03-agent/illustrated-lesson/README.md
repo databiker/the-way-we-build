@@ -8,13 +8,13 @@ The programs it can call to do those jobs are called **tools**. One might list t
 
 You can talk to an agent through a chat box. So if two assistants both offer to fix a mistake, the question I’d ask is, *What can each one actually do here?*
 
+I put a short rule in a file for this chapter. For this check, we started one level up, in the folder that holds both May and June. Try to spot the difference between the name we looked for and the name we found.
+
 ![After June/rule.txt fails, a folder listing reveals rules.txt. Reading the corrected path returns the rule to count an order when it ships.](01-retry.png)
 
 *A failed read can tell the agent what to check next.*
 
 ## What happens when the first try fails?
-
-I put a short rule in a file for this chapter. Try to spot the difference between the name we looked for and the name we found.
 
 We looked for `June/rule.txt`. That means a file called `rule.txt` inside the June folder. The read failed. There was no file by that name. The file in the folder was called `rules.txt`. One extra **s**.
 

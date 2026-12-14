@@ -1,0 +1,3 @@
+I opened the GitHub Copilot app. Even with the message box empty, I can see which model will write the reply, that Interactive mode lets me go back and forth with Copilot as it works, and that its file tools can run on this computer. I’d check the folder path to see where it’s working and Tool permissions to find out when it’ll ask me first.
+
+Seeing my folder’s name doesn’t tell me whether Copilot has read my report. I’d look in the activity list for a successful read, check that the path points to my report, and see what text came back. If I see one line, I can confirm it read that line. I still don’t know whether it used that line in its answer.
