@@ -38,7 +38,7 @@ class StorybookTest(unittest.TestCase):
 
     def test_cover_and_lesson(self):
         page = (self.out / 'index.html').read_text()
-        topic = storybook.ROOT / json.loads(storybook.CONFIG.read_text())['topic']
+        topic = storybook.ROOT / json.loads(storybook.CONFIG.read_text())['opening']['topic']
         lesson = (topic / json.loads((topic / 'flow.json').read_text())['lesson'][0]).parent
         source = (lesson / 'illustrated-lesson/README.md').read_text()
         self.assertIn('href="contents.html"', page)
@@ -46,10 +46,29 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('href="#chapter"', page)
         self.assertIn(source.splitlines()[0][2:], page)
         self.assertNotIn('{{article}}', page)
+        self.assertIn('Part I · What happens when I hit Go?', page)
+        self.assertIn('Before I type anything', page)
+        self.assertIn('What exactly have I opened?', page)
+        self.assertIn('id="before-you-hit-go"', page)
+        self.assertIn('worker.html#lesson', page)
+        self.assertIn('issues/393', page)
+        self.assertIn('issues/424', page)
+        self.assertIn('id="retry"', page)
+        self.assertLess(page.index('<button id="preview"'), page.index('id="how-does-a-reply-turn-into-work"'))
+        self.assertEqual(page.count('src="art/places/workshop.webp"'), 1)
+        self.assertIn('Start session in', page)
+        self.assertLess(page.index('</article>'), page.index('Where do I look in Copilot?'))
+        self.assertNotIn('three-guest', page)
+        self.assertEqual(page.count('<p class="caption">'), 1)
+        self.assertIn('plates/opening/01-copilot.webp', Links(self.out / 'index.html').targets)
+
+    def test_original_reading(self):
+        page = (self.out / 'worker.html').read_text()
+        self.assertIn('href="index.html#lesson"', page)
         self.assertIn('id="three-questions-worth-asking"', page)
         self.assertEqual(page.count('<table>'), 2)
         self.assertIn('the three-guest rule reaches the model', page.lower())
-        plates = [url for url in Links(self.out / 'index.html').targets if url.startswith('plates/')]
+        plates = [url for url in Links(self.out / 'worker.html').targets if url.startswith('plates/')]
         self.assertEqual(len(plates), 3)
         for url in plates:
             with Image.open(self.out / url) as image:
@@ -57,9 +76,10 @@ class StorybookTest(unittest.TestCase):
                 image.load()
 
     def test_second_lesson(self):
-        first = self.out / 'index.html'
+        first = self.out / 'worker.html'
         second = self.out / 'lesson-2.html'
         self.assertIn('lesson-2.html#lesson', Links(first).targets)
+        self.assertIn('worker.html#lesson', Links(second).targets)
         self.assertIn('index.html#lesson', Links(second).targets)
         self.assertIn('contents.html', Links(second).targets)
         page = second.read_text()
@@ -103,7 +123,7 @@ class StorybookTest(unittest.TestCase):
     def test_stale_second_lesson_blocks_chapter(self):
         import subprocess
         stale = self.out.parent / 'second-stale'
-        checks = [None, subprocess.CalledProcessError(1, 'check')]
+        checks = [None, None, subprocess.CalledProcessError(1, 'check')]
         with patch.object(storybook.subprocess, 'run', side_effect=checks):
             with self.assertRaises(subprocess.CalledProcessError):
                 storybook.render(stale)

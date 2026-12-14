@@ -25,29 +25,60 @@ def export(source, target, size):
 
 def render(out, library=False, config=CONFIG):
     book = json.loads(config.read_text(encoding='utf-8'))
-    lessons = [book, *book.get('following_lessons', [])]
-    pages = [_lesson(out, lesson, number)
-             for number, lesson in enumerate(lessons, 1)]
+    reading = [book, *book.get('following_lessons', [])]
+    opening = book.get('opening')
+    lessons = [*([opening] if opening else []), *reading]
+    start = 0 if opening else 1
+    pages = {n: _lesson(out, lesson, n) for n, lesson in enumerate(lessons, start)}
     template = (ROOT / 'site/storybook.html').read_text(encoding='utf-8')
-    for number, (title, article) in enumerate(pages, 1):
+    for number, (title, article) in pages.items():
         links = []
-        for other in (number - 1, number + 1):
-            if 1 <= other <= len(pages):
-                label = f'‹ Lesson {other}' if other < number else f'Lesson {other} ›'
-                heading = escape(pages[other - 1][0])
-                links.append(f'<a href="{_page(other)}#lesson">{label} · {heading}</a>')
-        fields = dict(title=escape(title), chapter=escape(book['chapter']),
-                      number=escape(book['number']), article=article,
-                      ending=('<p class="endnote">You’ve reached the last available lesson '
-                              'in this chapter.</p>' if number == len(pages) else ''),
-                      lesson_number=str(number), adjacent=''.join(links),
+        is_opening = number == 0
+        details = opening if is_opening else book
+        help_text = ''
+        if details.get('lookup'):
+            source = (ROOT / details['topic'] / details['lookup']).read_text(encoding='utf-8')
+            question, note = source.strip().split('\n', 1)
+            help_text = ('<details class="lookup"><summary>'
+                         + escape(question.removeprefix('# ')) + '</summary>'
+                         + markdown.markdown(note.strip()) + '</details>')
+        if is_opening:
+            links.append('<a href="https://github.com/databiker/the-way-we-build/issues/393">'
+                         'Part I · Five chapters on GitHub</a>')
+            links.append('<a href="worker.html#lesson">Further reading · '
+                         + escape(pages[1][0]) + '</a>')
+        else:
+            if opening:
+                links.append('<a href="index.html#lesson">‹ Back to Part I</a>')
+            for other in (number - 1, number + 1):
+                if 1 <= other <= len(reading):
+                    label = f'‹ Lesson {other}' if other < number else f'Lesson {other} ›'
+                    heading = escape(pages[other][0])
+                    links.append(f'<a href="{_page(other, opening)}#lesson">{label} · {heading}</a>')
+        ending = ''
+        if is_opening:
+            ending = ('<p class="endnote"><a href="https://github.com/databiker/the-way-we-build/issues/424">'
+                      'Chapter 2 · I hit Go · Opening question on GitHub</a></p>')
+        elif number == len(reading):
+            ending = '<p class="endnote">You’ve reached the last available lesson in this chapter.</p>'
+        fields = dict(title=escape(title), chapter=escape(details['chapter']),
+                      number=escape(details.get('label', 'Chapter ' + details['number'])),
+                      short_title=escape(details.get('short_title', details['chapter'])),
+                      subtitle=escape(details.get('subtitle', 'A field guide to engineering work with AI')),
+                      article=article, help=help_text,
+                      ending=ending,
+                      lesson_number=str(number or 1), adjacent=''.join(links),
                       library='<a href="contents.html">All guides</a>' if library else '')
         html = re.sub(r'{{(\w+)}}', lambda m: fields[m[1]], template)
-        (out / _page(number)).write_text(html, encoding='utf-8')
+        (out / _page(number, opening)).write_text(html, encoding='utf-8')
 
 
-def _page(number):
-    return 'index.html' if number == 1 else f'lesson-{number}.html'
+def _page(number, opening):
+    if number == 0:
+        return 'index.html'
+    if number == 1:
+        return 'worker.html' if opening else 'index.html'
+    return f'lesson-{number}.html'
 
 
 def _lesson(out, book, number):
@@ -69,7 +100,8 @@ def _lesson(out, book, number):
         if not re.fullmatch(r'[\w-]+\.png', name):
             raise ValueError('Expected a local reviewed illustration ' + name)
         images.append(hashlib.sha256((folder / name).read_bytes()).hexdigest())
-        directory = 'plates/' if number == 1 else f'plates/lesson-{number}/'
+        directory = 'plates/opening/' if number == 0 else (
+            'plates/' if number == 1 else f'plates/lesson-{number}/')
         path = directory + Path(name).stem + '.webp'
         w, h = export(folder / name, out / path, 2400)
         return f' loading="lazy" width="{w}" height="{h}" src="{path}"'
@@ -110,7 +142,12 @@ def _lesson(out, book, number):
     if not 0 < lead < len(opening):
         raise ValueError('Place the workshop within the opening paragraphs')
     offset = len('</p>'.join(opening[:lead])) + len('</p>')
-    article = article[:offset] + art('places/workshop', 'workshop') + article[offset:]
+    workshop = art('places/workshop', 'workshop')
+    if book.get('preview') and images:
+        insert = '<button id="preview" hidden>' + escape(book['preview']) + '</button>'
+    else:
+        insert = workshop
+    article = article[:offset] + insert + article[offset:]
     for path in ('places/factory', 'characters/robot'):
         art(path, '')
     return title, article

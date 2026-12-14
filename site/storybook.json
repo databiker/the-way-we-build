@@ -1,4 +1,21 @@
 {
+  "opening": {
+    "topic": "lessons/before-i-type",
+    "lookup": "where-to-look.md",
+    "chapter": "Before I type anything",
+    "number": "I",
+    "label": "Part I · Chapter 1 · GitHub Copilot",
+    "short_title": "Chapter 1",
+    "subtitle": "Part I · What happens when I hit Go?",
+    "opening_paragraphs": 2,
+    "preview": "See the controls in GitHub Copilot",
+    "art": {
+      "How does a reply turn into work?": "objects/model",
+      "Who picked all this?": "characters/operator-thinking",
+      "Before you hit Go": "characters/owl-shelf-curious"
+    }
+  },
+  "label": "Further reading",
   "topic": "experiments/context-engineering",
   "chapter": "The Worker",
   "number": "I",
