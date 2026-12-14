@@ -1,0 +1,11 @@
+{
+  "method": "research-atlas",
+  "skill": "https://github.com/databiker/the-way-we-build/tree/6f8b76c072944ba93bf4ca9e937b8b3d338ee0af/.github/skills/research-atlas-v2-1",
+  "skill_sha256": "f43418d6bf4cde78a104d25c9fdea9170143040580e137a923c33cd3e8455bcd",
+  "as_of": "2026-12-14",
+  "brief_sha256": "19a00a73c7bf7356f9611948b1fa24e160ccaebf7bfc725dc0d32cbc5171cd92",
+  "outcome": "complete",
+  "limit": "",
+  "report_sha256": "9ce61d3771e6cfbb6a36d10579257f8d351ccf83fd47d94e407a078ab177f2b6",
+  "log_sha256": "15122f109b51b64f04ebce420390803c067b7cfc4ed13e2b975934f09724d1a1"
+}

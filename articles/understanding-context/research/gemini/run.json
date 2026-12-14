@@ -1,0 +1,11 @@
+{
+  "method": "gemini",
+  "skill": "https://github.com/databiker/the-way-we-build/tree/86fd306a84628a9e3766ff938a67ae564dca2d22/.github/skills/deep-research",
+  "skill_sha256": "8a6281487e06c65348a51eb0862b1f1782c8355cf1ceece096350f66acd86b8e",
+  "as_of": "2026-12-14",
+  "brief_sha256": "19a00a73c7bf7356f9611948b1fa24e160ccaebf7bfc725dc0d32cbc5171cd92",
+  "outcome": "complete",
+  "limit": "",
+  "report_sha256": "497e87bf3878002f003be9732040168f23135b7304abf346daa14b4d14b4826a",
+  "log_sha256": "fb81561df98baaa10deef3b0590c35678884ef96357073e6287a34286d59e920"
+}

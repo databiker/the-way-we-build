@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 
+import article_research
+
 
 STAGES = ('research', 'synthesis', 'writing', 'technical-review',
           'illustration', 'reader-evaluation', 'publication')
@@ -90,6 +92,8 @@ def revision(root, stage):
         references = re.findall(r'^Questions · (.+)$', page, re.M)
         found = set(re.findall(r'#(\d+)\b', ' '.join(references)))
         require(found == ids, f'Check original questions in {stage}: {sorted(found ^ ids)}')
+    if stage == 'research':
+        article_research.verify(root)
     if stage == 'writing':
         require(plain(page).strip(), 'The explanation cannot consist entirely of examples')
     if stage == 'technical-review':
@@ -209,6 +213,10 @@ def main():
     print(f'{len(source_ids(root))} source questions')
     for row in rows:
         print(row['stage'], REPO + str(row['issue']), 'accepted' if row['accepted'] else 'pending')
+    if rows:
+        for method in article_research.verify(root):
+            receipt = json.loads(read(root / 'research' / method / 'run.json'))
+            print(method, 'limited', receipt['limit'])
     print(stage or 'complete', state)
     if stage:
         print(root / stage / 'README.md')

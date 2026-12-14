@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import article_flow as flow
+from test_article_research import research_fixture
 
 
 class ArticleTest(unittest.TestCase):
@@ -16,6 +17,7 @@ class ArticleTest(unittest.TestCase):
                                    f'## [#431]({flow.REPO}431) When does more room help?')
         for stage in flow.STAGES:
             self.write(stage + '/README.md', 'Questions · #396 #431\nEvidence')
+        research_fixture(self.root)
         self.write('writing/README.md', 'Change the tools.\n<!-- example -->\nRead June.\n'
                                         '<!-- /example -->\nCompare two budgets.')
         self.coverage = [dict(issue=396, status='answered', quote='Change the tools.', reason='Control'),
@@ -81,6 +83,12 @@ class ArticleTest(unittest.TestCase):
         self.write('research/trace.txt', 'edited')
         with self.assertRaisesRegex(ValueError, 'Rework research'):
             flow.check_articles(self.root.parent)
+
+    def test_question_references_alone_cannot_submit_research(self):
+        (self.root / 'research/gemini/run.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing gemini'):
+            self.submit('research')
+        self.assertFalse(flow.records(self.root))
 
     def test_missing_question(self):
         self.write('research/README.md', 'Questions · #431')

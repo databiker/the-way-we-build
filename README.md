@@ -13,7 +13,7 @@ We explain how AI systems work and the choices engineers can make. Look inside o
 
 ## Produce an article
 
-Start with the original GitHub questions. Group related questions when one explanation can answer them. [The article workflow](.github/skills/create-article/SKILL.md) moves through research, synthesis, writing, technical review, illustration, reader evaluation and publication preparation. Each submission waits for a decision. The original questions and requested comparisons stay visible through review.
+Start with the original GitHub questions. Group related questions when one explanation can answer them. [The article workflow](.github/skills/create-article/SKILL.md) moves through research, synthesis, writing, technical review, illustration, reader evaluation and publication preparation. Research begins with [four independent investigations](.github/skills/create-article/research.md). Review their original findings and limits separately before synthesis. Each submission waits for a decision. The original questions and requested comparisons stay visible through review.
 
 ## Optional practice in Copilot
 
