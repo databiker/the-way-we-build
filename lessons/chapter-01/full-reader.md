@@ -1,23 +1,21 @@
-## What question does this chapter answer?
+# What did I take away?
 
-When I ask Copilot about our own work, how does it get from that empty box to an answer I can check against our files?
+When I choose a model in Copilot, what am I handing over to it, and how can I tell whether the answer I get is about my files?
 
-## How I’d walk a colleague through it
+## How I’d explain it to a colleague
 
-Look under the box first. Copilot is the app. You can choose which model generates the reply, how you’ll work together and where the file tools can run. You could have all three set up and still have no evidence that anything has opened your report.
+Watch what happens to “open” in the first picture. A moment ago it was one of several possible words. Now it’s part of the sentence the model has to continue. Training gave the model practice making those predictions. When I ask a question, it draws on what it learned and whatever information it has this time. That’s why giving it a missing line from a file can change the answer immediately.
 
-Now put the word *our* into the question. I’d happily ask in chat how companies usually count orders. To find out what our June report says, I’d start a session in the local June folder. I can do that without publishing the folder to GitHub.
+That makes the menu easier to think about. I can stay in Copilot and switch who made the model, or pick a different member of the same family. I’d start with Auto for everyday work, try a quick model for an edit I can easily check, and try deeper reasoning if I need to reconcile several reports. I’d count the time and credits spent on retries and corrections when deciding which worked best.
 
-Watch what happens if the agent looks for `rule.txt` and comes up empty. It can list the folder, spot the extra **s** in `rules.txt` and try again. That little spelling mistake helped me see what an agent does. The result of one step gives it a reason to take the next one.
+Then we’re back at the empty box. The neighboring controls tell me how we’ll work together and where tools can run. None of them tells me what’s been read. I could ask a general question about orders in chat. The word *our* in “our June report” changes the job. Now I want a session in the right local folder. I can do that without publishing it to GitHub.
 
-Then the chapter slows that sequence down. The model can ask for a file and use the words it gets back. The line about shipping gives the same model something specific to go on. How does it get that line? Copilot’s harness tells the model which tools are available, checks whether a request can go ahead, calls the tool and can pass the result back. The tool opens the file. If I declined the request, there’s no point hunting for a typo yet.
-
-Back at the empty box, I finally see why the folder matters so much. A read could succeed, the quote could be accurate, and I could still give you the wrong answer about June. May has a file with exactly the same name.
+The missing “s” showed me what an agent adds. It can learn from a failed read, list the folder and try the spelling it found. The harness diagram slows down one of those attempts. The model asks for a read, the harness checks permission, a tool opens the file if allowed, and the harness can bring the result back to the model. If I declined the read, trying another spelling won’t help.
 
 ## What I’d do differently
 
-I’d check where the tools will run, which copy of June I’ve selected and when the tools need my approval. I’d ask for the exact wording and its location. Then I’d check the successful read in the activity list and compare the reply with the text it returned. Under June’s written rule, an order placed May 31 and shipped June 2 counts in June. If you asked whether the report actually counted it that way, I’d still need to check the report.
+I’d check the environment, working copy, folder and tool permissions before sending the question. I’d switch from May to June and ask for the exact rule and its location. Then I’d look in the activity for the path and the words the tool returned, and compare the answer with them. A successful read of May’s `rules.txt` could give me a perfectly convincing answer for the wrong month. Under June’s shipping rule, the order counts on June 2. That’s a check I can do myself.
 
-## Where I lost the thread
+## Where I paused
 
-I paused when we picked June and then started looking for `June/rule.txt`. I had to go back to the sentence about moving up a level. The later example of accidentally looking for a second June folder inside the first made it click. If I’m already in June, I’d ask for `rules.txt`.
+I briefly thought we’d started a new lesson when we got back to “What exactly have I opened?” The first stretch had already answered the model question, and I didn’t yet see why we were going back to the app. The switch from a general question to *our* report pulled it together for me. I also had to picture the folders twice. We choose June for our session, then start one level higher for the missing-letter example. The later warning about accidentally looking inside `June/June` made that switch click.

@@ -1,0 +1,20 @@
+## 2. The names in the menu
+
+**Purpose** — Connect three companies to their families in one app, then let the eye follow one family into several choices.
+
+**Material** — Inside GitHub Copilot a reader might see models from OpenAI (GPT), Anthropic (Claude) and Google (Gemini). Show the relationship between developer and family for all three. Follow just Claude into Haiku, Sonnet and Opus. Label what each level represents. No scores, version numbers, claims about a specific account or rankings. Let the reader see the difference between a family and one of its members.
+
+**Design** — Portrait 1122 × 1402. Warm ivory #f8efda paper, Liberation Serif, deep forest #1d5549 and navy ink, brass details. Keep editable vector lettering, large enough to read at 320px width, original book art at its proper aspect ratio and generous spacing. Prefer one connected explanatory picture. No printed page or chapter number. Avoid brand logos, repeated panels, badges and invented app screens. Use an approved character or object as part of the illustration. Make the relationships and labels legible without the prose.
+
+**Filename** — `02-families.png`
+
+Production instructions for the editable illustration
+Use precise SVG assembly. This is a figure for the illustrated lesson on choosing a model. Make the names easy for a newcomer to remember by drawing a family tree. A reader should be able to match each family to its developer and trace three individual model names to Claude.
+
+Use one 1122 × 1402 sheet of #f8efda, without a frame. Set all text as live Liberation Serif. Center the 94 px bold title “The names in the menu” in #1d5549. Put “Example app” above “GitHub Copilot”. Use 55 px italic #85571d for each level label and 68 px bold #1b3349 for the app, developers and individual models. Emphasize the family names with 74 px bold #1d5549.
+
+Center the three columns at x = 193, 561 and 929. From the app, branch at “Model developers” to OpenAI, Anthropic and Google. Connect each straight down to the corresponding entry in “Model families”, respectively GPT, Claude and Gemini. Only the middle family branches again. Under “Three Claude variants” put Haiku, Sonnet and Opus from left to right. Leave the horizontal branches open between x = 335 and 787 for “Model developers” and between x = 285 and 837 for “Three Claude variants”. For the connectors, draw 8 px brass lines with a 3 px gold highlight, circular pins and downward arrowheads.
+
+Use the original transparent design/objects/model.png at revision a53776e28e0f4952536661adbc626bc4d1a9381e. Link it once in the SVG at ../../../../../../design/objects/model.png and reuse it below all three model names at the same 272 × 272 size. Keep the original proportions, colors and transparency. Do not add UI, rankings, versions, logos or a page number.
+
+Export the full SVG page as a 1122 × 1402 RGB PNG using Inkscape. Check the result at 320 pixels wide. Optimize the PNG losslessly and compare the decoded RGB pixels before and after compression. See references.md for exact reproduction commands.

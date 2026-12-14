@@ -1,0 +1,12 @@
+{
+  "asset": "02-families.png",
+  "image": "55bd8884667e03eadeeee6bfaf6b9cbb5ae1ca489bade68f5b9212032e0149a8",
+  "brief": "85df7c5f9093477a9cd8852198e11665c8d36ae72963ccf8b1bde867218c9942",
+  "reviews": {
+    "reader.md": "1bf2c772393560e89a42bd6fb78e8d1c24e2b6c10cb3e6c783c722ea140d13f3",
+    "critique.md": "b0ed6d232ece30e6a636ca8d233723f2ba0e751f9c3d83ce5d19f8a52fe02888"
+  },
+  "alt": "GitHub Copilot can offer OpenAI’s GPT, Anthropic’s Claude and Google’s Gemini. Haiku, Sonnet and Opus all belong to Claude.",
+  "caption": "Follow the middle line. One developer, Anthropic, offers several choices in the Claude family.",
+  "decision": "The fresh reader mapped the three companies and their models and identified all three Claude variants. A second critique confirmed the revised labels at mobile width."
+}

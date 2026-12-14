@@ -58,8 +58,8 @@ def render(out, library=False, config=CONFIG):
                     links.append(f'<a href="{_page(other, opening)}#lesson">{label} · {heading}</a>')
         ending = ''
         if is_opening:
-            ending = ('<p class="endnote"><a href="https://github.com/databiker/the-way-we-build/issues/424">'
-                      'Chapter 2 · I hit Go · Opening question on GitHub</a></p>')
+            ending = ('<p class="endnote"><a class="continue" href="https://github.com/databiker/the-way-we-build/issues/424">'
+                      '<small>Opening question on GitHub ↗</small>Chapter 2 · I hit Go</a></p>')
         elif number == len(reading):
             ending = '<p class="endnote">You’ve reached the last available lesson in this chapter.</p>'
         fields = dict(title=escape(title), chapter=escape(details['chapter']),
@@ -82,6 +82,51 @@ def _page(number, opening):
     if number == 1:
         return 'worker.html' if opening else 'index.html'
     return f'lesson-{number}.html'
+
+
+def question_pages(article, breaks=(), notes=None):
+    """Keep the reviewed order and original fragment IDs, with one question per turn."""
+    for anchor in breaks:
+        match = re.compile(r'<h3 id="' + re.escape(anchor) + r'">(.+?)</h3>')
+        article, count = match.subn(lambda m: f'<h2 id="{anchor}">{m[1]}</h2>', article)
+        if count != 1:
+            raise ValueError('Missing or ambiguous page break at ' + anchor)
+    chunks = re.split(r'(?=<h[12] id=")', article)
+    if chunks.pop(0).strip() or not chunks:
+        raise ValueError('The chapter must begin with a question')
+    pages = []
+    for chunk in chunks:
+        head = re.match(r'<h[12] id="([^"]+)">(.+?)</h[12]>', chunk)
+        figure = re.search(r'<p><img [^>]+></p>\s*<p class="caption">.*?</p>', chunk)
+        if not head or not figure or chunk.count('<img ') != 1:
+            raise ValueError('Each question needs a heading and one captioned illustration')
+        anchor, title = head.groups()
+        intro = re.sub(r'<(/?)h3\b', r'<\1h2', chunk[head.end():figure.start()].strip())
+        follow = chunk[figure.end():].strip()
+        follow = re.sub(r'<(/?)h3\b', r'<\1h2', follow)
+        pages.append((anchor, title, intro, figure[0], follow))
+
+    def turn(index, step):
+        if not 0 <= index + step < len(pages):
+            return ''
+        anchor, name = pages[index + step][:2]
+        rel, label = ('prev', '‹ Previous') if step < 0 else ('next', 'Next ›')
+        return f'<a href="#{anchor}" rel="{rel}"><small>{label}</small>{name}</a>'
+
+    # Keep optional reading aids separate from the reviewed lesson and caption.
+    notes = dict(notes or {})
+    blocks = []
+    for i, (anchor, title, intro, figure, follow) in enumerate(pages):
+        note = notes.pop(anchor, '')
+        aid = (f'<aside class="page-note">{markdown.markdown(note)}</aside>' if note else '')
+        blocks.append(
+            f'<section class="question" aria-labelledby="{anchor}">\n'
+            f'<div class="intro"><h1 id="{anchor}">{title}</h1>\n{intro}</div>\n'
+            f'<figure>{figure}{aid}</figure>\n<div class="follow">{follow}</div>\n'
+            f'<div class="turns">{turn(i, -1)}{turn(i, 1)}</div>\n</section>')
+    if notes:
+        raise ValueError('Unknown page for reading aid ' + ', '.join(notes))
+    return '\n'.join(blocks)
 
 
 def _lesson(out, book, number):
@@ -147,12 +192,8 @@ def _lesson(out, book, number):
             return '<div class="divider" aria-hidden="true">✽</div>' + match[0]
         return art(path, 'vignette ' + Path(path).name) + match[0]
 
-    tags = 'h2' if figures is not None else 'h[23]'
-    article = re.sub(r'<(' + tags + r')[^>]*>(.*?)</\1>', decorate, article)
-    if figures is not None:
-        # The first question is the article title. Its own subhead follows an h1.
-        article = re.sub(r'<h3 (id="[^"]+")>(.*?)</h3>',
-                         r'<h2 class="opening-subhead" \1>\2</h2>', article, count=1)
+    if figures is None:
+        article = re.sub(r'<(h[23])[^>]*>(.*?)</\1>', decorate, article)
     if headings:
         raise ValueError('Update artwork for renamed headings ' + str(list(headings)))
     lead = book.get('opening_paragraphs', 1)
@@ -166,6 +207,8 @@ def _lesson(out, book, number):
     else:
         insert = workshop
     article = article[:offset] + insert + article[offset:]
+    if figures is not None:
+        article = question_pages(article, book.get("page_breaks", ()), book.get("page_notes"))
     for path in ('places/factory', 'characters/robot'):
         art(path, '')
     return title, article

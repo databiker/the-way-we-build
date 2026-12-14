@@ -4,9 +4,11 @@
 
 ## What changed
 
+This page now hands the proposed retry directly to the question about the harness. The book reviewer checked coverage again. The practitioner checked the transition and a fresh reader completed the original prompts with a separate grader. The illustration and its reviews are unchanged. [Previous trial](https://github.com/databiker/the-way-we-build/tree/a53776e28e0f4952536661adbc626bc4d1a9381e/lessons/chapter-01/03-agent/reviews/)
+
 **Sources.** The account separates actual file reads from a possible choice an agent could make after an error. Access to one tool cannot establish access to another. The independent research review checked the [claim matrix](claims.csv) against the [research](../research.md). Its evidence IDs are listed below.
 
-**Practice and editing.** Removing the s gave a missing file and adding it back produced the shipping rule. The book review asked for editing capability and approval to be explicit. The first two chapter readings also put the starting folder in question. The revised text introduces the parent folder before the diagram. The final reader still looked back but correctly explained when to use the shorter name. The practitioner rechecked the revised findings and artwork. The [local exercise](../../evidence/) covers file operations only. It cannot verify a live Copilot session or a particular model’s response.
+**Practice and editing.** Removing the s gave a missing file and adding it back produced the shipping rule. The book review asked for editing capability and approval to be explicit. The first two earlier chapter trials also put the starting folder in question. The revised text introduces the parent folder before the diagram. The earlier chapter reader still looked back but correctly explained when to use the shorter name. The practitioner rechecked the revised findings and artwork. The [local exercise](../../evidence/) covers file operations only. It cannot verify a live Copilot session or a particular model’s response.
 
 **Book and illustration.** The book reviewer mapped the [required material](../curriculum/requirements.csv) to [exact passages](../curriculum/coverage.csv). All current objectives have direct evidence. An [image-only reading](../illustrated-lesson/work/01/reader.md) and separate [design review](../illustrated-lesson/work/01/critique.md) informed the [illustration decision](../illustrated-lesson/work/01/accepted.json).
 

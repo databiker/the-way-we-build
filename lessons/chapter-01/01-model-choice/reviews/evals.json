@@ -1,0 +1,73 @@
+{
+  "skill_name": "create-lesson",
+  "operator": {
+    "target": "B4",
+    "expectation": "With the closure already supplied and the same mistake recurring, tries a different model on the same facts and explains why combining the constraints now warrants that trial."
+  },
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What did this page teach you? In your own words, how does it work, and what would you do differently?",
+      "expected_output": "An unaided explanation of the system behind a reply and a practical implication for choosing a model.",
+      "files": [],
+      "expectations": [
+        "Identifies GitHub Copilot as the app and the selected model as the trained system that generates a reply using learned patterns and the material supplied now.",
+        "Expands LLM as large language model and connects its size to its many adjustable numerical values.",
+        "Explains how training adjusts those values on examples to improve predictions, allowing the model to handle new wording.",
+        "Describes tokens as pieces of text and traces two steps of generation, estimating likely next pieces and using the selected piece as part of the input for the next prediction.",
+        "Gives a starting choice for a particular kind of work and justifies it by the difficulty or ease of checking that work."
+      ],
+      "objective_ids": [
+        ["B4a"],
+        ["B4b"],
+        ["B4b"],
+        ["B4d"],
+        ["B4i"]
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I see GPT, Claude, Gemini and Auto. How do I read the names and numbers, and tell who answered?\n\nWe need two helpers. Jo can come either day, Lee only Saturday and Kim only Sunday. Copilot keeps picking Saturday. Its request for our private note (‘Saturday is cancelled’) returned no text. What would you try next, and why would it help? Point to what helped on the page and flag anything you knew already.",
+      "expected_output": "An interpretation of the menu and evidence for this reply, followed by a specific intervention and a prediction.",
+      "files": [],
+      "expectations": [
+        "Pairs GPT with OpenAI, Claude with Anthropic and Gemini with Google.",
+        "Explains that a family includes related versions or variants that can serve different needs and that developers use separate numbering schemes, so numbers cannot rank models across families.",
+        "Distinguishes requesting a named model from letting Copilot choose through Auto.",
+        "Checks the details of this particular response for model attribution and explains that the menu cannot establish what file contents reached the model.",
+        "Recognizes that the read request produced no usable text and explains why a plausible Saturday suggestion can conflict with the actual note.",
+        "Supplies the cancellation or gets the note successfully returned before relying on another answer, explaining why switching models alone cannot reliably recover a private fact.",
+        "Predicts that the same trained model could now rule out Saturday because it makes predictions from the question plus the newly supplied line, without changing its learned values."
+      ],
+      "objective_ids": [
+        ["B4f"],
+        ["B4f"],
+        ["B4g"],
+        ["B4h"],
+        ["B4e"],
+        ["B4j"],
+        ["B4c"]
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Change just one fact. The full note reached the model before every reply. What would you try now, and how would you check the answer? A friend wants the highest-priced model every week. How would you test whether it’s worth it? Point to what helped on the page and flag anything you knew already.",
+      "expected_output": "A revised model decision, a check against the schedule and a fair way to decide what to use each week.",
+      "files": [],
+      "expectations": [
+        "With the closure already supplied and the same mistake recurring, tries a different model on the same facts and explains why combining the constraints now warrants that trial.",
+        "Checks the new answer against both the cancellation and individual availability, requiring Sunday with Jo and Kim.",
+        "Distinguishes the rate from the charge for all tokens across attempts, including retries, and explains when a higher rate could pay off for a checked result.",
+        "Compares models on several familiar schedules, defining success in advance and keeping each schedule’s request, evidence, settings and check the same across models.",
+        "Weighs correct results, time, corrections and usage through an acceptable answer when choosing the weekly default."
+      ],
+      "objective_ids": [
+        ["B4i", "B4j"],
+        ["B4j"],
+        ["B4k"],
+        ["B4l"],
+        ["B4l"]
+      ]
+    }
+  ]
+}

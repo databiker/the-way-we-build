@@ -1,0 +1,49 @@
+requirement_id,requirement_text,covered_by,bands,evidence_strength,notes
+B4a,Identify Copilot as the app and explain what the trained model selected there contributes to a response.,"I opened GitHub Copilot. I hadn’t typed anything yet. Just below the empty box was the name of a model.
+
+I clicked it. There were more.
+
+What, exactly, was I choosing?
+
+A **language model** is the part of Copilot that generates a reply. It can write a sentence, a page of code or a request for another program to do something. How does one thing learn to do all three?",01-model-choice/section.md,direct,The reader can point to the name inside the app and describe what generates a reply. Switching from GPT to Claude later shows which part stays the same.
+B4b,Expand LLM and explain what makes it large and what training changes so it can respond to new wording.,"You’ll often see **LLM**, short for **large language model**. To get a sense of what *large* means, imagine looking inside one. You’d find a vast collection of numbers called **parameters**. During **training**, software adjusts those numbers as the model practices predicting what comes next in examples of language and code.
+
+The result is a model that can use patterns it learned to respond to a sentence nobody has ever written before. Yours, for instance.",01-model-choice/section.md,direct,"The reader can expand the initials, connect scale to the number of parameters and explain how adjusting them during training supports new sentences."
+B4c,Describe inference using the question and other context Copilot can supply. Predict how an added line can affect the same model without retraining.,"Using a trained model to make predictions is called **inference**. The information it has to work with at that moment is its **context**. Copilot can include your question, earlier messages, instructions and even text it retrieved from a file.
+
+That’s how the same model can give you a different answer after you add one line. You changed what it had to go on. Its training stayed the same.",01-model-choice/section.md,direct,The reader can name several things Copilot may include in a prediction and explain why adding evidence can affect that prediction while the learned values stay fixed.
+B4d,Trace how the model estimates likely next tokens and how a selected token affects the next prediction.,"The model works with small pieces called **tokens**. A token can be a word, part of a word or even a punctuation mark.
+
+Given what it has so far, the model estimates how likely each possible next token is. One gets selected. Now the model has a little more to go on. The piece it just produced becomes part of what it uses to predict the next one.
+
+That last bit surprised me. By the time the model is writing the end of a sentence, the beginning of its own sentence is helping shape the rest.",01-model-choice/section.md,direct,The reader can follow a token from a set of possible continuations into the growing sentence and explain how it affects the next choice.
+B4e,Distinguish a generated answer or request for an action from evidence that a file was read. Explain why a plausible reply still needs checking.,"A model can ask another program to open a file. It can also write “I read the file” and be wrong. If Copilot shows a file read in its activity, open the details if you can. Did the program return the passage the answer depends on? If all you see is a filename, you still don’t know.",01-model-choice/section.md,direct,"The reader can distinguish a requested read, an unsupported claim and an actual passage in the activity details. A filename alone leaves the question open."
+B4f,"Identify the developers behind GPT, Claude and Gemini. Distinguish a family from its variants and explain why version numbers cannot rank models across families.","GitHub makes the app. Different companies develop the models it offers. Some of the names you might recognize are **families**, groups of related models. OpenAI makes **GPT**, Anthropic makes **Claude** and Google makes **Gemini**.
+
+There’s a second choice hiding in that list. Even if I settle on a family, I may still have several models to choose from.
+
+## Whose name is under the box?
+
+Take **Claude Sonnet**. Claude tells me the family. Sonnet tells me which branch of that family I’m looking at. I might see Haiku or Opus alongside it. A number can tell me which release I’m looking at. Comparing that number with one on a GPT model won’t tell me which is better. Each company names its own releases.
+
+Why make several versions? The people building models make different choices about how to design and train them. One team might build a model to give you an answer quickly and another to work through a problem with a lot of moving parts. Even within Claude, [GitHub suggests](https://docs.github.com/en/copilot/reference/ai-models/model-comparison) Haiku for quick questions and Sonnet for everyday work. Those suggestions can change with each release.",01-model-choice/section.md,direct,"The reader can identify three developers and their families, separate a release from a variant, and explain why numbers do not rank models across companies. Haiku and Sonnet illustrate different uses inside one family."
+B4g,Contrast requesting a named model with letting Copilot choose through Auto when available.,"When I pick a name, I’m asking Copilot to use that model. If I see **Auto**, I can leave the choice to Copilot.",01-model-choice/section.md,direct,The reader can identify who chooses the model in each case. The wording also allows for a menu without Auto.
+B4h,Say what to check before attributing an individual reply to a model and what the picker leaves unknown about file contents supplied to it.,"To find out which model handled a particular reply, I’d check the details attached to that reply. If they don’t say, I can leave it an open question. The menu alone can’t tell me which files went into the answer, either.",01-model-choice/section.md,direct,"The reader can inspect a particular reply, leave the identity open when details are absent and avoid inferring file contents from the menu."
+B4i,"Choose a first model for everyday, easily checked or demanding work and justify the choice by what makes the task difficult.","I’d start with a question about the work. **What’s the hard part?**
+
+For everyday work, I’d start with a **general-purpose model** or let Copilot choose. If I’m still figuring out what I want, it helps to have a conversation and see where I get stuck.
+
+If I know exactly what I want and I can check it at a glance, I’d try a **fast, lightweight model**. Think of a small edit or a quick explanation.
+
+If I need to follow a problem through several files, weigh competing explanations or work out how a change could break something else, I’d try a model built for **deeper reasoning**.",01-model-choice/section.md,direct,"The reader can start with a general option for exploratory work, choose speed for a simple check or justify deeper reasoning when several explanations compete."
+B4j,Decide when to supply a missing fact and when to try another model on the same evidence. Check the new answer against that evidence.,"Before switching models, I’d ask what went wrong. Suppose I ask, “Why did we change this?” and the model can only guess. Then I find a note that says, “We changed it so people could use the keyboard.”
+
+I’d give the same model that line and ask again. Now I can check its answer against the note. If it has all the relevant notes and keeps missing how they fit together, I’d try another model on that same evidence.",01-model-choice/section.md,direct,The keyboard note supplies the missing fact and a way to check the revised answer. Repeated difficulty connecting available notes changes the decision to trying a different model.
+B4k,Distinguish a rate from the cost of all tokens used across attempts. Explain when paying a higher rate could be worth it for a checked result.,"## Why wouldn’t I just pick the most expensive one?
+
+Sometimes I would. If it gets a difficult job right on the first try, it might save me an afternoon.
+
+On many Copilot plans, you can track usage in **AI credits**. Models can have different rates for the tokens they receive and generate. The cost of finishing a job depends on those rates and how many tokens I use across *all* my attempts. And I still have to check the work.",01-model-choice/section.md,direct,The reader can weigh the value of a correct first attempt against input and output rates and count tokens across retries to assess total usage in credits.
+B4l,"Design a fair comparison across several familiar tasks. Keep inputs, settings and the success check steady and weigh correct results, time, corrections and usage.","For work I do often, I pick a few familiar tasks and decide what a good result looks like. I give each model the same requests, information and settings. Which results pass the same checks? How long did it take? How much did I have to correct? How many credits did I use?",01-model-choice/section.md,direct,"The reader can repeat a comparison with the same tasks, information, settings and criteria, then weigh successful results against time, corrections and usage."
+B4m,Distinguish Fusion from a single model family and locate its participants using the desktop effort label.,,01-model-choice/section.md,none,The optional Fusion control and desktop gesture remain outside the scope of the model reading.
+B4n,Investigate why a model is missing from a particular menu.,"If I see **Auto**, I can leave the choice to Copilot.",01-model-choice/section.md,indirect,The conditional phrasing allows for different menus. B6 takes up settings and restrictions imposed by an organization.

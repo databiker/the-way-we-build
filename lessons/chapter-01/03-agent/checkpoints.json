@@ -24,7 +24,7 @@
     "curriculum/design.md": "3be678a501609f5cead5b51e2b1550233025bffe45848b259a50b2df33a9b2f0"
   },
   "lesson": {
-    "section.md": "fb964185fa391e8457a635551233d893593ce8c4e939f9423e660a7a6d629e02",
+    "section.md": "5958b65eea61ba5e5602ac72b3d9f37ad878e01e83af6400d9c2324aae2b2da0",
     "curriculum/coverage.csv": "29956372ae20fa3d7d7c3f518234feb27221da3d80d078c7740fa1e308187dca"
   },
   "visuals": {
@@ -32,11 +32,11 @@
     "placement.json": "7171889997ca28f795f2c38eba22cf6f4b09601863b4f6eb7a08f862e1c8b0ff"
   },
   "review": {
-    "README.md": "d31d24420df0e586ec7925b178b2329d1ddacce11451f4115c258cb96798f76a",
+    "README.md": "83ed79e24ccfcd1d9616878c2e0f2571582e6ec88bfe824c0771114898ea0836",
     "claims.csv": "d15758d6a249d59b52ff6752f85229f6a33281cb664488a0483b7109594c1e74",
     "evals.json": "b9f2e3b7a67403bd494a2d5ca71bfc9d4d4a8d0e149b7e492e48aa0b12dcb5a6",
-    "application.md": "2015ab4aaed2d4e7a1b3cae0b8cf270cd25f08d64a1dffe5e4885c69e72bbb69",
-    "grading.json": "bab884cee0bbca8b06164071ad2eeb402d90fca41b628b736184077895a17189",
-    "lesson-review.json": "54965081f597c82c86352293a51297a355562fb0f88e5c32dba5a3094d42e97f"
+    "application.md": "0526f4c3b1e256e703fc5a597d89cbe727852df452a2c6b33c80533d04f1f3f6",
+    "grading.json": "fba57f5ec51189ed9c0453d5c8cb505baab9159770e47eaa20caabd3a77e8740",
+    "lesson-review.json": "ccd139f0670eb9e2a83828587d1e8467ae72593a115d1d5634537acdc03e7464"
   }
 }

@@ -2,7 +2,8 @@
 
 Try these checks in the GitHub Copilot desktop app. The labels can vary by version, account and session.
 
-- **Which model?** Open the name beside the mode under the message box. If you see Auto, look for details on the individual response before attributing it to a particular model.
+- **What if none of the names look familiar?** Open [GitHub’s model comparison](https://docs.github.com/en/copilot/reference/ai-models/model-comparison). Find the kind of work you have in mind. For a difficult investigation, look under **Deep reasoning and debugging**. Match a full model name there to one in your menu. The [current rates](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) can help you decide which to try first.
+- **Which model?** Open the name beside the mode under the message box. If you chose Auto, check whether the individual reply identifies the model. With **Copilot Fusion**, hover over the effort label below the reply to see which models took part.
 - **Which folder?** Look at **Start session in**. You can choose **Open local folder**. If **Workspace** is offered, check the copy there too. **This computer** alone leaves the folder open.
 - **Which approvals?** Open the mode menu, where you might see **Interactive**. Look under **Tool permissions** for **Ask every time**. Check the setting on this session.
 - **What instructions?** Look in **Settings** under **Sessions** for app instructions. Also check the project’s own instructions.

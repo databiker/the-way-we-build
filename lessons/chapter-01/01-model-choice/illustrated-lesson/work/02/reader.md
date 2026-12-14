@@ -1,0 +1,1 @@
+GitHub Copilot is the app where I can choose a model. The diagram pairs each family with its developer. OpenAI makes GPT, Anthropic makes Claude, and Google makes Gemini. If I see Haiku, Sonnet, or Opus in the menu, I’ll know they’re all variants of Claude.

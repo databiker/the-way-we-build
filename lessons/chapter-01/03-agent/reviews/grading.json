@@ -3,32 +3,32 @@
     {
       "text": "Explains how an agent can ask a program to perform an action and use the result to choose what to do next.",
       "passed": true,
-      "evidence": "lesson-reader.md, paragraph 1. The reader explains that the agent uses tools and “uses the result of each step to decide what to do next.” They illustrate the tool calls by listing the folder after a failed read, spotting rules.txt and opening it to get the rule. The lesson defines those tools as programs."
+      "evidence": "Unaided reading. The reader says an agent “uses tools to work through a software task, deciding what to do next based on how each step went.” They connect those tools to concrete operations including reading files and running checks."
     },
     {
       "text": "Explains that a chat window alone cannot establish which operations the assistant can perform.",
       "passed": true,
-      "evidence": "lesson-reader.md, paragraph 2. The reader says the window shows they can talk to the assistant, but “I can’t tell which tools it has or what it’s allowed to do.” They distinguish reading from permission to edit."
+      "evidence": "Unaided reading. “The chat window alone tells me I can talk to it.” The reader says reading, editing and checking depend on available tools and permissions."
     },
     {
       "text": "Treats the displayed heading as a proposal and the failed read as no evidence of a saved edit.",
       "passed": true,
-      "evidence": "application.md, Application, paragraph 1. The reader credits the reply only with showing the requested wording. They identify the failed read as the sole recorded action and conclude “There’s no evidence that the agent found the original heading or saved a change.”"
+      "evidence": "Application. The reader credits the agent only with displaying the desired wording and says the failed read gives “no evidence it found or changed the file.”"
     },
     {
       "text": "Checks the file name or location and uses what turns up to choose a corrected retry or ask for clarification.",
       "passed": true,
-      "evidence": "application.md, Application, paragraph 2. The reader would list Forms, open the exact filename of a single likely match and check for “Old forms”. If two files look equally likely, the agent should ask which one was intended. Both branches follow the lesson’s advice after a failed read."
+      "evidence": "Application. The reader would list Forms, open a single likely match to check for “Old forms,” or ask which file was intended if several names look plausible."
     },
     {
       "text": "Uses the returned old heading to move on to the replacement, which requires an available editing tool with permission to change that file.",
       "passed": true,
-      "evidence": "application.md, Changed condition, paragraph 1. Because the read of Forms/cover.txt returned “Old forms”, the reader skips the folder listing and calls for an editing tool to replace the heading with “Order forms” and save it. They explicitly require permission to use that tool on this file."
+      "evidence": "Changed condition. With the old heading confirmed, the reader would “use an editing tool it has permission to use” to replace “Old forms” with “Order forms” in the file just found."
     },
     {
       "text": "Verifies the change by inspecting the saved Forms/cover.txt or a comparison showing its heading changed to “Order forms”.",
       "passed": true,
-      "evidence": "application.md, Changed condition, paragraph 2. The reader would reopen the saved Forms/cover.txt, compare it with the original, verify that “Order forms” replaced “Old forms” in the heading and check that the rest of the file stayed unchanged."
+      "evidence": "Changed condition. After naming the exact replacement, the reader says “I’d reopen the saved file and compare the heading with the original.” The only file in this prompt is Forms/cover.txt."
     }
   ],
   "summary": {
@@ -39,24 +39,20 @@
   },
   "claims": [
     {
-      "claim": "The retry example in the reading response follows the illustrated sequence.",
+      "claim": "A failed read can guide a search for the correct file name.",
       "type": "factual",
       "verified": true,
-      "evidence": "01-retry.png shows the failed read of June/rule.txt, the listing with rules.txt and the corrected read of June/rules.txt returning the shipping rule."
+      "evidence": "The lesson and illustration show the failure at June/rule.txt, the listing containing rules.txt and the retry at June/rules.txt. The application answer adapts this to Forms."
     },
     {
-      "claim": "Both application responses cite lesson passages supporting their decisions.",
-      "type": "quality",
+      "claim": "Editing requires a suitable tool and permission. A successful read alone leaves the edit unconfirmed.",
+      "type": "factual",
       "verified": true,
-      "evidence": "The Application quotations match README.md lines 21 and 29. The Changed condition reference points to lines 27 and 29 on editing permission and inspecting the saved file. The lesson and prompts support all scored decisions."
+      "evidence": "The closing paragraphs prescribe both requirements and comparison of saved contents. The changed answer cites those paragraphs and calls for checking the saved heading."
     }
   ],
   "eval_feedback": {
-    "suggestions": [
-      {
-        "reason": "Both scenario prompts ask for a supporting passage and disclosure of outside knowledge. The four scenario expectations check the decisions alone. Add a separate check in each phase that the cited passage supports the decision and that the reader identifies any outside assumptions. A correct guess with an unrelated citation could otherwise earn full credit."
-      }
-    ],
-    "overall": "Changing only the read result tests whether the reader knows when to stop searching and move on to editing. The reader made that switch and kept verification separate from the edit."
+    "suggestions": [],
+    "overall": "The same task with a different read result tests whether the reader changes course. This reader switches from checking names to editing and then verifies the saved heading. Both application answers cite the lesson and report no outside knowledge. One trial cannot establish how other readers will perform."
   }
 }

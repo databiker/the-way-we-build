@@ -1,0 +1,21 @@
+Make one portrait illustration for The Way We Build, chapter 1, model choice. Set the canvas to 1122 × 1402 px. Use precise SVG assembly with live Liberation Serif lettering and the three original transparent PNGs listed in references.md. Leave all source images unchanged. Export the full page to 03-choosing.png.
+
+The reader should be able to choose a first model by asking what the task demands, then recognize when they need to supply evidence. Use a light, figurative teaching composition for a phone screen. Give the three possible starting points equal weight. Avoid numbering, prices, brands, rankings, panels, badges and interface mockups.
+
+Set “What’s the hard part?” in bold 100 px over “In any model family, start with the task.” Use ivory #f8efda for the paper, forest #1d5549 for the questions and navy #1c344b for the answers. Body type is 50 px. Under the title put the thinking Operator on the right, looking up toward the clockwork brain. Run three curved brass leads out of the same socket to three pairs of lines at the left. Give each lead the same circular terminal. Use #905e1c with a #e0b665 highlight. Set each task question in bold 56 px.
+
+Small and easy to check?
+Try a fast, lightweight model.
+
+Doing routine work or exploring ideas?
+Try a general-purpose model.
+
+Weighing competing explanations?
+Try a model built for deeper reasoning.
+
+Set the final point apart below a brass rule. Place the flower-marked loose source page at the left and the two lines below at the right. Set the question in bold 64 px.
+
+Missing a fact?
+Give it to the model first.
+
+Preserve the proportions of the Operator, model and passage. Use xMidYMid meet for each image. Keep all text selectable in the SVG. Export using the command in references.md and inspect the full-size PNG and a 320 px wide preview. Confirm that the leads are distinct, the reading order is clear and the source page is separate from the three model suggestions.

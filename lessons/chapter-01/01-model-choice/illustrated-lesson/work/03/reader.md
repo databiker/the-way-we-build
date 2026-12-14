@@ -1,0 +1,1 @@
+A man looks up at a mechanical brain as he considers which AI model to use. I’d start by asking what makes the task tricky. I’d pick a fast model for small jobs I can easily check, a general-purpose model for everyday work or brainstorming, and a reasoning model to weigh competing explanations. If the model lacks a key fact, I’d give it that fact first.

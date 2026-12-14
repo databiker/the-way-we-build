@@ -4,6 +4,8 @@
 
 ## What changed
 
+This page now follows the model pages. It returns to Interactive and the location of the work. We removed the report analogy and the second introduction to the model picker. The book reviewer checked coverage again. The practitioner checked the transition and a fresh reader completed the original prompts with a separate grader. The illustration and its reviews are unchanged. [Previous trial](https://github.com/databiker/the-way-we-build/tree/a53776e28e0f4952536661adbc626bc4d1a9381e/lessons/chapter-01/01-window/reviews/)
+
 **Sources.** The empty box shows three choices. A selected folder cannot establish that its files were read. The supplied empty window and activity details are separate observations. The independent research review checked the [claim matrix](claims.csv) against the [research](../research.md). Its evidence IDs are listed below.
 
 **Practice and editing.** Listing June showed a name. Reading it supplied the text. The editor asked where activity could be inspected. The text now names the activity list and the later read supplies the example. The caption identifies the simplified drawing because that note is small on a phone. The practitioner rechecked the revised findings and artwork. The [local exercise](../../evidence/) covers file operations only. It cannot verify a live Copilot session or a particular model’s response.

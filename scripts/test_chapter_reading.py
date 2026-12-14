@@ -25,7 +25,13 @@ class ChapterReadingTest(unittest.TestCase):
     def test_assembly_qualifies_images_and_checks_every_part(self):
         text, figures = reading.verified(self.chapter)
         self.assertEqual(self.calls.call_count, len(self.parts))
-        self.assertEqual([path.split('/')[0] for path in figures], self.parts)
+        expected = []
+        for part in self.parts:
+            path = self.chapter / part / 'illustrated-lesson' / 'lesson-review.json'
+            hashes = json.loads(path.read_text())['images']
+            self.assertTrue(hashes)
+            expected.extend((part, digest) for digest in hashes)
+        self.assertEqual([(path.split('/')[0], digest) for path, digest in figures.items()], expected)
         self.assertEqual(sum(line.startswith('# ') for line in text.splitlines()), 1)
         self.assertEqual(sum(line.startswith('## ') for line in text.splitlines()), len(self.parts) - 1)
 

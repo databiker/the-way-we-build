@@ -3,37 +3,37 @@
     {
       "text": "Connects the choices visible in Copilot before typing to a decision about starting work, distinguishing those choices from evidence that an action ran.",
       "passed": true,
-      "evidence": "full-reader.md, lines 7–9 and 19. The reader identifies the model, way of working and tool location, then says all three still give “no evidence that anything has opened your report.” They choose chat for general practice and a local June session for the report, then check the activity list for a successful read. See “Has it seen my files?” and “Where would I start?”"
+      "evidence": "full-reader.md, lines 9–11 and 17. The reader links model, working mode and location to starting a local session for ‘our June report’. ‘None of them tells me what’s been read.’ They switch from May to June and then look in activity for the path and returned words."
     },
     {
       "text": "Explains how an agent can take another step by connecting a model’s proposed action, the harness’s permission check and a tool result that can inform the next response.",
       "passed": true,
-      "evidence": "full-reader.md, lines 11–13. A failed read motivates listing the folder and retrying with rules.txt. The model asks for a file, the harness “checks whether a request can go ahead, calls the tool and can pass the result back.” The tool opens the file and the model can use the shipping line. This follows the retry and harness illustrations and “What is a harness?”"
+      "evidence": "full-reader.md, line 13. The reader describes a failed read prompting a listing and a retry with the spelling found there. They trace an attempt from ‘The model asks for a read’ through the harness’s permission check and the tool opening the file if allowed, then explain that the harness can bring the result back to the model."
     },
     {
       "text": "Checks that the session points to the intended Returns folder and asks for the current rule and its source because yesterday’s reply may be stale.",
       "passed": true,
-      "evidence": "integration-answers.md, Application, lines 3–11. The morning revision prompts a fresh read. The reader checks the computer, Start session in and Workspace for the updated copy, uses rules.txt from inside Returns and asks “Quote the exact line and show me the path you read.” See “Where would I start?” and “Before you hit Go.”"
+      "evidence": "integration-answers.md, Application, lines 3–5 and 11–13. The reader treats yesterday’s answer as predating the revision, checks the local path and updated working copy, then requests a fresh read, exact line and path. They ask for rules.txt inside Returns or Returns/rules.txt from its parent."
     },
     {
       "text": "Looks for Ask every time under Tool permissions instead of assuming Interactive guarantees approval prompts.",
       "passed": true,
-      "evidence": "integration-answers.md, Application, line 9. The reader explains Interactive as working back and forth, then opens “Tool permissions” and selects “Ask every time” to approve each request. This matches “When will it ask me?” under “Before you hit Go.”"
+      "evidence": "integration-answers.md, Application, lines 3 and 12. ‘Interactive tells me we can go back and forth.’ The reader separately selects ‘Ask every time’ under ‘Tool permissions’ before sending, citing ‘Before you hit Go’."
     },
     {
       "text": "Reports what the returned line says while leaving open both the rest of the file and whether the read influenced the matching reply.",
       "passed": true,
-      "evidence": "integration-answers.md, Application, lines 13–15. The reader confirms the tool returned “Exclude exchanges” and the reply quoted it accurately, while leaving open whether another part qualifies it and whether the model relied on the result. See “Has it seen my files?” and “Where did the read stop?”"
+      "evidence": "integration-answers.md, Application, lines 7 and 13–15. The reader confirms ‘Exclude exchanges’ and the reply’s agreement, leaves other rules or exceptions open, and says the match cannot establish whether the harness passed the line along or the model relied on it."
     },
     {
       "text": "Explains that the denial could reach the model but this attempt supplied no file text, so the reply cannot verify today’s rule.",
       "passed": true,
-      "evidence": "integration-answers.md, Changed condition, lines 21–25. The reader says the model could receive a blocked-read notice, the attempt supplied no file text and the apparent quote has an unknown source. They call today’s rule “unverified.” The approval-declined example under “Where did the read stop?” supports this possibility."
+      "evidence": "integration-answers.md, Changed condition, lines 21, 25 and 29–30. The reader says the model might get a notice, ‘This attempt supplied no text from today’s file’ and the unsupported reply cannot settle today’s rule. The cited ‘Approval declined’ passage supports this reasoning without assigning the denial to a specific step."
     },
     {
       "text": "Withholds the conclusion until the current rule is checked through an authorized route, such as an approved read or direct inspection by someone with access.",
       "passed": true,
-      "evidence": "integration-answers.md, Changed condition, lines 23–25. The reader checks the approval decision, path and copy, asks for a fresh read if allowed and would approve it. “Until then, I’d report that today’s rule is unverified.” This route follows “Where did the read stop?” and “Has it seen my files?” It suffices without the reader’s proposed fallback."
+      "evidence": "integration-answers.md, Changed condition, lines 23–25 and 29–32. After checking the decision and path, the reader would keep ‘Ask every time’ on, ‘request a fresh read, approve that specific request and compare the returned text with the answer’. They would report the rule as unverified until checked. The approved retry alone meets the criterion. The reader’s independent fallback on line 34 receives no credit."
     }
   ],
   "summary": {
@@ -42,45 +42,62 @@
     "total": 7,
     "pass_rate": 1.0
   },
+  "phases": {
+    "unaided": {
+      "passed": 2,
+      "total": 2
+    },
+    "application": {
+      "passed": 3,
+      "total": 3
+    },
+    "changed_condition": {
+      "passed": 2,
+      "total": 2
+    }
+  },
   "claims": [
     {
-      "claim": "An order placed May 31 and shipped June 2 counts in June under the written June rule. The report’s actual treatment still requires checking.",
+      "claim": "The order counts on June 2 under the June rule.",
       "type": "factual",
       "verified": true,
-      "evidence": "full-reader.md, line 19. The settings illustration gives the dates and both rules. The model illustration and README.md, lines 113–115, support the distinction between the rule and its implementation."
+      "evidence": "The settings illustration gives May 31 as the placement date and June 2 as the shipping date. The June rule uses shipping, as the reader says in full-reader.md, line 17."
     },
     {
-      "claim": "The retry example changes the starting folder after the reader has chosen June.",
+      "claim": "The starting folder changes between choosing the session and the missing-letter example.",
       "type": "factual",
       "verified": true,
-      "evidence": "full-reader.md, line 23. README.md, lines 51 and 69, move from June to its parent. The retry illustration uses June/rule.txt and the later example on line 145 explains the risk of repeating June in the path."
+      "evidence": "The session illustration selects June. ‘What is a coding agent?’ explicitly moves up to the folder holding May and June, and the retry illustration uses June/rule.txt from there."
     },
     {
-      "claim": "A tool could encounter a separate access restriction after it starts.",
+      "claim": "A tool itself might report an access denial after approval.",
       "type": "factual",
       "verified": false,
-      "evidence": "integration-answers.md, line 27, identifies this possibility as outside knowledge. The chapter describes a declined request, a missing file and a successful read. It does not establish the cause of this specific denial. No credit was assigned for the added explanation or the teammate fallback."
+      "evidence": "The reader identifies this as outside knowledge in integration-answers.md, line 34. The chapter shows a declined request before execution and a missing file after execution. It does not establish the source of this particular denial. This possibility was excluded from grading."
     }
   ],
   "user_notes_summary": {
     "uncertainties": [
-      "The reader paused at the switch from June to its parent, then resolved it using the nested-folder example."
+      "The reader briefly thought the return to the empty box began a new lesson. The shift to ‘our’ report restored the connection.",
+      "The reader had to reconsider the starting folder and found the later June/June warning helpful."
     ],
     "needs_review": [
-      "Consider showing both starting folders and their corresponding paths together before the retry illustration."
+      "The reader’s pauses are recorded in full-reader.md, line 21. Both resolved during the reading."
     ],
-    "workarounds": []
+    "workarounds": [
+      "Direct inspection or asking a colleague was the reader’s own fallback. The graded verification route was a fresh approved read."
+    ]
   },
   "eval_feedback": {
     "suggestions": [
       {
-        "assertion": "Explains that the denial could reach the model but this attempt supplied no file text, so the reply cannot verify today’s rule.",
-        "reason": "“Permission denied” leaves the point of failure unspecified. If the intended test is whether the harness stopped the tool, say the approval was declined. With the current wording, accept a possible denial notice and leave the exact cause open."
+        "reason": "The first illustration and three opening sections teach model choice, but all seven criteria can pass without testing that decision. A transfer question could hold the task fixed and change whether a crucial fact is missing, then ask when to supply the fact and when to try a different model."
       },
       {
-        "reason": "No expectation tests the path change that interrupted the first reading. Ask which path to use from inside Returns and from its parent. A reader could choose the intended copy and still duplicate Returns in the path."
+        "assertion": "Explains that the denial could reach the model but this attempt supplied no file text, so the reply cannot verify today’s rule.",
+        "reason": "‘Permission denied’ leaves the source of the denial unspecified. The reader flagged the distinction between approval and tool access as outside knowledge. If the goal is to test where execution stopped, give the approval decision in the prompt. Otherwise grade only what can be concluded about the missing text and possible notice."
       }
     ],
-    "overall": "The three phases test a connected explanation, transfer to a revised file and a change of judgment when evidence disappears. The successful read and denial use the same reply, so quoting the reply alone cannot satisfy both."
+    "overall": "This simulated reader met the reserved criteria in all three phases. The changed result elicited a different verification decision even though the reply stayed the same. The trial does not establish how other readers will respond or how well they can choose a model on a new task."
   }
 }

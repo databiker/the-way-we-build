@@ -1,0 +1,42 @@
+{
+  "brief": {
+    "brief.md": "7cf37ab43904141563ae0ad665eec8e48086c5a8620547949edcf6a543427282"
+  },
+  "question": {
+    "question.md": "c4db242c8d1b944edac2bfbb7ce838887c9c8efd7f33d3fffdfc1571937de777"
+  },
+  "research": {
+    "research.md": "5e832a7a7e1f7b547d1a267f99ba5f6f27679135d77384dc48c9b3c1bfd59599"
+  },
+  "synthesis": {
+    "synthesis.md": "4d1b24036f3ffa222250f254de31882f113fd5aa17fa30a8c85e6325e8f567d9"
+  },
+  "documentation": {
+    "documentation.md": "c8d110e8013c1c403ef537cd11c57122e1756522401fc16696350e0f187d3fab"
+  },
+  "curriculum": {
+    "curriculum/requirements.csv": "2e2675ef712e55689958d076f3165d6b1621d1be2596b4c6fa149717aae7d6b0",
+    "reviews/evals.json": "9962132e110279800cd9fb3051f71b54c01c57c4b5fdf89df9a18eb0099dc644",
+    "reviews/controls.md": "c65c8f2ad700075db387c2f1e1c3c8f397eb71ecb3ca9324c46643615c5e513a"
+  },
+  "plan": {
+    "lesson-plan.md": "9534376f1b93dfc7bf789f50d4182f5c102124b613d7f458629f8d4a9c62f12a",
+    "curriculum/design.md": "2c5cd727de3eb2d31d2eba886852bd3c6e1c13830b3c643eb0a2d74265777dca"
+  },
+  "lesson": {
+    "section.md": "3c48eaff7b1bed7f66b77dca2bff15676af0d4b8f044adf2b0db37bfcbde98df",
+    "curriculum/coverage.csv": "c43c339977c07e082dbab858e3c493566d6f1405a33ecc9c4bf182cd82e19eec"
+  },
+  "visuals": {
+    "visual-plan.md": "103d06212509df82139ec774b1ac597e301d7bb075d803cdce8d427d063c2ed1",
+    "placement.json": "f87e18b54c604a7738fc6469efbe19aadb3dfa2b61814a4cc0b0f6cc31001354"
+  },
+  "review": {
+    "README.md": "363682d33cf8bec1522915267d8cd8caee66b9dd68b723c18dfc8053a9122a24",
+    "claims.csv": "d6e0c792b28b28af37223a9806db21f3b87f2de5db6083a79187236b1147dcb0",
+    "evals.json": "9962132e110279800cd9fb3051f71b54c01c57c4b5fdf89df9a18eb0099dc644",
+    "application.md": "7660c4e0db5ac168011128aa7ffcb900ee1365036310a02c4e481e149bca32ea",
+    "grading.json": "13d638812c12bb4fdf448a00736d63f4a743d41903884fc3a0535291114d38b3",
+    "lesson-review.json": "eb679e3605dc0bc15573ccab1e36554461efd0408506559b5a2da14a61e79218"
+  }
+}

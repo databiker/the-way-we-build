@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1122" height="1402" viewBox="0 0 1122 1402" role="img" aria-labelledby="title desc">
+  <title id="title">What’s the hard part?</title>
+  <desc id="desc">The Operator considers three ways to choose a model in any family. A single clockwork brain branches to three tasks. For small, easy-to-check work, try a fast, lightweight model. For everyday work or exploration, try a general-purpose model. For competing explanations, try a model built for deeper reasoning. A loose source page reminds you to supply a missing fact first.</desc>
+  <defs>
+    <style>
+      text { font-family:'Liberation Serif',serif; text-anchor:middle; fill:#1c344b; font-size:50px; }
+      .question { font-weight:700; font-size:56px; fill:#1d5549; }
+      .headline { font-size:100px; }
+      .note { font-size:64px; }
+      .rule { fill:none; stroke:#905e1c; stroke-linecap:round; }
+    </style>
+    <radialGradient id="shadow">
+      <stop stop-color="#855320" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#855320" stop-opacity="0"/>
+    </radialGradient>
+    <g id="joint">
+      <circle r="11" fill="#f8efda" stroke="#905e1c" stroke-width="3.5"/>
+      <circle r="5" fill="#905e1c"/>
+    </g>
+    <path id="fork" d="M810 437 C799 492 729 372 674 372 M823 437 C771 477 751 626 674 626 M839 437 C733 518 830 914 583 914"/>
+  </defs>
+  <rect width="1122" height="1402" fill="#f8efda"/>
+  <g id="opening">
+    <text class="question headline" x="561" y="132">What’s the hard part?</text>
+    <text x="561" y="210">In any model family, start with the task.</text>
+  </g>
+  <g id="choice">
+    <use xlink:href="#fork" class="rule" stroke-width="8"/>
+    <use xlink:href="#fork" fill="none" stroke="#e0b665" stroke-width="3"/>
+    <use xlink:href="#joint" x="674" y="372"/>
+    <use xlink:href="#joint" x="674" y="626"/>
+    <use xlink:href="#joint" x="583" y="914"/>
+    <image xlink:href="../../../../../../design/objects/model.png" x="714" y="240" width="220" height="220" preserveAspectRatio="xMidYMid meet"/>
+    <g id="operator">
+      <ellipse cx="910" cy="1090" rx="168" ry="24" fill="url(#shadow)"/>
+      <image xlink:href="../../../../../../design/characters/operator-thinking.png" x="687" y="465" width="434" height="651" preserveAspectRatio="xMidYMid meet"/>
+    </g>
+    <g id="small">
+      <text class="question" x="344" y="356">Small and easy to check?</text>
+      <text x="344" y="425">Try a fast, lightweight model.</text>
+    </g>
+    <g id="everyday">
+      <text class="question" x="344" y="560"><tspan x="344">Doing routine work</tspan><tspan x="344" dy="61">or exploring ideas?</tspan></text>
+      <text x="344" y="692">Try a general-purpose model.</text>
+    </g>
+    <g id="explanations">
+      <text class="question" x="344" y="825"><tspan x="344">Weighing competing</tspan><tspan x="344" dy="61">explanations?</tspan></text>
+      <text x="344" y="957"><tspan x="344">Try a model built for</tspan><tspan x="344" dy="58">deeper reasoning.</tspan></text>
+    </g>
+  </g>
+  <g id="evidence">
+    <path class="rule" stroke-width="3" d="M64 1135 H1058"/>
+    <image xlink:href="../../../../../../design/objects/passage.png" x="85" y="1174" width="284" height="172.34" preserveAspectRatio="xMidYMid meet"/>
+    <text class="question note" x="710" y="1242">Missing a fact?</text>
+    <text x="710" y="1316">Give it to the model first.</text>
+  </g>
+</svg>

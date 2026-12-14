@@ -3,61 +3,63 @@
     {
       "text": "Identifies the empty field as the place to enter a request in Copilot and recognizes that its controls can already be set.",
       "passed": false,
-      "evidence": "lesson-reader.md, paragraph 1, calls it an empty “message box” and describes the selected model, mode and computer. The reader never says where they would enter a request. The lesson supplies that function, but the unaided response demonstrates only the settings part."
+      "evidence": "Unaided reading. “Even with the message box empty” introduces three settings the reader can already see. The reader names the box but never says they would type their request there. The answer demonstrates only the settings part of this criterion."
     },
     {
       "text": "Explains that the model selection concerns what generates a reply and Interactive is the mode for working back and forth.",
       "passed": true,
-      "evidence": "Application, paragraph 1, says the model “will generate the reply” and explains that the shopkeeper and Copilot “can go back and forth while it works.”"
+      "evidence": "Application. The model name identifies “which model will generate the reply.” The reader describes Interactive as a separate setting that lets the shopkeeper “go back and forth with Copilot as it works.”"
     },
     {
       "text": "Leaves the read of stock.txt open because the selections and empty field give no record of a completed read.",
       "passed": true,
-      "evidence": "Application, paragraphs 1–2, treats the labels as choices about how to work and says “She can’t tell from this view whether Copilot has read `stock.txt`.” The reader looks elsewhere for a completed read, in the activity list."
+      "evidence": "Application. “The empty box leaves the question about stock.txt open.” The reader treats both labels as settings and seeks a record in the activity list to determine whether a read occurred."
     },
     {
       "text": "Looks for a successful read identifying stock.txt and showing the text returned.",
       "passed": true,
-      "evidence": "Application, paragraph 2, requires a successful activity entry, a path pointing to the shopkeeper’s own stock.txt and inspection of the text returned."
+      "evidence": "Application. The reader would look for “a successful read,” check that its path points to the shopkeeper’s stock.txt and inspect “what text came back.”"
     },
     {
       "text": "Now confirms a read of line 1 while leaving the rest of the file unverified.",
       "passed": true,
-      "evidence": "Changed condition, paragraph 1, confirms line 1 (“Tea, 16 boxes”) assuming the path matches and leaves everything beyond that line open."
+      "evidence": "Changed condition. The reader identifies line 1, “Tea, 16 boxes,” as read once the path matches and says “I can’t tell whether it read any other lines.”"
     },
     {
       "text": "Leaves open whether even the returned line influenced the later reply.",
       "passed": true,
-      "evidence": "Changed condition, paragraph 1, says the record “doesn’t show whether even that one line influenced the later reply” and rejects the claim about the whole file."
+      "evidence": "Changed condition. The reader explicitly leaves open “whether even that first line influenced the later reply” and rejects the inference about the whole file."
     }
   ],
   "summary": {
     "passed": 5,
     "failed": 1,
     "total": 6,
-    "pass_rate": 0.8333333333333334
+    "pass_rate": 0.8333
   },
   "claims": [
     {
-      "claim": "The reader’s advice about finding the folder and checking when Copilot will ask permission is present in the illustration.",
+      "claim": "The three selections can appear before any request has been entered.",
       "type": "factual",
       "verified": true,
-      "evidence": "01-copilot.png directs the reader to the folder path and Tool permissions below the three controls."
+      "evidence": "The illustration shows an empty “Ask anything…” field with This computer, Model and Interactive selected."
     },
     {
-      "claim": "The lesson supports separate judgments about the text read and its use in the answer.",
+      "claim": "A visible read result establishes less than the shopkeeper claims.",
       "type": "factual",
       "verified": true,
-      "evidence": "The paragraph beginning “I can’t tell from this screen” limits confirmation to the visible line and leaves its influence on the answer open. Both application answers cite that passage."
+      "evidence": "The changed prompt supplies only line 1. The closing passage distinguishes confirming a visible line from knowing whether it shaped a reply."
     }
   ],
   "eval_feedback": {
     "suggestions": [
       {
-        "reason": "Separate the purpose of the field from recognition of preset controls. Here the reader explains the settings in detail but leaves the act of entering a request implicit. A follow-up asking where the reader would type a first question could resolve that ambiguity.",
-        "assertion": "Identifies the empty field as the place to enter a request in Copilot and recognizes that its controls can already be set."
+        "reason": "The first criterion combines where to type with what is already selected. Score those separately on a future trial so an omitted input location does not obscure the reader’s demonstrated understanding of the settings."
+      },
+      {
+        "reason": "The application answer volunteers the one-line limit before the changed prompt. The new prompt still tests a separate inference about influence. Keep those two judgments distinct when reporting transfer."
       }
     ],
-    "overall": "The shopkeeper examples test how the conclusion changes with the evidence. The broad opening question leaves one part of the first expectation unverified."
+    "overall": "The reader applied the evidence standard in both shop scenarios and cited the relevant passages. The unaided answer leaves the purpose of the empty field implicit. This trial establishes what one reader demonstrated."
   }
 }

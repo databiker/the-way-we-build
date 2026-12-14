@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1122" height="1402" viewBox="0 0 1122 1402" role="img" aria-labelledby="title desc">
+  <title id="title">One piece at a time</title>
+  <desc id="desc">The clockwork brain represents a language model. After “You can”, two possible continuations are “change” and “open”. Follow the solid arrow through “open”. The model now uses “You can open” to predict another possible piece, “the”. The reply so far becomes “You can open the”.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Liberation Serif', serif; fill: #182f49; }
+      .heading { font-weight: bold; fill: #1d5549; font-size: 108px; }
+      .statement { font-size: 59px; }
+      .label { font-size: 48px; font-style: italic; fill: #1d5549; }
+      .phrase { font-size: 96px; font-weight: bold; }
+      .chosen { fill: #1d5549; }
+      .branch { fill: none; stroke: #626577; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 14 17; }
+      .rim, .core, .shine { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .rim { stroke: #774918; stroke-width: 14; }
+      .core { stroke: #dfa441; stroke-width: 9; }
+      .shine { stroke: #ffe39c; stroke-width: 3; }
+    </style>
+    <!-- The first fork has an unused exit. Subsequent elbows carry each addition to its place in the reply. -->
+    <path id="first" d="M461 745 H497 C577 745 563 801 638 801 H709"/>
+    <path id="add-open" d="M857 861 C857 922 538 852 538 968"/>
+    <path id="second" d="M677 1036 H754"/>
+    <path id="add-the" d="M857 1103 C857 1181 726 1137 726 1223"/>
+    <g id="head">
+      <path d="M-38 -22 L0 0 -38 22 -32 0 Z" fill="#d3922c" stroke="#774918" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-33 -16 -9 -1 -28 -3 Z" fill="#ffe4a0"/>
+    </g>
+  </defs>
+  <rect width="1122" height="1402" fill="#f8efda"/>
+  <g id="model">
+    <text class="heading" x="561" y="125" text-anchor="middle">One piece at a time</text>
+    <image x="65" y="170" width="392" height="392" preserveAspectRatio="xMidYMid meet"
+           xlink:href="../../../../../../design/objects/model.png"/>
+    <text class="statement" x="497" y="307"><tspan x="497">The model uses each</tspan><tspan x="497" dy="74">new piece of the reply</tspan><tspan x="497" dy="74">to predict the next one.</tspan></text>
+  </g>
+  <g id="first-prediction">
+    <text class="label" x="86" y="666">Reply so far</text>
+    <text class="label" x="892" y="612" text-anchor="middle">Two possibilities</text>
+    <text class="phrase" x="84" y="776">You can</text>
+    <g id="alternative">
+      <path class="branch" d="M497 745 C577 745 563 682 638 682 H716"/>
+      <path d="M692 665 L719 682 692 699" fill="none" stroke="#626577" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="750" y="709" font-size="88" style="fill:#4d5265">change</text>
+    </g>
+    <g id="follow-open">
+      <use xlink:href="#first" class="rim"/>
+      <use xlink:href="#first" class="core"/>
+      <use xlink:href="#first" class="shine" y="-2"/>
+      <use xlink:href="#head" transform="translate(729 801)"/>
+      <text x="750" y="824" class="phrase chosen">open</text>
+    </g>
+  </g>
+  <g id="second-prediction">
+    <use xlink:href="#add-open" class="rim"/>
+    <use xlink:href="#add-open" class="core"/>
+    <use xlink:href="#add-open" class="shine" transform="translate(-1 -2)"/>
+    <use xlink:href="#head" transform="translate(538 989) rotate(90)"/>
+    <text class="label" x="86" y="962">New starting point</text>
+    <text class="label" x="858" y="962" text-anchor="middle">Next possibility</text>
+    <text class="phrase" x="84" y="1066">You can <tspan class="chosen">open</tspan></text>
+    <use xlink:href="#second" class="rim"/>
+    <use xlink:href="#second" class="core"/>
+    <use xlink:href="#second" class="shine" y="-2"/>
+    <use xlink:href="#head" transform="translate(775 1036)"/>
+    <text class="phrase chosen" x="856" y="1066" text-anchor="middle">the</text>
+  </g>
+  <g id="new-reply">
+    <use xlink:href="#add-the" class="rim"/>
+    <use xlink:href="#add-the" class="core"/>
+    <use xlink:href="#add-the" class="shine" transform="translate(-1 -2)"/>
+    <use xlink:href="#head" transform="translate(726 1241) rotate(90)"/>
+    <text class="phrase" x="84" y="1332">You can open <tspan class="chosen">the</tspan>…</text>
+  </g>
+</svg>

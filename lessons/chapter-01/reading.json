@@ -1,18 +1,20 @@
 {
-  "text": "c3a6e680e0373aa191ad43adcd3acf063b73d89073ab160d2f4abfc4278bc5f6",
+  "text": "ebbc3a8017fb3117ef7bb1cf741b42217ce482a387d0044d3a16d06cd9de7985",
   "figures": {
+    "01-model-choice/illustrated-lesson/01-prediction.png": "2ad7dc7917c0ad7608d691daf6ed911412a094019cd6f263ac7bb87a135a0902",
+    "01-model-choice/illustrated-lesson/02-families.png": "55bd8884667e03eadeeee6bfaf6b9cbb5ae1ca489bade68f5b9212032e0149a8",
+    "01-model-choice/illustrated-lesson/03-choosing.png": "408535e4b9a6b9a0651b1967c926052e347ed144caa0c5ed0f78dc2df90319cc",
     "01-window/illustrated-lesson/01-copilot.png": "df443201b7f1bdfe879e65a85207029bfd9db275f3f80c36654344251d5f5cbd",
     "02-copilot/illustrated-lesson/01-start.png": "2abf14fa89895c645b291ff5645f78a4de4fef7aac19eea12bc8117cf32a44e6",
     "03-agent/illustrated-lesson/01-retry.png": "5df3c934748a16999d9fb4eec1d7c894bf909fce20e47c0b4f1c4e2b763b281d",
-    "04-model/illustrated-lesson/01-model.png": "5c82a89294282495c605784ff2134a6122fd22e66b739c6d638bbb82a91bd65a",
     "05-harness/illustrated-lesson/01-harness.png": "51bf6ac67e2e5ddf52b6c5ec29e010480e859adda5bc42499ee6c40125207437",
     "06-settings/illustrated-lesson/01-settings.png": "7baeb708e9e5f05ceacc5a94b69df40ea7590c2eee9e3af1e32973209d517675"
   },
-  "reading": "871724638dc0e011a6871dad08c83d6abbc68174a4bb88bf878768bb270a02bf",
+  "reading": "8ec8062b31fe31d21090b38bd99cf2acbbaeddfd2d5d281a087da989ee10037e",
   "trial": {
     "integration-test.json": "e8d5283cd7f9348b602d0646fa2c1df5780b6c41ba6a217d6650fa58099a08fa",
-    "full-reader.md": "7f0a65de5fcccf7d1216044a44ffb9d82346419116194609deabb4d7a61f983d",
-    "integration-answers.md": "c888ce013be2753a16419af03e9b7ed1b8f3fdd02d6e63be6fb4067b749e628b",
-    "integration-grading.json": "382317bd448e97491e04c4e8f14ee7cb14b03860af9830ae838d29e7294f3d17"
+    "full-reader.md": "93ad54074bf3c064ee05d197d93a568b23adeedcd7e035e264e83c175131c985",
+    "integration-answers.md": "a0f2720705f2fdee6e7bf6e2650f200c1da5ace0fc8bd4623bfbda2f974b8e69",
+    "integration-grading.json": "7c49b309861a17c8e44c488f37d473ac4a2c5a11434597ff700086a07b95b1d1"
   }
 }

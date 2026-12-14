@@ -37,20 +37,41 @@ frame.onload = async () => {
       }
       const menu = doc.querySelector('nav details');
       const first = menu.querySelector('a');
-      check(first.textContent === 'Opening' && doc.querySelector(first.hash).matches('h1'), 'opening link');
+      const questions = [...doc.querySelectorAll('article .question')];
+      const paged = lesson === '1';
+      const visible = () => questions.filter(q => !q.hidden);
+      const top = doc.querySelector('#lesson nav');
+      check(doc.querySelector(first.hash).matches('h1'), 'opening link');
+      if (paged) {
+        check(questions.length > 1 && visible().length === 1, 'one active question');
+        check(first.textContent === questions[0].querySelector('h1').textContent, 'first title');
+      } else check(first.textContent === 'Opening', 'opening label');
       menu.querySelector('summary').focus();
       menu.open = true;
       await paint();
       check(first.hasAttribute('aria-current'), 'opening location marker');
       first.focus();
-      doc.querySelector('article h2:last-of-type').scrollIntoView();
-      await paint();
-      check(menu.querySelector('[aria-current]')?.hash === '#' + doc.querySelector('article h2:last-of-type').id,
-        'current section while menu is open');
+      if (!paged) {
+        doc.querySelector('article h2:last-of-type').scrollIntoView();
+        await paint();
+        check(menu.querySelector('[aria-current]')?.hash === '#' + doc.querySelector('article h2:last-of-type').id,
+          'current section while menu is open');
+      }
       doc.querySelector('#lesson nav > a:last-child').focus();
       check(!menu.open, 'close section list on keyboard exit');
-      if (lesson === '1') {
-        check(menu.querySelectorAll('li:not(.reading-aid) a').length === 6, 'six questions in order');
+      if (paged) {
+        check(menu.querySelectorAll('li:not(.reading-aid) a').length === questions.length, 'all questions in order');
+        for (let i = 1; i < questions.length; i++) {
+          top.lastElementChild.click();
+          await paint();
+          check(visible().length === 1 && visible()[0] === questions[i], 'next question ' + i);
+          check(doc.activeElement === questions[i].querySelector('h1'), 'question heading focus');
+          check(menu.querySelector('summary').textContent.includes((i+1)+' of '+questions.length), 'progress');
+          check(doc.documentElement.scrollWidth <= width, 'page overflow ' + i);
+        }
+        top.firstElementChild.click();
+        await paint();
+        check(visible()[0] === questions.at(-2), 'previous page');
         menu.open = true;
         menu.querySelector('a[href="#copilot-controls"]').click();
         await paint();
@@ -62,16 +83,23 @@ frame.onload = async () => {
         first.click();
         await paint();
         const preview = doc.getElementById('preview');
-        preview.focus();
-        preview.click();
-        await doc.querySelector('dialog img').decode();
-        check(doc.querySelector('dialog').open, 'preview from opening');
-        doc.getElementById('close').click();
-        check(doc.activeElement === preview, 'return to opening preview');
+        if (preview.getClientRects().length) {
+          preview.focus();
+          preview.click();
+          await doc.querySelector('dialog img').decode();
+          check(doc.querySelector('dialog').open, 'preview from opening');
+          doc.getElementById('close').click();
+          check(doc.activeElement === preview, 'return to opening preview');
+        }
       }
       const plates = doc.querySelectorAll('.plate');
       check(plates.length > 0, 'missing illustration buttons');
       for (const plate of plates) {
+        if (paged && plate.closest('.question').hidden) {
+          visible()[0].querySelector('[rel=next]').click();
+          await paint();
+          check(plate.closest('.question') === visible()[0], 'turn from end of page');
+        }
         plate.focus();
         await paint();
         check(plate.getBoundingClientRect().top >= doc.querySelector('#lesson nav').getBoundingClientRect().bottom + 4,
@@ -101,12 +129,15 @@ frame.onload = async () => {
         doc.getElementById('close').click();
         check(!dialog.open && doc.activeElement === plate, 'close and restore focus');
       }
-      const heading = doc.querySelector('article h2:last-of-type');
-      heading.querySelector('a').click();
+      const heading = paged ? questions.at(-1).querySelector('h1') : doc.querySelector('article h2:last-of-type');
+      if (paged) {
+        menu.open = true;
+        menu.querySelector('a[href="#'+heading.id+'"]').click();
+      } else heading.querySelector('a').click();
       await paint();
       check(doc.activeElement === heading, 'section link focus');
       const position = win.scrollY;
-      doc.querySelector('#lesson nav a').click();
+      doc.querySelector('#lesson footer a').click();
       await paint();
       const resume = doc.querySelector('.leaf .go');
       check(resume.textContent.includes('Resume'), 'chapter resume link');
@@ -114,9 +145,9 @@ frame.onload = async () => {
       await paint();
       check(Math.abs(win.scrollY-position) < 2, 'restore reading position');
       check(doc.activeElement === heading, 'restore final section focus');
-      doc.querySelector('#lesson nav a[href="#cover"]').click();
+      doc.querySelector('#lesson footer a[href="#cover"]').click();
       await paint();
-      const shortcut = doc.querySelector('#cover a[href="#lesson"]');
+      const shortcut = doc.querySelector('#cover .shortcuts a');
       check(shortcut.textContent.includes('Resume'), 'cover resume link');
       shortcut.click();
       await paint();

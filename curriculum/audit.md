@@ -48,10 +48,11 @@ Each row gives the primary teaching destination. **Use** means teach the existin
 
 | Existing lesson | Target | Decision | What the review establishes |
 | --- | --- | --- | --- |
+| [What is a model?](../lessons/chapter-01/01-model-choice/illustrated-lesson/README.md) | B4 | Use | Follow a prediction, recognize model families and choose for the task. |
 | [What exactly have I opened?](../lessons/chapter-01/01-window/illustrated-lesson/README.md) | B1 | Use | Tell a selection from evidence that a file was read. |
 | [What is GitHub Copilot?](../lessons/chapter-01/02-copilot/illustrated-lesson/README.md) | B2 | Use | Choose where to ask about a report and how to reopen the work. |
 | [What is a coding agent?](../lessons/chapter-01/03-agent/illustrated-lesson/README.md) | B3 | Use | Use the missing letter to explain how a tool result can change the next step. |
-| [What is a model?](../lessons/chapter-01/04-model/illustrated-lesson/README.md) | B4 | Use | Supply a missing local definition while keeping the model fixed. |
+| [Earlier model reading](../lessons/chapter-01/04-model/illustrated-lesson/README.md) | B4 | Reference | Supply a missing local definition while keeping the model fixed. |
 | [What is a harness?](../lessons/chapter-01/05-harness/illustrated-lesson/README.md) | B5 | Use | Trace the approval decision, file read and possible return of text to the model. |
 | [What has already been configured for me?](../lessons/chapter-01/06-settings/illustrated-lesson/README.md) | B6 | Use | Find the wrong folder before asking the question. |
 | [Earlier combined opening](../lessons/before-i-type/illustrated-lesson/README.md) | P1 | Reference | Keep the earlier draft and its reader trial for comparison. |

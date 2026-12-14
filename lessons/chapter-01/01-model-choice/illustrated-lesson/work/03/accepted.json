@@ -1,0 +1,12 @@
+{
+  "asset": "03-choosing.png",
+  "image": "408535e4b9a6b9a0651b1967c926052e347ed144caa0c5ed0f78dc2df90319cc",
+  "brief": "e1b1d7aa67197ae89e2aadbd7522bad05cea0774d17f660b23d527e4c35ba8b6",
+  "reviews": {
+    "reader.md": "145cca4af31a573baddc8b511492025ad752633fae3b757d31efcc0562e5f003",
+    "critique.md": "e8c5afd5ef2ae0fbfec04e5147e487c7069b1c2e3083af6aedc06b9708a008f7"
+  },
+  "alt": "The Operator considers a quick model for small, checkable jobs, a general model for everyday work and deeper reasoning for competing explanations. If a key fact is missing, give it to the model first.",
+  "caption": "I can ask a different question about the same files and have a good reason to choose a different model.",
+  "decision": "The reader distinguished all three routes and supplied the missing fact before changing models. The critique confirmed readable type and no implied ranking."
+}

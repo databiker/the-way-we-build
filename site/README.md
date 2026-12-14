@@ -2,9 +2,15 @@
 
 The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html). The midnight-blue cover leads to Part I, Chapter 1, [Before I type anything](../lessons/chapter-01/). The three earlier lessons remain linked as further reading. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
 
+## Reading by question
+
+Chapter 1 shows one illustrated question at a time. Use **Previous**, **Next**, the arrow keys or **Sections**. Each heading keeps its own shareable address. A longer page may still scroll. A wide screen places the illustration beside the text. On a phone it appears in reading order. Return to the cover or chapter opener during the same visit to resume. Without scripting, all the questions remain readable.
+
+The website starts a page at each main question. For a reading with several figures, `page_breaks` lists the additional heading IDs that open a page. Each page needs one reviewed illustration and caption. Optional `page_notes` link a short reading aid to a heading ID. They appear below the caption and are separate from the tested manuscript. The build fails on a missing heading, missing caption or ambiguous break.
+
 ## Assemble Chapter 1
 
-The [sequence](../lessons/chapter-01/parts.json) lists six individually reviewed readings. Run `python3 scripts/chapter_reading.py lessons/chapter-01 assemble` when they change. Give the assembled chapter and its six illustrations to a new reader and record the trial in `reading.md`. Run `python3 scripts/chapter_reading.py lessons/chapter-01 finish FINGERPRINT` with the value printed at assembly. The build verifies the individual lessons, combined text, illustration order and chapter trial.
+The [sequence](../lessons/chapter-01/parts.json) lists six individually reviewed readings. Run `python3 scripts/chapter_reading.py lessons/chapter-01 assemble` when they change. Give the assembled chapter and its illustrations to a new reader and record the trial in `reading.md`. Run `python3 scripts/chapter_reading.py lessons/chapter-01 finish FINGERPRINT` with the value printed at assembly. The build verifies the individual lessons, combined text, illustration order and chapter trial.
 
 ## Build from the repository root
 
