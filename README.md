@@ -12,7 +12,7 @@ We investigate the principles, practices and emerging disciplines that make this
 
 ## Opening chapter · candidate
 
-[Chapter 1 · A machine that predicts](experiments/publication-intent/chapter-01/README.md) is the first draft developed under the golden rule. Independent acceptance is pending; earlier material remains available below.
+[Chapter 1 · A machine that predicts](experiments/publication-intent/chapter-01/README.md) is our opening chapter candidate. The operator endorsed the intellectual direction of [its first revision](https://github.com/databiker/the-way-we-build/blob/97255c5e4917e188dbdd891469e16a8213681d8f/experiments/publication-intent/chapter-01/README.md) on December 14, 2026. Use it as an editorial reference for purpose, depth and connection to the engineering problem, not as a mandatory outline, style template or source of truth. The current revision is still under review; earlier material remains available below.
 
 ## Reading paths
 

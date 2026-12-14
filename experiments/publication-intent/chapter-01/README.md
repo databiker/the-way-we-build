@@ -32,17 +32,21 @@ It is worth understanding what that actually means.
 
 Before a model can respond, text is converted into small units called **tokens**. A token can be a word, part of a word, punctuation or another unit in the model's vocabulary.
 
-The model uses the tokens it receives and its learned numerical parameters to compute scores for possible next tokens. These scores can be converted into a probability distribution: a set of relative likelihoods for the possible continuations. A generation procedure selects a token, adds it to the sequence and repeats until it stops.
+Inside the model, tokens are represented as numbers. In a common architecture called a **transformer**, layers of learned mathematical operations transform those representations. A mechanism called attention lets the representation of one token incorporate information from other tokens it is allowed to attend to. Other operations transform those representations further. The result at the current position is a set of scores, one for each possible next token in the vocabulary.
+
+These scores, called logits, can be converted into a probability distribution: relative likelihoods for possible continuations. A generation procedure selects a token, adds it to the sequence and repeats until it stops. That is why earlier generated tokens can influence later ones, and why changing the supplied context can change the output even when the model's weights stay the same.
 
 ![The autoregressive generation loop: context and learned parameters determine scores for possible next tokens; a decoding procedure selects one, appends it, and repeats.](generation.svg)
 
 This is the basic generation mechanism of an autoregressive language model. It does not describe every form of language model, the entire training pipeline or every feature of a modern AI product.
 
-**Training** is the process that adjusts the numerical parameters, also called weights. During pretraining, predicting tokens provides a learning signal. Additional training can shape a model's instruction following, reasoning behavior and other capabilities.
+**Training** is the process that adjusts the numerical parameters, also called weights. In next-token pretraining, the training data supplies a target token. The model predicts a distribution, a mathematical loss measures how poorly that distribution predicts the target, and an optimization procedure adjusts the weights to reduce that loss over many examples. Additional training can shape a model's instruction following, reasoning behavior and other capabilities.
 
 **Inference** is using the trained model to compute an output. Ordinary instructions do not change the weights. They change what the model receives and, potentially, what it produces.
 
 The distinction matters because it gives us a new way to influence a computation. We can change the information supplied to a model without retraining it.
+
+This isn't just a metaphor. In the open [GPT-2 reference implementation in llm.c](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py#L162-L190), the forward function accepts token IDs, constructs token and position representations, passes them through transformer layers and computes vocabulary scores. If training targets are present, it calculates a loss. The separate [generation function](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py#L273-L296) turns the scores into a distribution, samples and appends the selected token. The code makes the division between the learned model and the procedure that uses it visible. Modern implementations may optimize or extend these steps; this is a readable implementation, not a trace of a proprietary assistant.
 
 ## Why can prediction become useful work?
 
@@ -88,7 +92,9 @@ The question is not hypothetical. Organizations developing and deploying these s
 
 OpenAI's February 2026 [harness engineering report](https://openai.com/index/harness-engineering/) describes an internal software project in which engineers concentrated on the environment, tools, constraints and feedback needed to enable coding agents. The case is useful evidence that model capability alone did not supply everything required for the work. It is one project's experience, not a universal claim about productivity.
 
-In November 2026, OpenAI [reported internal measurements](https://openai.com/index/research-acceleration-jagged-frontier/) showing agent success varied substantially across categories of research tasks. This is another reason to avoid interpreting overall capability as a guarantee for a particular kind of work. The measurements concern a specific organization and method, not all agents or all work.
+In November 2026, OpenAI [reported internal measurements](https://openai.com/index/research-acceleration-jagged-frontier/) of autonomous agent success across research tasks. The task-level estimates included 79% for monitoring training runs, 35% for launching training runs and 25% for inference and serving code. Those are results from a specific internal setting, not performance promises for other organizations or future models. But notice the difference between the categories: a single claim about how capable the agent is would conceal the very variation an engineer needs to understand.
+
+Dependability must therefore be defined against the work and its conditions. We need to know what counts as success, how often it occurs, what happens when it does not, and what consequences a mistake can have. A system might tolerate imperfect first attempts if it reliably detects and corrects them. Conversely, a high average success rate can be inadequate for a task where undetected failure has serious consequences.
 
 Researchers at [METR](https://metr.org/time-horizons/) explicitly measure task completion as a probability of success over a suite of tasks. They distinguish different reliability thresholds. A model or agent capable of completing a difficult task sometimes is not necessarily suitable for a system that must complete similar tasks consistently.
 
@@ -110,10 +116,15 @@ The experiments behind this publication are part of that investigation. We use A
 
 That is where we begin.
 
+The next question follows directly from the mechanism we have just seen. A model's weights are largely outside the application engineer's control at inference time, but its input is not. What does the model actually receive when we ask it to do work? Who decides what information is included, in what form, and when? What can that information change, and what can't it guarantee?
+
+That is the question of context. We will investigate it next, not because it happens to be a term in an AI glossary, but because it is one of the first engineering levers available to us.
+
 ---
 
 ### Sources and further reading
 
+- Karpathy and contributors, [llm.c GPT-2 reference implementation, pinned revision](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py), attention and transformer block (lines 65–115), forward pass (162–190) and generation (273–296). Inspected source, not an executed model trace.
 - Brown et al. (2020), [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165), abstract: in-context task performance with unchanged weights, including limitations.
 - Hugging Face, [Generation with LLMs, v4.34.0](https://huggingface.co/docs/transformers/v4.34.0/llm_tutorial), “Generate text”: conditional next-token distribution and generation loop; [Generation strategies, v4.52.2](https://huggingface.co/docs/transformers/v4.52.2/generation_strategies): greedy selection and sampling.
 - OpenAI (2022), [Aligning language models to follow instructions](https://openai.com/index/instruction-following/), results and limitations.

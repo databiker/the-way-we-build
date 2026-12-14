@@ -59,3 +59,17 @@ Factory finding: pinned skills on historical branches and unavailable execution 
 ### Mechanical validation
 
 Fresh sparse checkout of `97255c5e4917e188dbdd891469e16a8213681d8f`: all five local chapter links resolved (workshop, model, two diagrams, record); both SVG documents parsed with Python ElementTree and declared viewBoxes. Exit 0. These checks establish file integrity only, not rendering, independent comprehension or editorial quality.
+
+## Revision 2 · operator direction and focused improvement (December 14, 2026)
+
+The operator endorsed the initial chapter's content direction while noting remaining gaps. This is acceptance of **intent**, not of technical completeness, visuals or final publication. The [endorsed-direction revision](https://github.com/databiker/the-way-we-build/blob/97255c5e4917e188dbdd891469e16a8213681d8f/experiments/publication-intent/chapter-01/README.md) remains immutable and is referenced by the root README. Do not turn it into a compulsory structure. Other subjects may require different approaches.
+
+Focused author revision, not independent review:
+
+- Depth: inspected the pinned [llm.c GPT-2 implementation](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/train_gpt2.py#L65-L115), including attention, embeddings, forward/loss and generation. Added a concise mechanism explanation and source-level trace, rather than a fictitious task. No model execution claimed.
+- Evidence and significance: rechecked the November 18 OpenAI report and added its three category-specific estimates with their internal-setting limitation. Made task-level acceptance and consequences explicit. A plausible response, stable output or overall average is insufficient evidence of a dependable workflow.
+- Continuity: identify the next question (what actually reaches the model) as a consequence of the mechanism, not a mandated curriculum sequence.
+- Communication: retained two schematic figures, which already express the generation loop and system boundary. No new art needed for this revision; render and independent review are still pending. Preserve the approved artwork.
+- Scope: avoid a full transformer tutorial, model-brand survey, or context-engineering chapter within this opening. New detail is limited to what explains the engineering challenge.
+
+Acceptance remains pending. The original neutral reader checks still apply. For comparison, give fresh readers the endorsed-direction revision and current candidate separately, without the operator's verdict, and compare their understanding of the mechanism, engineering significance, and natural next question. No independent reviewer or reader execution is claimed here. Do not create an additional curriculum or batch of work orders based on this revision alone.
