@@ -36,6 +36,7 @@ frame.onload = async () => {
       const visible=()=>pages.filter(page=>!page.hidden);
       check(pages.length===9, 'nine publication pages');
       check(count()==='1 / 9' && visible().length===1, 'opening page');
+      const scenes=new Set();
       for(let i=0;i<pages.length;i++){
         check(visible()[0]===pages[i] && visible().length===1, 'only current page is visible');
         check(count()===(i+1)+' / 9', 'page number');
@@ -44,19 +45,24 @@ frame.onload = async () => {
         check(pages[i].querySelectorAll('.page-takeaway').length===1, 'one takeaway per page');
         check(pages[i].querySelector('.takeaway-copy p').textContent.trim().length>0,'takeaway text');
         for(const image of pages[i].querySelectorAll('.reading-illustration img, .page-takeaway img')){await image.decode();check(image.naturalWidth>0,'reading artwork loads');}
-        for(const plate of pages[i].querySelectorAll('.plate')){
+        const scene=pages[i].querySelector('.reading-illustration .scene-zoom img');
+        check(scene?.alt.trim() && !scenes.has(scene.src),'distinct scene with alternative text');
+        scenes.add(scene.src);
+        check(scene.width>0 && Math.abs(scene.height-scene.width*scene.naturalHeight/scene.naturalWidth)<2,'full illustration proportions');
+        for(const plate of pages[i].querySelectorAll('.plate,.scene-zoom')){
           plate.focus();plate.click();await paint();
           const dialog=doc.querySelector('dialog');
-          check(dialog.open,'open page diagram');
+          check(dialog.open,'open page image');
           await dialog.querySelector('img').decode();
-          const caption=plate.closest('p').nextElementSibling;
-          if(caption?.matches('.caption'))check(doc.getElementById('key').textContent===caption.textContent, 'diagram caption');
+          check(dialog.querySelector('img').src===plate.querySelector('img').src,'opened current image');
+          const caption=plate.closest('p')?.nextElementSibling;
+          check(doc.getElementById('key').textContent===(caption?.matches('.caption')?caption.textContent:''),'current caption');
           doc.getElementById('width').click();await paint();
           const port=dialog.querySelector('div');
-          check(dialog.querySelector('img.wide')&&port.scrollWidth<=port.clientWidth+1,'fit diagram');
+          check(dialog.querySelector('img.wide')&&port.scrollWidth<=port.clientWidth+1,'fit image');
           doc.getElementById('zoom').click();await paint();
-          check(dialog.querySelector('img.large'),'page diagram zoom');
-          doc.getElementById('close').click();check(!dialog.open&&doc.activeElement===plate,'restore diagram focus');
+          check(dialog.querySelector('img.large'),'page image zoom');
+          doc.getElementById('close').click();check(!dialog.open&&doc.activeElement===plate,'restore focus');
         }
         if(i<pages.length-1){next.click();await paint();check(win.scrollY===0,'turn starts at page top');}
       }
@@ -67,7 +73,7 @@ frame.onload = async () => {
       doc.querySelector('#lesson nav a').click();await paint();
       doc.querySelector('.leaf .go').click();await paint();check(count()==='3 / 9','resume page');
       win.location.hash='lesson';await paint();
-      lines.push(width+' px passed · all nine pages, turn controls, menu, resume and diagrams');
+      lines.push(width+' px passed · all nine pages, turn controls, menu, resume, scene and diagram zoom');
       result.textContent=lines.join('\n');
     }
     result.textContent += '\nAll widths passed.';

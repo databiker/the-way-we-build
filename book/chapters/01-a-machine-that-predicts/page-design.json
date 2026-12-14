@@ -2,65 +2,57 @@
   "source_sha256": "ae223458f05d8650019c1b4a50b45d98b01e65d3b5c8065349010b4ddc9f25ed",
   "pages": {
     "chapter-1-a-machine-that-predicts": {
-      "art": [
-        "places/workshop"
-      ],
+      "illustration": "scenes/01-one-good-lantern.png",
+      "sha256": "3d0bfcef7456d27dc8da0647c31cbe4f7a17861b0e6ed6a2eccd4a5b11fa7a50",
+      "alt": "The Worker holds up a glowing lantern. Among rows of lit lanterns, the Operator examines one that stayed dark.",
       "takeaway": "A demonstration tells us what an AI can do. It does not yet tell us whether we can depend on it."
     },
     "a-different-kind-of-machine": {
-      "art": [
-        "objects/model",
-        "characters/robot"
-      ],
+      "illustration": "scenes/02-two-ways-to-make-a-flower.png",
+      "sha256": "93b062a292f15c467fee2ef9379232f544d731c619597a811dc68b07e3d1dfe6",
+      "alt": "A machine follows a punched strip to trace identical flowers. The Worker studies different examples and paints a new flower.",
       "takeaway": "With an LLM, we can describe a task to a learned system instead of programming every step it will perform."
     },
     "what-is-an-llm-doing": {
-      "art": [
-        "objects/token",
-        "objects/model"
-      ],
+      "illustration": "scenes/03-the-next-token.png",
+      "sha256": "64104a1685a1a21161806da68fa4ce5dddf47ee820f2981df0e9c79a9e700246",
+      "alt": "After the tiles “The sky is”, the Worker holds “blue” over the next space. “Gray” and “clear” are other choices.",
       "takeaway": "The model uses learned weights and current context to predict tokens. At inference time, context can change without retraining the model."
     },
     "why-can-prediction-become-useful-work": {
-      "art": [
-        "objects/notes",
-        "objects/model"
-      ],
+      "illustration": "scenes/04-a-bridge-on-paper.png",
+      "sha256": "68efc57443793d4bfa4cd396369a0f5e70dbda1f678d04ada2207dfdf498ae1b",
+      "alt": "The Worker turns a small picture of a footbridge into a detailed drawing with timber joints and materials.",
       "takeaway": "A single learned model can respond to many tasks described in language. Whether it performs a particular task well is an empirical question."
     },
     "what-does-probabilistic-mean": {
-      "art": [
-        "objects/token",
-        "characters/operator-thinking"
-      ],
+      "illustration": "scenes/05-the-same-answer.png",
+      "sha256": "99723bc2d3a9284c20223078e67d33c296f408525e5b2929a4dd1eb855dbd71c",
+      "alt": "Three cards repeat “The sky is blue.” Behind them, rain streams down the window under a gray sky.",
       "takeaway": "Probabilistic predictions are not necessarily random executions. Repeating an incorrect answer does not make it correct."
     },
     "the-difference-between-a-model-and-a-system": {
-      "art": [
-        "characters/robot",
-        "objects/apron"
-      ],
+      "illustration": "scenes/06-checking-the-lantern.png",
+      "sha256": "8eea48ea9bcb4a100ea7d8df17bc6530bd9f73d484dbe43c7b7906d24f38243f",
+      "alt": "The Worker shows a drawing of a glowing lantern. At the inspection station the actual lantern is dark, and a red cross marks the failure.",
       "takeaway": "The model proposes; the surrounding system controls actions and examines evidence. Neither a completion claim nor a passing check proves more than the evidence supports."
     },
     "why-this-matters-now": {
-      "art": [
-        "characters/operator-inspecting",
-        "places/factory"
-      ],
+      "illustration": "scenes/07-the-load-test.png",
+      "sha256": "cefbc1a996c7dfe545bf8bbf68dc9df3d77d7c2eca6119786643be3115a34030",
+      "alt": "As the Worker adds another weight to the model bridge, the Operator inspects it. A crack is visible in the beam below the weights.",
       "takeaway": "Dependability is specific to the work, its operating conditions and its consequences. The checks and recovery mechanisms need evidence too."
     },
     "what-are-we-trying-to-understand": {
-      "art": [
-        "objects/desk",
-        "objects/passage"
-      ],
+      "illustration": "scenes/08-one-passage.png",
+      "sha256": "75c9e19176c49d23b813aaaa58a7e6b19026ac692ee284821114ce74633f0ee4",
+      "alt": "Someone selects one passage from a vast archive and places it on the Worker’s desk. The page and its folder share a gold flower.",
       "takeaway": "Context is an immediate engineering lever: what information does the task require, who selects it, and how do we tell whether it helps?"
     },
     "sources-and-further-reading": {
-      "art": [
-        "objects/cabinet",
-        "objects/passage"
-      ],
+      "illustration": "scenes/09-back-to-the-source.png",
+      "sha256": "c9d1671bc0d45fba865bd3c9380fd0ebe3065eb369cff29c14da6d329de37680",
+      "alt": "A red ribbon connects a sketch of a timber joint to the matching detail under a magnifying glass in the open book about the bridge.",
       "takeaway": "Follow the evidence back to the original research and implementations. Keep their scope and limitations in view."
     }
   }
