@@ -1,0 +1,11 @@
+{
+  "method": "last30days",
+  "skill": "https://github.com/databiker/the-way-we-build/tree/e78df60b0f45c26c240c623f17c0f2cbe70ee215/.github/skills/last30days",
+  "skill_sha256": "bae7f43a43990fbf126e9d5c0c4c52fcf88aa1d88046d12ec4dd020290f1e203",
+  "as_of": "2026-12-14",
+  "brief_sha256": "19a00a73c7bf7356f9611948b1fa24e160ccaebf7bfc725dc0d32cbc5171cd92",
+  "outcome": "limited",
+  "limit": "Network name resolution failed. The engine returned zero usable results from five sources. Ten separately verified GitHub and web sources are supplements.",
+  "report_sha256": "b0a438bb899419851c5fb18b55ccae754f44c61ed17b19eee220232a087bd5fb",
+  "log_sha256": "021e6d74f1411ea61a6bb3b545cb8ff0c4ef2050600fb50d940950ffc02f4a8b"
+}

@@ -179,6 +179,8 @@ if __name__ == "__main__":
     if args.out is None:
         # The existing guide-validation job checks the inventory before publication.
         from factory_curriculum import check_audit, read_map
+        from article_flow import check_articles
+        check_articles(ROOT / "articles")
         counts = check_audit(read_map())
         print(f'Curriculum accounts for {counts[0]} guides and {counts[1]} illustrated lessons')
     build(args.out)

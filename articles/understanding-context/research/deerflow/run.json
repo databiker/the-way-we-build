@@ -1,0 +1,11 @@
+{
+  "method": "deerflow",
+  "skill": "https://github.com/databiker/the-way-we-build/tree/328079da141c14302770e8994bec1238e510ed3f/.github/skills/deep-research",
+  "skill_sha256": "2f759e749d0c8fcd024bc861bae55a249cd69c33f432c3a6a2fc66f6f158a7e0",
+  "as_of": "2026-12-14",
+  "brief_sha256": "19a00a73c7bf7356f9611948b1fa24e160ccaebf7bfc725dc0d32cbc5171cd92",
+  "outcome": "complete",
+  "limit": "",
+  "report_sha256": "5e073687a3bb575eee24569fe8caadb40b93e2fd207c86cf0698ecae3a4d3268",
+  "log_sha256": "b84f047f8b48a9e1ee868627c8d56a0a3bbc39ab47b6fb7770ab2458872714ef"
+}

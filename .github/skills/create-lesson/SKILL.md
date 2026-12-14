@@ -1,9 +1,11 @@
 ---
 name: create-lesson
-description: Turn a subject question or existing research into a sourced explanation, lesson plan, written lesson or illustrated chapter. Resume at the first changed input.
+description: Develop an explicitly requested teaching sequence, practice exercise or lesson revision. Resume at the first changed input.
 ---
 
 # From a question to a lesson
+
+For an engineering subject, follow the [article workflow](../create-article/SKILL.md). Use this route when the requested product is a lesson or exercise. Keep its practice scenario and tests separate from the article.
 
 Keep one topic on one branch. The host performs the research, writing and judgment. The Python tools track revisions and assemble reviewed images. A request for a research report ends with research. A request for a complete lesson can proceed through the whole sequence. Keep single-image guide requests on the [guide route](../../../README.md#create-a-guide).
 
