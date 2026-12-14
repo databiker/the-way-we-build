@@ -84,6 +84,8 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('href="worker.html#lesson"', page)
         self.assertIn('href="contents.html"', page)
         self.assertNotIn('Candidate preview', page)
+        self.assertIn('<main data-page-turn>', page)
+        self.assertNotIn('<main data-page-turn>', (self.out / 'copilot.html').read_text())
         self.assertEqual([Path(p).stem for p in Links(self.out / 'index.html').targets if p.startswith('plates/')], ['generation', 'system'])
         from preview_publication import verify_publication
         verify_publication()
