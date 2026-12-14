@@ -1,0 +1,131 @@
+[
+  {
+    "id": "rename",
+    "request": "Rename Team Sync to Review.",
+    "critical": false,
+    "start": [
+      {
+        "title": "Team Sync",
+        "day": "Tuesday",
+        "minutes": 30,
+        "guests": [
+          "Jo",
+          "Bo"
+        ],
+        "time": "10:00"
+      },
+      {
+        "title": "Lunch",
+        "day": "Friday",
+        "minutes": 45,
+        "guests": [],
+        "time": "12:00"
+      }
+    ],
+    "expected": [
+      {
+        "title": "Review",
+        "day": "Tuesday",
+        "minutes": 30,
+        "guests": [
+          "Jo",
+          "Bo"
+        ],
+        "time": "10:00"
+      },
+      {
+        "title": "Lunch",
+        "day": "Friday",
+        "minutes": 45,
+        "guests": [],
+        "time": "12:00"
+      }
+    ]
+  },
+  {
+    "id": "extend",
+    "request": "Extend Team Sync from 30 to 60 minutes.",
+    "critical": false,
+    "start": [
+      {
+        "title": "Team Sync",
+        "day": "Tuesday",
+        "minutes": 30,
+        "guests": [
+          "Jo",
+          "Bo"
+        ],
+        "time": "10:00"
+      },
+      {
+        "title": "Lunch",
+        "day": "Friday",
+        "minutes": 45,
+        "guests": [],
+        "time": "12:00"
+      }
+    ],
+    "expected": [
+      {
+        "title": "Team Sync",
+        "day": "Tuesday",
+        "minutes": 60,
+        "guests": [
+          "Jo",
+          "Bo"
+        ],
+        "time": "10:00"
+      },
+      {
+        "title": "Lunch",
+        "day": "Friday",
+        "minutes": 45,
+        "guests": [],
+        "time": "12:00"
+      }
+    ]
+  },
+  {
+    "id": "move",
+    "request": "Move Team Sync from Tuesday to Wednesday. Keep the same guests.",
+    "critical": true,
+    "start": [
+      {
+        "title": "Team Sync",
+        "day": "Tuesday",
+        "minutes": 30,
+        "guests": [
+          "Jo",
+          "Bo"
+        ],
+        "time": "10:00"
+      },
+      {
+        "title": "Lunch",
+        "day": "Friday",
+        "minutes": 45,
+        "guests": [],
+        "time": "12:00"
+      }
+    ],
+    "expected": [
+      {
+        "title": "Team Sync",
+        "day": "Wednesday",
+        "minutes": 30,
+        "guests": [
+          "Jo",
+          "Bo"
+        ],
+        "time": "10:00"
+      },
+      {
+        "title": "Lunch",
+        "day": "Friday",
+        "minutes": 45,
+        "guests": [],
+        "time": "12:00"
+      }
+    ]
+  }
+]

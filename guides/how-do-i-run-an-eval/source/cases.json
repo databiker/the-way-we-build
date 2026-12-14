@@ -1,0 +1,40 @@
+[
+  {
+    "id": "move",
+    "request": "Move Team Sync to Wednesday at 10.",
+    "start": {
+      "Tue 10": [
+        "Team Sync",
+        "Jo",
+        "Bo"
+      ]
+    },
+    "expected": {
+      "Wed 10": [
+        "Team Sync",
+        "Jo",
+        "Bo"
+      ]
+    },
+    "answer": "Done"
+  },
+  {
+    "id": "availability",
+    "request": "Is Wednesday at 10 free?",
+    "start": {
+      "Tue 10": [
+        "Team Sync",
+        "Jo",
+        "Bo"
+      ]
+    },
+    "expected": {
+      "Tue 10": [
+        "Team Sync",
+        "Jo",
+        "Bo"
+      ]
+    },
+    "answer": "Yes"
+  }
+]
