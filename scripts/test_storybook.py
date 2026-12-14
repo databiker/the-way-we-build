@@ -71,7 +71,8 @@ class StorybookTest(unittest.TestCase):
         self.assertLess(page.index('<strong>Context engineering</strong>'), page.index('<h2'))
         self.assertLess(page.index('id="how-do-i-know-it-works-reliably"'), page.index('id="one-short-example"'))
         self.assertIn('<strong>Harness engineering</strong>', page)
-        self.assertIn('last available lesson', page)
+        self.assertNotIn('last available lesson', page)
+        self.assertIn('lesson-3.html#lesson', Links(second).targets)
         self.assertNotIn('{{', page)
         plates = [url for url in Links(second).targets if url.startswith('plates/')]
         self.assertEqual([Path(p).stem for p in plates],
@@ -83,6 +84,21 @@ class StorybookTest(unittest.TestCase):
             with Image.open(self.out / url) as image:
                 self.assertEqual(image.format, 'WEBP')
                 image.load()
+
+    def test_follow_a_skill_to_a_source(self):
+        third = self.out / 'lesson-3.html'
+        page = third.read_text()
+        self.assertIn('lesson-2.html#lesson', Links(third).targets)
+        self.assertIn('last available lesson', page)
+        self.assertIn('microsoft-code-reference', page)
+        self.assertIn('microsoft_docs_search', page)
+        self.assertIn('reference-run-a-notebook', page)
+        self.assertLess(page.index('The search is a separate action.'), page.index('<h2'))
+        self.assertLess(page.index('What would you change next time?'),
+                        page.index('What did Microsoft Learn settle?'))
+        self.assertEqual(page.count('<p class="caption">'), 1)
+        self.assertEqual(page.count('<th scope="row">'), 4)
+        self.assertIn('plates/lesson-3/01-skill.webp', Links(third).targets)
 
     def test_stale_second_lesson_blocks_chapter(self):
         import subprocess

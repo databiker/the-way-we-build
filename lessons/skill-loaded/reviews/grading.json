@@ -1,0 +1,145 @@
+{
+  "expectations": [
+    {
+      "text": "Explains that loading makes instructions available to the model for its response, leaving both execution and verification unproven.",
+      "passed": true,
+      "evidence": "The unaided reader says Copilot can “give the model the full instructions.” The search still requires a separate request and permission. The reader asks for the passage or code behind each conclusion and would leave the report value unconfirmed without a run record.",
+      "phase": 1,
+      "objective": "C2"
+    },
+    {
+      "text": "Connects the notebook question to the public skill’s guidance on looking up Microsoft code as a plausible reason to search Microsoft Learn.",
+      "passed": false,
+      "evidence": "The unaided reader says “Those instructions might suggest checking Learn.” The later notebook example explains what %run allows. Neither part explains why a question about this Microsoft command fits the public skill’s guidance on looking up Microsoft code.",
+      "phase": 1,
+      "objective": "C4"
+    },
+    {
+      "text": "Matches the invoice task to the catalogue description before reading the skill instructions and leaves optional files for when they are needed.",
+      "passed": true,
+      "evidence": "The second response matches the description to the invoice task “before reading the full `SKILL.md`” and says “Other files and scripts could stay in the folder until needed.”",
+      "phase": 2,
+      "objective": "C1"
+    },
+    {
+      "text": "Traces the software’s description of the search tool and its input, the model’s request, the software’s access decision and the tool’s search if allowed.",
+      "passed": false,
+      "evidence": "The second response says “If the harness offered a Ledger Help search tool” and gives the model’s query, the harness’s permission check and the tool’s search. It never explains that the harness first tells the model what the tool does and that it takes a query. Giving the query in the request demonstrates only the later step.",
+      "phase": 2,
+      "objective": "C3"
+    },
+    {
+      "text": "Rejects certainty about the cause, giving an alternative trigger and noting that the installed instructions may differ from the public copy.",
+      "passed": true,
+      "evidence": "The second response calls the public instructions plausible and says “The installed instructions might differ, another instruction might apply, or the model might have chosen the search independently.”",
+      "phase": 2,
+      "objective": "C5"
+    },
+    {
+      "text": "Stops at the query and holds both claims, separating a possible return from its inclusion in the model’s next input and its influence on the answer.",
+      "passed": true,
+      "evidence": "The second response would publish only the two logged events. It separately questions whether the search succeeded, what it returned, whether the model received a result on its next call and whether it influenced the answer. “Both substantive questions remain open.”",
+      "phase": 2,
+      "objective": "C6"
+    },
+    {
+      "text": "Checks skill availability and description for a selection failure, and search tool access and permissions for a blocked search.",
+      "passed": true,
+      "evidence": "The second response checks whether the skill was available and matched the request for selection failure, then checks “the tool connection and permissions” for a blocked search. It correctly avoids diagnosing either fault from this log.",
+      "phase": 2,
+      "objective": "C7"
+    },
+    {
+      "text": "Accepts the copying capability because the passage says Ledger can copy a rate, but holds the 7% claim because the passage gives no evidence about yesterday’s invoice.",
+      "passed": true,
+      "evidence": "The third response ties the copying capability and possibility of replacement directly to Ledger Help. It leaves yesterday’s invoice open because “Even if the invoice shows 7%, an override could have supplied the same value.”",
+      "phase": 3,
+      "objective": "C8"
+    },
+    {
+      "text": "Seeks the rate defined in Rates at the time, any later replacement and evidence of the value actually used in yesterday’s calculation.",
+      "passed": true,
+      "evidence": "The third response asks to inspect “the version of Rates available when tax was calculated,” trace the rate back to its origin, check for any replacement before calculation and find a record of the actual rate and source. Together these address the starting rate, subsequent changes and final value.",
+      "phase": 3,
+      "objective": "C9"
+    },
+    {
+      "text": "Writes a standing evidence rule with a fallback for missing support and a separate request asking whether yesterday’s invoice used 7% from Rates.",
+      "passed": false,
+      "evidence": "The third response gives a standing rule to provide sources and identify unresolved questions and missing evidence. It names the 7% hypothesis in the publication decision. The separate instruction asks for the actual rate and source on yesterday’s invoice but omits the 7% figure, so it leaves the requested comparison to the reader.",
+      "phase": 3,
+      "objective": "C10"
+    },
+    {
+      "text": "Counts supported answers, unsupported answers and justified requests for more evidence separately across reviews.",
+      "passed": true,
+      "evidence": "The third response counts “supported conclusions, unsupported conclusions and correct requests for more evidence” and includes cases that the available records cannot resolve.",
+      "phase": 3,
+      "objective": "C11"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 3,
+    "total": 11,
+    "pass_rate": 0.7273
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "transcript": "illustrated-lesson/lesson-reader.md",
+      "passed": 1,
+      "failed": 1,
+      "total": 2,
+      "pass_rate": 0.5
+    },
+    {
+      "phase": 2,
+      "transcript": "reviews/application.md, second response",
+      "passed": 4,
+      "failed": 1,
+      "total": 5,
+      "pass_rate": 0.8
+    },
+    {
+      "phase": 3,
+      "transcript": "reviews/application.md, third response",
+      "passed": 3,
+      "failed": 1,
+      "total": 4,
+      "pass_rate": 0.75
+    }
+  ],
+  "claims": [
+    {
+      "claim": "The two entries leave the result and its influence unknown.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "The illustration shows the skill name and query only. “How far can you trace the answer?” separates the returned text, the next model input and support for the answer."
+    },
+    {
+      "claim": "A replacement could leave the same 7% on the invoice.",
+      "type": "factual",
+      "verified": true,
+      "evidence": "The third prompt allows replacement without specifying a different value. The reader offers this as a possibility only. The actual rate and its origin remain unknown."
+    },
+    {
+      "claim": "The reader relied only on the supplied material.",
+      "type": "process",
+      "verified": false,
+      "evidence": "The reader reports no outside sources in the second response and no outside knowledge in the third. The cited passages support the relevant reasoning. The transcript cannot establish the reader’s prior knowledge."
+    }
+  ],
+  "eval_feedback": {
+    "overall": "The changed passage tests whether the reader will revise one conclusion while reserving judgment on the other. The reader did so. One simulated reader cannot establish how reliably other readers will learn or apply the distinction.",
+    "suggestions": [
+      {
+        "assertion": "Writes a standing evidence rule with a fallback for missing support and a separate request asking whether yesterday’s invoice used 7% from Rates.",
+        "reason": "The current test bundles a standing rule, a fallback and a specific handoff. In a future test, ask for an instruction a new reviewer can execute in isolation and specify whether the 7% comparison must appear in it. Asking for the actual rate and source could retrieve the necessary facts even if the comparison is omitted."
+      },
+      {
+        "reason": "The lesson distinguishes a missing citation from one that fails to support a claim. A future case could supply a real but irrelevant passage and ask what an automated check would catch and what a reviewer would still need to judge."
+      }
+    ]
+  }
+}

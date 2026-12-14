@@ -1,6 +1,6 @@
 # The reading site
 
-The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html). The midnight-blue cover leads to a facing-page chapter opener and two linked illustrated lessons. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
+The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html). The midnight-blue cover leads to a facing-page chapter opener and three linked illustrated lessons. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
 
 ## Build from the repository root
 
@@ -12,11 +12,11 @@ python3 scripts/workshop_site.py --out _site
 python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-Open [the cover](http://127.0.0.1:8000/), [chapter](http://127.0.0.1:8000/#chapter), [lesson one](http://127.0.0.1:8000/#lesson), [lesson two](http://127.0.0.1:8000/lesson-2.html#lesson) or [catalog](http://127.0.0.1:8000/contents.html). For the chapter alone, run `python3 scripts/storybook.py --out _preview` and serve that directory. That edition omits the catalog link.
+Open [the cover](http://127.0.0.1:8000/), [chapter](http://127.0.0.1:8000/#chapter), [lesson one](http://127.0.0.1:8000/#lesson), [lesson two](http://127.0.0.1:8000/lesson-2.html#lesson), [lesson three](http://127.0.0.1:8000/lesson-3.html#lesson) or [catalog](http://127.0.0.1:8000/contents.html). For the chapter alone, run `python3 scripts/storybook.py --out _preview` and serve that directory. That edition omits the catalog link.
 
 ## Prepare a lesson
 
-1. Follow [the lesson workflow](../.github/skills/create-lesson/SKILL.md) through illustration approval, the assembled reading and [application review](../.github/skills/create-lesson/review.md). [Context engineering](../experiments/context-engineering/lesson-plan.md) is the worked example. The current [lesson two](../lessons/context-window/illustrated-lesson/) teaches engineers how to design context and verify results across work orders. The search example remains available as a reference.
+1. Follow [the lesson workflow](../.github/skills/create-lesson/SKILL.md) through illustration approval, the assembled reading and [application review](../.github/skills/create-lesson/review.md). [Context engineering](../experiments/context-engineering/lesson-plan.md) is the worked example. The current [lesson two](../lessons/context-window/illustrated-lesson/) teaches engineers how to design context and verify results across work orders. [Lesson three](../lessons/skill-loaded/illustrated-lesson/) follows a skill and a search in an actual Copilot session. The earlier search experiment remains available as a reference.
 2. Select the topic directory, chapter title and numeral in [storybook.json](storybook.json). Append later lessons to `following_lessons` in reading order. The first lesson keeps its original address. Subsequent lessons use `lesson-2.html`, `lesson-3.html` and so on. Set `opening_paragraphs` to the number of opening paragraphs before the workshop illustration. Match optional decorative artwork to heading text. A renamed heading requires updating the corresponding entry. An unmapped heading receives a small divider.
 3. Run the [website workflow](../.github/skills/storybook-site/SKILL.md). [The renderer](../scripts/storybook.py) checks the input files, individual illustrations, saved reading and recorded review evidence before converting the reviewed Markdown. It checks the order of the PNGs and exports WebP copies for the site. Change prose, captions and diagrams in the lesson, then repeat the affected reviews. Keep generated HTML out of Git.
 4. Edit [reading order](reading-order.json) to change the existing catalog sequence. [The catalog builder](../scripts/workshop_site.py) keeps the original guide artwork and validates each local link. The [design comparison](../experiments/book-design/) is a historical snapshot.
@@ -29,6 +29,6 @@ python3 -m unittest discover -s scripts -p test_storybook.py
 cp site/check-storybook.html _site/
 ```
 
-Open [the local browser checks](http://127.0.0.1:8000/check-storybook.html) and [lesson two checks](http://127.0.0.1:8000/check-storybook.html?lesson=2) with the site running. They exercise the cover, chapter, lesson, section links, images, menu focus, diagram captions, fit width and zoom controls at 320, 390, 768 and 1440 px. The test page stays out of the Pages build. Try the keyboard and Escape manually. Check the opening artwork, diagrams, captions, tables, return from a citation, and a guide’s link back to its chapter. These checks complement the independent lesson reading.
+Open [the local browser checks](http://127.0.0.1:8000/check-storybook.html), [lesson two checks](http://127.0.0.1:8000/check-storybook.html?lesson=2) and [lesson three checks](http://127.0.0.1:8000/check-storybook.html?lesson=3) with the site running. They exercise the cover, chapter, lesson, section links, images, menu focus, diagram captions, fit width and zoom controls at 320, 390, 768 and 1440 px. The test page stays out of the Pages build. Try the keyboard and Escape manually. Check the opening artwork, diagrams, captions, tables, return from a citation, and a guide’s link back to its chapter. These checks complement the independent lesson reading.
 
 The Pages workflow builds a review artifact on pull requests. A push to `main` or a manual run from `main` can publish [the public site](https://databiker.github.io/the-way-we-build/).

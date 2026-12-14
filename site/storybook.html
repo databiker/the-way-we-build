@@ -200,6 +200,9 @@ article h2::after{content:"";display:block;width:3.1rem;border-bottom:3px double
 .shortcuts a{min-height:44px;display:flex;align-items:center;padding:.7em 0;text-underline-offset:.3em}
 article{overflow-wrap:anywhere}
 article table{width:100%;table-layout:fixed}
+article code{overflow-wrap:anywhere;font-size:.86em;color:#214973}
+article blockquote{margin:1.6em 0;padding:.2em .9em;border-inline-start:3px solid #aa7937;background:#fff8e580}
+article blockquote p{margin-block:.6em}
 @media(max-width:500px){article td,article th{padding:.5em;font-size:1em}}
 @media(max-width:380px){.shortcuts{gap:.8rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -213,7 +216,7 @@ article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
 #lesson nav summary{padding:.65em .3em;cursor:pointer}
 #lesson nav summary:hover{text-decoration:underline}
 #lesson nav ol{position:absolute;left:50%;transform:translateX(-50%);top:100%;width:min(93vw,32rem);max-height:70svh;overflow:auto;padding:.6em 1em .6em 2.65em;margin:0;background:var(--paper);border:1px solid var(--brass);box-shadow:0 5px 12px #32160224;font-style:normal}
-#lesson nav li a{display:flex;align-items:center;padding:.42em 0;line-height:1.25}
+#lesson nav li a{display:flex;align-items:center;min-height:44px;padding:.42em 0;line-height:1.25}
 #lesson nav li a[aria-current]{font-weight:bold}
 #lesson nav li+li{border-top:1px solid #c4924977}
 #lesson nav li:has(a[href="#try-one-change"]){border-top:2px solid var(--brown);margin-top:.4em}
@@ -230,6 +233,7 @@ dialog p{font:1rem/1.2 Georgia,serif;margin:0;padding:0 .75em .5em}
 .adjacent:empty{display:none}
 .leaf img{height:min(32svh,29vw)}
 .leaf .adjacent{font-size:1rem;max-width:23em}
+.leaf p{line-height:1.32}
 #lesson .adjacent{width:88%;margin:0 auto 2em;border-top:3px double #bd975b;padding-top:.8em}
 #lesson .folio{text-align:center;font:italic 1.1rem Georgia,serif;color:var(--brown);margin-top:2rem}
 @media(max-width:760px){.leaf img{height:19svh}}
@@ -297,8 +301,8 @@ document.querySelectorAll('article img[src^="plates/"]').forEach((pic,i)=>{
   if(b.getBoundingClientRect().top<top+5) b.scrollIntoView({block:'start'});
  });
  const caption=pic.closest('p')?.nextElementSibling;
- pic.replaceWith(b);b.append('View full diagram',pic);
- b.setAttribute('aria-label','View full diagram '+(i+1)+'. '+pic.alt);
+ pic.replaceWith(b);b.append('Open diagram to zoom',pic);
+ b.setAttribute('aria-label','Open diagram to zoom '+(i+1)+'. '+pic.alt);
 
  b.onclick=()=>{
   full.src=pic.src;full.alt=pic.alt;

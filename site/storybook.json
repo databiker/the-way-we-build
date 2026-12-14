@@ -25,6 +25,18 @@
         "What should survive the next call?": "characters/owl-shelf-curious",
         "How do I engineer the context?": "characters/operator-thinking"
       }
+    },
+    {
+      "topic": "lessons/skill-loaded",
+      "opening_paragraphs": 2,
+      "row_headers": true,
+      "art": {
+        "What did Copilot load?": "objects/notes",
+        "Who actually did the search?": "objects/model",
+        "How far can you trace the answer?": "objects/passage",
+        "What would you change next time?": "characters/operator-thinking",
+        "What did Microsoft Learn settle?": "characters/owl-shelf-curious"
+      }
     }
   ]
 }
