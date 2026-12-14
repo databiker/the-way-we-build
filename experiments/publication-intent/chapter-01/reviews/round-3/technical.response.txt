@@ -1,0 +1,8 @@
+**ACCEPT — technical accuracy within the supplied source packet.** No material inaccuracies, consequential omissions or citation mismatches found in this targeted regression review.
+
+- **Benchmark scope:** The internal-agent comparison matches the packet: monitoring training runs (79%) versus inference/serving code (25%), estimated success without human intervention for August 1–October 18, 2026. The candidate appropriately preserves the internal-setting and delegation-selection caveats. METR’s 50%/80% horizons are correctly tied to expert-human task duration and the software/ML/cybersecurity suite, explicitly distinguished from production reliability.
+- **Reliability language:** The new passage does not assume that checks or recovery make a system dependable. It explicitly requires evidence that they work, including against missed failures. The distinction between passing tests and establishing overall correctness is appropriately qualified.
+- **Context transition:** Changing input without changing weights is supported by Brown et al. and the pinned implementation’s separation of forward computation from generation. Calling context “one of the first engineering levers” does not imply it is sufficient or uniquely important.
+
+**Corrections required:** None. This is a source-packet cross-check, not independent retrieval; linked pages and image contents were not independently inspected.
+

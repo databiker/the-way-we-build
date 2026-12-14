@@ -1,0 +1,22 @@
+**What I think this chapter is about**
+
+The book is asking how to turn impressive AI performances into work we can responsibly rely on. The explanation of next-token prediction provides the foundation, but the main subject is engineering: choosing inputs, controlling actions, checking results and deciding when to stop rather than claim success.
+
+**What I took away**
+
+The strongest distinction for me is that **a convincing output is not evidence that the job was done correctly**. Making an answer repeatable does not make it true, and giving a model an instruction does not prove it followed that instruction.
+
+I also came away understanding that changing context can change behavior without changing the trained model. The first illustration makes that concrete: the weights stay fixed while the sequence grows and feeds back into the next prediction. The second illustration widens the view: generation is one step inside a system that controls execution and evaluates consequences. “Hold” feels particularly important—uncertainty can be a legitimate outcome, not something the system must conceal with another attempt.
+
+The chapter also avoids suggesting that more infrastructure automatically means more dependability. Sometimes a single call is enough; the safeguards should fit the task and the cost of failure.
+
+**What is still unclear**
+
+I understand the generation loop better than I understand how learning to predict text produces reasoning. The chapter offers an explanation, but that bridge still feels fairly abstract to me.
+
+More practically, “check the evidence” is where much of the difficulty seems to sit. If another model or a person can share the original model’s blind spots, what makes a check sufficiently independent to justify acceptance?
+
+**What I want to understand next**
+
+I want a small, worked example: the same task with insufficient context, then better-selected context, showing what changes and how we establish that the result improved. I especially want to see who chooses the information, how missing evidence becomes visible, and when adding more context makes things worse rather than better.
+

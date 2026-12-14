@@ -1,0 +1,25 @@
+{
+  "candidate": "8e76fd9c4594047b4d91069448e50fd72e4bb23c",
+  "exit_code": 0,
+  "started": "2026-12-14T20:22:56.203924+00:00",
+  "ended": "2026-12-14T20:23:22.307231+00:00",
+  "attachments": {
+    "generation.png": "0b10da398edf5afa79a7e3ce95eb188f112f052497b8cc4fb3be6ca9d3da7c56",
+    "system.png": "5a23c2b8ff0a897cf118f81fef05f9f065d595c5076cdb6a7862f11dcf1bf944"
+  },
+  "resumed": false,
+  "provider": "GitHub Copilot CLI 1.0.126",
+  "custom_instructions": false,
+  "builtin_mcps": false,
+  "session_sync": false,
+  "memory_enabled": false,
+  "session_id_sha256": "43f8665b4b0208f64a31935de6e14709950ad0dd6b2429e63c819fe8904daab2",
+  "models": [
+    "gpt-6.1-sol"
+  ],
+  "premium_requests_reported": 1,
+  "user_requests_reported": 1,
+  "api_duration_ms": 16176,
+  "prompt_sha256": "0a9da8ae58492769357fa7550aa9d5fd700f0f3d78be18d6911e5b1f9485aff5",
+  "response_sha256": "da2b8658133fed91ee90662ea5fb5fe36701bdbb31ef0d82999db43c1eef624a"
+}

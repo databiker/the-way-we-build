@@ -37,7 +37,7 @@ class StorybookTest(unittest.TestCase):
         workshop_site.build(cls.out)
 
     def test_cover_and_lesson(self):
-        page = (self.out / 'index.html').read_text()
+        page = (self.out / 'copilot.html').read_text()
         topic = storybook.ROOT / json.loads(storybook.CONFIG.read_text())['opening']['topic']
         source = (topic / 'README.md').read_text()
         self.assertIn('href="contents.html"', page)
@@ -68,7 +68,7 @@ class StorybookTest(unittest.TestCase):
         self.assertLess(page.index('</article>'), page.index('Where do I look in Copilot?'))
         self.assertNotIn('three-guest', page)
         self.assertEqual(page.count('<p class="caption">'), 6)
-        plates = [p for p in Links(self.out / 'index.html').targets if p.startswith('plates/')]
+        plates = [p for p in Links(self.out / 'copilot.html').targets if p.startswith('plates/')]
         self.assertEqual(len(plates), 6)
         self.assertEqual([Path(p).parent.name for p in plates], questions)
         for plate in plates:
@@ -76,9 +76,21 @@ class StorybookTest(unittest.TestCase):
                 self.assertEqual(art.format, 'WEBP')
                 art.load()
 
+    def test_publication_opening(self):
+        page = (self.out / 'index.html').read_text()
+        self.assertIn('A machine that predicts', page)
+        self.assertIn('Engineering dependable systems with probabilistic AI', page)
+        self.assertIn('href="copilot.html#lesson"', page)
+        self.assertIn('href="worker.html#lesson"', page)
+        self.assertIn('href="contents.html"', page)
+        self.assertNotIn('Candidate preview', page)
+        self.assertEqual([Path(p).stem for p in Links(self.out / 'index.html').targets if p.startswith('plates/')], ['generation', 'system'])
+        from preview_publication import verify_publication
+        verify_publication()
+
     def test_original_reading(self):
         page = (self.out / 'worker.html').read_text()
-        self.assertIn('href="index.html#lesson"', page)
+        self.assertIn('href="copilot.html#lesson"', page)
         self.assertIn('id="three-questions-worth-asking"', page)
         self.assertEqual(page.count('<table>'), 2)
         self.assertIn('the three-guest rule reaches the model', page.lower())
@@ -94,7 +106,7 @@ class StorybookTest(unittest.TestCase):
         second = self.out / 'lesson-2.html'
         self.assertIn('lesson-2.html#lesson', Links(first).targets)
         self.assertIn('worker.html#lesson', Links(second).targets)
-        self.assertIn('index.html#lesson', Links(second).targets)
+        self.assertIn('copilot.html#lesson', Links(second).targets)
         self.assertIn('contents.html', Links(second).targets)
         page = second.read_text()
         self.assertIn('What is context engineering, and how do I do it?', page)

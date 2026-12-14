@@ -74,6 +74,17 @@ def render(out, library=False, config=CONFIG):
                       library='<a href="contents.html">All guides</a>' if library else '')
         html = re.sub(r'{{(\w+)}}', lambda m: fields[m[1]], template)
         (out / _page(number, opening)).write_text(html, encoding='utf-8')
+    if book.get("publication_opening"):
+        from preview_publication import render as render_publication, verify_publication
+        verify_publication()
+        # Keep the previously reviewed opening, and preserve its original navigation.
+        (out / "index.html").rename(out / "copilot.html")
+        for name in ("worker.html", "lesson-2.html", "lesson-3.html"):
+            path = out / name
+            if path.exists():
+                path.write_text(path.read_text(encoding="utf-8").replace('href="index.html#lesson"', 'href="copilot.html#lesson"'), encoding="utf-8")
+        render_publication(out, published=True, library=library)
+
 
 
 def _page(number, opening):

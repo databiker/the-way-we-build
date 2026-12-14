@@ -1,6 +1,6 @@
 # The reading site
 
-The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html). The midnight-blue cover leads to Part I, Chapter 1, [Before I type anything](../lessons/chapter-01/). The three earlier lessons remain linked as further reading. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
+The GitHub Pages [build](../.github/workflows/publish-site.yml) opens on [Option D](storybook.html), with [A machine that predicts](../experiments/publication-intent/chapter-01/README.md) as the opening publication. The content-bound acceptance receipt is verified before rendering; the former opening remains at `copilot.html`. The midnight-blue cover leads to Part I, Chapter 1, [Before I type anything](../lessons/chapter-01/). The three earlier lessons remain linked as further reading. Readers can go straight to the lesson, open its section list, or follow **All guides** to the existing collection. The collection lives at `contents.html`. Individual guide URLs stay under `guides/`.
 
 ## Assemble Chapter 1
 

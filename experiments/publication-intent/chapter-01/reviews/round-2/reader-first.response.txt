@@ -1,0 +1,8 @@
+**What I think this chapter is about:** The gap between an AI doing something impressive and being dependable enough to build work around. It explains how a model generates text, then shifts attention to the surrounding system: what information it supplies, what actions it permits, and how it checks results. I read it as the book’s central engineering question, not a promise that better prompting will solve reliability.
+
+**What I took away:** A model’s output is a proposal, not proof that the work happened or succeeded. Three distinctions stuck with me: changing context is not retraining; repeatable output is not necessarily correct; and a likely next token is not evidence that an answer is true. The illustrations help distinguish two loops: generating another token, and attempting work, inspecting the result, then accepting, holding or retrying. The explicit “hold” outcome matters—it makes uncertainty something the system must handle rather than hide.
+
+**What I want to understand next:** I’d like to follow one concrete task through that process. What information does the model actually receive, what gets left out, and how does that affect the result? Then, who defines the acceptance criteria, and what happens when the evidence cannot settle whether the work is good enough?
+
+**What remains unclear:** I can follow the token-generation mechanism, but I don’t yet have a strong intuition for how learning to predict text produces reasoning and problem-solving ability. The chapter acknowledges that gap without fully explaining it. “Harness engineering” is also still a label rather than a concrete thing for me; an example would help distinguish it from the application as a whole.
+

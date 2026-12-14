@@ -1,0 +1,6 @@
+1. **The model** computes next-token scores from its context and learned weights; a decoding procedure selects and appends tokens to generate an output or action proposal. **The surrounding system** supplies context, controls tool permissions and execution, preserves task state, checks evidence and decides whether to accept, retry, stop or escalate. See “What is an LLM doing?” and “The difference between a model and a system.”
+
+2. **No.** Consistently producing an incorrect answer establishes repeatability, not dependable task performance. As “What does probabilistic mean?” states, “repeatability and correctness are not the same property.”
+
+3. They could change **the supplied context**—instructions, examples, evidence or other task information—without changing the weights. This can influence behavior, but does **not** establish that instructions were followed or the result is correct. See the training/inference distinction and “What does probabilistic mean?” **Gap:** the chapter motivates context selection but leaves methods for selecting it and measuring its effects to the next chapter.
+

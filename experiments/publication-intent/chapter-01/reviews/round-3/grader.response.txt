@@ -1,0 +1,12 @@
+1. **PASS — Unaided takeaway distinguishes capability from dependable work.** First response: “turn impressive AI performances into work we can responsibly rely on.” This explicitly identifies the chapter’s central distinction, rather than treating an impressive demonstration as evidence of dependability.
+
+2. **PASS — Model and surrounding system roles are distinguished.** Application response: “The model computes next-token scores”; the surrounding system “controls tool permissions and execution, preserves task state, checks evidence.” This correctly separates generation from execution, orchestration and acceptance, matching the chapter’s model/system boundary.
+
+3. **PASS — Repeatable incorrect output is not dependable correctness.** Application response: “Consistently producing an incorrect answer establishes repeatability, not dependable task performance.” This directly rejects the misconception. The first response independently reinforces it: “Making an answer repeatable does not make it true.”
+
+4. **PASS — Context influences behavior without retraining, but guarantees neither adherence nor correctness.** Application response: “change the supplied context … without changing the weights,” followed by “does not establish that instructions were followed or the result is correct.” Both the mechanism and its limits are explicit, consistent with the chapter’s training/inference distinction.
+
+**Remaining questions:** The reader still asks how prediction yields reasoning, what makes checking sufficiently independent, and how to select and evaluate context—including detecting missing evidence or harmful additions. These are unresolved explanatory and practical questions, not contradictions of the four demonstrated takeaways.
+
+**Evidence boundary:** These judgments concern the supplied **model-reader responses**. Check 1 uses the first response, not the prompted application answers; its actual unaided provenance is not independently established. No human-reader validation is supplied, so these passes do not establish human comprehension or broader instructional effectiveness.
+

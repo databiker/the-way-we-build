@@ -1,0 +1,34 @@
+**REVISE — a strong opening contribution, with a few substantive gaps rather than a structural problem.**
+
+The chapter answers the publication’s governing question at the right level: it shifts attention from model capability to system behavior and the evidence needed to justify reliance. Its strongest distinctions—repeatability versus correctness, token probability versus truth, and a completion claim versus observed results—are clear and consequential. The technical account is appropriately bounded, and the warning against unnecessary agent complexity gives the engineering position credibility.
+
+Its contribution is primarily a coherent synthesis, not a new technical argument. That is sufficient for an opening chapter. The main weakness is that it explains prediction more concretely than it explains the conditions under which work becomes dependable.
+
+### Specific revisions
+
+1. **Moderate — the usefulness section demonstrates capability without quite explaining the connection.**  
+   **Evidence:** “Why can prediction become useful work?” is answered mainly through GPT-3 results and instruction-following research. These establish that useful behavior occurs, but leave the reader’s mechanistic puzzle partly intact.  
+   **Minimal revision:** Add two sentences explaining that predicting varied text rewards learning relationships and procedures represented in that text, and that generating a continuation can itself constitute an artifact such as code or an analysis. Explicitly avoid suggesting that the training objective guarantees either understanding or successful execution.
+
+2. **Moderate — the engineering promise needs a boundary where checking is difficult.**  
+   **Evidence:** “independently check the consequences” follows a software example with an executable test. The chapter rightly adds that passing tests only establishes what they cover, but document interpretation and investigation often lack similarly decisive checks.  
+   **Minimal revision:** Add a brief acknowledgment that checks can be incomplete or share the model’s blind spots, and that some work therefore requires review, restricted use or an explicit unresolved status. This makes the dependability argument apply to the chapter’s opening examples without introducing a fictitious case.
+
+3. **Moderate — the numerical evidence is more precise than its local explanation.**  
+   **Evidence:** “79% … 35% … 25%” estimated autonomous success rates. The qualifications about setting and generalization are good, but readers still cannot tell what “success” or “autonomous” meant, or how the estimates were obtained.  
+   **Minimal revision:** Supply one compact methodological sentence covering the success criterion, permitted intervention and estimation basis; include sample size or uncertainty if available. Otherwise omit the exact percentages and retain the supported qualitative contrast. The task categories alone do not explain why performance differed.
+
+4. **Low — implementation detail briefly outweighs its argumentative value.**  
+   **Evidence:** The paragraph beginning “This isn’t just a metaphor” repeats the forward-pass and generation sequence immediately after explaining it.  
+   **Minimal revision:** Reduce this to a short source-backed observation about the separation between model scores and decoding, leaving implementation navigation in the reading list. The code citation is useful evidence; the second walkthrough is not necessary.
+
+5. **Low — the closing repeats the thesis after already establishing it.**  
+   **Evidence:** The demonstration/dependability distinction appears in the opening, the measurements discussion, the publication’s own experiments and the final restatement.  
+   **Minimal revision:** Keep the opening formulation and the self-application, but trim one later restatement. Preserve the final transition to context.
+
+### Evidence and the next question
+
+The source selection usefully separates implementation evidence, capability research and deployment reports. However, the supplied text alone cannot establish that the linked sources support the exact dates, figures and methodological descriptions; those remain unverified here, not demonstrated errors.
+
+**Context is a natural next question, but not a necessary consequence of the mechanism alone.** Keep that direction, while carrying forward the chapter’s own success-and-conditions framing: *What information does this particular work require, who selects it, and how would we know that missing or misleading context affected the result?* That connects the next chapter to dependable work rather than merely to controllable input.
+

@@ -7,6 +7,22 @@ description: Turn a subject question or existing research into a sourced explana
 
 Keep one topic on one branch. The host performs the research, writing and judgment. The Python tools track revisions and assemble reviewed images. A request for a research report ends with research. A request for a complete lesson can proceed through the whole sequence. Keep single-image guide requests on the [guide route](../../../README.md#create-a-guide).
 
+## Publication route
+
+For a general publication, do not initialize the curriculum-specific controller. Reuse the research, synthesis, documentation and review skills. Keep a durable record in the issue or branch. At entry and exit of every stage apply the [golden rule](../../../README.md#why-this-book-exists): what understanding does this advance, and what decision follows? Carry the canonical intent and original question into each handoff except deliberately blinded evaluations. Record the consequential decision alongside the output, including any stop or reframe. Never add a stage solely to demonstrate alignment.
+
+| Stage | Intent-driven decision |
+| --- | --- |
+| Discovery / commission | What missing understanding, new evidence or correction warrants this work? Check prior coverage and defer duplicates. Preserve broad questions. |
+| Research | What evidence would actually advance that understanding? Use [methods](methods.md) according to uncertainty; record independent reports, unavailable tools and failed searches honestly. Do not predetermine the answer. |
+| Synthesis | What is established, what is inferred, what remains unknown, and why does the distinction matter? Use [Knowledge Synthesis](../knowledge-synthesis/SKILL.md). Drop distractions, preserve contrary evidence. |
+| Documentation | Use [Documentation Writer](../documentation-writer/SKILL.md). Define the subject and explain the actual mechanism first; make significance clear without forcing an example or narrowing the question. |
+| Planning / visuals | Choose only structures and images that clarify the understanding established by evidence. Use the existing visual design and acceptance methods. |
+| Review | Use the [publication editorial check](review.md#publication-editorial-check), source review and neutral fresh-reader check. Return to the earliest failed stage. |
+| Delivery / feedback | Verify the accepted artifact and its sources; preserve limitations and evidence. Decide what the production experiment teaches about the factory itself. Do not merge or publish without approval. |
+
+Stop at the requested deliverable. General publications do not need curriculum mappings, exercises or curriculum-specific validation. Structured lessons retain the controller and assessments below; apply the golden rule at every existing stage as well.
+
 ## Start or resume
 
 Preserve the actual reader question. Use the [brief](book.md) to distinguish a request to understand a concept from a request to perform a task. Then choose the target in the [master map](../../../curriculum/map.csv). Run `python3 scripts/lesson_flow.py lessons/TOPIC init --target W2` once for a new topic, substituting its actual target. Use `status` to see the next action and paths. Edit flow.json to name the research reports or point to existing work. Paths are relative to that file. The [previous lesson two manifest](../../../experiments/context-engineering/lesson-02/flow.json) predates the book brief. Use init for new work.

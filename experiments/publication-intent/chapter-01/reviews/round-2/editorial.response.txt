@@ -1,0 +1,20 @@
+**REVISE — a worthwhile opening contribution, with a clear engineering thesis but some unnecessary exposition and an underdeveloped account of what dependence requires.** The chapter’s strongest move is distinguishing model output from evidence of completed work. It needs tightening and one conceptual clarification, not a new structure or a compulsory case study.
+
+**Assessment**
+
+- **Depth:** Technically careful about autoregressive generation, training versus inference, and token probability versus truth. The engineering discussion is less developed: it identifies checks, recovery and limits without quite explaining that those mechanisms can themselves fail.
+- **Significance:** Directly serves the publication’s governing question. Its contribution is a useful synthesis and framing, rather than a new technical result; that is appropriate for an opening chapter.
+- **Coherence:** The progression from prediction to generation, uncertainty and system design works. The token-level explanation occupies more space than its later argumentative use warrants.
+- **Evidence:** The implementation reference supports the mechanism, while the reported studies support task-dependent capability and the importance of surrounding systems. They do not establish that any particular system is dependable. The chapter generally respects that boundary. Links, quoted source scopes and images remain unverified in this text-only assessment.
+- **Natural next question:** Context is a credible next investigation. It is an available engineering lever, not a uniquely necessary consequence of the generation mechanism.
+
+| Severity | Text evidence and issue | Minimal revision |
+|---|---|---|
+| **Moderate** | “A system might tolerate imperfect first attempts if it reliably detects and corrects them.” This relocates the reliability question without explicitly exposing it: detection, correction and stopping also need evidence, including evidence about missed failures. | Add a sentence explaining that recovery mechanisms must be assessed too, especially for failures they fail to detect. |
+| **Moderate** | “Dependability must therefore be defined against the work and its conditions.” This is the chapter’s most important proposition, but the conditions remain abstract. | Extend the existing sentence to include acceptable failure, operating conditions and when the system must decline or escalate. This gives “dependable” meaning beyond successful completion rates without introducing a framework. |
+| **Moderate** | The opening’s “can” versus “depend,” the repeatability/correctness distinction, the METR conclusion and the closing warning about demonstrations repeatedly establish related versions of the same limitation. | Keep the opening thesis and the distinct repeatability point. Trim the METR paragraph’s final sentence and the closing repetition so later passages advance the argument rather than reaffirm it. |
+| **Low** | Integer IDs, vectors, attention, logits and loss receive substantial explanation, but several details do no further work. The inline implementation paragraph also interrupts the conceptual progression. | Retain the generation loop, learned weights and context distinction. Compress the internal mechanics and move the implementation discussion into the source note. |
+| **Low** | “The next question follows directly from the mechanism we have just seen.” This overstates the transition: objectives, authority and evaluation are also natural next questions. | Replace with “One immediate engineering question is what information we supply to the model.” Reduce the subsequent question cascade to two or three questions. |
+
+Preserve the qualifications around tests, reviewer blind spots and task-specific measurements: they are substantive strengths, not expendable hedging. The essential revision is to make clear that **a system does not become dependable merely by surrounding a fallible model with checks; those checks and the system’s operating limits also require justification.**
+
