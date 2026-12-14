@@ -25,9 +25,10 @@ class MappingTest(unittest.TestCase):
                 path = self.root / name
                 path.parent.mkdir(exist_ok=True)
                 if stage == 'brief':
-                    path.write_text(path.read_text() + 'The case isolates a lookup error before the next handoff.')
+                    path.write_text((flow.book.ROOT / 'curriculum/examples/W2.md').read_text())
                 elif stage == 'question':
-                    path.write_text(flow.book.read_map()['W2']['research'])
+                    target = flow.book.check_brief(self.root)
+                    path.write_text(target['reader_question'] + '\n' + target['research'])
                 else:
                     path.write_text(stage)
         self.goals = [['A', 'documentation', 'Trace a search', 'here', 'needed now'],
@@ -48,7 +49,7 @@ class MappingTest(unittest.TestCase):
                 writer.writerow(header.split(','))
                 writer.writerows(data)
         flow.write(self.root / 'reviews/evals.json',
-                   {'operator': {'target': 'W2', 'expectation': '1'}, 'evals': self.cases})
+                   {'operator': {'target': 'W2', 'expectation': '1', 'why': '0'}, 'evals': self.cases})
 
     def test_reservation_precedes_plan(self):
         self.assertEqual(flow.inspect(self.root)[0], 'curriculum')

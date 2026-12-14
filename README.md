@@ -46,7 +46,7 @@ If the idea came from your own work, use the note to capture the moment you step
 
 For a subject explanation, chapter or illustrated lesson, follow [the lesson workflow](.github/skills/create-lesson/SKILL.md). Start with the reader’s question and stop at the requested deliverable. [See how the context engineering chapter fits together](experiments/context-engineering/lesson-plan.md).
 
-Before researching a book lesson, [select an operator decision](.github/skills/create-lesson/book.md) from the [master curriculum](curriculum/map.csv). Check the [existing material](curriculum/audit.md) first. Each brief identifies what the reader inherits, builds and must demonstrate. See [the proposed engineering task for context](curriculum/examples/W2.md).
+Before opening the curriculum, write down what you would tell a colleague at the moment you stepped in. What would still help on the next job if the answer changed? Turn that into the reader’s question. Then [select an operator decision](.github/skills/create-lesson/book.md) from the [master curriculum](curriculum/map.csv). Check the [existing material](curriculum/audit.md) first. Each brief identifies what the reader inherits, builds and must demonstrate. See [the example about finding an existing table](curriculum/examples/W2.md).
 
 Before drafting, [map the full explanation to learning goals](.github/skills/create-lesson/curriculum.md). Reserve evidence for each goal and check the text before illustrating. [Compare two drafts against the same inventory](experiments/context-engineering/lesson-02/curriculum/).
 
