@@ -52,7 +52,7 @@ In one version of the practice exercise, a proposed fix repairs two ticket forms
 
 The later practice exercises follow the repair from the user’s complaint through the workshop, review and a second work order. You can start at the review desk without a computer science background.
 
-[Read the illustrated field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
+[Start with *What is an agent factory builder?*](guides/what-is-an-agent-factory-builder/README.md), then explore [the engineer’s role](guides/what-does-the-engineer-do/README.md) and [the operator’s three decisions](guides/the-operators-field-guide/README.md), then [read the field guide](https://databiker.github.io/the-way-we-build/) from The Worker through The Work, The Workshop, and The Factory.
 
 ## Request a guide
 
