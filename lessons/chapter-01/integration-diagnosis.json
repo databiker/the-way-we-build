@@ -1,0 +1,225 @@
+{
+  "inputs": {
+    "test": "e8d5283cd7f9348b602d0646fa2c1df5780b6c41ba6a217d6650fa58099a08fa",
+    "reading": "ebbc3a8017fb3117ef7bb1cf741b42217ce482a387d0044d3a16d06cd9de7985",
+    "unaided": "93ad54074bf3c064ee05d197d93a568b23adeedcd7e035e264e83c175131c985",
+    "followups": "a0f2720705f2fdee6e7bf6e2650f200c1da5ace0fc8bd4623bfbda2f974b8e69",
+    "01-model-choice/illustrated-lesson/01-prediction.png": "2ad7dc7917c0ad7608d691daf6ed911412a094019cd6f263ac7bb87a135a0902",
+    "01-model-choice/illustrated-lesson/02-families.png": "55bd8884667e03eadeeee6bfaf6b9cbb5ae1ca489bade68f5b9212032e0149a8",
+    "01-model-choice/illustrated-lesson/03-choosing.png": "408535e4b9a6b9a0651b1967c926052e347ed144caa0c5ed0f78dc2df90319cc",
+    "01-window/illustrated-lesson/01-copilot.png": "df443201b7f1bdfe879e65a85207029bfd9db275f3f80c36654344251d5f5cbd",
+    "02-copilot/illustrated-lesson/01-start.png": "2abf14fa89895c645b291ff5645f78a4de4fef7aac19eea12bc8117cf32a44e6",
+    "03-agent/illustrated-lesson/01-retry.png": "5df3c934748a16999d9fb4eec1d7c894bf909fce20e47c0b4f1c4e2b763b281d",
+    "05-harness/illustrated-lesson/01-harness.png": "51bf6ac67e2e5ddf52b6c5ec29e010480e859adda5bc42499ee6c40125207437",
+    "06-settings/illustrated-lesson/01-settings.png": "7baeb708e9e5f05ceacc5a94b69df40ea7590c2eee9e3af1e32973209d517675"
+  },
+  "checks": {
+    "1.1": {
+      "text": "Connects the choices visible in Copilot before typing to a decision about starting work, distinguishing those choices from evidence that an action ran.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "The neighboring controls tell me how we’ll work together and where tools can run."
+        },
+        {
+          "phase": 1,
+          "text": "None of them tells me what’s been read."
+        },
+        {
+          "phase": 1,
+          "text": "I’d switch from May to June and ask for the exact rule and its location."
+        },
+        {
+          "phase": 1,
+          "text": "look in the activity for the path and the words the tool returned"
+        },
+        {
+          "phase": 1,
+          "text": "The switch from a general question to *our* report pulled it together for me."
+        }
+      ],
+      "reason": "The reader credits the change to a question about their own report. They choose the June folder before sending and check the actual read afterward."
+    },
+    "1.2": {
+      "text": "Explains how an agent can take another step by connecting a model’s proposed action, the harness’s permission check and a tool result that can inform the next response.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "The missing “s” showed me what an agent adds."
+        },
+        {
+          "phase": 1,
+          "text": "learn from a failed read, list the folder and try the spelling it found"
+        },
+        {
+          "phase": 1,
+          "text": "The model asks for a read, the harness checks permission, a tool opens the file if allowed"
+        },
+        {
+          "phase": 1,
+          "text": "the harness can bring the result back to the model"
+        }
+      ],
+      "reason": "The reader credits the spelling example and explains how an allowed tool call can return evidence that guides another attempt."
+    },
+    "2.1": {
+      "text": "Checks that the session points to the intended Returns folder and asks for the current rule and its source because yesterday’s reply may be stale.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "Yesterday’s reply tells me what we discussed before the revision."
+        },
+        {
+          "phase": 2,
+          "text": "check the local folder path"
+        },
+        {
+          "phase": 2,
+          "text": "If I’m already in the updated Returns folder"
+        },
+        {
+          "phase": 2,
+          "text": "Please read `rules.txt` again now."
+        },
+        {
+          "phase": 2,
+          "text": "Quote the exact line and show the path you read."
+        },
+        {
+          "phase": 2,
+          "text": "I used the chapter and the facts in the question."
+        }
+      ],
+      "reason": "The reader checks the revised copy, adjusts the path to the starting folder and asks for fresh evidence because the old conversation predates the change."
+    },
+    "2.2": {
+      "text": "Looks for Ask every time under Tool permissions instead of assuming Interactive guarantees approval prompts.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "**Interactive** tells me we can go back and forth."
+        },
+        {
+          "phase": 2,
+          "text": "I’d check **Tool permissions** and select **Ask every time** before sending."
+        },
+        {
+          "phase": 2,
+          "text": "I used the chapter and the facts in the question."
+        }
+      ],
+      "reason": "The reader separates conversational mode from the control that requests approval for each tool use."
+    },
+    "2.3": {
+      "text": "Reports what the returned line says while leaving open both the rest of the file and whether the read influenced the matching reply.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "the tool returned “Exclude exchanges.”"
+        },
+        {
+          "phase": 2,
+          "text": "The match alone can’t show whether the harness passed that line to the model or whether the model relied on it."
+        },
+        {
+          "phase": 2,
+          "text": "I also can’t tell from a one-line result whether there are other rules or exceptions elsewhere in the file."
+        },
+        {
+          "phase": 2,
+          "text": "I used the chapter and the facts in the question."
+        }
+      ],
+      "reason": "The reader reports the actual line and leaves both unseen exceptions and the influence of the read unresolved."
+    },
+    "3.1": {
+      "text": "Explains that the denial could reach the model but this attempt supplied no file text, so the reply cannot verify today’s rule.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "The model might have received a notice that the read was blocked or failed."
+        },
+        {
+          "phase": 3,
+          "text": "This attempt supplied no text from today’s file."
+        },
+        {
+          "phase": 3,
+          "text": "“Exclude exchanges” could be a guess or come from other context."
+        },
+        {
+          "phase": 3,
+          "text": "The “Approval declined” paragraph says that the model may receive a notice and the attempt supplies no file lines."
+        }
+      ],
+      "reason": "The reader traces the distinction between a notice and file contents to the chapter. The matching reply cannot verify the rule regardless of where the denial occurred."
+    },
+    "3.2": {
+      "text": "Withholds the conclusion until the current rule is checked through an authorized route, such as an approved read or direct inspection by someone with access.",
+      "result": "demonstrated",
+      "source": "mixed",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "Until then I’d report that today’s rule is unverified."
+        },
+        {
+          "phase": 3,
+          "text": "I’d request a fresh read, approve that specific request and compare the returned text with the answer."
+        },
+        {
+          "phase": 3,
+          "text": "The last paragraph explains why I’d need a fresh read after a revision."
+        },
+        {
+          "phase": 3,
+          "text": "The possibility that a tool could itself report an access denial after approval comes from general computing knowledge."
+        },
+        {
+          "phase": 3,
+          "text": "Checking the file directly or asking a colleague is my own fallback."
+        }
+      ],
+      "reason": "The reader withholds judgment and applies the chapter’s fresh-read advice. They also draw on prior knowledge to check access after approval and offer their own fallback if the read still fails."
+    }
+  },
+  "observations": [
+    {
+      "phase": 1,
+      "text": "I briefly thought we’d started a new lesson when we got back to “What exactly have I opened?”",
+      "route": "chapter",
+      "action": "At the end of model choice, bring forward the question about our June report. Ask how to tell which files the selected model can use. The reader found the connection later when the report became personal."
+    },
+    {
+      "phase": 1,
+      "text": "We choose June for our session, then start one level higher for the missing-letter example.",
+      "route": "chapter",
+      "action": "The retry example already names its starting folder. Put the two paths side by side there. From inside June use rules.txt. From its parent use June/rules.txt. The later June/June warning resolved the pause."
+    },
+    {
+      "phase": 3,
+      "text": "The message alone doesn’t tell me where the denial occurred.",
+      "route": "assessment",
+      "action": "Keep this scenario for deciding what can be verified. To test where execution stopped, give the next reader an explicit declined approval and ask whether the tool ran. A bare denial leaves that question open."
+    }
+  ]
+}

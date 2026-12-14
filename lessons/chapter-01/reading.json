@@ -10,11 +10,12 @@
     "05-harness/illustrated-lesson/01-harness.png": "51bf6ac67e2e5ddf52b6c5ec29e010480e859adda5bc42499ee6c40125207437",
     "06-settings/illustrated-lesson/01-settings.png": "7baeb708e9e5f05ceacc5a94b69df40ea7590c2eee9e3af1e32973209d517675"
   },
-  "reading": "8ec8062b31fe31d21090b38bd99cf2acbbaeddfd2d5d281a087da989ee10037e",
+  "reading": "6528be5802720e64f390a5a0235e06f9bcdf963bd1db606a81fbc3232f8e25de",
   "trial": {
     "integration-test.json": "e8d5283cd7f9348b602d0646fa2c1df5780b6c41ba6a217d6650fa58099a08fa",
     "full-reader.md": "93ad54074bf3c064ee05d197d93a568b23adeedcd7e035e264e83c175131c985",
     "integration-answers.md": "a0f2720705f2fdee6e7bf6e2650f200c1da5ace0fc8bd4623bfbda2f974b8e69",
-    "integration-grading.json": "7c49b309861a17c8e44c488f37d473ac4a2c5a11434597ff700086a07b95b1d1"
+    "integration-grading.json": "7c49b309861a17c8e44c488f37d473ac4a2c5a11434597ff700086a07b95b1d1",
+    "integration-diagnosis.json": "470e4863a20e572f3ccd10d0e071f25d13126ed9cd164f59d99dde3f7b6b931e"
   }
 }

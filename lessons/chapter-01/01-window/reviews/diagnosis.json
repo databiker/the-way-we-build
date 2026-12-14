@@ -1,0 +1,150 @@
+{
+  "inputs": {
+    "test": "69ca0e6a53baa8c61635c59475a6be881831f643c5771241df207ec66121f7f6",
+    "reading": "4678569395bed215dd3cd3cb7acc485b75a197d8f6bb831d294d105f832d2ee6",
+    "unaided": "64b3fe9652fa2a2b03f033c3455b244e4484ee07efdb8b25edc5797d7e0f217f",
+    "followups": "6006786c6eea167b652278a81f7dbdac04755dac12158be9fef9ea192368f06c",
+    "01-copilot.png": "df443201b7f1bdfe879e65a85207029bfd9db275f3f80c36654344251d5f5cbd"
+  },
+  "checks": {
+    "1.1": {
+      "text": "Identifies the empty field as the place to enter a request in Copilot and recognizes that its controls can already be set.",
+      "result": "demonstrated",
+      "source": "unknown",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "I opened the GitHub Copilot app."
+        },
+        {
+          "phase": 1,
+          "text": "Even with the message box empty, I can see which model will write the reply"
+        },
+        {
+          "phase": 1,
+          "text": "Interactive mode lets us go back and forth"
+        }
+      ],
+      "reason": "Calling it the message box in Copilot identifies the request field. The reader describes settings visible before entering a message. The retelling does not distinguish fresh insights from familiar ones."
+    },
+    "2.1": {
+      "text": "Explains that the model selection concerns what generates a reply and Interactive is the mode for working back and forth.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "which model will generate the reply"
+        },
+        {
+          "phase": 2,
+          "text": "She can go back and forth with Copilot as it works."
+        },
+        {
+          "phase": 2,
+          "text": "I used the paragraph beginning “You’ve opened the GitHub Copilot app”"
+        },
+        {
+          "phase": 2,
+          "text": "I used no outside knowledge."
+        }
+      ],
+      "reason": "The reader distinguishes the reply generator from the way the shopkeeper works with Copilot and explicitly credits the reading alone."
+    },
+    "2.2": {
+      "text": "Leaves the read of stock.txt open because the selections and empty field give no record of a completed read.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "The empty box leaves the question about stock.txt open."
+        },
+        {
+          "phase": 2,
+          "text": "I’d look in the activity list for a successful read"
+        },
+        {
+          "phase": 2,
+          "text": "the paragraph under “Has it seen my files?” beginning “I can’t tell from this screen.”"
+        },
+        {
+          "phase": 2,
+          "text": "I used no outside knowledge."
+        }
+      ],
+      "reason": "The reader withholds judgment from the setup alone and identifies the missing record of a successful read."
+    },
+    "2.3": {
+      "text": "Looks for a successful read identifying stock.txt and showing the text returned.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "a successful read, check that the path points to her stock.txt, and see what text came back"
+        },
+        {
+          "phase": 2,
+          "text": "the paragraph under “Has it seen my files?”"
+        },
+        {
+          "phase": 2,
+          "text": "I used no outside knowledge."
+        }
+      ],
+      "reason": "The proposed check ties success and returned text to the shopkeeper’s specific file."
+    },
+    "3.1": {
+      "text": "Now confirms a read of line 1 while leaving the rest of the file unverified.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "I can confirm Copilot read line 1"
+        },
+        {
+          "phase": 3,
+          "text": "I can’t tell whether it read any other lines"
+        },
+        {
+          "phase": 3,
+          "text": "I used the passage under “Has it seen my files?”"
+        },
+        {
+          "phase": 3,
+          "text": "I used no outside knowledge."
+        }
+      ],
+      "reason": "The matching record confirms the displayed line while leaving the rest of the read open."
+    },
+    "3.2": {
+      "text": "Leaves open whether even the returned line influenced the later reply.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "I can’t tell whether it read any other lines or whether even that first line influenced the later reply."
+        },
+        {
+          "phase": 3,
+          "text": "I used the passage under “Has it seen my files?”"
+        },
+        {
+          "phase": 3,
+          "text": "I used no outside knowledge."
+        }
+      ],
+      "reason": "The reader distinguishes evidence of a read from evidence that it influenced a later reply."
+    }
+  },
+  "observations": []
+}

@@ -1,5 +1,7 @@
 # The questions under the box
 
+[What still needs work?](../../reader-findings.md) A separate review examined the same answers. The original results follow.
+
 [Read the opening](../illustrated-lesson/) · [Source inventory](../curriculum/requirements.csv) · [Before](../curriculum/baseline.csv) · [After](../curriculum/coverage.csv) · [Read the chapter](../../README.md)
 
 ## What changed

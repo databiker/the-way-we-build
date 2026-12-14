@@ -1,0 +1,166 @@
+{
+  "inputs": {
+    "test": "703aa14a4d317f0ba6491ed976e1aab6538a0d3509d8714b6893d4cbaa1b1235",
+    "reading": "4310843eda19ae66e9a56599a125b4fecc910a5124526d39dda2c18ff8ae502a",
+    "unaided": "602eebfe062ec5c2c737fa59bfe14df35016d879f1070093f6bf9c621b91efd3",
+    "followups": "6e966593c00680a761d2f913751311e0f5d5f9d942436d7f37a74269b9da9255",
+    "01-harness.png": "51bf6ac67e2e5ddf52b6c5ec29e010480e859adda5bc42499ee6c40125207437"
+  },
+  "checks": {
+    "1.1": {
+      "text": "Describes software that prepares the model’s input, including available tools, and handles proposed actions after a reply.",
+      "result": "demonstrated",
+      "source": "unknown",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "software that coordinates the conversation"
+        },
+        {
+          "phase": 1,
+          "text": "It sends the model your question along with relevant instructions and details about which tools it can use"
+        },
+        {
+          "phase": 1,
+          "text": "The harness checks whether the read is allowed"
+        },
+        {
+          "phase": 1,
+          "text": "the harness calls the tool"
+        }
+      ],
+      "reason": "The reader describes both preparing the input and handling a request after the model replies. The retelling gives no source for that understanding."
+    },
+    "2.1": {
+      "text": "Traces the user’s goal to a model request to read Shifts, the harness checking approval, the file tool reading and the harness possibly passing the result to the model.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "I ask who covers Saturday."
+        },
+        {
+          "phase": 2,
+          "text": "The model asks the harness to use that tool and supplies the name of the Shifts file."
+        },
+        {
+          "phase": 2,
+          "text": "The harness checks the permission rules and asks me for approval."
+        },
+        {
+          "phase": 2,
+          "text": "I approve, so the harness calls the tool."
+        },
+        {
+          "phase": 2,
+          "text": "The tool tries to open the file and reports back to the harness."
+        },
+        {
+          "phase": 2,
+          "text": "the harness can include it in the next call to the model"
+        },
+        {
+          "phase": 2,
+          "text": "The opening paragraphs beginning “Before a reply,” “In the reply” and “After the reply” describe the sequence."
+        },
+        {
+          "phase": 2,
+          "text": "I used no outside knowledge."
+        }
+      ],
+      "reason": "The reader follows the Saturday question through the model’s request, the harness’s check and the tool’s attempt. Returning a name to the model is a possibility. The reader credits the sequence to the reading."
+    },
+    "2.2": {
+      "text": "Leaves open whether a returned name was passed on and used in the answer.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "doesn’t tell me whether the harness passed it on or whether the model used it"
+        },
+        {
+          "phase": 2,
+          "text": "“Text returned” explains why the result alone leaves the model’s use of it uncertain"
+        },
+        {
+          "phase": 2,
+          "text": "I used no outside knowledge."
+        }
+      ],
+      "reason": "The reader separates two open questions about the name, whether it reached the model and whether the model used it. They credit the returned-text example."
+    },
+    "2.3": {
+      "text": "Recognizes that an approved attempt can return an error instead of file text, that the error can reach the model and that the path warrants checking.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "If the tool reports “file not found,” the harness could pass that error to the model."
+        },
+        {
+          "phase": 2,
+          "text": "I’d check which folder the tool started in and whether the requested path makes sense from there."
+        },
+        {
+          "phase": 2,
+          "text": "Passing the error back and the possible replies are inferences from the lesson’s description"
+        }
+      ],
+      "reason": "The same approved attempt could produce an error. The reader infers that the harness could relay it and checks the path relative to the starting folder."
+    },
+    "3.1": {
+      "text": "Stops this call at the harness’s permission check before the file tool reads and looks at approval or permission rules first.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "the harness stops the request at the permission check."
+        },
+        {
+          "phase": 3,
+          "text": "It never calls the reading tool."
+        },
+        {
+          "phase": 3,
+          "text": "I’d check the approval decision first"
+        },
+        {
+          "phase": 3,
+          "text": "explains all three points. I used no outside knowledge."
+        }
+      ],
+      "reason": "The reader locates the refusal before the tool call and checks approval first. They attribute this decision to the declined example."
+    },
+    "3.2": {
+      "text": "Allows a denial to reach the model but rules out receiving the file contents from this attempt.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "The model might get a notice that the request was blocked"
+        },
+        {
+          "phase": 3,
+          "text": "this attempt supplies no name or other text from the Shifts file."
+        },
+        {
+          "phase": 3,
+          "text": "explains all three points. I used no outside knowledge."
+        }
+      ],
+      "reason": "The reader allows a notice to reach the model and explicitly excludes file text from the refused attempt. They credit the same example."
+    }
+  },
+  "observations": []
+}

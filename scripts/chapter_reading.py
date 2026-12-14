@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from lesson_review import verify_grades
+from reader_review import Trial, check_prompt_cues
 
 
 def sha(data):
@@ -57,16 +58,32 @@ def verified(topic):
     return source, images
 
 
-def record(topic, source, images):
+def record(topic, source, images, *, recording=False):
     review = (topic / 'reading.md').read_bytes()
     if not review.strip():
         raise ValueError('Missing full chapter trial')
-    tests = json.loads((topic / 'integration-test.json').read_text())
-    grades = json.loads((topic / 'integration-grading.json').read_text())
-    verify_grades(tests, grades)
+    names = ['integration-test.json', 'full-reader.md', 'integration-answers.md']
+    if (topic / 'integration-grading.json').is_file():
+        tests = json.loads((topic / 'integration-test.json').read_text())
+        grades = json.loads((topic / 'integration-grading.json').read_text())
+        verify_grades(tests, grades)
+        names.append('integration-grading.json')
+    if (topic / 'integration-diagnosis.json').is_file():
+        try:
+            assessment = Trial(topic)
+            if recording:
+                prior = topic / 'reading.json'
+                reserved = json.loads(prior.read_text())['trial'] if prior.is_file() else {}
+                if reserved.get('integration-test.json') != assessment.inputs['test']:
+                    check_prompt_cues(assessment.tests)
+            assessment.report(assessment.check())
+        except ValueError as exc:
+            raise ValueError(f'Revisit the full chapter trial. {exc}') from exc
+        names.append('integration-diagnosis.json')
+    elif recording or 'integration-grading.json' not in names:
+        raise ValueError('Complete the independent chapter diagnosis before finishing')
     trial = {}
-    for name in ('integration-test.json', 'full-reader.md', 'integration-answers.md',
-                 'integration-grading.json'):
+    for name in names:
         data = (topic / name).read_bytes()
         if not data.strip():
             raise ValueError('Incomplete chapter trial in ' + name)
@@ -92,5 +109,5 @@ if __name__ == '__main__':
         else:
             if args.fingerprint != key or chapter.read_text() != body:
                 cli.error('The chapter changed since assembly. Repeat the reading.')
-            proof = record(args.topic, body, art)
+            proof = record(args.topic, body, art, recording=True)
             (args.topic / 'reading.json').write_text(json.dumps(proof, indent=2) + '\n')

@@ -1,0 +1,129 @@
+{
+  "inputs": {
+    "test": "0eef274c88f5d936d1cc52bc46dcebbf27c3a74bb1e1032dadb4d6c1063081d3",
+    "reading": "e1130550bad2ea7423e1dbb7082b107498ddf41eb711d041e7dab17f27db875d",
+    "unaided": "fa09f4c69edfc064d08c45516beb38422a54f99da70e663b90cc56662a9f9392",
+    "followups": "1b279b38754801f13509776a424ded0c7907c6b12f3b4fcf97f5d2345ca7eaff",
+    "01-start.png": "2abf14fa89895c645b291ff5645f78a4de4fef7aac19eea12bc8117cf32a44e6"
+  },
+  "checks": {
+    "1.1": {
+      "text": "Distinguishes Copilot’s AI help with software from GitHub’s ability to host project files and their history.",
+      "result": "demonstrated",
+      "source": "unknown",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 1,
+          "text": "GitHub is where a team can keep project files, track changes and work together."
+        },
+        {
+          "phase": 1,
+          "text": "GitHub Copilot is the AI assistant GitHub offers to help me understand code, write it and tackle tasks."
+        }
+      ],
+      "reason": "The reader distinguishes hosting files and tracking changes from AI help with code. The insight they explicitly single out concerns local files, leaving the source of this distinction open."
+    },
+    "2.1": {
+      "text": "Chooses a chat because the general meaning can be explained without opening the theatre’s files.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 2,
+          "text": "I’d start in **Copilot Chat**"
+        },
+        {
+          "phase": 2,
+          "text": "I’m asking about the term in general, so I can leave the Tickets folder closed."
+        },
+        {
+          "phase": 2,
+          "text": "I used the first paragraph under “Where would I start?” in the lesson."
+        },
+        {
+          "phase": 2,
+          "text": "I didn’t rely on any outside knowledge."
+        }
+      ],
+      "reason": "The reader applies the general question example to a definition that requires no theatre records."
+    },
+    "3.1": {
+      "text": "Starts an agent session with the local Tickets folder because the answer now depends on those files, without requiring publication to GitHub.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "I’d start an **agent session**"
+        },
+        {
+          "phase": 3,
+          "text": "choose **Open local folder**, select the theatre’s **Tickets** folder"
+        },
+        {
+          "phase": 3,
+          "text": "The answer depends on what’s in our report. I don’t have to publish anything to GitHub."
+        },
+        {
+          "phase": 3,
+          "text": "I used the illustration’s example of choosing the June folder"
+        },
+        {
+          "phase": 3,
+          "text": "I didn’t rely on any outside knowledge."
+        }
+      ],
+      "reason": "The reader uses the illustration’s report example to select a local agent session for Friday’s status and correctly rules out a publication requirement."
+    },
+    "3.2": {
+      "text": "Finds the saved investigation through the sidebar or Manage sessions.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "reopen the session from the sidebar or find it under **Manage sessions**"
+        },
+        {
+          "phase": 3,
+          "text": "The paragraph beginning “Tomorrow I can reopen the session”"
+        },
+        {
+          "phase": 3,
+          "text": "I didn’t rely on any outside knowledge."
+        }
+      ],
+      "reason": "The reader gives both routes from the cited passage for returning to the saved discussion."
+    },
+    "3.3": {
+      "text": "Confirms the folder and checks the current report before relying on the saved reply.",
+      "result": "demonstrated",
+      "source": "lesson",
+      "fit": "aligned",
+      "quotes": [
+        {
+          "phase": 3,
+          "text": "check the Tickets folder for changes and ask Copilot to read the current report again"
+        },
+        {
+          "phase": 3,
+          "text": "compare the reason it finds for Friday’s status with yesterday’s explanation"
+        },
+        {
+          "phase": 3,
+          "text": "explains how to return to the discussion and when to ask for a fresh read"
+        },
+        {
+          "phase": 3,
+          "text": "I didn’t rely on any outside knowledge."
+        }
+      ],
+      "reason": "The reader checks the named folder, requests the current report and compares the fresh result with the saved explanation."
+    }
+  },
+  "observations": []
+}
