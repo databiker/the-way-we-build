@@ -1,0 +1,5 @@
+Draw a portrait teaching diagram for the settings lesson in The Way We Build. Use the brief in brief.md. Keep the comparison light enough for a phone. The reader needs to see how a folder choice determines which copy of rules.txt the request uses.
+
+Show one order placed May 31 and shipped June 2. Align each event with its matching folder on This computer. Put the rule about the date placed in May and the rule about the date shipped in June. Mark May as selected. The reader needs the shipping date, so ask them to switch to June before sending the request.
+
+Use editable Liberation Serif text, warm paper #f8efda, green ink #1d5549, navy type and brass details. Draw the two folder shapes in SVG. Place the original transparent thinking Operator at the foot of the page looking up at the choice. Export a 1122 × 1402 PNG.

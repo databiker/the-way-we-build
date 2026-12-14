@@ -1,0 +1,15 @@
+requirement_id,requirement_text,covered_by,bands,evidence_strength,notes
+B2a,Explain how the help Copilot offers differs from the project files and history GitHub can host.,"**GitHub** is a place where people keep project files, follow changes and work together. **GitHub Copilot** is the AI assistant GitHub provides to help people understand software, write it and work on tasks.",B2 · What is GitHub Copilot?,direct,The reader can identify which service keeps files and records changes and which assistant helps with software. Git and repository receive plain definitions below.
+B2b,Choose a chat for a general question or start a session with the relevant local folder for a file investigation without publishing it.,"You can choose **Open local folder**. You can work with files there without publishing them to GitHub.
+
+## Where would I start?
+
+“When do companies usually count an order?” I’d start with a **chat**. We can have that conversation without choosing a folder.
+
+Now make the question a little more personal. When do **we** count an order in the June report?
+
+I’d start a **session**, a stretch of work on a task. Under **Start session in**, I’d choose the folder for the June report.",B2 · What is GitHub Copilot?,direct,Changing a general question about order counting into one about our June report creates a need for a source. The reader can choose a chat or start a session where that source lives without publishing it.
+B2c,"Find an earlier session, confirm its folder and check the current file before relying on an old reply.","Tomorrow I can reopen the session from the sidebar or find it under **Manage sessions**. I’ll be able to see what we discussed. If someone revised the report overnight, I’ll check the folder and ask for a fresh read before relying on yesterday’s answer.",B2 · What is GitHub Copilot?,direct,Both routes back to yesterday’s work are named. The overnight change shows why to confirm the folder and obtain a new reading before accepting the earlier answer.
+B2d,Explain why a local folder leaves the model’s location unresolved.,,B2 · What is GitHub Copilot?,none,The text addresses publishing a folder. The question of where the model runs belongs to B6.
+B2e,Organize sessions across several sets of project files.,"If I’m investigating several reports, I can use **Projects** to keep related sessions together.",B2 · What is GitHub Copilot?,partial,The reader learns the purpose of Projects. Organizing several file sets is outside this single investigation.
+B2f,Use Git history to distinguish two versions of a project file.,The software that keeps track of that history is called **Git**.,B2 · What is GitHub Copilot?,indirect,The reader gets a name for the history mechanism. No version comparison occurs here. P3 can start with the path and copy.

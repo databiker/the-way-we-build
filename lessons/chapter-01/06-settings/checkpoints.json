@@ -12,11 +12,23 @@
     "synthesis.md": "0677db2461dff3e4053595500ce5008641df52d255fb569b917df66b229be516"
   },
   "documentation": {
-    "documentation.md": "00bf1bfc281cf3b684bd610dc9a13368ba28df8484af5454bf9be067a68e00ef"
+    "documentation.md": "d7b0c2e4e1480a32b3125456741cb7a58a21efbca2e1d6a77a80e900f3fd9fa7"
   },
   "curriculum": {
     "curriculum/requirements.csv": "dec8154706f60d61ba2e2412215dc6bbad9a499f21de9b754c0c378fcc0c9b56",
     "reviews/evals.json": "c6cb96e8fcf110533f5d20dd8cf87c1b7ce877c7d79c22f9c3f2271f7be8bdeb",
     "reviews/controls.md": "295acf989f7a28bbbd5204ac01cf8c181861f67ae811f58b7fa2f7e62df45ba3"
+  },
+  "plan": {
+    "lesson-plan.md": "ab642feeb0d74053ca9e9cd2c6d6a335cca96be4d85e316e0b561f6d991235b6",
+    "curriculum/design.md": "2f9676df73197d284deebd760bc92fa2830fe1ba280a41e3f9121887cb3dee7d"
+  },
+  "lesson": {
+    "section.md": "f5d8943c9ae47f5f0736ce8bad88ca8b3df0ae6d5b96435d8308ca78b952cccb",
+    "curriculum/coverage.csv": "b473d9fa76c12be73cdb7c57d5fd642b23d63b8f24af0c262353bc7bf5b5f6fd"
+  },
+  "visuals": {
+    "visual-plan.md": "981e165c8b210f52ae7f4f69cfa5f4c085ea11bd2f33280536410b9529e9d1e1",
+    "placement.json": "11b5fb7ae05d13810969139bb35d2f2eea12edb7c35d2a9e6d7fe842b29b09c8"
   }
 }

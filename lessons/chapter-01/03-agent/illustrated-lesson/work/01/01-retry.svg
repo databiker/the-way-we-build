@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1122" height="1402" viewBox="0 0 1122 1402" role="img" aria-labelledby="title desc">
+  <title id="title">One missing letter</title>
+  <desc id="desc">An agent asks to read June/rule.txt. The tool reports no such file. Listing June reveals rules.txt, with an s. Reading June/rules.txt returns the rule to count the order when it ships.</desc>
+  <defs>
+    <radialGradient id="paper-wash">
+      <stop offset="0" stop-color="#fff0ce" stop-opacity=".98"/>
+      <stop offset=".7" stop-color="#fff0ce" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#fff0ce" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path id="paper" d="M0 0H1122V1402H0Z" fill="#f8efda"/>
+  <g font-family="Liberation Serif" fill="#1b3344">
+    <g id="heading" text-anchor="middle">
+      <text x="561" y="136" fill="#1d5549" font-weight="bold" font-size="120">One missing letter</text>
+      <text x="561" y="224" font-size="56">How an agent finds the shipping rule</text>
+    </g>
+    <image id="agent" x="8" y="303" width="368" height="552" xlink:href="../../../../../../design/characters/robot.png"/>
+    <g id="sequence" stroke="#96691f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M384 379V530m-13 -15 13 16 13 -16M384 603V754m-13 -15 13 16 13 -16"/>
+      <g fill="#eebe65">
+        <circle cx="384" cy="344" r="13"/>
+        <circle cx="384" cy="568" r="13"/>
+        <circle cx="384" cy="792" r="13"/>
+      </g>
+    </g>
+    <g id="read-request" font-size="72">
+      <text x="440" y="368" font-weight="bold" fill="#1d5549">Read June/rule.txt</text>
+      <text x="440" y="456" font-size="64">No such file.</text>
+    </g>
+    <g id="list-directory" font-size="72">
+      <text x="440" y="592" font-weight="bold" fill="#1d5549">List files in June</text>
+      <path d="M907 634l34 -4 -1 54 -31 2Z" fill="#f5ca6a"/>
+      <text x="440" y="680" font-size="64">Files include <tspan x="786" font-size="72" font-weight="bold">rules.txt</tspan></text>
+      <path d="M909 689q15 -3 31 -1" stroke="#875210" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="read-listed-file" font-size="72">
+      <path d="M907 770l34 -4 -1 54 -31 2Z" fill="#f5ca6a"/>
+      <text x="440" y="816" font-weight="bold" fill="#1d5549">Read June/rules.txt</text>
+      <path d="M909 825q15 -3 31 -1" stroke="#875210" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="returned-passage">
+      <image x="137" y="864" width="848" height="515" xlink:href="../../../../../../design/objects/passage.png"/>
+      <path d="M206 1136a344 169 0 1 0 688 0a344 169 0 1 0 -688 0" fill="url(#paper-wash)"/>
+      <g font-size="76" font-weight="bold" text-anchor="middle">
+        <text x="555" y="1112">“Count the order</text>
+        <text x="546" y="1200">when it ships.”</text>
+      </g>
+    </g>
+  </g>
+</svg>

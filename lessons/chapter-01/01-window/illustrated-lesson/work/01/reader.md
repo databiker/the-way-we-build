@@ -1,0 +1,1 @@
+Someone’s looking over the controls under an empty Copilot chat box. I can see that file tools can run on this computer, I can pick the model that answers, and we can go back and forth in the chat. I’d still check the folder path to see where I’m working and Tool permissions to see when Copilot will ask me first. Nothing here tells me whether it’s actually read a file.

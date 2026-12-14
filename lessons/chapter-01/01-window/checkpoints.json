@@ -18,5 +18,17 @@
     "curriculum/requirements.csv": "2461fccc73c9d89e0a2490c0b3e5a2954717a3de9dd7f86b196910406b733709",
     "reviews/evals.json": "69ca0e6a53baa8c61635c59475a6be881831f643c5771241df207ec66121f7f6",
     "reviews/controls.md": "21a56f5a6892abd076caa2958f270c78a31774712975ec12450997ed623f31bb"
+  },
+  "plan": {
+    "lesson-plan.md": "ce7b9918e8175f31cfc5fc5af41836fae2453cae3cf77226d6e19c5f6f8c9106",
+    "curriculum/design.md": "825ca1f8c516f9d2c997f8950a64c02cabd7c3c1dc4faa6e3efef5892c5b3f4a"
+  },
+  "lesson": {
+    "section.md": "96130d48518c92d18f4046fc07377b84fe976b83fbb9b92edc39ce259216b7e7",
+    "curriculum/coverage.csv": "3c999c797ced24865f26aa7766bdbd3b93ba1e15d0c192f1cee3f4c7f3119238"
+  },
+  "visuals": {
+    "visual-plan.md": "c8e8c5497d268684ece3b71bf58dfb9514a21c3906b28a5f0d312cad1f157ce4",
+    "placement.json": "f9a87d3f0b32ff73360c0dfb48b5773bd657853aaa8e501bb15790c624b257ba"
   }
 }

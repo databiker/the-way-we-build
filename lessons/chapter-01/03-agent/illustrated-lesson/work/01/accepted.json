@@ -1,0 +1,12 @@
+{
+  "asset": "01-retry.png",
+  "image": "5df3c934748a16999d9fb4eec1d7c894bf909fce20e47c0b4f1c4e2b763b281d",
+  "brief": "019f4de4418fcc89f65615de69caf121542247d75b5adcbc36a399e581baec7a",
+  "reviews": {
+    "reader.md": "dd407c654aafa9ba6c7534c4a090a5d3261d7157807f15313de8e89baad78dad",
+    "critique.md": "7cebb8fa8a6f2a92078d7abf8ddfa287f7198b28af9dd7827ee108b34fb01239"
+  },
+  "alt": "After June/rule.txt fails, a folder listing reveals rules.txt. Reading the corrected path returns the rule to count an order when it ships.",
+  "caption": "A failed read can tell the agent what to check next.",
+  "decision": "The reader noticed the missing letter and used the listing to explain the retry."
+}

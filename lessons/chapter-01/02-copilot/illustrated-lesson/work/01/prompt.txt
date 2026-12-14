@@ -1,0 +1,7 @@
+Choose a chat or a session
+
+Draw a pair of questions for a reader opening Copilot. Show how the same topic, counting orders, can lead to two different choices. The first question asks when companies usually count an order. The second asks when our June report counts an order. Let the reader see when Copilot Chat fits and when an agent session could help.
+
+Place the thinking Operator beside the general question. Place the cabinet with its open drawer beside the report question. Set the words Start session in within a sentence that points to the June folder on the reader’s computer. Explain that opening a local folder does not require publishing it to GitHub.
+
+Use an open portrait composition at 1122 × 1402. Keep the questions large and the suggestions gentle. Set editable Liberation Serif text in deep navy and #1d5549 on #f8efda with fine brass rules. Use the original transparent paintings at their natural proportions. Keep controls in prose and omit any simulated app screen. Export 01-start.png from the SVG and check the result at phone width.
