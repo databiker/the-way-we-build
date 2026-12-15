@@ -1,6 +1,6 @@
 # Chapter 2 · Production record
 
-**Text draft · December 14, 2026.** [Read the chapter](README.md) · [Working contents and issue map](https://github.com/databiker/the-way-we-build/pull/672) · [Book intent](../../../README.md#why-this-book-exists)
+**Illustrated chapter · December 14, 2026.** [Read the chapter](README.md) · [Working contents and issue map](https://github.com/databiker/the-way-we-build/pull/672) · [Book intent](../../../README.md#why-this-book-exists)
 
 ## Reader question
 
@@ -56,6 +56,8 @@ section B   1145 bytes  95999d77d488e70f188b57e869fb0b07fde7739dc9e339af47937121
 
 ## Review scope
 
-Reader prompts and grading criteria were reserved before writing. Review the text separately from illustration and site integration. This draft carries no publication acceptance.
+The [text review](reviews/text.md) covers the [manuscript before illustration](https://github.com/databiker/the-way-we-build/blob/a9df17103559ed4231a720b2330253fa046d475b/book/chapters/02-what-the-machine-sees/README.md) with SHA-256 `807e357bbd8a1cf8a04f324d1dc312f2817142242a2c8c5982deb56c88b24939`. The final chapter replaces the call table with a diagram and adds two more diagrams covering omission and timing.
 
-[Text review and reader responses](reviews/text.md) · The revised manuscript has SHA-256 `807e357bbd8a1cf8a04f324d1dc312f2817142242a2c8c5982deb56c88b24939`. The technical and editorial checks apply to the draft. The next visual question is how to let the reader see two different instructions collapse into the same result and become distinguishable again after a focused read. Illustration, image-only reading, page design and integration with the shared reader remain open.
+The [artwork review](reviews/artwork.md) records the eleven scenes, reference assets, diagram revisions and final visual, technical and editorial checks. The [assembled reader check](reviews/reader.md) includes the unassisted reading, a new application, a changed fact, the targeted retest and independent grading. The reader associated the watch and enlarged desk with a loss that extra capacity could not repair. A question about who packed the envelope led us to name the application in the owl’s dialogue. The diagram carries the exact details of the exchange.
+
+All reviewers were models. The [acceptance record](acceptance.json) binds the final chapter, replay, diagrams, scenes, page design and evidence. Browser checks run separately on the Pages build.

@@ -115,3 +115,9 @@ Page 3 follows a token through [one round of generation](generation.png). Page 5
 ## Revision 9 · Diagrams within the page
 
 The chapter page carries the book and chapter labels, so the diagrams can start with the mechanism. We removed the paper frames, ornaments and repeated headings. The [token diagrams](reviews/token-diagrams.md) state the example’s assumptions where the reader needs them. The [system diagram](reviews/system-diagram.md) remains the [visual reference](../../../design/README.md#workshop-diagrams). Zoom opens on a light background so the transparent figures stay legible.
+
+## Revision 10 · The talking owl
+
+The [owl](../../../design/README.md#the-talking-owl) speaks directly to the reader at the end of all nine pages. The [original guide](https://github.com/databiker/the-way-we-build/blob/ba5b33a6bf22a4c044d1190919f9cd0b6c676bf0/guides/retrying-a-work-order/retrying-a-work-order.png) supplied the open beak, raised wing and shelf. The reader places each line from [the page design](page-design.json) in a speech bubble. On page 5 the owl invites the reader to look out the window and check the repeated prediction.
+
+A fresh model reader saw the endings alone and identified the speaker and each page’s main idea. The reader needed context for the Worker on page 8, where the illustration shows him at the desk. A separate model reviewer compared the endings with the reference and the nine passages and accepted the artwork and wording. A new desktop check after the page turn confirmed that page 3 reaches full opacity. These checks cover the page endings only. The chapter text, sources, diagrams and header scenes are unchanged.

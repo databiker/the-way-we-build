@@ -1,5 +1,6 @@
 """Check the publication inputs, acceptance gate and rendered Pages artifact."""
 
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -24,7 +25,7 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
-            if key == "id":
+            if key in ("id", "data-spread", "data-opening"):
                 self.ids.add(value)
             if key in ("src", "href"):
                 self.targets.append(value)
@@ -41,6 +42,11 @@ class StorybookTest(unittest.TestCase):
         storybook.render(cls.out)
         cls.page = (cls.out / "index.html").read_text(encoding="utf-8")
         cls.links = Links(cls.page)
+        cls.articles = re.findall(r"<article [^>]*>.*?</article>", cls.page, re.S)
+        cls.designs = [
+            json.loads((ch / "page-design.json").read_text())["pages"]
+            for ch in storybook.CHAPTERS
+        ]
 
     def test_book_only(self):
         self.assertEqual(
@@ -59,75 +65,101 @@ class StorybookTest(unittest.TestCase):
         self.assertNotIn("{{", self.page)
         self.assertNotIn("Preview", self.page)
 
+        self.assertIn("What the machine sees", self.page)
+        self.assertIn('href="#contents"', self.page)
+        self.assertIn('href="#chapter-2"', self.page)
+        self.assertIn('href="#lesson-2"', self.page)
+        self.assertIn(
+            "blob/main/book/chapters/02-what-the-machine-sees/record.md", self.page
+        )
+        ids = re.findall(r' id="([^"]+)"', self.page)
+        self.assertEqual(len(ids), len(set(ids)))
+
     def test_pages_and_figures(self):
-        pages = json.loads((storybook.CHAPTER / "page-design.json").read_text())[
-            "pages"
-        ]
-        self.assertEqual(len(pages), 9)
-        self.assertTrue(set(pages) <= self.links.ids)
-        self.assertEqual(self.page.count('class="reading-illustration"'), len(pages))
-        self.assertEqual(self.page.count('class="page-takeaway"'), len(pages))
+        self.assertEqual([len(p) for p in self.designs], [9, 11])
+        self.assertEqual(len(self.articles), len(self.designs))
+        for i, (article, pages) in enumerate(zip(self.articles, self.designs), 1):
+            keys = list(pages)
+            if i > 1:
+                keys[1:] = [f"chapter-{i}-{key}" for key in keys[1:]]
+            self.assertEqual(re.findall(r'<h[123] id="([^"]+)"', article), keys)
+            self.assertEqual(article.count('class="reading-illustration"'), len(pages))
+            self.assertEqual(article.count('class="page-takeaway"'), len(pages))
         self.assertEqual(
             [url for url in self.links.targets if url.startswith("plates/")],
-            ["plates/generation.webp", "plates/probability.webp", "plates/system.webp"],
+            [f"plates/{name}.webp" for name in (
+                "generation", "probability", "system", "two-calls", "missing-middle", "timing"
+            )],
+        )
+
+    def test_talking_owl(self):
+        owl = "art/reading/characters/owl-speaking.webp"
+        self.assertEqual(self.links.targets.count(owl), sum(map(len, self.designs)))
+        with Image.open(self.out / owl) as image:
+            self.assertIn("A", image.getbands())
+        lines = re.findall(r'<div class="takeaway-copy"><p>([^<]+)</p>', self.page)
+        self.assertEqual(
+            [unescape(line) for line in lines],
+            [page["takeaway"] for pages in self.designs for page in pages.values()],
         )
 
     def test_workshop_diagrams(self):
-        chapter = storybook.CHAPTER
-        for name in ("generation", "probability", "system"):
-            with self.subTest(diagram=name):
-                svg = ET.parse(chapter / f"{name}.svg")
-                images = svg.findall(".//{http://www.w3.org/2000/svg}image")
-                self.assertTrue(images)
-                for image in images:
-                    href = image.attrib["{http://www.w3.org/1999/xlink}href"]
-                    self.assertFalse(Path(href).is_absolute())
-                    asset = (chapter / href).resolve()
-                    self.assertTrue(asset.is_file(), href)
-                    self.assertTrue(
-                        asset.is_relative_to(storybook.ROOT / "design")
-                        or asset.is_relative_to(chapter / "scenes"),
-                        href,
-                    )
-                _, _, width, height = map(float, svg.getroot().attrib["viewBox"].split())
-                with Image.open(self.out / "plates" / f"{name}.webp") as plate:
-                    self.assertEqual(plate.width, 2400)
-                    self.assertIn("A", plate.getbands())
-                    self.assertAlmostEqual(
-                        plate.width / plate.height, width / height, delta=0.001
-                    )
+        for chapter, names in storybook.DIAGRAMS.items():
+            for name in names:
+                with self.subTest(diagram=name):
+                    svg = ET.parse(chapter / f"{name}.svg")
+                    images = svg.findall(".//{http://www.w3.org/2000/svg}image")
+                    self.assertTrue(images)
+                    for image in images:
+                        href = image.attrib["{http://www.w3.org/1999/xlink}href"]
+                        self.assertFalse(Path(href).is_absolute())
+                        asset = (chapter / href).resolve()
+                        self.assertTrue(asset.is_file(), href)
+                        self.assertTrue(
+                            asset.is_relative_to(storybook.ROOT / "design")
+                            or asset.is_relative_to(chapter / "scenes"),
+                            href,
+                        )
+                    _, _, width, height = map(float, svg.getroot().attrib["viewBox"].split())
+                    with Image.open(self.out / "plates" / f"{name}.webp") as plate:
+                        self.assertEqual(plate.width, 2400)
+                        self.assertIn("A", plate.getbands())
+                        self.assertAlmostEqual(
+                            plate.width / plate.height, width / height, delta=0.001
+                        )
 
     def test_chapter_scenes(self):
-        chapter = storybook.CHAPTER
-        pages = json.loads((chapter / "page-design.json").read_text())["pages"]
-        urls = [u for u in self.links.targets if u.startswith("art/reading/scenes/")]
-        self.assertEqual(len(set(urls)), len(pages))
-        self.assertEqual(
-            urls,
-            [
-                f"art/reading/{Path(p['illustration']).with_suffix('.webp')}"
-                for p in pages.values()
-            ],
-        )
-        self.assertEqual(
-            {p["illustration"] for p in pages.values()},
-            {
-                p.relative_to(chapter).as_posix()
-                for p in (chapter / "scenes").glob("*.png")
-            },
-        )
-        for page, url in zip(pages.values(), urls):
-            with Image.open(chapter / page["illustration"]) as source, Image.open(
-                self.out / url
-            ) as rendered:
-                self.assertAlmostEqual(
-                    source.width / source.height,
-                    rendered.width / rendered.height,
-                    delta=0.005,
-                )
-            self.assertIn(
-                f'src="{url}" alt="{storybook.escape(page["alt"])}"', self.page
+        for chapter, pages in zip(storybook.CHAPTERS, self.designs):
+            folder = "scenes" if chapter == storybook.CHAPTER else chapter.name
+            prefix = f"art/reading/{folder}/"
+            urls = [u for u in self.links.targets if u.startswith(prefix)]
+            self.assertEqual(len(set(urls)), len(pages))
+            self.assertEqual(
+                urls,
+                [
+                    f"{prefix}{Path(p['illustration']).stem}.webp"
+                    for p in pages.values()
+                ],
             )
+            self.assertEqual(
+                {p["illustration"] for p in pages.values()},
+                {
+                    p.relative_to(chapter).as_posix()
+                    for p in (chapter / "scenes").glob("*.png")
+                },
+            )
+            for page, url in zip(pages.values(), urls):
+                with Image.open(chapter / page["illustration"]) as source, Image.open(
+                    self.out / url
+                ) as rendered:
+                    self.assertAlmostEqual(
+                        source.width / source.height,
+                        rendered.width / rendered.height,
+                        delta=0.005,
+                    )
+                self.assertIn(
+                    f'src="{url}" alt="{storybook.escape(page["alt"])}"', self.page
+                )
 
     def test_reject_invalid_scene(self):
         chapter = storybook.CHAPTER
@@ -207,6 +239,21 @@ class StorybookTest(unittest.TestCase):
                     ):
                         storybook.render(self.out.parent / "stale")
                 self.assertFalse((self.out.parent / "stale/index.html").exists())
+
+    def test_chapter_two_review_covers_the_illustrated_publication(self):
+        chapter = storybook.CONTEXT
+        original = storybook.digest
+        for name in (
+            "README.md", "page-design.json", "replay.py", "timing.png",
+            "two-calls.svg", "missing-middle.png", "reviews/artwork.md",
+            "reviews/reader.md", "scenes/04-the-missing-middle.png",
+        ):
+            def changed(path):
+                return "stale" if path == chapter / name else original(path)
+
+            with self.subTest(name=name), patch.object(storybook, "digest", changed):
+                with self.assertRaisesRegex(ValueError, "Stale publication acceptance"):
+                    storybook.verify_publication(chapter)
 
     def test_incomplete_evidence_blocks_publication(self):
         chapter = storybook.CHAPTER

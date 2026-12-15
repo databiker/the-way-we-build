@@ -1,8 +1,8 @@
 # The reading site
 
-[Open the book](https://databiker.github.io/the-way-we-build/) · [Chapter 1](../book/chapters/01-a-machine-that-predicts/) · [Design language](../design/)
+[Open the book](https://databiker.github.io/the-way-we-build/) · [Chapter 1](../book/chapters/01-a-machine-that-predicts/) · [Chapter 2](../book/chapters/02-what-the-machine-sees/) · [Design language](../design/)
 
-The [reader](storybook.html) renders one chapter from Markdown. The cover, chapter spread and opening use `#cover`, `#chapter` and `#lesson`. Each section has its own stable heading link. Readers can turn pages, choose one from the Pages menu, or resume from the cover.
+The [reader](storybook.html) builds one book with a cover and [contents](https://databiker.github.io/the-way-we-build/#contents). The first chapter keeps its original spread, opening and section links. The second uses `#chapter-2`, `#lesson-2` and `#chapter-2-` followed by each section ID. The Pages menu follows the active chapter. The reader saves the last page and scroll position on this device when available.
 
 ## Build from the repository root
 
@@ -21,8 +21,15 @@ Open [the local reader](http://127.0.0.1:8000/). The [Pages workflow](../.github
 - [README.md](../book/chapters/01-a-machine-that-predicts/README.md) contains the text, sources and image references.
 - The [workshop diagrams](../design/README.md#workshop-diagrams) have editable sources for [generation](../book/chapters/01-a-machine-that-predicts/generation.svg), [probability](../book/chapters/01-a-machine-that-predicts/probability.svg) and [the system](../book/chapters/01-a-machine-that-predicts/system.svg). Open them from a checkout with Inkscape and Liberation Serif installed so the links to shared artwork and chapter scenes resolve. To check a revision, run `inkscape book/chapters/01-a-machine-that-predicts/generation.svg --export-width=2805 --export-filename=/tmp/generation.png` from the repository root, substituting the diagram name in both paths. Compare the export with the approved chapter PNG before replacing it. The Pages build reads the approved PNG directly.
 - [page-design.json](../book/chapters/01-a-machine-that-predicts/page-design.json) maps each heading ID to a distinct [chapter scene](../book/chapters/01-a-machine-that-predicts/scenes/), alt text and a takeaway. Keep the original PNG in the chapter. The build checks its SHA-256 digest and the chapter’s Markdown digest, then exports an uncropped WebP for the reader. Review the artwork and wording in context before updating either digest.
+- The [talking owl](../design/README.md#the-talking-owl) closes each page. Put his words in the page’s `takeaway` field. The build exports [one shared illustration](../design/characters/owl-speaking.png) and keeps each line selectable. Check that the bubble clears the wing and the text fits at both phone and desktop widths.
 - For a draft run `python3 scripts/storybook.py --preview --out _preview`. The preview is visibly marked and skips acceptance. It still checks the page design. Serve it locally using the command above with `_preview`.
 - Follow the [review procedure](../.github/skills/create-publication/review.md). The [acceptance record](../book/chapters/01-a-machine-that-predicts/acceptance.json) binds the chapter, three diagrams, workshop image, baseline review and focused reviews of [pages 3 and 5](../book/chapters/01-a-machine-that-predicts/reviews/token-diagrams.md) and [page 6](../book/chapters/01-a-machine-that-predicts/reviews/system-diagram.md) to their exact bytes. A changed file requires review before updating its entry. The [production record](../book/chapters/01-a-machine-that-predicts/record.md) describes the scope of those checks.
+
+## Edit the second chapter
+
+- [Chapter 2](../book/chapters/02-what-the-machine-sees/README.md) uses the same [page design format](../book/chapters/02-what-the-machine-sees/page-design.json). Use the plain Markdown heading ID here. The builder adds the chapter prefix to section links.
+- The three diagrams show [two calls](../book/chapters/02-what-the-machine-sees/two-calls.svg), [the omitted passage](../book/chapters/02-what-the-machine-sees/missing-middle.svg) and [timing](../book/chapters/02-what-the-machine-sees/timing.svg). Export them like the first chapter’s figures. Give each diagram in the book a distinct filename.
+- The [second acceptance record](../book/chapters/02-what-the-machine-sees/acceptance.json) covers the text, replay, diagram masters and PNGs, header scenes, page design, workshop and reviews. Check the [production record](../book/chapters/02-what-the-machine-sees/record.md) before revising these.
 
 ## Check before delivery
 
@@ -33,4 +40,4 @@ python3 -m unittest discover -s scripts
 cp site/check-storybook.html _site/
 ```
 
-With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all nine pages at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, menu, focus, resume, illustration zoom and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.
+With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all 20 pages in both chapters at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, menu, focus, resume, illustration zoom and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.

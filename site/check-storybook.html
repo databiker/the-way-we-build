@@ -18,7 +18,7 @@ frame.onload = async () => {
     for (const [width, height] of [[320,700], [390,844], [768,1024], [1440,960]]) {
       frame.width = width;
       frame.height = height;
-      for (const view of ['cover', 'chapter', 'lesson']) {
+      for (const view of ['cover', 'contents', 'chapter']) {
         win.location.hash = view;
         await paint();
         const section = doc.getElementById(view);
@@ -31,57 +31,95 @@ frame.onload = async () => {
         check(doc.documentElement.scrollWidth <= width, view + ' overflow at ' + width);
       }
       check(doc.querySelector('main[data-page-turn]'), 'page-turn reader');
-      const pages=[...doc.querySelectorAll('.page-leaf')], next=doc.querySelector('.next-page'), prev=doc.querySelector('.previous-page');
-      const count=()=>doc.querySelector('.page-number').textContent;
-      const visible=()=>pages.filter(page=>!page.hidden);
-      check(pages.length===9, 'nine publication pages');
-      check(count()==='1 / 9' && visible().length===1, 'opening page');
+      const articles=[...doc.querySelectorAll('article')];
+      check(articles.length===2,'two chapters');
       const scenes=new Set();
-      const diagrams=new Map([[3,'generation'],[5,'probability'],[6,'system']]);
-      for(let i=0;i<pages.length;i++){
-        check(visible()[0]===pages[i] && visible().length===1, 'only current page is visible');
-        check(count()===(i+1)+' / 9', 'page number');
-        check(doc.documentElement.scrollWidth<=width, 'page overflow '+(i+1));
-        check(pages[i].querySelectorAll('.reading-illustration').length===1, 'one illustrated header per page');
-        check(pages[i].querySelectorAll('.page-takeaway').length===1, 'one takeaway per page');
-        check(pages[i].querySelector('.takeaway-copy p').textContent.trim().length>0,'takeaway text');
-        for(const image of pages[i].querySelectorAll('.reading-illustration img, .page-takeaway img')){await image.decode();check(image.naturalWidth>0,'reading artwork loads');}
-        const scene=pages[i].querySelector('.reading-illustration .scene-zoom img');
-        check(scene?.alt.trim() && !scenes.has(scene.src),'distinct scene with alternative text');
-        scenes.add(scene.src);
-        check(scene.width>0 && Math.abs(scene.height-scene.width*scene.naturalHeight/scene.naturalWidth)<2,'full illustration proportions');
-        const diagram=diagrams.get(i+1);
-        const plates=pages[i].querySelectorAll('.plate img');
-        check(plates.length===(diagram?1:0),'diagram count on page '+(i+1));
-        if(diagram){
-          check(plates[0].src.endsWith('/plates/'+diagram+'.webp'),'diagram on page '+(i+1));
-          check(plates[0].alt.trim() && plates[0].naturalWidth===2400,'zoom artwork for '+diagram);
+      const next=doc.querySelector('.next-page'), prev=doc.querySelector('.previous-page');
+      const count=()=>doc.querySelector('.page-number').textContent;
+      const data=[
+        [9, new Map([[3,'generation'],[5,'probability'],[6,'system']])],
+        [11, new Map([[3,'two-calls'],[4,'missing-middle'],[8,'timing']])]
+      ];
+      for(const [index,article] of articles.entries()){
+        const [total,diagrams]=data[index];
+        win.location.hash='contents';await paint();
+        doc.querySelectorAll('.chapter-list a')[index].click();await paint();
+        check(!doc.getElementById('chapter').hidden,'visible spread');
+        check(doc.querySelector('#chapter h1 span').textContent===article.dataset.title,'chapter title');
+        const art=doc.querySelector('#chapter .scene img');
+        await art.decode();await doc.querySelector('.spread-icon').decode();
+        check(doc.documentElement.scrollWidth<=width,'chapter spread overflow');
+        doc.querySelector('#chapter .go').click();await paint();
+        const pages=[...article.querySelectorAll('.page-leaf')];
+        const visible=()=>pages.filter(page=>!page.hidden);
+        check(pages.length===total && count()==='1 / '+total,'chapter opening');
+        check(doc.activeElement===article.querySelector('h1'),'opening heading focus');
+        check(articles.filter(a=>!a.hidden).length===1 && !article.hidden,'one chapter visible');
+        for(const img of article.querySelectorAll('img'))img.loading='eager';
+        await Promise.all([...article.querySelectorAll('img')].map(img=>img.decode()));
+        for(let i=0;i<pages.length;i++){
+          check(visible()[0]===pages[i] && visible().length===1, 'only current page is visible');
+          check(count()===(i+1)+' / '+total, 'page number');
+          check(doc.documentElement.scrollWidth<=width, 'page overflow '+(i+1));
+          check(pages[i].querySelectorAll('.reading-illustration').length===1, 'one illustrated header per page');
+          check(pages[i].querySelectorAll('.page-takeaway').length===1, 'one takeaway per page');
+          const speech=pages[i].querySelector('.takeaway-copy p');
+          const owl=pages[i].querySelector('.takeaway-owl');
+          check(speech.textContent.trim().length>0 && win.getComputedStyle(speech).userSelect!=='none','selectable owl dialogue');
+          check(owl.src.endsWith('/characters/owl-speaking.webp'),'speaking owl on page '+(i+1));
+          for(const image of pages[i].querySelectorAll('.reading-illustration img, .page-takeaway img')){await image.decode();check(image.naturalWidth>0,'reading artwork loads');}
+          const line=speech.getBoundingClientRect(), shelf=owl.getBoundingClientRect();
+          check(line.width>0 && line.height>0 && shelf.width>0,'visible owl and dialogue');
+          // The raised wing occupies the left 40% of the shelf. On phones, text sits above it.
+          check(line.bottom<=shelf.top || line.left>=shelf.left+shelf.width*.4,'dialogue clears wing on page '+(i+1));
+          const scene=pages[i].querySelector('.reading-illustration .scene-zoom img');
+          check(scene?.alt.trim() && !scenes.has(scene.src),'distinct scene with alternative text');
+          scenes.add(scene.src);
+          check(scene.width>0 && Math.abs(scene.height-scene.width*scene.naturalHeight/scene.naturalWidth)<2,'full illustration proportions');
+          const diagram=diagrams.get(i+1);
+          const plates=pages[i].querySelectorAll('.plate img');
+          check(plates.length===(diagram?1:0),'diagram count on page '+(i+1));
+          if(diagram){
+            check(plates[0].src.endsWith('/plates/'+diagram+'.webp'),'diagram on page '+(i+1));
+            check(plates[0].alt.trim() && plates[0].naturalWidth===2400,'zoom artwork for '+diagram);
+          }
+          for(const plate of pages[i].querySelectorAll('.plate,.scene-zoom')){
+            plate.focus();plate.click();await paint();
+            const dialog=doc.querySelector('dialog');
+            check(dialog.open,'open page image');
+            await dialog.querySelector('img').decode();
+            check(dialog.querySelector('img').src===plate.querySelector('img').src,'opened current image');
+            const caption=plate.closest('p')?.nextElementSibling;
+            check(doc.getElementById('key').textContent===(caption?.matches('.caption')?caption.textContent:''),'current caption');
+            doc.getElementById('width').click();await paint();
+            const port=dialog.querySelector('div');
+            check(dialog.querySelector('img.wide')&&port.scrollWidth<=port.clientWidth+1,'fit image');
+            doc.getElementById('zoom').click();await paint();
+            check(dialog.querySelector('img.large'),'page image zoom');
+            doc.getElementById('close').click();check(!dialog.open&&doc.activeElement===plate,'restore focus');
+          }
+          if(i<pages.length-1){next.click();await paint();check(win.scrollY===0,'turn starts at page top');}
         }
-        for(const plate of pages[i].querySelectorAll('.plate,.scene-zoom')){
-          plate.focus();plate.click();await paint();
-          const dialog=doc.querySelector('dialog');
-          check(dialog.open,'open page image');
-          await dialog.querySelector('img').decode();
-          check(dialog.querySelector('img').src===plate.querySelector('img').src,'opened current image');
-          const caption=plate.closest('p')?.nextElementSibling;
-          check(doc.getElementById('key').textContent===(caption?.matches('.caption')?caption.textContent:''),'current caption');
-          doc.getElementById('width').click();await paint();
-          const port=dialog.querySelector('div');
-          check(dialog.querySelector('img.wide')&&port.scrollWidth<=port.clientWidth+1,'fit image');
-          doc.getElementById('zoom').click();await paint();
-          check(dialog.querySelector('img.large'),'page image zoom');
-          doc.getElementById('close').click();check(!dialog.open&&doc.activeElement===plate,'restore focus');
+        next.click();await paint();
+        if(index===0){
+          check(win.location.hash==='#chapter-2' && !doc.querySelector('#chapter').hidden,'next chapter');
+        }else{
+          check(win.location.hash==='#contents' && !doc.querySelector('#contents').hidden,'back to contents');
         }
-        if(i<pages.length-1){next.click();await paint();check(win.scrollY===0,'turn starts at page top');}
+        win.location.hash=pages.at(-1).querySelector('h3').id;await paint();
+        prev.click();await paint();check(count()===(total-1)+' / '+total,'previous page');
+        const menu=doc.querySelector('nav details');menu.open=true;await paint();
+        check(menu.querySelectorAll('a').length===total,'chapter-specific menu');
+        menu.querySelectorAll('a')[2].click();await paint();check(count()==='3 / '+total,'page menu link');
+        check(doc.activeElement===pages[2].querySelector('h2'),'page heading focus');
+        doc.querySelector('#lesson footer a').click();await paint();
+        doc.querySelector('#chapter .go').click();await paint();check(count()==='3 / '+total,'resume page');
+        doc.querySelector('#lesson nav > a:last-child').click();await paint();
+        doc.querySelector('#resume').click();await paint();check(count()==='3 / '+total,'resume from cover');
+        win.location.hash=article.dataset.opening;await paint();
+        check(count()==='1 / '+total,'direct chapter link');
       }
-      prev.click();await paint();check(count()==='8 / 9','previous page');
-      const menu=doc.querySelector('nav details');menu.open=true;await paint();
-      menu.querySelectorAll('a')[2].click();await paint();check(count()==='3 / 9','page menu link');
-      check(doc.activeElement===pages[2].querySelector('h2'),'page heading focus');
-      doc.querySelector('#lesson nav a').click();await paint();
-      doc.querySelector('.leaf .go').click();await paint();check(count()==='3 / 9','resume page');
-      win.location.hash='lesson';await paint();
-      lines.push(width+' px passed · all nine pages, turn controls, menu, resume, scene and diagram zoom');
+      lines.push(width+' px passed · 20 pages, two chapters, contents, turns, menu, resume and zoom');
       result.textContent=lines.join('\n');
     }
     result.textContent += '\nAll widths passed.';

@@ -2,7 +2,10 @@
 
 An illustrated book about engineering dependable systems with probabilistic AI.
 
-**[Read Chapter 1 · A machine that predicts](https://databiker.github.io/the-way-we-build/#lesson)** · [Open the book](https://databiker.github.io/the-way-we-build/) · [Browse the chapter source](book/chapters/01-a-machine-that-predicts/)
+**[Open the book](https://databiker.github.io/the-way-we-build/)** · [Contents](https://databiker.github.io/the-way-we-build/#contents) · [Chapter sources](book/chapters/)
+
+- [Chapter 1 · A machine that predicts](https://databiker.github.io/the-way-we-build/#lesson)
+- [Chapter 2 · What the machine sees](https://databiker.github.io/the-way-we-build/#lesson-2)
 
 ## Why this book exists
 
@@ -10,7 +13,7 @@ An illustrated book about engineering dependable systems with probabilistic AI.
 
 A model can produce an extraordinary result once. What would justify relying on it across hundreds of tasks, when people and systems depend on the outcome?
 
-We investigate that question through primary research, engineering practice and our own experiments. Chapter 1 starts with how a language model produces an answer. It follows that answer into the system that decides what to do with it, then asks what the model needed to see in the first place.
+We investigate that question through primary research, engineering practice and our own experiments. Chapter 1 starts with how a language model produces an answer. It follows that answer into the system that decides what to do with it, then asks what the model needed to see in the first place. Chapter 2 follows a passage from a file into a model request and shows where the words that change the answer can disappear.
 
 **The golden rule is to return to the intent at every step.** Ask how the work advances our understanding of the central question. Use the answer to choose what to investigate, explain, illustrate, revise or leave out. A clear explanation of a mechanism can stand on its own. Keep the original reader question intact. If the work no longer serves it, reframe or stop.
 

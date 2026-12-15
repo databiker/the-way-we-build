@@ -4,13 +4,13 @@ Give readers a place they recognize and a detail they can follow. A gold flower 
 
 ## Brief the illustrator
 
-For an in-page diagram, start with the [workshop diagram reference](#workshop-diagrams). Choose the individual images that carry this page. Send those originals with the research and explain what each represents. For example, a page about checking an agent’s answer might need the robot, the alert owl and the takeaway scroll. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
+For an in-page diagram, start with the [workshop diagram reference](#workshop-diagrams). Choose the individual images that carry this page. Send those originals with the research and explain what each represents. For example, a page about checking an agent’s answer might need the Worker, a lantern and the inspection press. Use the design sheet to find your bearings. Add a finished page only when it demonstrates a specific technique the individual images cannot show.
 
 The reader is the operator. Let them see the evidence and make the decision. A pencil marking a work order or two records laid side by side can put them at the bench. Bring in [the Operator](#the-operator) when seeing what he chooses or changes helps the reader make that decision.
 
 When the reader needs to follow a relationship, give the illustrator one sentence of visual direction and leave the layout open. For example, “Follow two possible replies through the same grading rule so the reader can see why a true answer can still miss the lesson.”
 
-When the owl has a practical insight, let it speak directly to the reader at the close. Choose a pose that fits the thought and make it clear who is speaking. A question like “What did you notice that the agent should check next time?” gives the reader something to try.
+Close each reading page with the [talking owl](#the-talking-owl). Give him a line that helps the reader notice something about the page they just read.
 
 At review, compare the recurring details with the individual originals. Follow the [image-only reading procedure](../.github/skills/create-publication/review.md) before calling the page ready. Record the images actually sent and their revisions in the pull request alongside the independent reading.
 
@@ -66,7 +66,19 @@ Send the illustrator the individual pose that fits the moment. Adapt the prop to
 
 ## Reading pages
 
-Use one storybook reading-page shell for the publication: section title, an illustrated header, the explanation and its in-body teaching figures, a short takeaway with the owl and scroll, then the page-turn controls. Paint a scene that shows the relationship the reader should notice on that page. Use the shared assets as visual references. Keep each original PNG in the chapter’s `scenes/` directory. The parchment, typography, borders, spacing, and takeaway treatment do not vary by subject. Decorative header art does not substitute for a mechanism diagram. Keep the takeaway in HTML text, not baked into artwork; it should preserve a central distinction supported by the section rather than add a new claim or force a practical recommendation. Each entry in `page-design.json` records the scene, its SHA-256 digest, alt text and takeaway. Preserve source content and review changes to takeaway wording against it.
+Each page opens with a heading and an illustrated scene, followed by the explanation and any technical figures. The owl speaks just before the page controls. Use the shared reader to keep the paper, type, spacing and placement consistent across chapters.
+
+Paint the relationship the reader should notice. Keep each original PNG in the chapter’s `scenes/` directory. Use a diagram within the explanation when readers need to trace a mechanism. In `page-design.json`, record the scene, its SHA-256 digest, alt text and takeaway for each heading.
+
+## The talking owl
+
+[<img src="characters/owl-speaking.png" width="560" alt="The owl speaks from a shelf beside a lantern, one wing raised toward the space for his words.">](characters/owl-speaking.png)
+
+Write the `takeaway` as one or two short sentences the owl could say directly to the reader. He can point out a detail, make an observation or ask a question. Give him one idea from the passage and check that the page supports it.
+
+On [page 5](https://databiker.github.io/the-way-we-build/#what-does-probabilistic-mean), three cards show the same answer and rain falls outside. The owl asks, “I could say ‘The sky is blue’ all day. Have you looked out the window?”
+
+Use the [shared shelf artwork](characters/owl-speaking.png) once per reading page. The [reader](../site/storybook.html) places selectable text beside his wing on wide screens and above him on phones. Leave the bubble and words out of the illustration. Check both sizes with the longest line in the chapter.
 
 ## Workshop diagrams
 
@@ -96,8 +108,8 @@ The examples below are visual references for the book. Send any selected images 
 - **Finish.** Compare the main teaching objects with the owl at reading size. Give them the same care in ink contours, watercolor, lighting and texture. Use warm parchment, dark serif titles and ink-blue text. Keep labels, quantities and connectors editable when assembling a page.
 - **Background.** The reader uses the [refined background](backgrounds/background-refined.png) with the corrected pen on the desk.
 - **Operator.** Choose [one pose](#the-operator) for the human action. Keep the evidence he’s looking at visible to the reader.
-- **Owl.** Choose the [default owl](characters/owl-shelf.png), [curious](characters/owl-shelf-curious.png) for a question, [alert](characters/owl-shelf-alert.png) for a detail, [excited](characters/owl-shelf-excited.png) for a discovery, [sleepy](characters/owl-shelf-sleepy.png) for reflection or [playful](characters/owl-shelf-playful.png) for an aside. All use the shelf viewport. The excited owl needs `transform="translate(127 40) scale(.91)"` for wing clearance. The cabinet already includes an owl, so omit the shelf when using it.
-- **Takeaway.** Pair the [scroll](objects/takeaway-scroll.png) with the owl. Keep the words selectable in the [reader](../site/storybook.html).
+- **Owl in a scene.** Choose the [default owl](characters/owl-shelf.png), [curious](characters/owl-shelf-curious.png) for a question, [alert](characters/owl-shelf-alert.png) for a detail, [excited](characters/owl-shelf-excited.png) for a discovery, [sleepy](characters/owl-shelf-sleepy.png) for reflection or [playful](characters/owl-shelf-playful.png) for an aside. All use the shelf viewport. The excited owl needs `transform="translate(127 40) scale(.91)"` for wing clearance. The cabinet already includes an owl, so omit the shelf when using it.
+- **Page ending.** Use the [talking owl](#the-talking-owl) for the takeaway.
 
 ## Add an asset
 

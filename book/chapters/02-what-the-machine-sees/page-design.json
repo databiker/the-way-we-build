@@ -1,0 +1,71 @@
+{
+  "source_sha256": "e0af181fe1bcb5bf22cb81e95bfd4072c52e0bcc072da3a059e489513b629bb3",
+  "pages": {
+    "chapter-2-what-the-machine-sees": {
+      "illustration": "scenes/01-the-reading-desk.png",
+      "sha256": "348a1711d5c403aae33903d97d03e899e9f9c2a35de8d9a4a327cac6c46e148e",
+      "alt": "The Worker sits at a desk with one pocket watch sketch. Thousands of drawers line the walls of the archive.",
+      "takeaway": "All those drawers, and just one page on the desk. Who picked it?"
+    },
+    "what-would-change-the-answer": {
+      "illustration": "scenes/02-the-difference.png",
+      "sha256": "7db942c059fb19db3aef57f235bcf0b755d324db23afe7a777fc9d289f3ae4a0",
+      "alt": "Two drawings show the same lantern. One bears a sun, the other a moon and star beneath a magnifying glass.",
+      "takeaway": "Look at just the lanterns. Can you tell which picture shows nighttime?"
+    },
+    "what-travels-with-a-request": {
+      "illustration": "scenes/03-the-envelope.png",
+      "sha256": "f0f0c0ab5cf38942b291da5a8e424fb289a101923d73858da2d1903c1c449c38",
+      "alt": "The Worker packs a clock sketch, a seal and a picture of a wrench into a blue envelope. A bundle of notes stays outside.",
+      "takeaway": "The application packs that envelope. What did it put in for the second call?"
+    },
+    "the-instruction-that-disappeared": {
+      "illustration": "scenes/04-the-missing-middle.png",
+      "sha256": "1adf305ea8f3f0f69472697a98e3d19d754284b31b2e1294f98c73a9c3257f77",
+      "alt": "A brass cutter has taken a pocket watch drawing out of the middle of a paper strip. The two ends remain on the rollers.",
+      "takeaway": "Both ends made it through. See the little watch under the blade?"
+    },
+    "where-would-we-look-for-the-missing-words": {
+      "illustration": "scenes/05-the-record.png",
+      "sha256": "8121ca4b78a74e6be44fed71c0f9625ae69772749bc5ac12d49756961d801196",
+      "alt": "The Operator finds a watch in the ledger. The copy beside it has the same flourishes around an empty space.",
+      "takeaway": "I found it in the ledger. Did it make it onto the copy?"
+    },
+    "would-a-larger-window-help": {
+      "illustration": "scenes/06-more-room.png",
+      "sha256": "574e236f69c251c66b21ca365fa797f524dc2985b2cc8bc989a9f9c35dec7760",
+      "alt": "Two scraps lie on the Worker’s desk. An enormous empty extension stretches out over the archive.",
+      "takeaway": "We could double that desk again. Where would the missing piece come from?"
+    },
+    "how-much-is-enough": {
+      "illustration": "scenes/07-the-right-view.png",
+      "sha256": "419ed5ba2d6632be9dd90c60e1db7c1b04e655aa9b25cd4180fd21c8638526bb",
+      "alt": "The Worker compares a close view of a wooden bridge with a map of the river valley.",
+      "takeaway": "Are you fixing a plank or finding a way across the valley?"
+    },
+    "does-the-order-matter": {
+      "illustration": "scenes/08-a-late-arrival.png",
+      "sha256": "e6c1f0880657dad3b41953705b265cfe0463d32f9a6ba0b31b62485c589ede25",
+      "alt": "A hand offers the Worker a red lantern drawing. A blue lantern has already come off the press.",
+      "takeaway": "That red drawing came too late for the first print. We can still use it for the next one."
+    },
+    "what-should-survive-the-next-call": {
+      "illustration": "scenes/09-the-handoff.png",
+      "sha256": "bcd73c3c814015e6cdbac112bbdf74f10823adfe11cde6f93f2518ac34828479",
+      "alt": "A ribbon connects a detailed watch design to a short note with an empty checkbox. A stamp rests nearby.",
+      "takeaway": "We talked about approval. Did anyone actually stamp the page?"
+    },
+    "did-we-improve-the-work": {
+      "illustration": "scenes/10-the-comparison.png",
+      "sha256": "e3b85b97806dca039e686129d1e6e82cdbed10b8291031613312913d33d77485",
+      "alt": "The Operator records the results as the Worker checks two rows of lanterns. Some glow and others are dark.",
+      "takeaway": "I’d count the ones that stayed dark, too. How many did we try?"
+    },
+    "sources-and-further-reading": {
+      "illustration": "scenes/11-the-original.png",
+      "sha256": "89981396652c1dbb561b16e5a089ea3316b04bea257a983e1f70d299a1dbe10f",
+      "alt": "An open pocket watch lies beside a drawing of its parts. A ribbon leads back to a drawer in the archive.",
+      "takeaway": "Follow the ribbon back. What did the original experiment measure?"
+    }
+  }
+}

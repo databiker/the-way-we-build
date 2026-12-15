@@ -48,7 +48,7 @@ The reader identified “the exact request that produced the first recommendatio
 
 ## Round two
 
-[Revised chapter](../README.md) · Reader copy SHA-256 `55d970559106c155f4445ad0505ade77896b50246cddb0fae9a37cbfd951fad0`
+[Revised chapter](https://github.com/databiker/the-way-we-build/blob/a9df17103559ed4231a720b2330253fa046d475b/book/chapters/02-what-the-machine-sees/README.md) · Reader copy SHA-256 `55d970559106c155f4445ad0505ade77896b50246cddb0fae9a37cbfd951fad0`
 
 Reserved before the retest. Look for the difference between evidence for one claim and coverage across sources, detection of missing evidence, a separate approval check and representative outcomes.
 

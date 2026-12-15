@@ -42,11 +42,7 @@ In the [research brief for this chapter](https://github.com/databiker/the-way-we
 
 Here is a shortened reconstruction of how a coding assistant could investigate that question. The wording and sequence illustrate one possible exchange.
 
-| Step | What happens |
-| --- | --- |
-| First call | The application supplies the question, an instruction to consult the research brief at `input.md` and a description of a tool that can read files. |
-| The model’s response | A request to read `input.md`. The application runs the tool. |
-| Second call | The application supplies the earlier material, the model’s request to read `input.md` and the text it prepared from the result. |
+![The first call includes the question, the file name and a description of the reading tool. The model asks to read input.md. The application runs the tool and prepares the text, possibly shortening it. The second call includes the earlier material, the tool request and the prepared result.](two-calls.png)
 
 On the first call the model has enough information to ask for the file. On the second it may have enough to answer a question about its contents.
 
@@ -77,6 +73,8 @@ The brief was 10,674 characters long. For a result of that size the formatter ke
 Those are two fields from the actual result. The formatter kept the question number and part of the exercise. The 674 characters it left out included the entire phrase that distinguished the two versions. Whatever else the model might infer from the brief, this result gave it no way to tell which version we had supplied.
 
 Then we passed just the 1,094 characters of the section containing the exercise through the same formatter. This time both versions came through intact. The difference between *earlier* and *later* was visible again.
+
+![In both 10,674-character briefs the changed phrase falls in the omitted 674 characters between the first and last 5,000. The formatter returns identical text for the two full files. Reading the 1,094-character section alone preserves “Move the rule earlier” in A and “Supply the rule later” in B.](missing-middle.png)
 
 We tested the formatter locally. We never had to ask a model for an answer to establish where the words disappeared. Whether a model would follow either instruction is a separate experiment.
 
@@ -144,6 +142,8 @@ Even when all the right passages are present, finding one fact and combining sev
 There are three different questions hiding in that one.
 
 **When did the information arrive?** If a rule first arrives during review, it can influence a revision. That message came too late to affect the first proposal. To test the difference, supply the same rule before the proposal in one run and at review in another. Keep both drafts. Looking only at the final result can hide how often the reviewer had to repair the work.
+
+![When the rule arrives before drafting it can guide the proposal and review. When it arrives after drafting it can guide review, but the proposal has already been written.](timing.png)
 
 **Where did it appear in the input?** In [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/), researchers moved relevant information within long inputs. On the tasks they studied, models often performed better when the information was near the beginning or end. Later [experiments with reasoning tasks](https://arxiv.org/abs/2605.23170) found that the size of the effect varied with the model and the surrounding material. To test position, keep the evidence present in both versions and move it within the same call.
 
