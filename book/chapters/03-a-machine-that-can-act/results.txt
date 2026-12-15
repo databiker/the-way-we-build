@@ -1,0 +1,31 @@
+   Strategy   Limit Calls Actions  Stop                Answer    Check
+A  guess          6     3       3  Submitted           earlier   PASS
+B  guess          6     3       3  Submitted           earlier   FAIL
+A  focus          6     4       4  Submitted           earlier   PASS
+B  focus          6     4       4  Submitted           later     PASS
+B  focus          3     3       3  LimitsExceeded      later     PASS
+B  missing        6     5       5  Submitted           later     PASS
+B  malformed      6     3       0  RepeatedFormatError (absent)  FAIL
+
+Focused B, first request and parsed action
+{"id": "call_read", "type": "function", "function": {"name": "bash", "arguments": "{\"command\": \"cat input.md\"}"}}
+{"command": "cat input.md", "tool_call_id": "call_read"}
+Prepared content, excluding output_head and output_tail
+{"returncode": 0, "elided_chars": 674, "warning": "Output too long."}
+
+Focused B, one tool call per scripted response
+call_read    cat input.md                               -> tool call_read  returncode 0
+call_section sed -n '67,80p' input.md                   -> tool call_section  returncode 0
+call_write   echo later > answer.txt                    -> tool call_write  returncode 0
+call_submit  echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT -> exit Submitted
+
+Tool content received by the script, UTF-8 bytes and SHA-256
+A  call_read    10278  b6572a611ed18529b00a3dc18c43500c5ea07c2790ddbb97b4a5a4f73d20c32c
+A  call_section  1145  9d1e5ea28a88f00f7b3da9091a94c93f6cca787e53886b2c9119a44a9fdeb850
+B  call_read    10278  b6572a611ed18529b00a3dc18c43500c5ea07c2790ddbb97b4a5a4f73d20c32c
+B  call_section  1145  95999d77d488e70f188b57e869fb0b07fde7739dc9e339af479371215c55963e
+
+Missing file, first prepared tool result
+{"content": "{\n  \"returncode\": 1,\n  \"output\": \"missing.md: No such file or directory\\n\"\n}", "tool_call_id": "call_missing", "role": "tool"}
+Malformed arguments {}, first parser feedback
+{"role": "user", "content": "Missing 'command' argument in bash tool call."}

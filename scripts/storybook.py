@@ -13,10 +13,17 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER = ROOT / "book/chapters/01-a-machine-that-predicts"
 CONTEXT = ROOT / "book/chapters/02-what-the-machine-sees"
-CHAPTERS = (CHAPTER, CONTEXT)
+ACTION = ROOT / "book/chapters/03-a-machine-that-can-act"
+CHAPTERS = (CHAPTER, CONTEXT, ACTION)
 DIAGRAMS = {
     CHAPTER: ("generation", "probability", "system"),
     CONTEXT: ("two-calls", "missing-middle", "timing"),
+    ACTION: ("file-request", "agent-loop", "next-move"),
+}
+SPREAD_ICONS = {
+    CHAPTER: "characters/robot",
+    CONTEXT: "objects/cabinet",
+    ACTION: "objects/apron",
 }
 REPO = "https://github.com/databiker/the-way-we-build"
 WORKSHOP = ROOT / "design/places/workshop.png"
@@ -24,6 +31,10 @@ WORKSHOP = ROOT / "design/places/workshop.png"
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def opening_id(number):
+    return "lesson" if number == 1 else f"lesson-{number}"
 
 
 def verify_publication(chapter):
@@ -43,10 +54,12 @@ def verify_publication(chapter):
 
     artifacts = {chapter / "README.md", WORKSHOP}
     artifacts.update(chapter / f"{name}.png" for name in DIAGRAMS[chapter])
-    if chapter == CONTEXT:
+    if chapter != CHAPTER:
         artifacts.update(chapter / f"{name}.svg" for name in DIAGRAMS[chapter])
         artifacts.update((chapter / "scenes").glob("*.png"))
         artifacts.update((chapter / "page-design.json", chapter / "replay.py"))
+    if chapter == ACTION:
+        artifacts.add(chapter / "results.txt")
     if set(receipt.get("artifacts", {})) != {
         p.relative_to(ROOT).as_posix() for p in artifacts
     }:
@@ -91,7 +104,8 @@ def export(source, target, size, quality, *, trim=False):
     with Image.open(source) as image:
         if trim and image.mode == "RGBA":
             image = image.crop(image.getbbox())
-        image.thumbnail(size)
+        width, height = size
+        image.thumbnail((width, image.height if height is None else height))
         image.save(target, "WEBP", quality=quality)
         return image.size
 
@@ -158,7 +172,8 @@ def chapter_html(chapter, out):
     source = source.replace(
         "](record.md", f"]({REPO}/blob/main/{record.relative_to(ROOT).as_posix()}"
     )
-    source = source.replace("](../01-a-machine-that-predicts/README.md)", "](#lesson)")
+    for i, target in enumerate(CHAPTERS, 1):
+        source = source.replace(f"](../{target.name}/README.md)", f"](#{opening_id(i)})")
 
     def copy_image(match):
         path = (chapter / match[2]).resolve()
@@ -169,8 +184,8 @@ def chapter_html(chapter, out):
             return ""
         url = f"plates/{path.stem}.webp"
         if path.parent == chapter:
-            # Preserve the fine labels when readers zoom a chapter diagram.
-            export(path, out / url, (2400, 3000), 95)
+            # Keep the same zoom detail for the labels on tall and short diagrams.
+            export(path, out / url, (2400, None), 95)
         else:
             export(path, out / url, (1600, 1600), 93)
         return f"![{match[1]}]({url})"
@@ -200,7 +215,7 @@ def render(out, *, preview=False):
     articles, contents = [], []
     for i, chapter in enumerate(CHAPTERS, 1):
         number, title, body = chapter_html(chapter, out)
-        opening = "lesson" if i == 1 else f"lesson-{i}"
+        opening = opening_id(i)
         spread = "chapter" if i == 1 else f"chapter-{i}"
         label = escape(number) + (" · Preview" if preview else "")
         if i > 1:
@@ -209,13 +224,14 @@ def render(out, *, preview=False):
             )
         articles.append(
             f'<article data-number="{label}" data-title="{escape(title)}" '
+            f'data-icon="art/{SPREAD_ICONS[chapter]}.webp" '
             f'data-spread="{spread}" data-opening="{opening}">{body}</article>'
         )
         contents.append(
             f'<li><a href="#{spread}"><small>{escape(number)}</small>'
             f'<span>{escape(title)}</span></a></li>'
         )
-    for name in ("places/factory", "places/workshop", "characters/robot", "objects/cabinet"):
+    for name in ("places/factory", "places/workshop", *SPREAD_ICONS.values()):
         export(
             ROOT / "design" / (name + ".png"),
             out / "art" / (name + ".webp"),
@@ -225,6 +241,8 @@ def render(out, *, preview=False):
 
     fields = dict(
         title="The Way We Build",
+        latest_opening=opening_id(len(CHAPTERS)),
+        latest_number=str(len(CHAPTERS)),
         contents="".join(contents),
         article="".join(articles),
         preview=(

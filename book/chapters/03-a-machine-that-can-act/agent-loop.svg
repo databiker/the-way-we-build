@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1345" viewBox="0 0 1000 1345">
+<title>One user request can set off many model calls</title>
+<desc>In this example, the harness checks limits before each model call. A limit or a direct answer allowed to end the run leads to a stop. For a tool request the harness runs the tool if allowed, then adds a result, error or denial to the history. The return pipe leads to the limit check for a new call. After either exit, check the work separately.</desc>
+<defs><linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#b47722"/><stop offset=".21" stop-color="#ffe4a0"/><stop offset=".45" stop-color="#bc761b"/><stop offset=".82" stop-color="#ffe294"/><stop offset="1" stop-color="#854106"/></linearGradient><radialGradient id="ink" cx="30%" cy="20%" r="78%"><stop stop-color="#325577"/><stop offset=".85" stop-color="#142f4d"/><stop offset="1" stop-color="#0b2239"/></radialGradient></defs>
+<defs>
+<linearGradient id="vpipe" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="hpipe" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="tablet" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#36506b"/><stop offset="14%" stop-color="#203f5f"/><stop offset="52%" stop-color="#112d50"/><stop offset="84%" stop-color="#102237"/><stop offset="99%" stop-color="#254469"/></linearGradient>
+<linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#9d510e"/><stop offset="7%" stop-color="#fff1ab"/><stop offset="15%" stop-color="#d69424"/><stop offset="48%" stop-color="#955410"/><stop offset="74%" stop-color="#ecac36"/><stop offset="86%" stop-color="#ffea8e"/><stop offset="100%" stop-color="#9d540b"/></linearGradient>
+<radialGradient id="screw" cx="34%" cy="22%" r="75%"><stop stop-color="#fffad1"/><stop offset=".3" stop-color="#ffc939"/><stop offset=".8" stop-color="#ba620c"/><stop offset="1" stop-color="#85400f"/></radialGradient></defs>
+<g font-family="Liberation Serif, Times New Roman, serif">
+<g id="routes">
+<g id="main" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="22"><path id="main-path" d="M285 57V963"/></g>
+<use xlink:href="#main-path" stroke="#9a4a0a" stroke-width="18.5"/>
+<use xlink:href="#main-path" stroke="#d88416" stroke-width="15.5"/>
+<use xlink:href="#main-path" stroke="#fbb432" stroke-width="11"/>
+<use xlink:href="#main-path" stroke="#ffe484" stroke-width="6.2" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#main-path" stroke="#fffaac" stroke-width="2.3" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#main-path" stroke="#a75b0f" stroke-width="2.2" transform="translate(5.8 5.8)"/>
+</g>
+<g id="next-input" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="22"><path id="next-input-path" d="M285 963H80 Q42 963 42 925V246 Q42 208 80 208H285"/></g>
+<use xlink:href="#next-input-path" stroke="#9a4a0a" stroke-width="18.5"/>
+<use xlink:href="#next-input-path" stroke="#d88416" stroke-width="15.5"/>
+<use xlink:href="#next-input-path" stroke="#fbb432" stroke-width="11"/>
+<use xlink:href="#next-input-path" stroke="#ffe484" stroke-width="6.2" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#next-input-path" stroke="#fffaac" stroke-width="2.3" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#next-input-path" stroke="#a75b0f" stroke-width="2.2" transform="translate(5.8 5.8)"/>
+</g>
+<g id="limit-exit" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="22"><path id="limit-exit-path" d="M285 208H848 Q874 208 874 234V558"/></g>
+<use xlink:href="#limit-exit-path" stroke="#9a4a0a" stroke-width="18.5"/>
+<use xlink:href="#limit-exit-path" stroke="#d88416" stroke-width="15.5"/>
+<use xlink:href="#limit-exit-path" stroke="#fbb432" stroke-width="11"/>
+<use xlink:href="#limit-exit-path" stroke="#ffe484" stroke-width="6.2" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#limit-exit-path" stroke="#fffaac" stroke-width="2.3" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#limit-exit-path" stroke="#a75b0f" stroke-width="2.2" transform="translate(5.8 5.8)"/>
+</g>
+<g id="answer-exit" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="22"><path id="answer-exit-path" d="M285 417H874"/></g>
+<use xlink:href="#answer-exit-path" stroke="#9a4a0a" stroke-width="18.5"/>
+<use xlink:href="#answer-exit-path" stroke="#d88416" stroke-width="15.5"/>
+<use xlink:href="#answer-exit-path" stroke="#fbb432" stroke-width="11"/>
+<use xlink:href="#answer-exit-path" stroke="#ffe484" stroke-width="6.2" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#answer-exit-path" stroke="#fffaac" stroke-width="2.3" transform="translate(-3.1 -3.1)"/>
+<use xlink:href="#answer-exit-path" stroke="#a75b0f" stroke-width="2.2" transform="translate(5.8 5.8)"/>
+</g>
+<circle cx="874" cy="417" r="16" fill="url(#screw)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="874" cy="417" r="8" fill="url(#ink)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="874" cy="417" r="4" fill="url(#screw)" stroke="#653306" stroke-width="1.5"/>
+<g transform="translate(285 132) rotate(0) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(285 286) rotate(0) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(285 572) rotate(0) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(285 834) rotate(0) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(515 208) rotate(-90) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(448 417) rotate(-90) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(874 323) rotate(0) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(874 477) rotate(0) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(42 423) rotate(180) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(42 809) rotate(180) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(125 963) rotate(90) scale(1.48)">
+<circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(42 278) rotate(0)">
+<rect x="-13" y="-9" width="26" height="18" rx="3" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="-10.5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-12" y="-3.5" width="24" height="7" rx="1" fill="url(#tablet)" stroke="#472a11" stroke-width="0.8"/>
+<circle cx="0" cy="0" r="2" stroke="#825019" stroke-width="0.4" fill="#ffdf8a"/>
+</g>
+<g transform="translate(42 886) rotate(0)">
+<rect x="-13" y="-9" width="26" height="18" rx="3" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="-10.5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-12" y="-3.5" width="24" height="7" rx="1" fill="url(#tablet)" stroke="#472a11" stroke-width="0.8"/>
+<circle cx="0" cy="0" r="2" stroke="#825019" stroke-width="0.4" fill="#ffdf8a"/>
+</g>
+<g transform="translate(42 613) rotate(0)">
+<rect x="-13" y="-9" width="26" height="18" rx="3" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="-10.5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-12" y="-3.5" width="24" height="7" rx="1" fill="url(#tablet)" stroke="#472a11" stroke-width="0.8"/>
+<circle cx="0" cy="0" r="2" stroke="#825019" stroke-width="0.4" fill="#ffdf8a"/>
+</g>
+<g transform="translate(874 261) rotate(0)">
+<rect x="-13" y="-9" width="26" height="18" rx="3" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="-10.5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-12" y="-3.5" width="24" height="7" rx="1" fill="url(#tablet)" stroke="#472a11" stroke-width="0.8"/>
+<circle cx="0" cy="0" r="2" stroke="#825019" stroke-width="0.4" fill="#ffdf8a"/>
+</g>
+<g transform="translate(809 417) rotate(90)">
+<rect x="-13" y="-9" width="26" height="18" rx="3" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="-10.5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-15" y="5" width="30" height="6" rx="2" fill="url(#vpipe)" stroke="#653306" stroke-width="1.65"/>
+<rect x="-12" y="-3.5" width="24" height="7" rx="1" fill="url(#tablet)" stroke="#472a11" stroke-width="0.8"/>
+<circle cx="0" cy="0" r="2" stroke="#825019" stroke-width="0.4" fill="#ffdf8a"/>
+</g>
+</g>
+<g id="request">
+<rect x="103" y="21" width="364" height="72" rx="11" fill="url(#rim)" stroke="#63320c" stroke-width="2"/>
+<rect x="109" y="27" width="352" height="60" rx="8" fill="url(#tablet)" stroke="#7f4906" stroke-width="1"/>
+<rect x="112" y="30" width="346" height="54" rx="6" fill="none" stroke="#ffdf87" stroke-width="1"/>
+<circle cx="124" cy="57" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M121 60l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<circle cx="446" cy="57" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M443 60l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<text x="285" y="69.8" font-size="40" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">One user request</text>
+</g>
+<g id="preflight">
+<text x="735" y="47" font-size="39" fill="#142f50" text-anchor="middle" font-weight="400" font-style="italic">Here the harness checks</text>
+<text x="735" y="95" font-size="39" fill="#142f50" text-anchor="middle" font-weight="400" font-style="italic">limits before each call.</text>
+<g id="guard">
+<rect x="108" y="172" width="354" height="72" rx="11" fill="url(#rim)" stroke="#63320c" stroke-width="2"/>
+<rect x="114" y="178" width="342" height="60" rx="8" fill="url(#tablet)" stroke="#7f4906" stroke-width="1"/>
+<rect x="117" y="181" width="336" height="54" rx="6" fill="none" stroke="#ffdf87" stroke-width="1"/>
+<circle cx="129" cy="208" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M126 211l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<circle cx="441" cy="208" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M438 211l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<text x="285" y="220.48" font-size="39" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Check run limits</text>
+</g>
+<g id="limit-reached">
+<rect x="554.5" y="172" width="297" height="72" rx="11" fill="url(#rim)" stroke="#63320c" stroke-width="2"/>
+<rect x="560.5" y="178" width="285" height="60" rx="8" fill="url(#tablet)" stroke="#7f4906" stroke-width="1"/>
+<rect x="563.5" y="181" width="279" height="54" rx="6" fill="none" stroke="#ffdf87" stroke-width="1"/>
+<circle cx="575.5" cy="208" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M572.5 211l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<circle cx="830.5" cy="208" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M827.5 211l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<text x="703" y="220.16" font-size="38" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Limit reached</text>
+</g>
+<text x="425" y="298" font-size="38" fill="#164e41" text-anchor="start" font-weight="700" font-style="italic">Within limits</text>
+<path d="M322 285H397" fill="none" stroke="#a36623" stroke-width="2" />
+<path transform="translate(392 285) scale(.73)" d="M0 -12 Q1 -2 10 0 Q1 2 0 12 Q-1 2 -10 0 Q-1 -2 0 -12Z" fill="#a36623"/>
+</g>
+<g id="response">
+<g id="model" transform="translate(285 417) scale(0.994318)">
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64.5" y="-64.5" width="129" height="129" xlink:href="../../../design/objects/model.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<text x="423" y="366" font-size="44" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">A new model call</text>
+<g id="answer">
+<rect x="489" y="381" width="244" height="72" rx="11" fill="url(#rim)" stroke="#63320c" stroke-width="2"/>
+<rect x="495" y="387" width="232" height="60" rx="8" fill="url(#tablet)" stroke="#7f4906" stroke-width="1"/>
+<rect x="498" y="390" width="226" height="54" rx="6" fill="none" stroke="#ffdf87" stroke-width="1"/>
+<circle cx="510" cy="417" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M507 420l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<circle cx="712" cy="417" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M709 420l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<text x="611" y="429.8" font-size="40" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Answer</text>
+</g>
+<text x="611" y="494" font-size="36" fill="#142f50" text-anchor="middle" font-weight="400" font-style="italic">if the harness treats it as final</text>
+<text x="423" y="586" font-size="39" fill="#142f50" text-anchor="start" font-weight="700" font-style="italic">Tool request</text>
+<path d="M322 572H397" fill="none" stroke="#a36623" stroke-width="2" />
+<path transform="translate(392 572) scale(.73)" d="M0 -12 Q1 -2 10 0 Q1 2 0 12 Q-1 2 -10 0 Q-1 -2 0 -12Z" fill="#a36623"/>
+</g>
+<g id="exit">
+<rect x="763" y="522" width="222" height="72" rx="11" fill="url(#rim)" stroke="#63320c" stroke-width="2"/>
+<rect x="769" y="528" width="210" height="60" rx="8" fill="url(#tablet)" stroke="#7f4906" stroke-width="1"/>
+<rect x="772" y="531" width="204" height="54" rx="6" fill="none" stroke="#ffdf87" stroke-width="1"/>
+<circle cx="784" cy="558" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M781 561l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<circle cx="964" cy="558" r="5" fill="url(#screw)" stroke="#63320c" stroke-width="1"/>
+<path d="M961 561l6 -6" fill="none" stroke="#63320c" stroke-width="1.6" />
+<text x="874" y="570.16" font-size="38" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Run ends</text>
+</g>
+<g id="dispatch">
+<g id="harness" transform="translate(285 695) scale(0.994318)">
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-65" y="-65" width="130" height="130" xlink:href="../../../design/objects/apron.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<text x="423" y="662" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">The harness decides</text>
+<text x="423" y="716" font-size="39" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">It runs the tool if allowed.</text>
+<text x="423" y="764" font-size="39" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">Otherwise it reports a denial.</text>
+</g>
+<g id="observation">
+<g id="history" transform="translate(285 963) scale(0.994318)">
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-68" y="-68" width="136" height="136" xlink:href="../../../design/objects/notes.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<text x="423" y="901" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">Prepare the next input</text>
+<text x="423" y="956" font-size="39" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">The harness adds the request</text>
+<text x="423" y="1005" font-size="39" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">and its result, error or denial</text>
+<text x="423" y="1054" font-size="39" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">to the history.</text>
+</g>
+<g id="acceptance">
+<path d="M35 1106H961" fill="none" stroke="#a36623" stroke-width="2" />
+<g id="operator" transform="translate(205 1232) scale(1)">
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<clipPath id="operator-window"><circle r="65"/></clipPath><g clip-path="url(#operator-window)">
+<image x="-90" y="-65" width="180" height="234" xlink:href="../../../design/characters/operator-inspecting.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+</g>
+<text x="332" y="1190" font-size="44" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">Check the work separately</text>
+<text x="332" y="1245" font-size="39" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">After either exit, compare the result</text>
+<text x="332" y="1293" font-size="39" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">with what the user asked for.</text>
+</g>
+</g>
+</svg>

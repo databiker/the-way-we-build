@@ -266,7 +266,7 @@ main[data-page-turn] .page-turner a[aria-disabled="true"]{visibility:hidden}
 #lesson th:first-child:has(+ th:last-child){width:35%}
 #lesson table{margin:1.8em 0}
 #lesson .opening-question{font-size:1.08em;text-align:center;color:var(--brown);text-wrap:balance}
-main[data-page-turn] article[data-opening="lesson-2"] .page-leaf:first-child>p:first-of-type:first-letter{float:none;font:inherit;text-shadow:none;padding:0;color:inherit}
+main[data-page-turn] .page-leaf:first-child>p.opening-question:first-of-type:first-letter{float:none;font:inherit;text-shadow:none;padding:0;color:inherit}
 #lesson nav .chapters-link{font-weight:600}
 #lesson nav li a[aria-current]{color:#163e35}
 #lesson nav ol{max-height:min(71svh,34rem)}
@@ -280,8 +280,10 @@ main[data-page-turn] article[data-opening="lesson-2"] .page-leaf:first-child>p:f
  .chapter-list{margin-top:1.5rem}
 }
 @media(max-width:420px){#lesson pre code{font-size:.73em}#lesson th:first-child:has(+ th:last-child){width:37%}}
+@media(max-width:355px){#lesson pre{padding-inline:.4em}}
 </style>
 <noscript><style>
+.leaf{animation:none}
 main>#contents[hidden]{display:grid!important}
 main>#lesson[hidden]{display:block!important}
 main>#chapter[hidden]{display:grid!important}
@@ -296,7 +298,7 @@ article img{max-width:100%;height:auto}
 <p>Engineering dependable systems with probabilistic AI</p>
 <div class="frame"><img src="art/places/factory.webp" alt="A sunlit wooden workshop filled with brass machinery, tools and shelves of drawings."></div>
 <a href="#contents" class="open" aria-label="Open the book">Open the book</a>
-<div class="shortcuts"><a href="#lesson" id="resume">Read Chapter 1</a><a href="#lesson-2" id="latest">Read Chapter 2</a></div>
+<div class="shortcuts"><a href="#lesson" id="resume">Read Chapter 1</a><a href="#{{latest_opening}}" id="latest">Read Chapter {{latest_number}}</a></div>
 </section>
 <section id="contents" hidden>
 <div class="scene"><img src="art/places/workshop.webp" alt="The Worker is ready at the green desk in the workshop."></div>
@@ -458,7 +460,9 @@ const chapters=[...document.querySelectorAll('article')].map(article=>{
   const a=document.createElement('a'),item=document.createElement('li');
   a.href='#'+h.id;
   a.textContent=h.matches('h1')?'Opening':h.textContent;
-  if(!h.matches('h1'))h.replaceChildren(a.cloneNode(true));
+  // The running folio already gives the chapter number. Keep it in the static fallback.
+  if(h.matches('h1'))h.textContent=article.dataset.title;
+  else h.replaceChildren(a.cloneNode(true));
   item.append(a);items.push(item);
  }
  const intro=leaves[0].querySelector('p:first-of-type > em:only-child');
@@ -481,7 +485,7 @@ function updateCover(){
  const index=locations.get(saved.id).chapter;
  coverLink.textContent='Resume Chapter '+(index+1);
  coverLink.href='#'+saved.id;
- const other=chapters[index===0?1:0];
+ const other=index===chapters.length-1?chapters[0]:chapters.at(-1);
  const alternate=document.querySelector('#latest');
  alternate.href='#'+other.opening;alternate.textContent='Read '+other.number;
 }
@@ -502,7 +506,7 @@ function displaySpread(c){
  art.toggleAttribute('data-context',cabinet);
  art.src=cabinet?first.src:'art/places/workshop.webp';
  art.alt=cabinet?'A pocket watch sketch lies under the lamp in a vast archive.':'A brass worker studies a drawing at a sunlit workshop desk.';
- spread.querySelector('.spread-icon').src=cabinet?'art/objects/cabinet.webp':'art/characters/robot.webp';
+ spread.querySelector('.spread-icon').src=c.icon;
  const resume=saved && c.headings.some(h=>h.id===saved.id && (h!==c.headings[0]||saved.y>100));
  readLink.href='#'+(resume?saved.id:c.opening);
  readLink.firstChild.nodeValue=resume?'Resume chapter ':'Read chapter ';

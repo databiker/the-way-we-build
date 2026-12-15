@@ -27,7 +27,7 @@ class Links(HTMLParser):
         for key, value in attrs:
             if key in ("id", "data-spread", "data-opening"):
                 self.ids.add(value)
-            if key in ("src", "href"):
+            if key in ("src", "href", "data-icon"):
                 self.targets.append(value)
             if key == "style":
                 self.targets.extend(re.findall(r"url\(([^)]+)\)", value))
@@ -72,11 +72,20 @@ class StorybookTest(unittest.TestCase):
         self.assertIn(
             "blob/main/book/chapters/02-what-the-machine-sees/record.md", self.page
         )
+        self.assertIn("A machine that can act", self.page)
+        self.assertIn('href="#chapter-3"', self.page)
+        self.assertIn('href="#lesson-3" id="latest">Read Chapter 3', self.page)
+        self.assertIn(
+            "blob/main/book/chapters/03-a-machine-that-can-act/record.md", self.page
+        )
+        self.assertIn('href="#lesson"', self.articles[1])
+        self.assertIn('href="#lesson-2"', self.articles[2])
+        self.assertNotIn("../02-what-the-machine-sees/README.md", self.articles[2])
         ids = re.findall(r' id="([^"]+)"', self.page)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_pages_and_figures(self):
-        self.assertEqual([len(p) for p in self.designs], [9, 11])
+        self.assertEqual([len(p) for p in self.designs], [9, 11, 9])
         self.assertEqual(len(self.articles), len(self.designs))
         for i, (article, pages) in enumerate(zip(self.articles, self.designs), 1):
             keys = list(pages)
@@ -88,7 +97,8 @@ class StorybookTest(unittest.TestCase):
         self.assertEqual(
             [url for url in self.links.targets if url.startswith("plates/")],
             [f"plates/{name}.webp" for name in (
-                "generation", "probability", "system", "two-calls", "missing-middle", "timing"
+                "generation", "probability", "system", "two-calls", "missing-middle", "timing",
+                "file-request", "agent-loop", "next-move",
             )],
         )
 
@@ -253,6 +263,42 @@ class StorybookTest(unittest.TestCase):
 
             with self.subTest(name=name), patch.object(storybook, "digest", changed):
                 with self.assertRaisesRegex(ValueError, "Stale publication acceptance"):
+                    storybook.verify_publication(chapter)
+
+    def test_chapter_three_review_covers_the_experiment_and_all_artwork(self):
+        chapter = storybook.ACTION
+        original = storybook.digest
+        out = self.out.parent / "stale-action"
+        for name in (
+            "README.md", "page-design.json", "replay.py", "results.txt",
+            "file-request.svg", "file-request.png", "agent-loop.svg", "agent-loop.png",
+            "next-move.svg", "next-move.png", "reviews/text.md", "reviews/artwork.md",
+            "reviews/reader.md", *(p["illustration"] for p in self.designs[2].values()),
+        ):
+            def changed(path):
+                return "stale" if path == chapter / name else original(path)
+
+            with self.subTest(name=name), patch.object(storybook, "digest", changed):
+                with self.assertRaisesRegex(ValueError, "Stale publication acceptance"):
+                    storybook.render(out)
+                self.assertFalse(out.exists())
+
+    def test_chapter_three_requires_full_acceptance(self):
+        chapter = storybook.ACTION
+        for section, key, reason in (
+            ("artifacts", "results.txt", "artifact set differs"),
+            ("evidence", "reviews/reader.md", "evidence missing"),
+            ("checks", "reader_passed", "checks incomplete"),
+        ):
+            receipt = json.loads((chapter / "acceptance.json").read_text())
+            if section == "checks":
+                receipt[section][key] = 3
+            else:
+                receipt[section].pop((chapter / key).relative_to(storybook.ROOT).as_posix())
+            with self.subTest(key=key), patch.object(
+                storybook.json, "loads", return_value=receipt
+            ):
+                with self.assertRaisesRegex(ValueError, reason):
                     storybook.verify_publication(chapter)
 
     def test_incomplete_evidence_blocks_publication(self):
