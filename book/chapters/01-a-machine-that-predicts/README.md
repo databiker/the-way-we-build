@@ -34,7 +34,7 @@ In a common architecture called a **transformer**, layers of learned mathematica
 
 These scores, called logits, can be converted into a probability distribution: probabilities that sum to one over the vocabulary. A generation procedure selects a token, adds it to the sequence and repeats until it stops. That is why earlier generated tokens can influence later ones, and why changing the supplied context can change the output even when the model's weights stay the same.
 
-![The autoregressive generation loop: context and learned parameters determine scores for possible next tokens; a decoding procedure selects one, appends it, and repeats.](generation.png)
+![The model uses fixed weights to score next tokens for “The sky is”. In this example softmax assigns blue 50%, gray 30% and clear 20%. Choosing blue adds it to the sequence. Predict again using the longer context unless generation stops.](generation.png)
 
 This is the basic generation mechanism of an autoregressive language model. It does not describe every form of language model, the entire training pipeline or every feature of a modern AI product.
 
@@ -63,6 +63,8 @@ A probabilistic prediction is not the same thing as a random execution.
 A model assigns scores to possible continuations. The generation procedure may select the most likely next token or sample from the distribution. Different sampling choices can produce different outputs. Changing the context can also change the distribution itself.
 
 We can sometimes make generation more repeatable by choosing a suitable decoding procedure. But repeatability and correctness are not the same property. A model could produce the same incorrect answer every time.
+
+![Three runs start with “The sky is” and the same illustrative probabilities. Taking the highest probability gives blue every time. Sampling might give gray, blue, blue. The sky outside is gray. The 50% chance of drawing blue says how the token is chosen, not how likely the answer is to be true.](probability.png)
 
 And the probability of a token is not the probability that a complete answer is true. A plausible continuation can contain an error, a missing requirement or a statement unsupported by the available evidence.
 
