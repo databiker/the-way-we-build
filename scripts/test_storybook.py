@@ -1,5 +1,6 @@
 """Check the publication inputs, acceptance gate and rendered Pages artifact."""
 
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -70,6 +71,18 @@ class StorybookTest(unittest.TestCase):
         self.assertEqual(
             [url for url in self.links.targets if url.startswith("plates/")],
             ["plates/generation.webp", "plates/probability.webp", "plates/system.webp"],
+        )
+
+    def test_talking_owl(self):
+        pages = json.loads((storybook.CHAPTER / "page-design.json").read_text())["pages"]
+        owl = "art/reading/characters/owl-speaking.webp"
+        self.assertEqual(self.links.targets.count(owl), len(pages))
+        with Image.open(self.out / owl) as image:
+            self.assertIn("A", image.getbands())
+        lines = re.findall(r'<div class="takeaway-copy"><p>([^<]+)</p>', self.page)
+        self.assertEqual(
+            [unescape(line) for line in lines],
+            [page["takeaway"] for page in pages.values()],
         )
 
     def test_workshop_diagrams(self):

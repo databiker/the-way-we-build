@@ -44,8 +44,15 @@ frame.onload = async () => {
         check(doc.documentElement.scrollWidth<=width, 'page overflow '+(i+1));
         check(pages[i].querySelectorAll('.reading-illustration').length===1, 'one illustrated header per page');
         check(pages[i].querySelectorAll('.page-takeaway').length===1, 'one takeaway per page');
-        check(pages[i].querySelector('.takeaway-copy p').textContent.trim().length>0,'takeaway text');
+        const speech=pages[i].querySelector('.takeaway-copy p');
+        const owl=pages[i].querySelector('.takeaway-owl');
+        check(speech.textContent.trim().length>0 && win.getComputedStyle(speech).userSelect!=='none','selectable owl dialogue');
+        check(owl.src.endsWith('/characters/owl-speaking.webp'),'speaking owl on page '+(i+1));
         for(const image of pages[i].querySelectorAll('.reading-illustration img, .page-takeaway img')){await image.decode();check(image.naturalWidth>0,'reading artwork loads');}
+        const line=speech.getBoundingClientRect(), shelf=owl.getBoundingClientRect();
+        check(line.width>0 && line.height>0 && shelf.width>0,'visible owl and dialogue');
+        // The raised wing occupies the left 40% of the shelf. On phones, text sits above it.
+        check(line.bottom<=shelf.top || line.left>=shelf.left+shelf.width*.4,'dialogue clears wing on page '+(i+1));
         const scene=pages[i].querySelector('.reading-illustration .scene-zoom img');
         check(scene?.alt.trim() && !scenes.has(scene.src),'distinct scene with alternative text');
         scenes.add(scene.src);
