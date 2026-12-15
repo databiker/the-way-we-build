@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "disposition": "ACCEPT",
+  "artifacts": {
+    "book/chapters/03-a-machine-that-can-act/README.md": "1c91a4efafdaaed4835b7c18eff58c0ea54e20a7d6e9ad744108aa0ab32d56e2",
+    "book/chapters/03-a-machine-that-can-act/agent-loop.svg": "a7cb62f2a04584bd70f78a8e7d3acf33136378aa5b37c12593fbc66eb78b26ee",
+    "book/chapters/03-a-machine-that-can-act/file-request.svg": "2d9ba191cdacdf63ee3676d01646725642a7ebc4923f8b6446c20c58b0d75eee",
+    "book/chapters/03-a-machine-that-can-act/next-move.svg": "932beb5008f03c24c1006680dfbdf8662e3288c3fb986e4f46e5cee709c2f123",
+    "book/chapters/03-a-machine-that-can-act/page-design.json": "4876029b19f13d58a933cf73d33ee69eb7c237ecdc3e3cbcc51c115079a76987",
+    "book/chapters/03-a-machine-that-can-act/replay.py": "f4b1ffd8be1618ff3b9cd1affb838256dc10abc7d97515c03511670ebd1b24b4",
+    "book/chapters/03-a-machine-that-can-act/results.txt": "6a30a2624effa0fef1d7ca84f5fd42ceb6d828dc68281b51994b35b2b44971a7",
+    "book/chapters/03-a-machine-that-can-act/scenes/01-the-request.png": "a1a4eafdd8836c1cad37f116feffc1ef16791ca4b350be7649b0a1a6ab9ca80c",
+    "book/chapters/03-a-machine-that-can-act/scenes/02-the-catalogue.png": "035f1dffa5e620b4b89dab2450872824e4f1c0bcdbdaab78ecc6eea25e3f65f8",
+    "book/chapters/03-a-machine-that-can-act/scenes/03-the-drawer.png": "17496d771d368fee4ddfb30b4c9c3b7478f2944ec612c344bd0faa1e423cc8d5",
+    "book/chapters/03-a-machine-that-can-act/scenes/04-the-return.png": "804a634875373e26ae2d6458d047b03fb959abc6f37b339b8f7365f493e6979b",
+    "book/chapters/03-a-machine-that-can-act/scenes/05-the-second-look.png": "5c023e4009878548a751e1fb3d6732e4254414de9628963a7b7ed2f8adeccbf9",
+    "book/chapters/03-a-machine-that-can-act/scenes/06-the-switch.png": "e7cb29a372cd4a25679080a21c11d5e417e3008dafa4964e06b6860bd75f9d29",
+    "book/chapters/03-a-machine-that-can-act/scenes/07-the-seal.png": "8c761a9b58a1746e8b637b5c0abea3d4f69a380af278cd5564be14b1b0b8600a",
+    "book/chapters/03-a-machine-that-can-act/scenes/08-the-stop.png": "9e05fb023bfb281a061ff652523b3d6ce0a4857240e8e63cf63261041911778d",
+    "book/chapters/03-a-machine-that-can-act/scenes/09-follow-the-thread.png": "686278d1f3534d25bdaa58d095dc1b1eb507f23f751b85b91d03ae22ee0baf38",
+    "book/chapters/03-a-machine-that-can-act/file-request.png": "ed5fc925bb408e89b4e85727ab9b8fe83401902acf192604ee1b8dfbf9d5f275",
+    "book/chapters/03-a-machine-that-can-act/agent-loop.png": "38de56249a28f9152e73eaced2415f05fa4831c2da0bf17b58d6947100137aa8",
+    "book/chapters/03-a-machine-that-can-act/next-move.png": "f942fccf4190a38e6669ceda8e8bc51719a640b73d5d73eb351550fac5a651c4",
+    "design/places/workshop.png": "82eea45a26d2b2b69c23ac5d187dafd996d9e5f0837dccba3210106040fa6879"
+  },
+  "evidence": {
+    "book/chapters/03-a-machine-that-can-act/reviews/artwork.md": "95f4e946ca70ac421b6a4dc2c32dbaff293005b510f17db3085c33fc0167ada8",
+    "book/chapters/03-a-machine-that-can-act/reviews/reader.md": "2f1623412cc35f7268275cf5b942fea80ab8bc1af045c3edba67d1e1888b4844",
+    "book/chapters/03-a-machine-that-can-act/reviews/text.md": "63e194413b1114c680027b8416cf984e7aab3798675a3f95d2c9ad01070e73f5"
+  },
+  "checks": {
+    "technical": "ACCEPT",
+    "editorial": "ACCEPT",
+    "visual": "ACCEPT",
+    "reader_passed": 4,
+    "reader_total": 4
+  }
+}
