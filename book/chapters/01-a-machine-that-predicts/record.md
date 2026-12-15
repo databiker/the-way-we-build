@@ -111,3 +111,7 @@ The [system diagram](system.png) now serves as the [reference for in-page diagra
 ## Revision 8 · Token generation and probability
 
 Page 3 follows a token through [one round of generation](generation.png). Page 5 uses the same three choices to [compare two ways to select a token](probability.png). The gray sky outside the workshop lets the reader check the repeated answer against independent evidence. The [review](reviews/token-diagrams.md) records why we clarified the three-token example and the open slot. The rest of the chapter retains its earlier reviews.
+
+## Revision 9 · Diagrams within the page
+
+The chapter page carries the book and chapter labels, so the diagrams can start with the mechanism. We removed the paper frames, ornaments and repeated headings. The [token diagrams](reviews/token-diagrams.md) state the example’s assumptions where the reader needs them. The [system diagram](reviews/system-diagram.md) remains the [visual reference](../../../design/README.md#workshop-diagrams). Zoom opens on a light background so the transparent figures stay legible.
