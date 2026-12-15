@@ -50,7 +50,7 @@ The environment returns the output and a number called a **return code**. For th
 
 The harness prepares a message with the result and the identifier `call_read`. We can now tell which request the message belongs to. We still have to read what it says. This implementation can even [prepare a reply for an action that never ran](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/utils/actions_toolcall.py#L79-L113).
 
-That gives us a way to investigate a claim like “I checked the file.” Find the request. Look for evidence of execution in the right place. Then compare what came back with what reached the next decision.
+Suppose an assistant says “I checked the file.” **What did the model ask for? What did the application actually run?** Look for the command in the execution environment’s own record. Check which copy of the file it opened and what it returned. Then compare that with the message the harness gave the model.
 
 ## How many times did we ask?
 
@@ -74,9 +74,11 @@ This is why we can watch a long list of actions appear after a single question. 
 
 ## What can a second look change?
 
-We gave a small program the same two versions of our research brief. We asked it to write one word to a file called `answer.txt`. Did the exercise under #398 ask the reader to supply a rule *earlier* or *later*?
+We wanted to know whether a second read could recover the missing words from Chapter 2. To control the choice of what to read, **we put a script in the model’s place**. We even gave it the line numbers of the exercise, 67 through 80.
 
-We wanted to change exactly what happened after the first read. So we put a script in the model’s place. We ran the request parser, loop and result formatter from the coding agent we’d been studying. A small set of Python operations read and wrote real temporary files in place of a shell.
+We kept the coding agent’s request parser, loop and result formatter. Each time the loop asked for a decision, our script supplied the next tool call. A small set of Python operations carried out the requests on real temporary files in place of a shell.
+
+The task was the same for both versions of our research brief. Did the exercise under #398 ask the reader to supply a rule *earlier* or *later*? Write that one word to `answer.txt`.
 
 Both whole-file reads succeeded. Once again, the two prepared results were identical. The formatter had removed the 674 characters in the middle that included the decisive phrase. It had also left us a clue.
 
@@ -97,7 +99,7 @@ These are three fields from the result. We tried two ways of responding. The fir
 
 The first approach could have looked convincing if we had tried only A. Changing the instruction exposed the guess.
 
-The second approach had an advantage we gave it. We knew the exercise occupied lines 67 through 80 and put those numbers in the script. We established that the loop could carry a useful observation back and that another action could recover the words. Whether a model would notice the warning, find the right section and use it remains an open question.
+The second approach showed that the loop could carry the warning back and that another action could recover the words. Whether a model would notice the warning, find the right section and use it remains an open question.
 
 We also tried two ways of getting the first request wrong. When we asked for `missing.md`, the program tried to read it and returned code 1. When we left out the command itself, the parser rejected the request. Three attempts, zero file operations. Which problem could a directory listing help us solve?
 
