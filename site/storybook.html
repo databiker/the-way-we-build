@@ -259,7 +259,7 @@ main[data-page-turn] .page-turner a[aria-disabled="true"]{visibility:hidden}
 .chapter-list a:hover span{text-decoration:underline}
 .chapter-list small{margin:0 0 .35em;font:italic 1.08rem Georgia,serif}
 #chapter .leaf{padding-block:6.5rem 4rem}
-#chapter .scene img[data-context]{object-position:80% center}
+#chapter .scene img[data-context]{object-position:50% center}
 #chapter .leaf .spread-icon{max-width:85%;object-fit:contain}
 #lesson pre{padding:.9em;background:#fff7e7;border-left:3px solid #ac7533;white-space:pre-wrap;line-height:1.45;overflow-wrap:anywhere}
 #lesson pre code{font:normal .82em/1.5 monospace}
@@ -501,7 +501,7 @@ function displaySpread(c){
  const first=c.article.querySelector('.reading-illustration img');
  art.toggleAttribute('data-context',cabinet);
  art.src=cabinet?first.src:'art/places/workshop.webp';
- art.alt=cabinet?first.alt:'A brass worker studies a drawing at a sunlit workshop desk.';
+ art.alt=cabinet?'A pocket watch sketch lies under the lamp in a vast archive.':'A brass worker studies a drawing at a sunlit workshop desk.';
  spread.querySelector('.spread-icon').src=cabinet?'art/objects/cabinet.webp':'art/characters/robot.webp';
  const resume=saved && c.headings.some(h=>h.id===saved.id && (h!==c.headings[0]||saved.y>100));
  readLink.href='#'+(resume?saved.id:c.opening);
@@ -568,7 +568,8 @@ function show(restore){
   if(route.view==='chapter')displaySpread(chapters[route.chapter]);
   if(route.view==='cover')updateCover();
   title=view.querySelector('h1');
-  document.title=route.view==='cover'?'The Way We Build':title.textContent+' · The Way We Build';
+  const label=route.view==='contents'?'Contents':title.textContent;
+  document.title=route.view==='cover'?'The Way We Build':label+' · The Way We Build';
  }
  title.tabIndex=-1;title.focus({preventScroll:true});
  const state=restore && history.state?.id===title.id?history.state:null;

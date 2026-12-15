@@ -23,6 +23,7 @@ frame.onload = async () => {
         await paint();
         const section = doc.getElementById(view);
         check(!section.hidden && doc.activeElement === section.querySelector('h1'), view + ' heading focus');
+        if(view==='contents')check(doc.title==='Contents · The Way We Build','contents title');
         for (const img of section.querySelectorAll('img')) {
           img.loading = 'eager';
           await img.decode();
