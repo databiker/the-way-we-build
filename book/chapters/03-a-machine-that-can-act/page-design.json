@@ -1,0 +1,59 @@
+{
+  "source_sha256": "c94703eb95c2b8fd3dd19386f28bd8c4999272adeff3407648c434c57d5ad929",
+  "pages": {
+    "chapter-3-a-machine-that-can-act": {
+      "illustration": "scenes/01-the-request.png",
+      "sha256": "a1a4eafdd8836c1cad37f116feffc1ef16791ca4b350be7649b0a1a6ab9ca80c",
+      "alt": "The Worker holds a ticket showing a blue folder outline and a gold flower at the mouth of a brass tube. Across the room, the matching green folder sits in a cabinet under an owl.",
+      "takeaway": "Off goes the ticket. Has anyone touched the folder yet?"
+    },
+    "how-can-a-prediction-ask-for-a-tool": {
+      "illustration": "scenes/02-the-catalogue.png",
+      "sha256": "035f1dffa5e620b4b89dab2450872824e4f1c0bcdbdaab78ecc6eea25e3f65f8",
+      "alt": "An open catalogue shows round and star-shaped drawer knobs. The Worker draws just the star-shaped knob on a separate card while the tools hang on the wall.",
+      "takeaway": "A fine drawing of a knob. Can you turn it?"
+    },
+    "what-actually-opens-the-file": {
+      "illustration": "scenes/03-the-drawer.png",
+      "sha256": "17496d771d368fee4ddfb30b4c9c3b7478f2944ec612c344bd0faa1e423cc8d5",
+      "alt": "A ticket showing a flower-marked folder sits in a brass machine. Its jointed gripper clasps the drawer pull, exposing the matching folder and papers beneath the watching owl.",
+      "takeaway": "The ticket names the folder. What actually pulls the drawer open?"
+    },
+    "how-many-times-did-we-ask": {
+      "illustration": "scenes/04-the-return.png",
+      "sha256": "804a634875373e26ae2d6458d047b03fb959abc6f37b339b8f7365f493e6979b",
+      "alt": "The Worker holds an open brass capsule with a small telescope drawing and puts pen to a larger drawing of the same telescope. A second tube stands empty.",
+      "takeaway": "That little sketch came back in the tube. Can you spot it in the next drawing?"
+    },
+    "what-can-a-second-look-change": {
+      "illustration": "scenes/05-the-second-look.png",
+      "sha256": "5c023e4009878548a751e1fb3d6732e4254414de9628963a7b7ed2f8adeccbf9",
+      "alt": "The Operator peers through a magnifier at a pocket watch marked with a crescent moon. The watch on the next scrap bears a sun. A torn strip of paper lies behind them.",
+      "takeaway": "Sun or moon? It helps to know where to put the magnifying glass."
+    },
+    "who-chooses-the-next-step": {
+      "illustration": "scenes/06-the-switch.png",
+      "sha256": "e7cb29a372cd4a25679080a21c11d5e417e3008dafa4964e06b6860bd75f9d29",
+      "alt": "Two blue mail carts wait on parallel tracks. A brass cam connects to the left switch, while the Worker grips the lever on the right.",
+      "takeaway": "Same mail, same destination. Who set each switch?"
+    },
+    "when-is-the-work-done": {
+      "illustration": "scenes/07-the-seal.png",
+      "sha256": "8c761a9b58a1746e8b637b5c0abea3d4f69a380af278cd5564be14b1b0b8600a",
+      "alt": "The Owl leans toward a dark lantern with a red seal bearing a check mark. Beside it, a matching lantern with no seal burns brightly.",
+      "takeaway": "A check mark on a lantern! Which one would you take into the dark?"
+    },
+    "what-would-you-let-it-decide": {
+      "illustration": "scenes/08-the-stop.png",
+      "sha256": "9e05fb023bfb281a061ff652523b3d6ce0a4857240e8e63cf63261041911778d",
+      "alt": "The Worker holds up a drawing of the large brass key inside a locked glass case. The Operator holds a smaller key and rests a finger on his chin.",
+      "takeaway": "I can ask for the big key. Who gets to open the case?"
+    },
+    "sources-and-further-reading": {
+      "illustration": "scenes/09-follow-the-thread.png",
+      "sha256": "686278d1f3534d25bdaa58d095dc1b1eb507f23f751b85b91d03ae22ee0baf38",
+      "alt": "A red thread links a folder drawing to a brass message capsule and a green folder in an open drawer. The same gold flower appears on all three.",
+      "takeaway": "Follow the thread from ticket to drawer. What came back in the capsule?"
+    }
+  }
+}
