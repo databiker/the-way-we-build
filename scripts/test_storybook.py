@@ -89,10 +89,12 @@ class StorybookTest(unittest.TestCase):
                         or asset.is_relative_to(chapter / "scenes"),
                         href,
                     )
+                _, _, width, height = map(float, svg.getroot().attrib["viewBox"].split())
                 with Image.open(self.out / "plates" / f"{name}.webp") as plate:
                     self.assertEqual(plate.width, 2400)
+                    self.assertIn("A", plate.getbands())
                     self.assertAlmostEqual(
-                        plate.width / plate.height, 1122 / 1402, delta=0.001
+                        plate.width / plate.height, width / height, delta=0.001
                     )
 
     def test_chapter_scenes(self):
