@@ -89,6 +89,7 @@ dialog[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:au
 dialog header{display:flex;align-items:center;flex-wrap:wrap;font-size:1.05rem}
 dialog #close{margin-left:auto}
 dialog div{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+dialog.diagram div{background:#fff8e8}
 dialog .wide{height:auto}
 dialog #key{max-height:25dvh;overflow:auto}
 @media(max-width:500px){dialog header button{padding-inline:10px}}
@@ -115,7 +116,7 @@ h1:focus{outline:none}
 nav,footer{padding-block:7px}
 nav a,footer a,.back{display:inline-flex;align-items:center;min-height:46px}
 nav a:hover,footer a:hover{color:#ffe09c}
-.plate{font-weight:bold;text-decoration:underline;text-underline-offset:.2em}
+.plate{text-decoration:underline;text-underline-offset:.2em}
 .plate:hover{color:var(--navy)}
 article>p:first-of-type:first-letter{float:left;font-size:3.6em;line-height:.9;padding:.05em .1em 0 0;color:var(--brown)}
 article>p:nth-last-child(2):has(>strong:only-child){font-size:1.26em;color:var(--navy);line-height:1.38}
@@ -150,8 +151,8 @@ article>p:nth-last-child(2):has(>strong:only-child){text-align:center;border-blo
 article>p:last-child{text-align:center;font-style:italic}
 tbody th[scope=row]{background:transparent;color:var(--ink);font-style:normal;font-weight:bold}
 .endnote{margin:0 auto 1em;width:88%;text-align:center;font-size:.9em;color:var(--brown);text-wrap:balance}
-.plate{width:100%;text-decoration:underline;font-weight:600;min-height:44px}
-.plate img{margin-top:.55em;box-shadow:0 4px 14px #683d1325;margin-bottom:.8em;max-height:none}
+.plate{width:100%;font-weight:400;min-height:44px;margin-top:1.5em}
+.plate img{margin-bottom:.35em;max-height:none}
 .plate:hover{text-decoration:underline}
 article p:has(.plate){margin-bottom:.55em}
 @media(max-width:740px){
@@ -160,7 +161,7 @@ article p:has(.plate){margin-bottom:.55em}
  #lesson nav:before{font-size:19px}
  article{margin-top:1.65em}
  article h1{font-size:clamp(32px,8.9vw,48px);line-height:1.15}
- .plate{width:110%;margin:2em -5% 0}
+ .plate{width:110%;margin:1.25em -5% 0}
  .open{max-width:96%;padding-inline:.75em}
 }
 @media(max-width:355px){.flower:before,.flower:after{width:44px}}
@@ -319,11 +320,12 @@ document.querySelectorAll('article p > img, .reading-illustration img').forEach(
  const caption=pic.closest('p')?.nextElementSibling;
  const label=scene?'Open illustration to zoom':'Open diagram to zoom';
  pic.replaceWith(b);
- if(!scene)b.append(label);
  b.append(pic);
+ if(!scene)b.append(label);
  b.setAttribute('aria-label',label+'. '+pic.alt);
 
  b.onclick=()=>{
+  modal.classList.toggle('diagram',!scene);
   loadImage(pic.src,pic.alt);
   key.textContent=caption?.matches('.caption')?caption.textContent:'';
   key.hidden=!key.textContent;

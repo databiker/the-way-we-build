@@ -74,10 +74,12 @@ Use [From prediction to dependable work](../book/chapters/01-a-machine-that-pred
 
 [<img src="../book/chapters/01-a-machine-that-predicts/system.png" width="560" alt="Chapter 1 workshop diagram showing the direct answer, tool permission check, evidence review and safe retry loop">](../book/chapters/01-a-machine-that-predicts/system.png)
 
-Draw a page the Operator could open in the workshop manual. In this example, follow the brass pipe from the clockwork brain. A direct answer bypasses the apron. A tool request passes through the permission check. Both reach the Operator for review. Only the retry pipe returns to the work order.
+Draw the mechanism directly on the chapter page. Leave the book name, chapter label, title, owl, flower ornament and paper frame to the surrounding design. Use a short subtitle only when the reader needs it to interpret the diagram. Prefer putting an assumption beside the step it affects.
+
+In this example, follow the brass pipe from the clockwork brain. A direct answer bypasses the apron. A tool request passes through the permission check. Both reach the Operator for review. Only the retry pipe returns to the work order.
 
 - Draw the relationship first. Use pipes for routes, junctions for branches and arrows for direction. Use the [gear bezel](objects/diagram-gear.png) to frame a meaningful step. Choose a different arrangement when the subject calls for a comparison or a cutaway.
-- Use the [stitched manual page](backgrounds/manual-page.png), dark serif headings, ink-blue labels and brass details to connect the diagram to the chapter. Keep labels, numbers and connections editable. Preserve the high-resolution master for zoom.
+- Use a transparent background, dark serif type, ink-blue labels and brass details. Let the content determine the figure’s height. Keep labels, numbers and connections editable. Preserve the high-resolution master for zoom.
 - Check the paths at reading size. Ask a fresh reader to trace each branch, including where it stops. Check small labels on a phone and in the enlarged view.
 
 ## Draw the page

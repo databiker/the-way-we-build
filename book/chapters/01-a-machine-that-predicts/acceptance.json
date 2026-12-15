@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "candidate": "29b955d2eb08ad4848f15cdaeb80071915759659",
+  "candidate": "1e3bcd9223be83b228bfe136792e01c7daf6f5e7",
   "disposition": "ACCEPT",
-  "scope": "Round 3 covers the baseline chapter and its four reader checks. Focused reviews cover the diagrams on pages 3, 5 and 6. Independent model readers evaluated the illustrations. Human comprehension remains untested.",
+  "scope": "Round 3 covers the baseline chapter and its four reader checks. Focused reviews cover the inline diagrams on pages 3, 5 and 6. Independent model readers evaluated the illustrations. Human comprehension remains untested.",
   "artifacts": {
     "book/chapters/01-a-machine-that-predicts/README.md": "5591f868c520568f4c9daa810532458eeb758326db817b1957cb7a905ef20712",
-    "book/chapters/01-a-machine-that-predicts/generation.png": "85eb3ef6fb2614fcb7fc3af1858659627c3823d23aec8ec48e7861851be2e1eb",
-    "book/chapters/01-a-machine-that-predicts/probability.png": "2ea5c7948e04b75ff391407b1f2800b89df96ae248357b2b279165c035787d9e",
-    "book/chapters/01-a-machine-that-predicts/system.png": "329db8a7d1c3cf267798138a48e6af685f876e9c28f95509c49c78723fe8fbcb",
+    "book/chapters/01-a-machine-that-predicts/generation.png": "07641caadbf1b1ca6cede428d2f394767808a282cd0b6531df09b0ee051e09cf",
+    "book/chapters/01-a-machine-that-predicts/probability.png": "b8b59dbc1622544c7f7f78a45f66e8a5d2c6ec0e66e10174545c53bc44bc033b",
+    "book/chapters/01-a-machine-that-predicts/system.png": "712215374c1ea6c1405c6fa0db30c8043c01897a84d35a91704bf1b50fbee3b6",
     "design/places/workshop.png": "82eea45a26d2b2b69c23ac5d187dafd996d9e5f0837dccba3210106040fa6879"
   },
   "evidence": {
@@ -29,8 +29,8 @@
     "book/chapters/01-a-machine-that-predicts/reviews/round-3/visual.json": "055141c7d29d3884730b849d181eefdd52623ff8163b815020dcc94b163aadab",
     "book/chapters/01-a-machine-that-predicts/reviews/round-3/visual.prompt.txt": "101cee209b37fb8d7cb2484147c9cd10f473d1b6613914ff7a464bd562f978f8",
     "book/chapters/01-a-machine-that-predicts/reviews/round-3/visual.response.txt": "3339337c4f4be4169f8badfd849ca218413e59582c2a9348330cb63865a943cd",
-    "book/chapters/01-a-machine-that-predicts/reviews/system-diagram.md": "f3c3b76b50bd5ce90b4a7160b0f0b72bccc9c4e12411d929d6158037c87b60ad",
-    "book/chapters/01-a-machine-that-predicts/reviews/token-diagrams.md": "9fd65151933f97a46da964e83063d8f827221fdb331d51ef3dcf22d817f97eba"
+    "book/chapters/01-a-machine-that-predicts/reviews/system-diagram.md": "aeb21cd48e795fc10b531c9afe336b30dd81e8844e63152054b98347bad34b07",
+    "book/chapters/01-a-machine-that-predicts/reviews/token-diagrams.md": "cc09c44420add8500a4f21664339dd43771ced099b3225f72c17d29954c99d47"
   },
   "checks": {
     "technical": "ACCEPT",
