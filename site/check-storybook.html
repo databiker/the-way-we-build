@@ -33,13 +33,15 @@ frame.onload = async () => {
       }
       check(doc.querySelector('main[data-page-turn]'), 'page-turn reader');
       const articles=[...doc.querySelectorAll('article')];
-      check(articles.length===2,'two chapters');
+      check(articles.length===3,'three chapters');
+      check(doc.querySelectorAll('.chapter-list a').length===articles.length,'one contents link per chapter');
       const scenes=new Set();
       const next=doc.querySelector('.next-page'), prev=doc.querySelector('.previous-page');
       const count=()=>doc.querySelector('.page-number').textContent;
       const data=[
         [9, new Map([[3,'generation'],[5,'probability'],[6,'system']])],
-        [11, new Map([[3,'two-calls'],[4,'missing-middle'],[8,'timing']])]
+        [11, new Map([[3,'two-calls'],[4,'missing-middle'],[8,'timing']])],
+        [9, new Map([[3,'file-request'],[4,'agent-loop'],[6,'next-move']])]
       ];
       for(const [index,article] of articles.entries()){
         const [total,diagrams]=data[index];
@@ -48,13 +50,16 @@ frame.onload = async () => {
         check(!doc.getElementById('chapter').hidden,'visible spread');
         check(doc.querySelector('#chapter h1 span').textContent===article.dataset.title,'chapter title');
         const art=doc.querySelector('#chapter .scene img');
-        await art.decode();await doc.querySelector('.spread-icon').decode();
+        const icon=doc.querySelector('.spread-icon');
+        await art.decode();await icon.decode();
+        check(icon.getAttribute('src')===article.dataset.icon,'current chapter icon');
         check(doc.documentElement.scrollWidth<=width,'chapter spread overflow');
         doc.querySelector('#chapter .go').click();await paint();
         const pages=[...article.querySelectorAll('.page-leaf')];
         const visible=()=>pages.filter(page=>!page.hidden);
         check(pages.length===total && count()==='1 / '+total,'chapter opening');
         check(doc.activeElement===article.querySelector('h1'),'opening heading focus');
+        check(doc.activeElement.textContent===article.dataset.title,'opening title without a duplicate chapter number');
         check(articles.filter(a=>!a.hidden).length===1 && !article.hidden,'one chapter visible');
         for(const img of article.querySelectorAll('img'))img.loading='eager';
         await Promise.all([...article.querySelectorAll('img')].map(img=>img.decode()));
@@ -102,8 +107,10 @@ frame.onload = async () => {
           if(i<pages.length-1){next.click();await paint();check(win.scrollY===0,'turn starts at page top');}
         }
         next.click();await paint();
-        if(index===0){
-          check(win.location.hash==='#chapter-2' && !doc.querySelector('#chapter').hidden,'next chapter');
+        if(index<articles.length-1){
+          check(win.location.hash==='#chapter-'+(index+2) && !doc.querySelector('#chapter').hidden,'next chapter');
+          check(doc.querySelector('#chapter h1 span').textContent===articles[index+1].dataset.title,'next chapter title');
+          check(doc.querySelector('#chapter .go').hash==='#'+articles[index+1].dataset.opening,'read next chapter');
         }else{
           check(win.location.hash==='#contents' && !doc.querySelector('#contents').hidden,'back to contents');
         }
@@ -116,11 +123,17 @@ frame.onload = async () => {
         doc.querySelector('#lesson footer a').click();await paint();
         doc.querySelector('#chapter .go').click();await paint();check(count()==='3 / '+total,'resume page');
         doc.querySelector('#lesson nav > a:last-child').click();await paint();
+        const other=index===articles.length-1?articles[0]:articles.at(-1);
+        check(doc.querySelector('#latest').hash==='#'+other.dataset.opening,'alternate chapter link');
         doc.querySelector('#resume').click();await paint();check(count()==='3 / '+total,'resume from cover');
         win.location.hash=article.dataset.opening;await paint();
         check(count()==='1 / '+total,'direct chapter link');
+        if(index===2){
+          article.querySelector('a[href="#lesson-2"]').click();await paint();
+          check(!articles[1].hidden && count()==='1 / 11','Chapter 3 links back to Chapter 2');
+        }
       }
-      lines.push(width+' px passed · 20 pages, two chapters, contents, turns, menu, resume and zoom');
+      lines.push(width+' px passed · 29 pages, three chapters, contents, turns, menu, resume and zoom');
       result.textContent=lines.join('\n');
     }
     result.textContent += '\nAll widths passed.';
