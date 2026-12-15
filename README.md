@@ -4,6 +4,8 @@ An illustrated book about engineering dependable systems with probabilistic AI.
 
 **[Read Chapter 1 · A machine that predicts](https://databiker.github.io/the-way-we-build/#lesson)** · [Open the book](https://databiker.github.io/the-way-we-build/) · [Browse the chapter source](book/chapters/01-a-machine-that-predicts/)
 
+[Working table of contents](book/contents.md) · [Open issues by chapter](book/issue-map.md)
+
 ## Why this book exists
 
 **How do we turn machines that predict into systems that produce work we can depend on?**
