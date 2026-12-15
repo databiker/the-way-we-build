@@ -12,6 +12,12 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER = ROOT / "book/chapters/01-a-machine-that-predicts"
+CONTEXT = ROOT / "book/chapters/02-what-the-machine-sees"
+CHAPTERS = (CHAPTER, CONTEXT)
+DIAGRAMS = {
+    CHAPTER: ("generation", "probability", "system"),
+    CONTEXT: ("two-calls", "missing-middle", "timing"),
+}
 REPO = "https://github.com/databiker/the-way-we-build"
 WORKSHOP = ROOT / "design/places/workshop.png"
 
@@ -35,13 +41,12 @@ def verify_publication(chapter):
     if receipt.get("checks") != expected:
         raise ValueError("Publication acceptance checks incomplete")
 
-    artifacts = {
-        chapter / "README.md",
-        chapter / "generation.png",
-        chapter / "probability.png",
-        chapter / "system.png",
-        WORKSHOP,
-    }
+    artifacts = {chapter / "README.md", WORKSHOP}
+    artifacts.update(chapter / f"{name}.png" for name in DIAGRAMS[chapter])
+    if chapter == CONTEXT:
+        artifacts.update(chapter / f"{name}.svg" for name in DIAGRAMS[chapter])
+        artifacts.update((chapter / "scenes").glob("*.png"))
+        artifacts.update((chapter / "page-design.json", chapter / "replay.py"))
     if set(receipt.get("artifacts", {})) != {
         p.relative_to(ROOT).as_posix() for p in artifacts
     }:
@@ -55,13 +60,19 @@ def verify_publication(chapter):
         "reader-application",
         "grader",
     )
-    required = {
-        (chapter / "reviews/round-3" / f"{role}.{suffix}").relative_to(ROOT).as_posix()
-        for role in reviews
-        for suffix in ("json", "prompt.txt", "response.txt")
-    }
-    for review in ("system-diagram.md", "token-diagrams.md"):
-        required.add((chapter / "reviews" / review).relative_to(ROOT).as_posix())
+    if chapter == CHAPTER:
+        required = {
+            (chapter / "reviews/round-3" / f"{role}.{suffix}").relative_to(ROOT).as_posix()
+            for role in reviews
+            for suffix in ("json", "prompt.txt", "response.txt")
+        }
+        for review in ("system-diagram.md", "token-diagrams.md"):
+            required.add((chapter / "reviews" / review).relative_to(ROOT).as_posix())
+    else:
+        required = {
+            (chapter / "reviews" / name).relative_to(ROOT).as_posix()
+            for name in ("text.md", "artwork.md", "reader.md")
+        }
     evidence = receipt.get("evidence", {})
     if set(evidence) != required:
         raise ValueError("Publication acceptance evidence missing")
@@ -100,6 +111,7 @@ def decorate_reading_pages(article, chapter, out):
     owl_width, owl_height = export(
         ROOT / "design/characters/owl-speaking.png", out / owl, (1440, 800), 94, trim=True
     )
+    scene_dir = "art/reading/scenes" if chapter == CHAPTER else f"art/reading/{chapter.name}"
     seen = set()
     result = [parts[0]]
     for i in range(1, len(parts), 3):
@@ -118,7 +130,7 @@ def decorate_reading_pages(article, chapter, out):
         if item["sha256"] in seen:
             raise ValueError("Repeated page illustration: " + key)
         seen.add(item["sha256"])
-        url = f"art/reading/scenes/{path.stem}.webp"
+        url = f"{scene_dir}/{path.stem}.webp"
         width, height = export(path, out / url, (1600, 900), 91)
         figure = (
             '<figure class="reading-illustration">'
@@ -136,16 +148,7 @@ def decorate_reading_pages(article, chapter, out):
     return "".join(result)
 
 
-def render(out, *, preview=False):
-    chapter = CHAPTER
-    if not preview:
-        verify_publication(chapter)
-    if out.exists() and any(out.iterdir()):
-        raise ValueError(
-            "Choose an empty output directory to avoid publishing stale files"
-        )
-    out.mkdir(parents=True, exist_ok=True)
-
+def chapter_html(chapter, out):
     source = (chapter / "README.md").read_text(encoding="utf-8")
     number, title = source.splitlines()[0].removeprefix("# ").split(" · ", 1)
     source = source.replace("*Why we are writing The Way We Build.*\n\n", "", 1)
@@ -153,8 +156,9 @@ def render(out, *, preview=False):
     if not record.is_file():
         raise ValueError("Missing chapter record")
     source = source.replace(
-        "](record.md)", f"]({REPO}/blob/main/{record.relative_to(ROOT).as_posix()})"
+        "](record.md", f"]({REPO}/blob/main/{record.relative_to(ROOT).as_posix()}"
     )
+    source = source.replace("](../01-a-machine-that-predicts/README.md)", "](#lesson)")
 
     def copy_image(match):
         path = (chapter / match[2]).resolve()
@@ -179,7 +183,39 @@ def render(out, *, preview=False):
         r"(<p><img [^>]+></p>\s*)<p>(?=<em>)", r'\1<p class="caption">', article
     )
     article = decorate_reading_pages(article, chapter, out)
-    for name in ("places/factory", "places/workshop", "characters/robot"):
+    # Preserve first-chapter bookmarks and namespace later section headings.
+    if chapter != CHAPTER:
+        prefix = f"chapter-{int(chapter.name[:2])}-"
+        article = re.sub(r'(<h[23] id=")', rf"\g<1>{prefix}", article)
+    return number, title, article
+
+
+def render(out, *, preview=False):
+    if not preview:
+        for chapter in CHAPTERS:
+            verify_publication(chapter)
+    if out.exists() and any(out.iterdir()):
+        raise ValueError("Choose an empty output directory to avoid publishing stale files")
+    out.mkdir(parents=True, exist_ok=True)
+    articles, contents = [], []
+    for i, chapter in enumerate(CHAPTERS, 1):
+        number, title, body = chapter_html(chapter, out)
+        opening = "lesson" if i == 1 else f"lesson-{i}"
+        spread = "chapter" if i == 1 else f"chapter-{i}"
+        label = escape(number) + (" · Preview" if preview else "")
+        if i > 1:
+            articles.append(
+                f'<noscript><span id="{spread}"></span><span id="{opening}"></span></noscript>'
+            )
+        articles.append(
+            f'<article data-number="{label}" data-title="{escape(title)}" '
+            f'data-spread="{spread}" data-opening="{opening}">{body}</article>'
+        )
+        contents.append(
+            f'<li><a href="#{spread}"><small>{escape(number)}</small>'
+            f'<span>{escape(title)}</span></a></li>'
+        )
+    for name in ("places/factory", "places/workshop", "characters/robot", "objects/cabinet"):
         export(
             ROOT / "design" / (name + ".png"),
             out / "art" / (name + ".webp"),
@@ -188,9 +224,9 @@ def render(out, *, preview=False):
         )
 
     fields = dict(
-        title=escape(title),
-        number=escape(number) + (" · Preview" if preview else ""),
-        article=article,
+        title="The Way We Build",
+        contents="".join(contents),
+        article="".join(articles),
         preview=(
             '<p class="endnote">Preview · acceptance unchecked</p>' if preview else ""
         ),

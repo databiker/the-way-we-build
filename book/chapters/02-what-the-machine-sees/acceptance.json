@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "disposition": "ACCEPT",
+  "artifacts": {
+    "book/chapters/02-what-the-machine-sees/README.md": "e0af181fe1bcb5bf22cb81e95bfd4072c52e0bcc072da3a059e489513b629bb3",
+    "book/chapters/02-what-the-machine-sees/missing-middle.png": "32ade20b123e4bc9143d3cabdfb30a29160038fbddccc25a49bb10a463387b26",
+    "book/chapters/02-what-the-machine-sees/missing-middle.svg": "84ae155d0fce802ff6c4a44f46acc7a2f60525fc8dd857051b2051a1d30145fa",
+    "book/chapters/02-what-the-machine-sees/page-design.json": "4162dba6da5193a666e2dd3f5a424b47df64272ea21b3970357b99d3ec0999eb",
+    "book/chapters/02-what-the-machine-sees/replay.py": "294d836192d018cc1fdcb465e3ac1b15905af11915959d7625d28205d32e9f34",
+    "book/chapters/02-what-the-machine-sees/scenes/01-the-reading-desk.png": "348a1711d5c403aae33903d97d03e899e9f9c2a35de8d9a4a327cac6c46e148e",
+    "book/chapters/02-what-the-machine-sees/scenes/02-the-difference.png": "7db942c059fb19db3aef57f235bcf0b755d324db23afe7a777fc9d289f3ae4a0",
+    "book/chapters/02-what-the-machine-sees/scenes/03-the-envelope.png": "f0f0c0ab5cf38942b291da5a8e424fb289a101923d73858da2d1903c1c449c38",
+    "book/chapters/02-what-the-machine-sees/scenes/04-the-missing-middle.png": "1adf305ea8f3f0f69472697a98e3d19d754284b31b2e1294f98c73a9c3257f77",
+    "book/chapters/02-what-the-machine-sees/scenes/05-the-record.png": "8121ca4b78a74e6be44fed71c0f9625ae69772749bc5ac12d49756961d801196",
+    "book/chapters/02-what-the-machine-sees/scenes/06-more-room.png": "574e236f69c251c66b21ca365fa797f524dc2985b2cc8bc989a9f9c35dec7760",
+    "book/chapters/02-what-the-machine-sees/scenes/07-the-right-view.png": "419ed5ba2d6632be9dd90c60e1db7c1b04e655aa9b25cd4180fd21c8638526bb",
+    "book/chapters/02-what-the-machine-sees/scenes/08-a-late-arrival.png": "e6c1f0880657dad3b41953705b265cfe0463d32f9a6ba0b31b62485c589ede25",
+    "book/chapters/02-what-the-machine-sees/scenes/09-the-handoff.png": "bcd73c3c814015e6cdbac112bbdf74f10823adfe11cde6f93f2518ac34828479",
+    "book/chapters/02-what-the-machine-sees/scenes/10-the-comparison.png": "e3b85b97806dca039e686129d1e6e82cdbed10b8291031613312913d33d77485",
+    "book/chapters/02-what-the-machine-sees/scenes/11-the-original.png": "89981396652c1dbb561b16e5a089ea3316b04bea257a983e1f70d299a1dbe10f",
+    "book/chapters/02-what-the-machine-sees/timing.png": "18a8a77cb07d3cf21fac34136b3765586cb764bee906447febe436f026b56292",
+    "book/chapters/02-what-the-machine-sees/timing.svg": "cc2ed24e87a85ac78b670964c79c77c20406b831efc3140df2985790d044fefb",
+    "book/chapters/02-what-the-machine-sees/two-calls.png": "7ef06f8d553457b27edad803bc0a2eced141f1035ae161b2b6ee8e8ce8885907",
+    "book/chapters/02-what-the-machine-sees/two-calls.svg": "133f356574f3bcfbe1892e9fb3a121c2ec2e575649e1551ba153c9b3319b1097",
+    "design/places/workshop.png": "82eea45a26d2b2b69c23ac5d187dafd996d9e5f0837dccba3210106040fa6879"
+  },
+  "evidence": {
+    "book/chapters/02-what-the-machine-sees/reviews/artwork.md": "926c8a44e8e2b2320fa35837986d52cd4a951dcba998e6ec6126098c8640c3a8",
+    "book/chapters/02-what-the-machine-sees/reviews/reader.md": "d0afd4890d4a8aca8d81b28186da882a6bea2e0c25b494a214c82260c5b6e9bb",
+    "book/chapters/02-what-the-machine-sees/reviews/text.md": "99d1413f1a807a38e9f5b114570434730762c565070bcda5444698943096786b"
+  },
+  "checks": {
+    "technical": "ACCEPT",
+    "editorial": "ACCEPT",
+    "visual": "ACCEPT",
+    "reader_passed": 4,
+    "reader_total": 4
+  }
+}

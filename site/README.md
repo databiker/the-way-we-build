@@ -1,8 +1,8 @@
 # The reading site
 
-[Open the book](https://databiker.github.io/the-way-we-build/) · [Chapter 1](../book/chapters/01-a-machine-that-predicts/) · [Design language](../design/)
+[Open the book](https://databiker.github.io/the-way-we-build/) · [Chapter 1](../book/chapters/01-a-machine-that-predicts/) · [Chapter 2](../book/chapters/02-what-the-machine-sees/) · [Design language](../design/)
 
-The [reader](storybook.html) renders one chapter from Markdown. The cover, chapter spread and opening use `#cover`, `#chapter` and `#lesson`. Each section has its own stable heading link. Readers can turn pages, choose one from the Pages menu, or resume from the cover.
+The [reader](storybook.html) builds one book with a cover and [contents](https://databiker.github.io/the-way-we-build/#contents). The first chapter keeps its original spread, opening and section links. The second uses `#chapter-2`, `#lesson-2` and `#chapter-2-` followed by each section ID. The Pages menu follows the active chapter. The reader saves the last page and scroll position on this device when available.
 
 ## Build from the repository root
 
@@ -25,6 +25,12 @@ Open [the local reader](http://127.0.0.1:8000/). The [Pages workflow](../.github
 - For a draft run `python3 scripts/storybook.py --preview --out _preview`. The preview is visibly marked and skips acceptance. It still checks the page design. Serve it locally using the command above with `_preview`.
 - Follow the [review procedure](../.github/skills/create-publication/review.md). The [acceptance record](../book/chapters/01-a-machine-that-predicts/acceptance.json) binds the chapter, three diagrams, workshop image, baseline review and focused reviews of [pages 3 and 5](../book/chapters/01-a-machine-that-predicts/reviews/token-diagrams.md) and [page 6](../book/chapters/01-a-machine-that-predicts/reviews/system-diagram.md) to their exact bytes. A changed file requires review before updating its entry. The [production record](../book/chapters/01-a-machine-that-predicts/record.md) describes the scope of those checks.
 
+## Edit the second chapter
+
+- [Chapter 2](../book/chapters/02-what-the-machine-sees/README.md) uses the same [page design format](../book/chapters/02-what-the-machine-sees/page-design.json). Use the plain Markdown heading ID here. The builder adds the chapter prefix to section links.
+- The three diagrams show [two calls](../book/chapters/02-what-the-machine-sees/two-calls.svg), [the omitted passage](../book/chapters/02-what-the-machine-sees/missing-middle.svg) and [timing](../book/chapters/02-what-the-machine-sees/timing.svg). Export them like the first chapter’s figures. Give each diagram in the book a distinct filename.
+- The [second acceptance record](../book/chapters/02-what-the-machine-sees/acceptance.json) covers the text, replay, diagram masters and PNGs, header scenes, page design, workshop and reviews. Check the [production record](../book/chapters/02-what-the-machine-sees/record.md) before revising these.
+
 ## Check before delivery
 
 Run the tests, then copy the browser checker into a **local** build only.
@@ -34,4 +40,4 @@ python3 -m unittest discover -s scripts
 cp site/check-storybook.html _site/
 ```
 
-With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all nine pages at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, menu, focus, resume, illustration zoom and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.
+With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all 20 pages in both chapters at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, menu, focus, resume, illustration zoom and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.

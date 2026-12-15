@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="936" viewBox="0 0 1000 936">
+<title>Where the two versions become identical</title><desc>The formatter keeps the first and last 5,000 characters of the full brief. The 674 it omits contain the changed instruction. A focused read preserves that instruction.</desc>
+<defs><linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#b47722"/><stop offset=".21" stop-color="#ffe4a0"/><stop offset=".45" stop-color="#bc761b"/><stop offset=".82" stop-color="#ffe294"/><stop offset="1" stop-color="#854106"/></linearGradient><radialGradient id="ink" cx="30%" cy="20%" r="78%"><stop stop-color="#325577"/><stop offset=".85" stop-color="#142f4d"/><stop offset="1" stop-color="#0b2239"/></radialGradient></defs>
+<defs>
+<linearGradient id="vpipe" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="hpipe" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="tablet" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#36506b"/><stop offset="14%" stop-color="#203f5f"/><stop offset="52%" stop-color="#112d50"/><stop offset="84%" stop-color="#102237"/><stop offset="99%" stop-color="#254469"/></linearGradient>
+<linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#9d510e"/><stop offset="7%" stop-color="#fff1ab"/><stop offset="15%" stop-color="#d69424"/><stop offset="48%" stop-color="#955410"/><stop offset="74%" stop-color="#ecac36"/><stop offset="86%" stop-color="#ffea8e"/><stop offset="100%" stop-color="#9d540b"/></linearGradient>
+<radialGradient id="screw" cx="34%" cy="22%" r="75%"><stop stop-color="#fffad1"/><stop offset=".3" stop-color="#ffc939"/><stop offset=".8" stop-color="#ba620c"/><stop offset="1" stop-color="#85400f"/></radialGradient></defs>
+<g font-family="Liberation Serif, Times New Roman, serif">
+<rect x="216.0" y="16" width="568" height="66" rx="11.0" fill="url(#rim)" stroke="#63320c" stroke-width="2"/>
+<rect x="222.0" y="22" width="556" height="54" rx="8.0" fill="url(#tablet)" stroke="#7f4906" stroke-width="1"/>
+<rect x="225.0" y="25" width="550" height="48" rx="6.5" fill="none" stroke="#ffdf87" stroke-width="1"/>
+<circle cx="236.0" cy="49" r="5" fill="url(#screw)" stroke="#63320c"/><path d="M233.0 52l6 -6" stroke="#63320c" stroke-width="1.6"/>
+<circle cx="764.0" cy="49" r="5" fill="url(#screw)" stroke="#63320c"/><path d="M761.0 52l6 -6" stroke="#63320c" stroke-width="1.6"/>
+<text x="500" y="60.84" text-anchor="middle" font-size="37" font-weight="700" fill="#fff2c3" font-style="normal">Full brief  ·  10,674 characters</text>
+<text x="500" y="141" text-anchor="middle" font-size="41" font-weight="700" fill="#371f0d" font-style="normal">The change falls inside the gap</text>
+<rect x="51" y="175" width="898" height="48" rx="7" fill="#ffefd0" stroke="#9c6828" stroke-width="2"/>
+<path d="M77 185h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M77 194h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M77 203h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M77 212h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 185h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 194h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 203h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 212h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<rect x="471.65" y="175" width="56.7" height="48" rx="1" fill="#f6caa2" stroke="#853518" stroke-width="2.3"/>
+<text x="500" y="212" text-anchor="middle" font-size="38" font-weight="700" fill="#913b1d" font-style="normal">A</text>
+<rect x="51" y="251" width="898" height="48" rx="7" fill="#ffefd0" stroke="#9c6828" stroke-width="2"/>
+<path d="M77 261h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M77 270h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M77 279h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M77 288h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 261h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 270h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 279h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<path d="M549 288h370" stroke="#af9565" stroke-width="2.6" stroke-dasharray="22 4 13 3 40 6 27 4"/>
+<rect x="471.65" y="251" width="56.7" height="48" rx="1" fill="#f6caa2" stroke="#853518" stroke-width="2.3"/>
+<text x="500" y="288" text-anchor="middle" font-size="38" font-weight="700" fill="#913b1d" font-style="normal">B</text>
+<text x="261" y="349" text-anchor="middle" font-size="36" font-weight="700" fill="#164e41" font-style="normal">First 5,000 kept</text>
+<text x="739" y="349" text-anchor="middle" font-size="36" font-weight="700" fill="#164e41" font-style="normal">Last 5,000 kept</text>
+<text x="500" y="348" text-anchor="middle" font-size="36" font-weight="700" fill="#913b1d" font-style="normal">674 cut</text>
+<path d="M500 376V415" fill="none" stroke="#64300c" stroke-linejoin="round" stroke-linecap="round" stroke-width="20"/>
+<path d="M500 376V415" fill="none" stroke="#c0710f" stroke-linejoin="round" stroke-linecap="round" stroke-width="17"/>
+<path d="M500 376V415" fill="none" stroke="#f8b732" stroke-linejoin="round" stroke-linecap="round" stroke-width="12"/>
+<path d="M500 376V415" fill="none" stroke="#fff3ae" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<g transform="translate(500 391) rotate(0) scale(1.42)">
+<circle cx="0" cy="1" r="18" stroke="#653306" stroke-width="1.5" fill="url(#rim)"/>
+<circle cx="0" cy="0" r="15" stroke="#653306" stroke-width="1.2" fill="url(#ink)"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="500" y="470" text-anchor="middle" font-size="43" font-weight="700" fill="#371f0d" font-style="normal">The two formatted results match.</text>
+<path d="M40 512H960" stroke="#a06a25" stroke-width="2"/>
+<rect x="150.0" y="542" width="700" height="66" rx="11.0" fill="url(#rim)" stroke="#63320c" stroke-width="2"/>
+<rect x="156.0" y="548" width="688" height="54" rx="8.0" fill="url(#tablet)" stroke="#7f4906" stroke-width="1"/>
+<rect x="159.0" y="551" width="682" height="48" rx="6.5" fill="none" stroke="#ffdf87" stroke-width="1"/>
+<circle cx="170.0" cy="575" r="5" fill="url(#screw)" stroke="#63320c"/><path d="M167.0 578l6 -6" stroke="#63320c" stroke-width="1.6"/>
+<circle cx="830.0" cy="575" r="5" fill="url(#screw)" stroke="#63320c"/><path d="M827.0 578l6 -6" stroke="#63320c" stroke-width="1.6"/>
+<text x="500" y="586.84" text-anchor="middle" font-size="37" font-weight="700" fill="#fff2c3" font-style="normal">Section alone  ·  1,094 characters</text>
+<text x="500" y="669" text-anchor="middle" font-size="41" font-weight="700" fill="#371f0d" font-style="normal">Each version keeps its own instruction</text>
+<image x="166.0" y="680.0" width="164" height="164" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="185.68" y="699.68" width="124.64" height="124.64" xlink:href="../../../design/objects/passage.png" preserveAspectRatio="xMidYMid meet"/>
+<circle cx="312" cy="712" r="29" fill="url(#ink)" stroke="url(#metal)" stroke-width="5"/>
+<text x="312" y="724" text-anchor="middle" font-size="37" font-weight="700" fill="#fff2c8" font-style="normal">A</text>
+<text x="248" y="895" text-anchor="middle" font-size="39" font-weight="700" fill="#142f50" font-style="italic">Move the rule earlier</text>
+<image x="670.0" y="680.0" width="164" height="164" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="689.68" y="699.68" width="124.64" height="124.64" xlink:href="../../../design/objects/passage.png" preserveAspectRatio="xMidYMid meet"/>
+<circle cx="816" cy="712" r="29" fill="url(#ink)" stroke="url(#metal)" stroke-width="5"/>
+<text x="816" y="724" text-anchor="middle" font-size="37" font-weight="700" fill="#fff2c8" font-style="normal">B</text>
+<text x="752" y="895" text-anchor="middle" font-size="39" font-weight="700" fill="#142f50" font-style="italic">Supply the rule later</text>
+</g></svg>

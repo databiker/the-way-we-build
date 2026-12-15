@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="940" viewBox="0 0 1000 940">
+<title>Two calls, one file read</title><desc>The first model call can ask for a file. The application reads it, then supplies a formatted result on the second call.</desc>
+<defs><linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#b47722"/><stop offset=".21" stop-color="#ffe4a0"/><stop offset=".45" stop-color="#bc761b"/><stop offset=".82" stop-color="#ffe294"/><stop offset="1" stop-color="#854106"/></linearGradient><radialGradient id="ink" cx="30%" cy="20%" r="78%"><stop stop-color="#325577"/><stop offset=".85" stop-color="#142f4d"/><stop offset="1" stop-color="#0b2239"/></radialGradient></defs>
+<defs>
+<linearGradient id="vpipe" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="hpipe" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="tablet" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#36506b"/><stop offset="14%" stop-color="#203f5f"/><stop offset="52%" stop-color="#112d50"/><stop offset="84%" stop-color="#102237"/><stop offset="99%" stop-color="#254469"/></linearGradient>
+<linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#9d510e"/><stop offset="7%" stop-color="#fff1ab"/><stop offset="15%" stop-color="#d69424"/><stop offset="48%" stop-color="#955410"/><stop offset="74%" stop-color="#ecac36"/><stop offset="86%" stop-color="#ffea8e"/><stop offset="100%" stop-color="#9d540b"/></linearGradient>
+<radialGradient id="screw" cx="34%" cy="22%" r="75%"><stop stop-color="#fffad1"/><stop offset=".3" stop-color="#ffc939"/><stop offset=".8" stop-color="#ba620c"/><stop offset="1" stop-color="#85400f"/></radialGradient></defs>
+<g font-family="Liberation Serif, Times New Roman, serif">
+<path d="M146 110V816" fill="none" stroke="#64300c" stroke-linejoin="round" stroke-linecap="round" stroke-width="20"/>
+<path d="M146 110V816" fill="none" stroke="#c0710f" stroke-linejoin="round" stroke-linecap="round" stroke-width="17"/>
+<path d="M146 110V816" fill="none" stroke="#f8b732" stroke-linejoin="round" stroke-linecap="round" stroke-width="12"/>
+<path d="M146 110V816" fill="none" stroke="#fff3ae" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<image x="59.0" y="23.0" width="174" height="174" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="86.84" y="50.839999999999996" width="118.32000000000001" height="118.32000000000001" xlink:href="../../../design/objects/model.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="59.0" y="263.0" width="174" height="174" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="85.97" y="289.97" width="120.05999999999999" height="120.05999999999999" xlink:href="../../../design/objects/apron.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="59.0" y="503.0" width="174" height="174" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="81.62" y="525.62" width="128.76" height="128.76" xlink:href="../../../design/objects/passage.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="59.0" y="743.0" width="174" height="174" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="86.84" y="770.84" width="118.32000000000001" height="118.32000000000001" xlink:href="../../../design/objects/model.png" preserveAspectRatio="xMidYMid meet"/>
+<g transform="translate(146 230) rotate(0) scale(1.42)">
+<circle cx="0" cy="1" r="18" stroke="#653306" stroke-width="1.5" fill="url(#rim)"/>
+<circle cx="0" cy="0" r="15" stroke="#653306" stroke-width="1.2" fill="url(#ink)"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(146 470) rotate(0) scale(1.42)">
+<circle cx="0" cy="1" r="18" stroke="#653306" stroke-width="1.5" fill="url(#rim)"/>
+<circle cx="0" cy="0" r="15" stroke="#653306" stroke-width="1.2" fill="url(#ink)"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(146 710) rotate(0) scale(1.42)">
+<circle cx="0" cy="1" r="18" stroke="#653306" stroke-width="1.5" fill="url(#rim)"/>
+<circle cx="0" cy="0" r="15" stroke="#653306" stroke-width="1.2" fill="url(#ink)"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="280" y="71" text-anchor="start" font-size="42" font-weight="700" fill="#371f0d" font-style="normal">First call</text>
+<text x="280" y="122" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">The model gets the question, the file name</text>
+<text x="280" y="165" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">and a description of the reading tool.</text>
+<text x="280" y="311" text-anchor="start" font-size="42" font-weight="700" fill="#371f0d" font-style="normal">The model asks to read input.md</text>
+<text x="280" y="362" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">The application runs the tool.</text>
+<text x="280" y="405" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">The tool returns the file contents.</text>
+<text x="280" y="551" text-anchor="start" font-size="42" font-weight="700" fill="#371f0d" font-style="normal">The application prepares the result</text>
+<text x="280" y="602" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">It can pass the text along, shorten it</text>
+<text x="280" y="645" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">or select just one section.</text>
+<text x="280" y="791" text-anchor="start" font-size="42" font-weight="700" fill="#371f0d" font-style="normal">Second call</text>
+<text x="280" y="842" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">The model gets the earlier material, its</text>
+<text x="280" y="885" text-anchor="start" font-size="36" font-weight="400" fill="#142f50" font-style="normal">request to read the file and the prepared text.</text>
+</g></svg>
