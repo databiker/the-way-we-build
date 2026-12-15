@@ -107,3 +107,7 @@ Targeted independent regression reviews of exact revision `6c8f3b3142d02262b2658
 ## Revision 7 · Workshop diagram
 
 The [system diagram](system.png) now serves as the [reference for in-page diagrams](../../../design/README.md#workshop-diagrams). Brass pipes carry the actual branches. A direct answer bypasses tool execution, both routes reach review and the retry pipe returns to the first step. The [diagram review](reviews/system-diagram.md) records the changes, independent readings and remaining phone-size limitation. The prior chapter and reader results remain the baseline for unchanged material.
+
+## Revision 8 · Token generation and probability
+
+Page 3 follows a token through [one round of generation](generation.png). Page 5 uses the same three choices to [compare two ways to select a token](probability.png). The gray sky outside the workshop lets the reader check the repeated answer against independent evidence. The [review](reviews/token-diagrams.md) records why we clarified the three-token example and the open slot. The rest of the chapter retains its earlier reviews.

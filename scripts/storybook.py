@@ -38,6 +38,7 @@ def verify_publication(chapter):
     artifacts = {
         chapter / "README.md",
         chapter / "generation.png",
+        chapter / "probability.png",
         chapter / "system.png",
         WORKSHOP,
     }
@@ -59,7 +60,8 @@ def verify_publication(chapter):
         for role in reviews
         for suffix in ("json", "prompt.txt", "response.txt")
     }
-    required.add((chapter / "reviews/system-diagram.md").relative_to(ROOT).as_posix())
+    for review in ("system-diagram.md", "token-diagrams.md"):
+        required.add((chapter / "reviews" / review).relative_to(ROOT).as_posix())
     evidence = receipt.get("evidence", {})
     if set(evidence) != required:
         raise ValueError("Publication acceptance evidence missing")
@@ -171,8 +173,8 @@ def render(out, *, preview=False):
             # The workshop fills the facing page of the chapter spread.
             return ""
         url = f"plates/{path.stem}.webp"
-        if path == chapter / "system.png":
-            # Keep the fine labels legible when readers zoom the workshop diagram.
+        if path.parent == chapter:
+            # Preserve the fine labels when readers zoom a chapter diagram.
             export(path, out / url, (2400, 3000), 95)
         else:
             export(path, out / url, (1600, 1600), 93)

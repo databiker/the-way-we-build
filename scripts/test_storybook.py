@@ -69,25 +69,31 @@ class StorybookTest(unittest.TestCase):
         self.assertEqual(self.page.count('class="page-takeaway"'), len(pages))
         self.assertEqual(
             [url for url in self.links.targets if url.startswith("plates/")],
-            ["plates/generation.webp", "plates/system.webp"],
+            ["plates/generation.webp", "plates/probability.webp", "plates/system.webp"],
         )
 
-    def test_workshop_diagram(self):
+    def test_workshop_diagrams(self):
         chapter = storybook.CHAPTER
-        svg = ET.parse(chapter / "system.svg")
-        sources = {
-            (chapter / node.attrib["{http://www.w3.org/1999/xlink}href"]).resolve()
-            for node in svg.iter("{http://www.w3.org/2000/svg}image")
-        }
-        self.assertTrue(sources)
-        for asset in sources:
-            self.assertTrue(
-                asset.is_relative_to(storybook.ROOT / "design") and asset.is_file(),
-                asset,
-            )
-        with Image.open(self.out / "plates/system.webp") as plate:
-            self.assertEqual(plate.width, 2400)
-            self.assertAlmostEqual(plate.width / plate.height, 1122 / 1402, delta=0.001)
+        for name in ("generation", "probability", "system"):
+            with self.subTest(diagram=name):
+                svg = ET.parse(chapter / f"{name}.svg")
+                images = svg.findall(".//{http://www.w3.org/2000/svg}image")
+                self.assertTrue(images)
+                for image in images:
+                    href = image.attrib["{http://www.w3.org/1999/xlink}href"]
+                    self.assertFalse(Path(href).is_absolute())
+                    asset = (chapter / href).resolve()
+                    self.assertTrue(asset.is_file(), href)
+                    self.assertTrue(
+                        asset.is_relative_to(storybook.ROOT / "design")
+                        or asset.is_relative_to(chapter / "scenes"),
+                        href,
+                    )
+                with Image.open(self.out / "plates" / f"{name}.webp") as plate:
+                    self.assertEqual(plate.width, 2400)
+                    self.assertAlmostEqual(
+                        plate.width / plate.height, 1122 / 1402, delta=0.001
+                    )
 
     def test_chapter_scenes(self):
         chapter = storybook.CHAPTER
@@ -182,9 +188,11 @@ class StorybookTest(unittest.TestCase):
         for name in (
             "README.md",
             "generation.png",
+            "probability.png",
             "system.png",
             "reviews/round-3/grader.response.txt",
             "reviews/system-diagram.md",
+            "reviews/token-diagrams.md",
         ):
             with self.subTest(name=name):
 

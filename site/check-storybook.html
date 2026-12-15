@@ -37,6 +37,7 @@ frame.onload = async () => {
       check(pages.length===9, 'nine publication pages');
       check(count()==='1 / 9' && visible().length===1, 'opening page');
       const scenes=new Set();
+      const diagrams=new Map([[3,'generation'],[5,'probability'],[6,'system']]);
       for(let i=0;i<pages.length;i++){
         check(visible()[0]===pages[i] && visible().length===1, 'only current page is visible');
         check(count()===(i+1)+' / 9', 'page number');
@@ -49,6 +50,13 @@ frame.onload = async () => {
         check(scene?.alt.trim() && !scenes.has(scene.src),'distinct scene with alternative text');
         scenes.add(scene.src);
         check(scene.width>0 && Math.abs(scene.height-scene.width*scene.naturalHeight/scene.naturalWidth)<2,'full illustration proportions');
+        const diagram=diagrams.get(i+1);
+        const plates=pages[i].querySelectorAll('.plate img');
+        check(plates.length===(diagram?1:0),'diagram count on page '+(i+1));
+        if(diagram){
+          check(plates[0].src.endsWith('/plates/'+diagram+'.webp'),'diagram on page '+(i+1));
+          check(plates[0].alt.trim() && plates[0].naturalWidth===2400,'zoom artwork for '+diagram);
+        }
         for(const plate of pages[i].querySelectorAll('.plate,.scene-zoom')){
           plate.focus();plate.click();await paint();
           const dialog=doc.querySelector('dialog');
