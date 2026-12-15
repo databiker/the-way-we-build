@@ -50,10 +50,12 @@ section A   1145 bytes  9d1e5ea28a88f00f7b3da9091a94c93f6cca787e53886b2c9119a44a
 section B   1145 bytes  95999d77d488e70f188b57e869fb0b07fde7739dc9e339af479371215c55963e
 ```
 
-**What ran.** We supplied the template with a simulated successful read containing the actual source text. Only the 21 characters at offsets 5,642 through 5,662 changed. The formatter omitted offsets 5,000 through 5,673, counting from zero. Both whole-file results matched byte for byte. Both focused results recovered their source sections exactly when decoded.
+**What ran.** We supplied the template with a simulated successful read containing the actual source text. We replaced one 21-character phrase at offsets 5,642 through 5,662. The formatter omitted offsets 5,000 through 5,673, counting from zero. Both whole-file results matched byte for byte. Both focused results recovered their source sections exactly when decoded.
 
 **Limits.** We ran the original template locally and inspected the surrounding implementation. No provider request, model response, attention pattern, token usage, cost or success rate was measured. The brief mentions timing elsewhere, so an answer might be plausible even with the exercise missing. Equal formatted content establishes that this channel conveyed no difference between versions. Other inputs could still reveal the edit.
 
 ## Review scope
 
 Reader prompts and grading criteria were reserved before writing. Review the text separately from illustration and site integration. This draft carries no publication acceptance.
+
+[Text review and reader responses](reviews/text.md) · The revised manuscript has SHA-256 `807e357bbd8a1cf8a04f324d1dc312f2817142242a2c8c5982deb56c88b24939`. The technical and editorial checks apply to the draft. The next visual question is how to let the reader see two different instructions collapse into the same result and become distinguishable again after a focused read. Illustration, image-only reading, page design and integration with the shared reader remain open.
