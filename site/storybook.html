@@ -248,7 +248,7 @@ main[data-page-turn] .page-turner a[aria-disabled="true"]{visibility:hidden}
 @media(max-width:500px){main[data-page-turn] article{margin-top:1em}main[data-page-turn] .page-turner{gap:.35rem;grid-template-columns:1fr auto 1fr}main[data-page-turn] .page-turner a{font-size:.9rem;padding:.5rem .15rem}main[data-page-turn] .page-turner .page-number{font-size:.8rem}}
 
 /* Keep the facing pages and the contents in the same binding. */
-#contents{background:var(--paper);color:#163e35;min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+#contents{overflow:clip;background:var(--paper);color:#163e35;min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
 #contents .leaf{padding:6.75rem 10% 5rem}
 #contents .scene img{object-position:45% 50%}
 #contents .leaf h1{font-size:clamp(2.3rem,4.5vw,4.4rem)}
@@ -281,7 +281,14 @@ main[data-page-turn] article[data-opening="lesson-2"] .page-leaf:first-child>p:f
 }
 @media(max-width:420px){#lesson pre code{font-size:.73em}#lesson th:first-child:has(+ th:last-child){width:37%}}
 </style>
-<noscript><style>main>section[hidden]{display:block!important}article img{max-width:100%;height:auto}</style></noscript>
+<noscript><style>
+main>#contents[hidden]{display:grid!important}
+main>#lesson[hidden]{display:block!important}
+main>#chapter[hidden]{display:grid!important}
+.page-turner{display:none!important}
+article img{max-width:100%;height:auto}
+@media(max-width:760px){main>#contents[hidden],main>#chapter[hidden]{display:block!important}}
+</style></noscript>
 <main data-page-turn>
 <section class="binding" id="cover">
 <span class="flower" aria-hidden="true">✽</span>
@@ -302,7 +309,7 @@ main[data-page-turn] article[data-opening="lesson-2"] .page-leaf:first-child>p:f
 <section id="chapter" hidden>
 <div class="scene"><img src="art/places/workshop.webp" alt="A brass worker studies a drawing at a sunlit workshop desk."></div>
 <div class="leaf"><a class="back" href="#contents"><i class="arrow"></i> Contents</a>
-<h1><small></small> <span></span></h1>
+<h1><small>Chapter 1</small> <span>A machine that predicts</span></h1>
 <img alt="" class="spread-icon" src="art/characters/robot.webp">
 <a class="go" href="#lesson">Read chapter <i class="arrow"></i></a>
 </div>

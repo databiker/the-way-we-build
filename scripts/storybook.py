@@ -203,6 +203,10 @@ def render(out, *, preview=False):
         opening = "lesson" if i == 1 else f"lesson-{i}"
         spread = "chapter" if i == 1 else f"chapter-{i}"
         label = escape(number) + (" · Preview" if preview else "")
+        if i > 1:
+            articles.append(
+                f'<noscript><span id="{spread}"></span><span id="{opening}"></span></noscript>'
+            )
         articles.append(
             f'<article data-number="{label}" data-title="{escape(title)}" '
             f'data-spread="{spread}" data-opening="{opening}">{body}</article>'
