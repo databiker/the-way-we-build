@@ -96,19 +96,11 @@ def decorate_reading_pages(article, chapter, out):
     if not ids or len(ids) != len(set(ids)) or set(ids) != set(pages):
         raise ValueError("Each reading page needs exactly one design entry")
 
-    def asset(name):
-        if not re.fullmatch(
-            r"(objects|characters|places|backgrounds)/[a-z0-9-]+", name
-        ):
-            raise ValueError("Invalid reading artwork: " + name)
-        dest = out / "art/reading" / (name + ".webp")
-        if not dest.exists():
-            export(ROOT / "design" / (name + ".png"), dest, (1280, 800), 91, trim=True)
-        return dest.relative_to(out).as_posix()
-
+    owl = "art/reading/characters/owl-speaking.webp"
+    owl_width, owl_height = export(
+        ROOT / "design/characters/owl-speaking.png", out / owl, (1440, 800), 94, trim=True
+    )
     seen = set()
-    owl = asset("characters/owl-shelf-curious")
-    scroll = asset("objects/takeaway-scroll")
     result = [parts[0]]
     for i in range(1, len(parts), 3):
         heading, key, body = parts[i : i + 3]
@@ -134,11 +126,10 @@ def decorate_reading_pages(article, chapter, out):
             'loading="lazy"></figure>'
         )
         closing = (
-            f'<aside class="page-takeaway" aria-label="Takeaway">'
-            f'<img class="takeaway-owl" src="{owl}" alt="" loading="lazy">'
-            f'<div class="takeaway-copy"><div class="takeaway-label" '
-            f'style="--scroll-art:url({scroll})">Takeaway</div>'
-            f"<p>{escape(takeaway)}</p></div></aside>"
+            '<aside class="page-takeaway" aria-label="Takeaway from the owl">'
+            f'<img class="takeaway-owl" src="{owl}" width="{owl_width}" height="{owl_height}" '
+            'alt="" loading="lazy">'
+            f'<div class="takeaway-copy"><p>{escape(takeaway)}</p></div></aside>'
         )
         body = re.sub(r"<hr\s*/?>\s*$", "", body)
         result.extend([heading, figure, body, closing])

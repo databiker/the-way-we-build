@@ -220,12 +220,19 @@ main[data-page-turn] .page-leaf h3{font-size:clamp(1.6em,4vw,2.1em);line-height:
 main[data-page-turn] .reading-illustration{margin:0 0 1.7rem;border:1px solid #b68e51;border-radius:5px;outline:1px solid #dbc18c;outline-offset:4px;box-shadow:0 3px 9px #61341616}
 .reading-illustration img,.scene-zoom{display:block;width:100%;height:auto;border-radius:4px}
 .scene-zoom{background:none;padding:0;border:0;cursor:zoom-in}
-main[data-page-turn] .page-takeaway{display:grid;grid-template-columns:minmax(90px,155px) 1fr;align-items:center;gap:1rem;margin:2.6rem 0 .5rem;padding:1.15rem 1.4rem 1.25rem .65rem;border-block:3px double #bc9558;background:radial-gradient(ellipse at center,#fff6e0,#f2e1bc70);color:#29483d}
-main[data-page-turn] .takeaway-owl{display:block;width:100%;height:auto}
-main[data-page-turn] .takeaway-label{display:flex;align-items:center;justify-content:center;width:150px;height:39px;font-weight:bold;font-size:.91rem;letter-spacing:.04em;color:#70471d;background:var(--scroll-art) center/100% 100% no-repeat}
-main[data-page-turn] .takeaway-copy p{font-size:1.08em;line-height:1.48;margin:.45rem 0 0;font-weight:600}
+/* A live speech bubble sits behind the owl's raised wing. */
+.page-takeaway{position:relative;display:grid;grid-template-columns:100%;align-items:end;isolation:isolate;margin:2.25rem 0 0}
+.takeaway-owl,.takeaway-copy{grid-area:1/1}
+.takeaway-owl{width:100%;height:auto;display:block;pointer-events:none;z-index:1}
+.takeaway-copy{margin:0 6% 13.5% 31%;padding:1.24em 1.6em 1.24em 3.2em;font:bold italic clamp(1.2rem,2.7vw,1.46rem)/1.24 Georgia,'Liberation Serif',serif;text-align:center;color:#142d54;
+ background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='168' viewBox='0 0 460 168' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='ivory' r='.6'%3E%3Cstop stop-color='%23fffef7'/%3E%3Cstop offset='.74' stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23ffe7a9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M34 94Q29 13 119 7Q247 -2 372 7Q458 13 457 82Q456 156 368 161Q245 168 122 161Q55 157 38 115Q19 112 3 115Q23 105 34 94Z' fill='url(%23ivory)' stroke='%23804b1f' stroke-width='2.1' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath fill='%23e8a030' d='M47 99Q57 79 62 85Q66 89 47 99 M48 104Q68 95 68 102Q68 107 48 104 M48 109Q68 111 63 117Q59 121 48 109'/%3E%3C/svg%3E")}
+main[data-page-turn] .takeaway-copy p{margin:0;text-wrap:balance;font:inherit;color:inherit}
 main[data-page-turn] .page-takeaway p:first-of-type:first-letter{float:none;font:inherit;color:inherit;text-shadow:none;padding:0}
-@media(max-width:500px){main[data-page-turn] .reading-illustration{margin-bottom:1.4rem}main[data-page-turn] .page-takeaway{grid-template-columns:1fr;padding:1rem;gap:.3rem;text-align:center;margin-top:2rem}main[data-page-turn] .takeaway-owl{width:100px;margin:auto}main[data-page-turn] .takeaway-label{margin:auto}main[data-page-turn] .takeaway-copy p{font-size:1em}}
+@media(max-width:500px){main[data-page-turn] .reading-illustration{margin-bottom:1.4rem}}
+@media(max-width:660px){
+ .takeaway-copy{margin:0 0 30% 4%;padding:1.1em 1.25em 1.85em;font-size:clamp(1.12rem,4.8vw,1.32rem);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='350' height='160' viewBox='0 0 350 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='ivory' r='.6'%3E%3Cstop stop-color='%23fffef7'/%3E%3Cstop offset='.74' stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23ffe7a9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M117 133Q2 132 3 68Q4 8 79 6Q175 0 274 6Q348 11 347 68Q346 132 267 134Q184 138 151 134Q128 153 103 157Q114 146 117 133Z' fill='url(%23ivory)' stroke='%23804b1f' stroke-width='1.8' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+}
 main[data-page-turn] .page-leaf hr{border:0;border-top:1px solid #bc9558;margin:1.8em 0}
 main[data-page-turn] .page-leaf>p:last-child{margin-bottom:1.3em}
 main[data-page-turn] .page-turner{width:88%;max-width:720px;margin:1.5rem auto 2rem;padding:1.25rem 0;border-top:3px double #bc9558;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
