@@ -24,6 +24,15 @@ The MAI Code 2 sequence illustrates a documented configuration. We did not captu
 
 A reader of the first draft asked how to link the quotation to one particular read. We changed page 8 and the replay so that two records containing exactly the same heading give different verdicts when cited. The chapter proposes this as an application design. Copilot’s [event documentation](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/streaming-events#tool-execution-events) shows how its tool results correspond to requests. It does not imply that Copilot verifies citations for us.
 
+## Illustrated edition
+
+The [first reading copy](https://github.com/databiker/the-way-we-build/tree/b0d513703df88a2317e761c7098f165d0511d723/book/chapters/04-the-workshop) and [revised copy](https://github.com/databiker/the-way-we-build/tree/ac37b4aa7f309834830ea4ae779cb44c726f3171/book/chapters/04-the-workshop) use the shared book template. The ninth page holds the sources.
+
+- [Technical and editorial checks](reviews/text.md) distinguished tool descriptions from execution and qualified automatic model selection.
+- [Artwork review and original files](reviews/artwork.md) show why the press became a magnifying glass and where we added a return arrow.
+- [Reader and independent grader](reviews/reader.md) record the four distinctions, the follow-up on supplier roles and the focused reread of page 8. One model reader cannot establish how a person will understand the chapter.
+- [Acceptance](acceptance.json) binds the reviewed text, artwork, page design, replay, output and evidence. [Build and test the reader](../../../site/README.md#check-before-delivery) to inspect the pages together.
+
 ## Research index
 
 [What is a harness? (#396)](synthesis/396-the-workshop.md) **A tool can read the wrong README successfully.** Check the path and result before crediting the model with a better answer.
