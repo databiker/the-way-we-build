@@ -12,9 +12,11 @@ The author trusts the reader's curiosity and the inherent interest of the materi
 
 Imagine a colleague who uses AI every day and came to engineering through analysis. They know what it means to depend on a system. They want to understand how it works well enough to make decisions about their own work.
 
-Read both references before drafting.
+Read all three references before drafting.
 
 [Chapter 2 · Understanding context](chapter-2.md) starts with what happens when you send a message. Notice how the explanation develops from that familiar action to the decisions an engineer makes about what the model sees. The experiment gives the reader a way to check where information was lost.
+
+[Chapter 3 · A machine that can act](chapter-3.md) moves from explaining code to changing it. Notice how the tool definition, the request and the loop each answer a question raised by the preceding passage. The experiment separates what the program did from what a model might decide.
 
 [Chapter 5 · What changes when you change the settings?](chapter-5.md) begins with the model picker. Notice how quickly the opening gets to the reader’s question. The section on reasoning effort gives a familiar operation a second meaning by asking whether a function can safely be removed. The notebook migration comes much later, when the reader has a reason to compare configurations. A clear explanation can stand on its own.
 
@@ -22,8 +24,8 @@ Let the subject determine the shape of the chapter. Give an idea as much room as
 
 ## The writing brief
 
-Give the writer the book’s purpose, the reader’s question, the evidence and its limits, and these literary references. Leave the opening, sequence, examples, pacing and ending to the writer. The two chapters share a voice. Each takes its own shape.
+Give the writer the book’s purpose, the reader’s question, the evidence and its limits, and these literary references. Leave the opening, sequence, examples, pacing and ending to the writer. The three chapters share a voice. Each takes its own shape.
 
 After drafting, check the technical claims against the research. Read for voice separately. Where the prose feels labored, ask what the reader is trying to understand and whether the sentence helps. Keep the author’s natural variations in rhythm and emphasis.
 
-Both references are editorial drafts. Verify technical claims and product details before publication. The published chapters remain separate.
+All three references are editorial drafts. Verify technical claims and product details before publication. The published chapters remain separate.
