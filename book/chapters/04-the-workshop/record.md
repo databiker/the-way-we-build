@@ -1,5 +1,29 @@
 # Chapter 4 · The workshop
 
+[Read the chapter](README.md) · [Original question #396](https://github.com/databiker/the-way-we-build/issues/396)
+
+> Is the harness a layer between me and the model? Is GitHub a coding agent provider? Where do instructions and the power to act come from?
+
+## Repeat the two reads
+
+From a checkout of this branch, with Python 3.10 or later and the standard Unix `head` program, run the following command from the project root.
+
+```sh
+python3 book/chapters/04-the-workshop/replay.py
+```
+
+Compare [the program](replay.py) with [the recorded output](results.txt). It runs without a model, credentials or a network. It calls the same program with the same relative name from two directories, then supplies the absolute path to the root file from each. Both relative reads succeeded and the headings differed. Both absolute reads retrieved the book heading.
+
+The replay also checks eight combinations of source, success and proposed first line. Three meet the rule. Five remain unverified, including a duplicate title in a temporary file, a failed read and no read at all. A match in this exercise is an exact, nonempty line after removal of the line ending. This assumes fixed, trusted local files and one read per attempt. It cannot establish which evidence caused a model to answer. A system handling concurrent changes needs to bind the read and the accepted text to the same version.
+
+## From research to the reader
+
+We used the [existing investigation](https://github.com/databiker/the-way-we-build/pull/681) and the [shell check](research/445-execution-environment.md) at [7e61a13](https://github.com/databiker/the-way-we-build/tree/7e61a136dad369d6884774f349de34742f605ab7). Chapter 3 already traces an action. Here we ask which decisions the user, product and organization can change. Two successful reads isolate the starting directory, and a third file with the same heading demonstrates why checking the answer can miss a source error.
+
+The MAI Code 2 sequence illustrates a documented configuration. We did not capture that session or run a model comparison for the chapter. The earlier research audits below used another model and answered a different question. The chapter ends where a project has to name its authoritative copy, leading to the proposed chapter on knowledge.
+
+## Research index
+
 [What is a harness? (#396)](synthesis/396-the-workshop.md) **A tool can read the wrong README successfully.** Check the path and result before crediting the model with a better answer.
 
 These reviews link to one note for each of the 23 related questions in the [proposed issue map (#672)](https://github.com/databiker/the-way-we-build/pull/672).

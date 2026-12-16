@@ -5,6 +5,8 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -74,7 +76,16 @@ class StorybookTest(unittest.TestCase):
         )
         self.assertIn("A machine that can act", self.page)
         self.assertIn('href="#chapter-3"', self.page)
-        self.assertIn('href="#lesson-3" id="latest">Read Chapter 3', self.page)
+        self.assertIn('href="#lesson-3"', self.page)
+        self.assertIn("The workshop", self.page)
+        self.assertIn('href="#chapter-4"', self.page)
+        self.assertIn('href="#lesson-4" id="latest">Read Chapter 4', self.page)
+        for name in ("record.md#repeat-the-two-reads", "replay.py", "results.txt"):
+            self.assertIn(
+                f"blob/main/book/chapters/04-the-workshop/{name}", self.articles[3]
+            )
+        self.assertIn('href="#lesson-3"', self.articles[3])
+        self.assertNotIn("../03-a-machine-that-can-act/README.md", self.articles[3])
         self.assertIn(
             "blob/main/book/chapters/03-a-machine-that-can-act/record.md", self.page
         )
@@ -85,7 +96,7 @@ class StorybookTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_pages_and_figures(self):
-        self.assertEqual([len(p) for p in self.designs], [9, 11, 9])
+        self.assertEqual([len(p) for p in self.designs], [9, 11, 9, 9])
         self.assertEqual(len(self.articles), len(self.designs))
         for i, (article, pages) in enumerate(zip(self.articles, self.designs), 1):
             keys = list(pages)
@@ -99,6 +110,7 @@ class StorybookTest(unittest.TestCase):
             [f"plates/{name}.webp" for name in (
                 "generation", "probability", "system", "two-calls", "missing-middle", "timing",
                 "file-request", "agent-loop", "next-move",
+                "workshop-trip", "two-folders", "quote-check",
             )],
         )
 
@@ -283,8 +295,19 @@ class StorybookTest(unittest.TestCase):
                     storybook.render(out)
                 self.assertFalse(out.exists())
 
-    def test_chapter_three_requires_full_acceptance(self):
-        chapter = storybook.ACTION
+    def test_workshop_replay_matches_the_published_result(self):
+        chapter = storybook.WORKBENCH
+        output = subprocess.check_output(
+            [sys.executable, str(chapter / "replay.py")], cwd=self.out
+        )
+        self.assertEqual(output, (chapter / "results.txt").read_bytes())
+
+    def test_chapters_with_saved_results_require_full_acceptance(self):
+        for chapter in (storybook.ACTION, storybook.WORKBENCH):
+            with self.subTest(chapter=chapter.name):
+                self.check_full_acceptance(chapter)
+
+    def check_full_acceptance(self, chapter):
         for section, key, reason in (
             ("artifacts", "results.txt", "artifact set differs"),
             ("evidence", "reviews/reader.md", "evidence missing"),

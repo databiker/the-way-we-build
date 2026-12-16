@@ -1,0 +1,21 @@
+head -n 1 README.md
+  from . (exit 0)
+    README.md -> # The Way We Build
+  from book/chapters/03-a-machine-that-can-act (exit 0)
+    book/chapters/03-a-machine-that-can-act/README.md -> # Chapter 3 · A machine that can act
+
+head -n 1 <absolute path to the root README.md>
+  from . (exit 0)
+    README.md -> # The Way We Build
+  from book/chapters/03-a-machine-that-can-act (exit 0)
+    README.md -> # The Way We Build
+
+Required evidence: a successful read of the root README and an exact quote
+  root, exact quote -> verified
+  chapter, exact quote -> unverified
+  absolute path from root -> verified
+  absolute path from chapter -> verified
+  right file, wrong quote -> unverified
+  different file, same title -> unverified
+  failed read, correct title -> unverified
+  no read, correct title -> unverified

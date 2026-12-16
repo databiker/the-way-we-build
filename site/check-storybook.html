@@ -33,7 +33,7 @@ frame.onload = async () => {
       }
       check(doc.querySelector('main[data-page-turn]'), 'page-turn reader');
       const articles=[...doc.querySelectorAll('article')];
-      check(articles.length===3,'three chapters');
+      check(articles.length===4,'four chapters');
       check(doc.querySelectorAll('.chapter-list a').length===articles.length,'one contents link per chapter');
       const scenes=new Set();
       const next=doc.querySelector('.next-page'), prev=doc.querySelector('.previous-page');
@@ -41,7 +41,8 @@ frame.onload = async () => {
       const data=[
         [9, new Map([[3,'generation'],[5,'probability'],[6,'system']])],
         [11, new Map([[3,'two-calls'],[4,'missing-middle'],[8,'timing']])],
-        [9, new Map([[3,'file-request'],[4,'agent-loop'],[6,'next-move']])]
+        [9, new Map([[3,'file-request'],[4,'agent-loop'],[6,'next-move']])],
+        [9, new Map([[3,'workshop-trip'],[5,'two-folders'],[8,'quote-check']])]
       ];
       for(const [index,article] of articles.entries()){
         const [total,diagrams]=data[index];
@@ -128,12 +129,16 @@ frame.onload = async () => {
         doc.querySelector('#resume').click();await paint();check(count()==='3 / '+total,'resume from cover');
         win.location.hash=article.dataset.opening;await paint();
         check(count()==='1 / '+total,'direct chapter link');
+        if(index===3){
+          article.querySelector('a[href="#lesson-3"]').click();await paint();
+          check(!articles[2].hidden && count()==='1 / 9','Chapter 4 links back to Chapter 3');
+        }
         if(index===2){
           article.querySelector('a[href="#lesson-2"]').click();await paint();
           check(!articles[1].hidden && count()==='1 / 11','Chapter 3 links back to Chapter 2');
         }
       }
-      lines.push(width+' px passed · 29 pages, three chapters, contents, turns, menu, resume and zoom');
+      lines.push(width+' px passed · 38 pages, four chapters, contents, turns, menu, resume and zoom');
       result.textContent=lines.join('\n');
     }
     result.textContent += '\nAll widths passed.';

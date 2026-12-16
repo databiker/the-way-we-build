@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1740" width="1000" height="1740">
+<title>One local read with a cloud model</title>
+<desc>Follow the brass line down. Copilot CLI sends the request to MAI Code 2 on Azure. The CLI checks policy and calls a local file reader. After a successful read, the CLI sends the result to the model for the answer.</desc>
+<defs><linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#b47722"/><stop offset=".21" stop-color="#ffe4a0"/><stop offset=".45" stop-color="#bc761b"/><stop offset=".82" stop-color="#ffe294"/><stop offset="1" stop-color="#854106"/></linearGradient><radialGradient id="ink" cx="30%" cy="20%" r="78%"><stop stop-color="#325577"/><stop offset=".85" stop-color="#142f4d"/><stop offset="1" stop-color="#0b2239"/></radialGradient></defs>
+<defs>
+<linearGradient id="vpipe" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="hpipe" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="tablet" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#36506b"/><stop offset="14%" stop-color="#203f5f"/><stop offset="52%" stop-color="#112d50"/><stop offset="84%" stop-color="#102237"/><stop offset="99%" stop-color="#254469"/></linearGradient>
+<linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#9d510e"/><stop offset="7%" stop-color="#fff1ab"/><stop offset="15%" stop-color="#d69424"/><stop offset="48%" stop-color="#955410"/><stop offset="74%" stop-color="#ecac36"/><stop offset="86%" stop-color="#ffea8e"/><stop offset="100%" stop-color="#9d540b"/></linearGradient>
+<radialGradient id="screw" cx="34%" cy="22%" r="75%"><stop stop-color="#fffad1"/><stop offset=".3" stop-color="#ffc939"/><stop offset=".8" stop-color="#ba620c"/><stop offset="1" stop-color="#85400f"/></radialGradient></defs>
+
+<g font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle" fill="#142f50">
+<g id="one-read" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="21"><path id="one-read-line" d="M123 127V1612"/></g>
+<use xlink:href="#one-read-line" stroke="#9a4a0a" stroke-width="18" transform="translate(0 0)"/>
+<use xlink:href="#one-read-line" stroke="#d88416" stroke-width="15" transform="translate(0 0)"/>
+<use xlink:href="#one-read-line" stroke="#fbb432" stroke-width="11" transform="translate(0 0)"/>
+<use xlink:href="#one-read-line" stroke="#ffe484" stroke-width="6" transform="translate(-3 -3)"/>
+<use xlink:href="#one-read-line" stroke="#fffaac" stroke-width="2" transform="translate(-3 -3)"/>
+<use xlink:href="#one-read-line" stroke="#a75b0f" stroke-width="2" transform="translate(5.5 5.5)"/>
+</g>
+<g transform="translate(123 147) scale(1.0909)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64" y="-64" width="128" height="128" xlink:href="../../../design/objects/apron.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<g transform="translate(260 17)"><rect width="410" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="398" height="64" rx="10" fill="url(#tablet)" stroke="#7f4906"/><rect x="9" y="9" width="392" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(387 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="205" y="50" font-size="39" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Your computer</text>
+</g>
+<text x="261" y="148" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">You ask Copilot CLI for the heading.</text>
+<text x="261" y="205" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">The CLI sends your question, rules</text>
+<text x="261" y="256" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">and descriptions of available tools.</text>
+<g transform="translate(123 294) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(123 440) scale(1.0909)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64" y="-64" width="128" height="128" xlink:href="../../../design/objects/model.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<g transform="translate(260 310)"><rect width="410" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="398" height="64" rx="10" fill="url(#tablet)" stroke="#7f4906"/><rect x="9" y="9" width="392" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(387 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="205" y="50" font-size="39" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Azure AI Foundry</text>
+</g>
+<text x="261" y="441" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">Microsoft’s MAI Code 2 replies.</text>
+<text x="261" y="498" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">It asks to use the view tool to read</text>
+<text x="261" y="549" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">the top-level README.md.</text>
+<g transform="translate(123 587) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(123 733) scale(1.0909)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64" y="-64" width="128" height="128" xlink:href="../../../design/objects/apron.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<g transform="translate(260 603)"><rect width="410" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="398" height="64" rx="10" fill="url(#tablet)" stroke="#7f4906"/><rect x="9" y="9" width="392" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(387 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="205" y="50" font-size="39" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Your computer</text>
+</g>
+<text x="261" y="734" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">The CLI checks permission.</text>
+<text x="261" y="791" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">Your organization’s rules allow this read.</text>
+<text x="261" y="842" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">The local tool returns the file’s text.</text>
+<g transform="translate(123 880) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(123 1026) scale(1.0909)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-66" y="-66" width="132" height="132" xlink:href="../../../design/objects/passage.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<g transform="translate(260 896)"><rect width="410" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="398" height="64" rx="10" fill="url(#tablet)" stroke="#7f4906"/><rect x="9" y="9" width="392" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(387 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="205" y="50" font-size="39" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Your computer</text>
+</g>
+<text x="261" y="1027" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">The CLI calls the model again.</text>
+<text x="261" y="1084" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">This time it includes the result with</text>
+<text x="261" y="1135" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">the earlier exchange.</text>
+<g transform="translate(123 1173) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(123 1319) scale(1.0909)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64" y="-64" width="128" height="128" xlink:href="../../../design/objects/model.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<g transform="translate(260 1189)"><rect width="410" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="398" height="64" rx="10" fill="url(#tablet)" stroke="#7f4906"/><rect x="9" y="9" width="392" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(387 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="205" y="50" font-size="39" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Azure AI Foundry</text>
+</g>
+<text x="261" y="1320" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">The model generates a reply.</text>
+<text x="261" y="1377" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">The service sends the model’s answer</text>
+<text x="261" y="1428" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">back to Copilot CLI.</text>
+<g transform="translate(123 1466) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(123 1612) scale(1.0909)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64" y="-64" width="128" height="128" xlink:href="../../../design/objects/notes.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<g transform="translate(260 1482)"><rect width="410" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="398" height="64" rx="10" fill="url(#tablet)" stroke="#7f4906"/><rect x="9" y="9" width="392" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(387 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="205" y="50" font-size="39" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Your computer</text>
+</g>
+<text x="261" y="1613" font-size="43" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">You see the answer in your terminal.</text>
+<text x="261" y="1670" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">The CLI displays the quoted heading.</text>
+<text x="261" y="1721" font-size="41" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal"># The Way We Build</text>
+</g>
+</svg>
