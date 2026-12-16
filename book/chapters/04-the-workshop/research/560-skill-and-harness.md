@@ -22,4 +22,6 @@ The [script](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ff
 
 ## What to verify
 
-Use [`copilot skill list --json`](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#managing-skills-non-interactively) to check which copy the CLI found and whether it is enabled. For a particular run, look separately for the skill invocation, the shell command, its working directory and the test runner’s record of tests executed. One question remains open after this standalone Bash check. If Copilot CLI ran the script in a real project, would it search the directory containing the tests?
+Use [`copilot skill list --json`](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#managing-skills-non-interactively) to check which copy the CLI found and whether it is enabled. For a particular run, look separately for the skill invocation, the shell command and its working directory.
+
+If Copilot CLI ran the script in a real project, would it search the directory containing the tests? At a Git repository root, the example’s target `.git` already exists, so the [script skips every matching file](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/find-polluter.sh#L41-L46). Choose a target and confirm it’s absent before the run. Check how many test files the script found and how many tests the runner executed.
