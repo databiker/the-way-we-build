@@ -26,8 +26,9 @@ def read_first(directory, name):
                 completed.stdout.removesuffix("\n"))
 
 
-def verified(expected, read, quote):
-    # A demonstration for fixed, trusted local files. One read per attempt.
+def verified(expected, records, cited_id, quote):
+    # Look up the cited read in the program’s own record of this run.
+    read = records.get(cited_id)
     return (read is not None and read.status == 0 and read.path == expected.resolve()
             and bool(read.line) and read.line == quote)
 
@@ -35,41 +36,44 @@ def verified(expected, read, quote):
 def main():
     print("head -n 1 README.md")
     title = TARGET.read_text(encoding="utf-8").splitlines()[0]
-    reads = []
+    reads = {}
     for fixed in (False, True):
         if fixed:
             print("\nhead -n 1 <absolute path to the root README.md>")
         for directory in (ROOT, CHAPTER):
             read = read_first(directory, TARGET if fixed else "README.md")
-            reads.append(read)
-            print(f"  from {directory.relative_to(ROOT)} (exit {read.status})")
+            number = len(reads) + 1
+            reads[number] = read
+            print(f"  read {number} from {directory.relative_to(ROOT)} (exit {read.status})")
             print(f"    {read.path.relative_to(ROOT)} -> {read.line}")
-    if any(r.status for r in reads) or reads[0].line == reads[1].line:
+    if any(r.status for r in reads.values()) or reads[1].line == reads[2].line:
         raise RuntimeError("The two original headings must be available and distinct")
 
     print("\nRequired evidence: a successful read of the root README and an exact quote")
     with TemporaryDirectory() as temporary:
         folder = Path(temporary)
-        missing = read_first(folder, "README.md")
+        reads[5] = read_first(folder, "README.md")
         (folder / "README.md").write_text(title + "\n", encoding="utf-8")
-        same_title = read_first(folder, "README.md")
-        if not missing.status or same_title.status or same_title.line != title:
+        reads[6] = read_first(folder, "README.md")
+        if not reads[5].status or reads[6].status or reads[6].line != title:
             raise RuntimeError("The missing-file and duplicate-title controls failed")
+        print("  read 5 -> missing temporary README.md")
+        print(f"  read 6 -> separate temporary README.md -> {reads[6].line}")
         cases = [
-            ("root, exact quote", reads[0], title, True),
-            ("chapter, exact quote", reads[1], reads[1].line, False),
-            ("absolute path from root", reads[2], title, True),
-            ("absolute path from chapter", reads[3], title, True),
-            ("right file, wrong quote", reads[0], reads[1].line, False),
-            ("different file, same title", same_title, title, False),
-            ("failed read, correct title", missing, title, False),
-            ("no read, correct title", None, title, False),
+            ("root, exact quote", 1, title, True),
+            ("chapter, exact quote", 2, reads[2].line, False),
+            ("absolute path from root", 3, title, True),
+            ("absolute path from chapter", 4, title, True),
+            ("right file, wrong quote", 1, reads[2].line, False),
+            ("different file, same title", 6, title, False),
+            ("failed read, correct title", 5, title, False),
+            ("no such read, correct title", 7, title, False),
         ]
-        for label, read, quote, expected in cases:
-            result = verified(TARGET, read, quote)
+        for label, cited_id, quote, expected in cases:
+            result = verified(TARGET, reads, cited_id, quote)
             if result != expected:
                 raise RuntimeError(f"Unexpected verdict for {label}")
-            print(f"  {label} -> {'verified' if result else 'unverified'}")
+            print(f"  cite {cited_id}, {label} -> {'verified' if result else 'unverified'}")
 
 
 if __name__ == "__main__":

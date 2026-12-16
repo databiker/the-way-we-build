@@ -145,15 +145,17 @@ Suppose instead we want an agent to find passages across the book that disagree 
 
 Where should we put that requirement?
 
-We could ask the model to be careful. We could also arrange for the program that accepts a quotation to check the evidence first.
+Give each read a number, like the tool call identifier in Chapter 3. Our program keeps the path, outcome and returned text together under that number. Ask the agent to supply both the quotation and the number.
+
+Now suppose two files contain the very same sentence. If the agent cites read 6, the program checks the record for read 6. It can reject the citation even if read 1 would have supported it.
 
 ![A proposed quotation needs a matching successful read from the intended source and an exact text match. A missing or failed read, a different source or a mismatch leaves the quote unverified.](quote-check.png)
 
 *In the replay we put the right title in a different file. Checking the words alone would have let it through.*
 
-For one first line, the check is small enough to run ourselves. We used a fixed copy of the book. We looked for a corresponding read, checked the path and the outcome, then compared the words. Even the correct title stayed unverified when the read failed.
+Try it with our book title. Read 1 opened the book’s README. Read 6 opened a temporary file with the very same heading. Our program accepted the title when we cited read 1 and withheld it when we cited read 6.
 
-For a changing book, we’d also identify the revision and the exact passage. We’d still need someone to judge whether the passages actually disagree.
+For a changing book, we’d also record the revision and the exact passage. The check tells us whether the cited source supports the quote. We’d still need someone to judge whether the passages disagree.
 
 **Put a check where the evidence is available and the decision can still be stopped.** If a publishing program can withhold an unverified quotation, that may be all we need to change. We can keep the agent we already have. If we need to stop the agent itself after a failed check, we need a way to interrupt its loop. That’s a reason to look for a place the product lets us insert our own code before we take on the job of writing a harness.
 

@@ -14,13 +14,15 @@ python3 book/chapters/04-the-workshop/replay.py
 
 Compare [the program](replay.py) with [the recorded output](results.txt). It runs without a model, credentials or a network. It calls the same program with the same relative name from two directories, then supplies the absolute path to the root file from each. Both relative reads succeeded and the headings differed. Both absolute reads retrieved the book heading.
 
-The replay also checks eight combinations of source, success and proposed first line. Three meet the rule. Five remain unverified, including a duplicate title in a temporary file, a failed read and no read at all. A match in this exercise is an exact, nonempty line after removal of the line ending. This assumes fixed, trusted local files and one read per attempt. It cannot establish which evidence caused a model to answer. A system handling concurrent changes needs to bind the read and the accepted text to the same version.
+The replay also checks eight combinations of source, success and proposed first line. Three meet the rule. Five remain unverified, including a duplicate title in a temporary file, a failed read and a reference to a nonexistent read. A match in this exercise is an exact, nonempty line after removal of the line ending. This assumes fixed, trusted local files. The program assigns numbers to six reads and checks the cited record, including a request for a nonexistent seventh read. It cannot establish which evidence caused a model to answer. A system handling concurrent changes needs to bind the read and the accepted text to the same version.
 
 ## From research to the reader
 
 We used the [existing investigation](https://github.com/databiker/the-way-we-build/pull/681) and the [shell check](research/445-execution-environment.md) at [7e61a13](https://github.com/databiker/the-way-we-build/tree/7e61a136dad369d6884774f349de34742f605ab7). Chapter 3 already traces an action. Here we ask which decisions the user, product and organization can change. Two successful reads isolate the starting directory, and a third file with the same heading demonstrates why checking the answer can miss a source error.
 
 The MAI Code 2 sequence illustrates a documented configuration. We did not capture that session or run a model comparison for the chapter. The earlier research audits below used another model and answered a different question. The chapter ends where a project has to name its authoritative copy, leading to the proposed chapter on knowledge.
+
+A reader of the first draft asked how to link the quotation to one particular read. We changed page 8 and the replay so that two records containing exactly the same heading give different verdicts when cited. The chapter proposes this as an application design. Copilot’s [event documentation](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/streaming-events#tool-execution-events) shows how its tool results correspond to requests. It does not imply that Copilot verifies citations for us.
 
 ## Research index
 
