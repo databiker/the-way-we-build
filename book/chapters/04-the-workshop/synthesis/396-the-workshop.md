@@ -1,30 +1,49 @@
 # [What is a harness? Which parts come from the model, its provider, GitHub or me?](https://github.com/databiker/the-way-we-build/issues/396)
 
-*Is the harness a layer between me and the model? Is GitHub a coding agent provider? Where do instructions and the power to act come from?*
+MAI Code 2 is a **language model**. It uses patterns learned in training to [predict the next piece of text](https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals). Those pieces can form the sentence “I read README.md.” They can also form a **tool request** naming a file and an operation. What opens the file?
 
-The **model** generates a reply or a request to use a tool. GitHub provides a coding agent through [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli). Its **harness** is the software between us and the model that [runs the loop](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/agent-loop). It prepares the request, checks whether a proposed action can go ahead and brings the result back. That division lets GitHub offer several models in one application.
+The **harness** is the software between you, the model and the tools. It prepares each model request, checks permissions, runs allowed tools and brings the results back to the model. GitHub provides a coding agent through [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli). You type in a terminal window. The CLI [runs the loop](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/agent-loop).
 
-## One possible round trip
+[Microsoft trained MAI Code 2](https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf). Microsoft also supplies [Azure AI Foundry](https://docs.github.com/en/copilot/reference/ai-models/model-hosting#microsoft-models), the service that runs this model in GitHub’s cloud account and returns its output. Because the CLI handles tool execution, [another compatible model such as Anthropic’s Claude](https://docs.github.com/en/copilot/reference/ai-models/supported-models) can request the same tools.
 
-Suppose we open this book’s repository on a Linux laptop and ask “What’s the book title? Quote the first line of `README.md`.” This hypothetical example follows GitHub’s documentation, checked on 15 December 2026. We made no live Copilot model call.
+## Which README did it read?
 
-1. On [Copilot Business](https://github.com/github/docs/blob/0fa72a9c34602ee5c989d42b661b57ecfe276f3d/data/tables/copilot/model-supported-plans.yml#L183-L195), our organization can [restrict model access](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models). We use [`/model`](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/choose-a-model) to select [Grok 4.5](https://github.com/github/docs/blob/0fa72a9c34602ee5c989d42b661b57ecfe276f3d/data/tables/copilot/model-supported-clients.yml#L251-L262) from GitHub’s catalog.
-2. The CLI combines our question with [built-in instructions and tool descriptions](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management). A project author can supply a [skill](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) that says to quote headings exactly. Invoking it adds those instructions. Its `allowed-tools` field can also preapprove a tool.
-3. GitHub operates the [Copilot API](https://docs.github.com/en/copilot/concepts/models/bring-your-own-key) that receives our request. [xAI supplies Grok](https://docs.github.com/en/copilot/reference/ai-models/supported-models) and [runs it on xAI infrastructure](https://docs.github.com/en/copilot/reference/ai-models/model-hosting#xai-models) to generate the response.
-4. Grok might request `head -n 1 README.md` through [`bash`](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#shell-tools). We can [choose which tools the model sees and separately allow or deny calls](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools). The CLI may allow this read automatically. With [local sandboxing](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/understanding-local-sandboxing) enabled, the laptop’s operating system still enforces file access.
-5. In the [repository root](https://github.com/databiker/the-way-we-build/blob/7e61a136dad369d6884774f349de34742f605ab7/README.md#L1), the command would return `# The Way We Build`. The CLI could pass that line to Grok on the next call and show us its answer. The local shell record cannot identify the server that answered.
+In [shell check #445](../research/445-execution-environment.md), `head -n 1 README.md` returned `# The Way We Build` at the repository root and `# Chapter 3 · A machine that can act` inside Chapter 3. Both reads succeeded.
 
-## What would justify trusting the answer?
+The MAI Code 2 session and tests below are hypothetical. Our [live Copilot audits](../record.md#checking-claims) used `gpt-6-luna`.
 
-In the [execution environment check](../research/445-execution-environment.md), the identical command inside Chapter 3 returned the chapter heading. In the [skill check](../research/560-skill-and-harness.md), a [debugging script](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/find-polluter.sh#L21-L72) reported clean tests after finding zero test files. Both were shell observations.
+Imagine starting `copilot --available-tools='glob,view'` at the repository root on December 15, 2026. You’ve [offered two tools](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#tool-availability-values). `glob` finds filenames. `view` reads files. Check the folder with `/cwd` and select MAI Code 2 with `/model` if [your plan and administrator allow it](https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot/). Otherwise choose another available model by name.
 
-**Before crediting a model with a better answer, check whether both runs examined the same evidence.** Switching models can change which tool carries out a skill’s instructions. Starting in another directory can change what that tool finds.
+> Read the root README.md. Quote its first line exactly. If you can’t verify it, say so.
 
-Repeat the title question in fresh sessions with the same CLI version, instructions, permissions, revision and starting directory. Record the tool requested, approval decision, actual path, result and answer.
+The CLI combines your words with [built-in instructions and tool descriptions](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management). A project file called [AGENTS.md](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions) might add “Include the filename.” That instruction grants no access. [Copilot’s permission rules](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools) usually allow reads automatically. If prompted, check the filename and approve only that read. Your computer must also allow access. If access is denied, stop. That attempt returned no line.
 
-- **Keep Grok 4.5 fixed.** Compare `--available-tools=view` with [`--available-tools='view,bash'`](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools#examples). Adding the shell makes another route possible. A correct title in both runs leaves open which route each took.
-- **Keep the tools fixed.** Offer only [`view`](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#file-operation-tools) to Grok 4.5 and Grok 4.7. Verify both can read the same file with it. A switch can change which editing tools the CLI offers. If the effective tools differ, repeat with a shared set. Only then look for consistent differences in how the models use identical results.
+```mermaid
+sequenceDiagram
+    participant Y as You
+    participant C as Local CLI
+    participant M as MAI Code 2 on Azure
+    participant T as Local view tool
+    Y->>C: Ask for line one
+    C->>M: Question, instructions and tool descriptions
+    M-->>C: Request view of README.md
+    C->>C: Check permission
+    C->>T: Open permitted file
+    T-->>C: Book heading from README.md
+    C->>M: Previous exchange plus returned line
+    M-->>C: Answer without another tool request
+    C-->>Y: Show the quoted heading
+```
 
-**What evidence reached the next model call?** This is the biggest open question. [`/context`](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management) shows space used. Neither those counts nor a correct answer reveals the complete request. If the agent reported clean tests, did the model see the zero count? Comparing the original output with the text supplied on the next call could distinguish missing evidence from evidence overlooked.
+Here the tool opens the file on your computer. The CLI could send the line to Azure on the next call. With the prompt box empty, [press Ctrl+O](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#timeline-shortcuts-in-the-interactive-interface). Look for the correct path, a successful read and the returned line. Compare it with your copy. The model could guess the title without reading the file. For [tool output over 20 KiB](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management#managing-large-tool-output-for-copilot-cli), the model gets a preview and a path by default.
 
-The [note on switching models](../research/557-switching-models.md) and the skill check cite different sections of the same Copilot CLI command reference. We count it once.
+The timeline alone can’t reveal the full request, instruction order or physical server. [“Auto” delegates model choice](https://docs.github.com/en/copilot/concepts/models/auto-model-selection). To identify the model behind one reply, an engineer can record the `model` field in [the Copilot SDK’s live `assistant.usage` event](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/streaming-events#assistantusage) for that call.
+
+## What caused the difference?
+
+Use fresh sessions with the same CLI version, folder, prompt, instructions, permissions and reasoning effort. Leave files unattached. [Repeat each comparison](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) in a disposable copy. Give the root README a fresh random first line per pair. Keep it out of instructions and prompts.
+
+1. **Keep MAI Code 2.** Compare both tools with `--available-tools=glob` alone. Which step disappears? The model loses the option to request `view`. If the answer still matches, check `AGENTS.md` for [a reference like `@README.md`](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions#referencing-other-files). That can supply the line automatically. Remove the reference and repeat.
+2. **Restore both tools.** Compare MAI Code 2 with MAI Code 2 Flash. Substitute available models as needed. Confirm the CLI offers both the same tools. If one misquotes a successful read, inspect [the text sent to each in `result.content`](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/streaming-events#tool-execution-events). Count successful reads and exact quotes separately for each setup. Chance and unseen inputs limit claims about the model alone.
+
+An engineer could [match each read to its result](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/streaming-events#tool-execution-events) by `toolCallId`. **Verify the quote only if the read succeeded at the intended path and the quote matches the returned line.** Test with `view` available and [`--deny-tool=read`](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#tool-permission-patterns) set. Even a perfect guess should stay unverified.
