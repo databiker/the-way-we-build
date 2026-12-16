@@ -14,16 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 CHAPTER = ROOT / "book/chapters/01-a-machine-that-predicts"
 CONTEXT = ROOT / "book/chapters/02-what-the-machine-sees"
 ACTION = ROOT / "book/chapters/03-a-machine-that-can-act"
-CHAPTERS = (CHAPTER, CONTEXT, ACTION)
+WORKBENCH = ROOT / "book/chapters/04-the-workshop"
+CHAPTERS = (CHAPTER, CONTEXT, ACTION, WORKBENCH)
 DIAGRAMS = {
     CHAPTER: ("generation", "probability", "system"),
     CONTEXT: ("two-calls", "missing-middle", "timing"),
     ACTION: ("file-request", "agent-loop", "next-move"),
+    WORKBENCH: ("workshop-trip", "two-folders", "quote-check"),
 }
 SPREAD_ICONS = {
     CHAPTER: "characters/robot",
     CONTEXT: "objects/cabinet",
     ACTION: "objects/apron",
+    WORKBENCH: "characters/operator-inspecting",
 }
 REPO = "https://github.com/databiker/the-way-we-build"
 WORKSHOP = ROOT / "design/places/workshop.png"
@@ -58,7 +61,7 @@ def verify_publication(chapter):
         artifacts.update(chapter / f"{name}.svg" for name in DIAGRAMS[chapter])
         artifacts.update((chapter / "scenes").glob("*.png"))
         artifacts.update((chapter / "page-design.json", chapter / "replay.py"))
-    if chapter == ACTION:
+    if chapter in (ACTION, WORKBENCH):
         artifacts.add(chapter / "results.txt")
     if set(receipt.get("artifacts", {})) != {
         p.relative_to(ROOT).as_posix() for p in artifacts
@@ -169,9 +172,9 @@ def chapter_html(chapter, out):
     record = chapter / "record.md"
     if not record.is_file():
         raise ValueError("Missing chapter record")
-    source = source.replace(
-        "](record.md", f"]({REPO}/blob/main/{record.relative_to(ROOT).as_posix()}"
-    )
+    for name in ("record.md", "replay.py", "results.txt"):
+        path = (chapter / name).relative_to(ROOT).as_posix()
+        source = source.replace(f"]({name}", f"]({REPO}/blob/main/{path}")
     for i, target in enumerate(CHAPTERS, 1):
         source = source.replace(f"](../{target.name}/README.md)", f"](#{opening_id(i)})")
 

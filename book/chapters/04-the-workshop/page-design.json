@@ -1,0 +1,59 @@
+{
+  "source_sha256": "d2d4f44d2719c1975415dda757e58a2340c059bd6e97fb6ad2dc3f03a38c1a97",
+  "pages": {
+    "chapter-4-the-workshop": {
+      "illustration": "scenes/01-two-titles.png",
+      "sha256": "58dd225f39ddca34a5f1f7065b5675ffe9ccb5ed1255f939a601eae3a818bd9e",
+      "alt": "The Worker compares two cards marked with the same gold flower. One shows a blue mountain, the other a red sailboat.",
+      "takeaway": "Two perfectly good headings. Which one belongs on the cover?"
+    },
+    "what-did-we-get-when-we-installed-copilot": {
+      "illustration": "scenes/02-the-parts.png",
+      "sha256": "0f8195792c516de5506ad28b526a41f83e587d6b60b500fd5eb121831daa5284",
+      "alt": "A leather apron lies beside a clockwork brain. The brain’s pins line up with an empty socket on the workbench.",
+      "takeaway": "Swap the brain. Do we need a new apron?"
+    },
+    "where-does-the-work-happen": {
+      "illustration": "scenes/03-the-crossing.png",
+      "sha256": "651a9a91b6ffe935d96f6a22785b7ac92f7d1c814b5bed222ff4666d0ad8d0d1",
+      "alt": "A brass tube carries a paper capsule from a green desk across a mountain valley to a clockwork brain in a distant workshop.",
+      "takeaway": "The file stayed here. Did the words?"
+    },
+    "who-gave-it-permission": {
+      "illustration": "scenes/04-the-key.png",
+      "sha256": "84a09bee8692915c0348675187070bd3781d5afaa080b6542b460f50adbb8c4c",
+      "alt": "The Worker holds up a drawing of a key beside a brass padlock on a drawer.",
+      "takeaway": "A splendid likeness. Will it turn the lock?"
+    },
+    "which-copy-did-it-open": {
+      "illustration": "scenes/05-the-two-drawers.png",
+      "sha256": "a26d928cba239d59d0639c92cefb14370dd7e7c8af9e451967456dfd0db3bc8f",
+      "alt": "Identical green folders sit in separate drawers. One holds the mountain and the other holds the sailboat. The owl looks down at the boat.",
+      "takeaway": "I did say the top drawer. I see now I might have mentioned the cabinet."
+    },
+    "could-it-quote-a-file-it-never-opened": {
+      "illustration": "scenes/06-the-enclosure.png",
+      "sha256": "c8ad23cddbf2d3d825166152b4bb06cb929d46bd0ab7ba3d026be7bbd5f89a45",
+      "alt": "The Worker pulls the mountain picture from an envelope. The cabinet behind it is still locked.",
+      "takeaway": "Before you go looking for a spare key, check the envelope."
+    },
+    "did-the-better-model-fix-it": {
+      "illustration": "scenes/07-the-swap.png",
+      "sha256": "fdbdf5ece23dd4a73d736586bae5b13ef0448171c23ee425c8d3a3acf4eca34d",
+      "alt": "The Operator holds a green clockwork brain over a socket. A cream brain lies beside it. The apron and tools remain on their hooks.",
+      "takeaway": "Shall we let the first one see the answer too?"
+    },
+    "what-would-we-change-for-the-next-hundred-jobs": {
+      "illustration": "scenes/08-the-check.png",
+      "sha256": "770c2aa7c6c165c42645300a4e5e33e52c544f2098b8b8c829e0cd8882b837d1",
+      "alt": "Through a magnifying glass, the Operator compares two paintings of a mountain lake. Only the one in the folder has a red sailboat.",
+      "takeaway": "I’d like to know what happened to the boat."
+    },
+    "sources-and-further-reading": {
+      "illustration": "scenes/09-the-archive.png",
+      "sha256": "de388534c3dbed1f37a6e82cc72fd434d51da1a5a8ba8f6947a849cc3bba6dce",
+      "alt": "The owl follows a ribbon from a loose painting of a sailboat to the matching illustration in a book.",
+      "takeaway": "You found the page. How did you know it was the right edition?"
+    }
+  }
+}

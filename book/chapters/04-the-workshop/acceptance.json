@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "disposition": "ACCEPT",
+  "artifacts": {
+    "book/chapters/04-the-workshop/README.md": "d2d4f44d2719c1975415dda757e58a2340c059bd6e97fb6ad2dc3f03a38c1a97",
+    "book/chapters/04-the-workshop/page-design.json": "d19c3136569cb5bbee1248cc2d9a03966066c637e44a82b71df461b56615852e",
+    "book/chapters/04-the-workshop/quote-check.png": "14986522c5cdf7b4d2e6f28b39875019867f30597dee4e2d684b83f872c802b3",
+    "book/chapters/04-the-workshop/quote-check.svg": "86c6349873728e35ad41feee75fe1e22e6feeb3ed4d4531b383a7726b1e9d7fa",
+    "book/chapters/04-the-workshop/replay.py": "41d31866953c19e329db62951c92d0222583a34cb53bb26b368eb862d19b02a6",
+    "book/chapters/04-the-workshop/results.txt": "ffddcc10450292d83453d6d085241ac7e6e8e5744b48091b510094e98bf04296",
+    "book/chapters/04-the-workshop/scenes/01-two-titles.png": "58dd225f39ddca34a5f1f7065b5675ffe9ccb5ed1255f939a601eae3a818bd9e",
+    "book/chapters/04-the-workshop/scenes/02-the-parts.png": "0f8195792c516de5506ad28b526a41f83e587d6b60b500fd5eb121831daa5284",
+    "book/chapters/04-the-workshop/scenes/03-the-crossing.png": "651a9a91b6ffe935d96f6a22785b7ac92f7d1c814b5bed222ff4666d0ad8d0d1",
+    "book/chapters/04-the-workshop/scenes/04-the-key.png": "84a09bee8692915c0348675187070bd3781d5afaa080b6542b460f50adbb8c4c",
+    "book/chapters/04-the-workshop/scenes/05-the-two-drawers.png": "a26d928cba239d59d0639c92cefb14370dd7e7c8af9e451967456dfd0db3bc8f",
+    "book/chapters/04-the-workshop/scenes/06-the-enclosure.png": "c8ad23cddbf2d3d825166152b4bb06cb929d46bd0ab7ba3d026be7bbd5f89a45",
+    "book/chapters/04-the-workshop/scenes/07-the-swap.png": "fdbdf5ece23dd4a73d736586bae5b13ef0448171c23ee425c8d3a3acf4eca34d",
+    "book/chapters/04-the-workshop/scenes/08-the-check.png": "770c2aa7c6c165c42645300a4e5e33e52c544f2098b8b8c829e0cd8882b837d1",
+    "book/chapters/04-the-workshop/scenes/09-the-archive.png": "de388534c3dbed1f37a6e82cc72fd434d51da1a5a8ba8f6947a849cc3bba6dce",
+    "book/chapters/04-the-workshop/two-folders.png": "48fda0c488b0fc0ed8b91a15b02cb81e3224c610ed39dcd156f434c1455db908",
+    "book/chapters/04-the-workshop/two-folders.svg": "c40cd58b3ca6e45605b2d90ce2c30bff0c4e6265cb60c9ee76aaf3aeb938bec0",
+    "book/chapters/04-the-workshop/workshop-trip.png": "001b22fb60388036774269426e1e4a5ee6c04e550e851504d2165ac08ec1af1b",
+    "book/chapters/04-the-workshop/workshop-trip.svg": "d7c0eba3c0c0be56ecc428aa602005b23dc15be93507d5f44a9cca4f41cb8e81",
+    "design/places/workshop.png": "82eea45a26d2b2b69c23ac5d187dafd996d9e5f0837dccba3210106040fa6879"
+  },
+  "evidence": {
+    "book/chapters/04-the-workshop/reviews/artwork.md": "4dab019d3cc1eb5eb91bd9f9b0c3c085e37c667fd3148861363b7c25761664aa",
+    "book/chapters/04-the-workshop/reviews/reader.md": "5bc9408e49607b94b0684cb0913371bdfc1eb59a4f0286a1a20795fad1e79145",
+    "book/chapters/04-the-workshop/reviews/text.md": "e6ed5b062cbe2ad27e21746d59efa667b7af20419bece304748aeaf42171d91b"
+  },
+  "checks": {
+    "technical": "ACCEPT",
+    "editorial": "ACCEPT",
+    "visual": "ACCEPT",
+    "reader_passed": 4,
+    "reader_total": 4
+  }
+}

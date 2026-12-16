@@ -1,8 +1,8 @@
 # The reading site
 
-[Open the book](https://databiker.github.io/the-way-we-build/) · [Chapter 1](../book/chapters/01-a-machine-that-predicts/) · [Chapter 2](../book/chapters/02-what-the-machine-sees/) · [Chapter 3](../book/chapters/03-a-machine-that-can-act/) · [Design language](../design/)
+[Open the book](https://databiker.github.io/the-way-we-build/) · [Chapter 1](../book/chapters/01-a-machine-that-predicts/) · [Chapter 2](../book/chapters/02-what-the-machine-sees/) · [Chapter 3](../book/chapters/03-a-machine-that-can-act/) · [Chapter 4](../book/chapters/04-the-workshop/) · [Design language](../design/)
 
-The [reader](storybook.html) builds one book with a cover and [contents](https://databiker.github.io/the-way-we-build/#contents). The first chapter keeps its original spread, opening and section links. Later chapters use numbered links. Chapter 3 opens at `#chapter-3` for the spread and `#lesson-3` for the first reading page. Its section IDs start with `chapter-3-`. The Pages menu follows the active chapter. The reader saves the last page and scroll position on this device when available.
+The [reader](storybook.html) builds one book with a cover and [contents](https://databiker.github.io/the-way-we-build/#contents). The first chapter keeps its original spread, opening and section links. Later chapters use numbered links. Chapter 4 opens at `#chapter-4` for the spread and `#lesson-4` for the first reading page. Its section IDs start with `chapter-4-`. The Pages menu follows the active chapter. The reader saves the last page and scroll position on this device when available.
 
 ## Build from the repository root
 
@@ -37,6 +37,11 @@ Open [the local reader](http://127.0.0.1:8000/). The [Pages workflow](../.github
 - Pages 3, 4 and 6 show [the file request](../book/chapters/03-a-machine-that-can-act/file-request.svg), [the agent loop](../book/chapters/03-a-machine-that-can-act/agent-loop.svg) and [the next move](../book/chapters/03-a-machine-that-can-act/next-move.svg). Export each diagram as described above.
 - Follow the [production record](../book/chapters/03-a-machine-that-can-act/record.md) to repeat the experiment. The [acceptance record](../book/chapters/03-a-machine-that-can-act/acceptance.json) covers the same inputs as Chapter 2 and binds the [saved output](../book/chapters/03-a-machine-that-can-act/results.txt) alongside the [replay](../book/chapters/03-a-machine-that-can-act/replay.py).
 
+## Edit the fourth chapter
+
+- [The workshop](../book/chapters/04-the-workshop/README.md) has [nine illustrated pages](../book/chapters/04-the-workshop/page-design.json). Pages 3, 5 and 8 show [the round trip](../book/chapters/04-the-workshop/workshop-trip.svg), [two folders](../book/chapters/04-the-workshop/two-folders.svg) and [the quotation check](../book/chapters/04-the-workshop/quote-check.svg). Use the same Inkscape export as Chapter 1.
+- The [replay](../book/chapters/04-the-workshop/replay.py) requires the standard `head` command. The tests compare its output with [results.txt](../book/chapters/04-the-workshop/results.txt). Review changes to the root and Chapter 3 headings against this experiment before updating the [acceptance record](../book/chapters/04-the-workshop/acceptance.json).
+
 ## Check before delivery
 
 Run the tests, then copy the browser checker into a **local** build only.
@@ -46,4 +51,4 @@ python3 -m unittest discover -s scripts
 cp site/check-storybook.html _site/
 ```
 
-With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all 29 pages in three chapters at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, chapter transitions, menu, focus, resume, illustration zoom and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.
+With the local server running, open [the browser checks](http://127.0.0.1:8000/check-storybook.html). They exercise all 38 pages in four chapters at 320, 390, 768 and 1440 px, including artwork, takeaways, page controls, chapter transitions, menu, focus, resume, illustration zoom and diagram zoom. Also try arrow keys, Escape and reloading a section link. Check for clipped focus rings, missing captions or horizontal scrolling. Check the missing-page link under the `/the-way-we-build/` Pages prefix.

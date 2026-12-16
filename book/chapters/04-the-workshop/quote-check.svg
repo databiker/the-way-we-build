@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1170" width="1000" height="1170">
+<title>When can we verify the first line?</title>
+<desc>In a fixed copy, follow the Yes path only for a successful read of the intended file with a nonempty matching first line. Any No leaves the quotation unverified.</desc>
+<defs><linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#b47722"/><stop offset=".21" stop-color="#ffe4a0"/><stop offset=".45" stop-color="#bc761b"/><stop offset=".82" stop-color="#ffe294"/><stop offset="1" stop-color="#854106"/></linearGradient><radialGradient id="ink" cx="30%" cy="20%" r="78%"><stop stop-color="#325577"/><stop offset=".85" stop-color="#142f4d"/><stop offset="1" stop-color="#0b2239"/></radialGradient></defs>
+<defs>
+<linearGradient id="vpipe" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="hpipe" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="tablet" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#36506b"/><stop offset="14%" stop-color="#203f5f"/><stop offset="52%" stop-color="#112d50"/><stop offset="84%" stop-color="#102237"/><stop offset="99%" stop-color="#254469"/></linearGradient>
+<linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#9d510e"/><stop offset="7%" stop-color="#fff1ab"/><stop offset="15%" stop-color="#d69424"/><stop offset="48%" stop-color="#955410"/><stop offset="74%" stop-color="#ecac36"/><stop offset="86%" stop-color="#ffea8e"/><stop offset="100%" stop-color="#9d540b"/></linearGradient>
+<radialGradient id="screw" cx="34%" cy="22%" r="75%"><stop stop-color="#fffad1"/><stop offset=".3" stop-color="#ffc939"/><stop offset=".8" stop-color="#ba620c"/><stop offset="1" stop-color="#85400f"/></radialGradient></defs>
+
+<g font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle" fill="#142f50">
+<g id="checks" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="21"><path id="checks-line" d="M115 134V1000Q115 1050 165 1050H337"/></g>
+<use xlink:href="#checks-line" stroke="#9a4a0a" stroke-width="18" transform="translate(0 0)"/>
+<use xlink:href="#checks-line" stroke="#d88416" stroke-width="15" transform="translate(0 0)"/>
+<use xlink:href="#checks-line" stroke="#fbb432" stroke-width="11" transform="translate(0 0)"/>
+<use xlink:href="#checks-line" stroke="#ffe484" stroke-width="6" transform="translate(-3 -3)"/>
+<use xlink:href="#checks-line" stroke="#fffaac" stroke-width="2" transform="translate(-3 -3)"/>
+<use xlink:href="#checks-line" stroke="#a75b0f" stroke-width="2" transform="translate(5.5 5.5)"/>
+</g>
+<g id="no-1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="21"><path id="no-1-line" d="M720 128H867"/></g>
+<use xlink:href="#no-1-line" stroke="#9a4a0a" stroke-width="18" transform="translate(0 0)"/>
+<use xlink:href="#no-1-line" stroke="#d88416" stroke-width="15" transform="translate(0 0)"/>
+<use xlink:href="#no-1-line" stroke="#fbb432" stroke-width="11" transform="translate(0 0)"/>
+<use xlink:href="#no-1-line" stroke="#ffe484" stroke-width="6" transform="translate(-3 -3)"/>
+<use xlink:href="#no-1-line" stroke="#fffaac" stroke-width="2" transform="translate(-3 -3)"/>
+<use xlink:href="#no-1-line" stroke="#a75b0f" stroke-width="2" transform="translate(5.5 5.5)"/>
+</g>
+<g id="no-2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="21"><path id="no-2-line" d="M720 473H867"/></g>
+<use xlink:href="#no-2-line" stroke="#9a4a0a" stroke-width="18" transform="translate(0 0)"/>
+<use xlink:href="#no-2-line" stroke="#d88416" stroke-width="15" transform="translate(0 0)"/>
+<use xlink:href="#no-2-line" stroke="#fbb432" stroke-width="11" transform="translate(0 0)"/>
+<use xlink:href="#no-2-line" stroke="#ffe484" stroke-width="6" transform="translate(-3 -3)"/>
+<use xlink:href="#no-2-line" stroke="#fffaac" stroke-width="2" transform="translate(-3 -3)"/>
+<use xlink:href="#no-2-line" stroke="#a75b0f" stroke-width="2" transform="translate(5.5 5.5)"/>
+</g>
+<g id="no-3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="21"><path id="no-3-line" d="M720 818H867"/></g>
+<use xlink:href="#no-3-line" stroke="#9a4a0a" stroke-width="18" transform="translate(0 0)"/>
+<use xlink:href="#no-3-line" stroke="#d88416" stroke-width="15" transform="translate(0 0)"/>
+<use xlink:href="#no-3-line" stroke="#fbb432" stroke-width="11" transform="translate(0 0)"/>
+<use xlink:href="#no-3-line" stroke="#ffe484" stroke-width="6" transform="translate(-3 -3)"/>
+<use xlink:href="#no-3-line" stroke="#fffaac" stroke-width="2" transform="translate(-3 -3)"/>
+<use xlink:href="#no-3-line" stroke="#a75b0f" stroke-width="2" transform="translate(5.5 5.5)"/>
+</g>
+<g id="unverified" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#5b2606" stroke-width="21"><path id="unverified-line" d="M867 128V1040"/></g>
+<use xlink:href="#unverified-line" stroke="#9a4a0a" stroke-width="18" transform="translate(0 0)"/>
+<use xlink:href="#unverified-line" stroke="#d88416" stroke-width="15" transform="translate(0 0)"/>
+<use xlink:href="#unverified-line" stroke="#fbb432" stroke-width="11" transform="translate(0 0)"/>
+<use xlink:href="#unverified-line" stroke="#ffe484" stroke-width="6" transform="translate(-3 -3)"/>
+<use xlink:href="#unverified-line" stroke="#fffaac" stroke-width="2" transform="translate(-3 -3)"/>
+<use xlink:href="#unverified-line" stroke="#a75b0f" stroke-width="2" transform="translate(5.5 5.5)"/>
+</g>
+<g transform="translate(867 128)"><circle r="14" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(784 128) rotate(-90) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="781" y="77" font-size="41" fill="#803914" text-anchor="middle" font-weight="700" font-style="normal">No</text>
+<g transform="translate(867 473)"><circle r="14" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(784 473) rotate(-90) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="781" y="422" font-size="41" fill="#803914" text-anchor="middle" font-weight="700" font-style="normal">No</text>
+<g transform="translate(867 818)"><circle r="14" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(784 818) rotate(-90) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="781" y="767" font-size="41" fill="#803914" text-anchor="middle" font-weight="700" font-style="normal">No</text>
+<g transform="translate(115 128) scale(1.0114)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64" y="-64" width="128" height="128" xlink:href="../../../design/objects/notes.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<text x="229" y="80" font-size="46" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">Did the read succeed?</text>
+<text x="229" y="148" font-size="42" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">Find the read that goes</text>
+<text x="229" y="202" font-size="42" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">with this quotation.</text>
+<g transform="translate(115 299) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="174" y="312" font-size="42" fill="#155543" text-anchor="start" font-weight="700" font-style="normal">Yes</text>
+<g transform="translate(115 473) scale(1.0114)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-64" y="-64" width="128" height="128" xlink:href="../../../design/objects/desk.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<text x="229" y="425" font-size="46" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">Was it the right file?</text>
+<text x="229" y="493" font-size="42" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">Compare the path with</text>
+<text x="229" y="547" font-size="42" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">the intended source.</text>
+<g transform="translate(115 644) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="174" y="657" font-size="42" fill="#155543" text-anchor="start" font-weight="700" font-style="normal">Yes</text>
+<g transform="translate(115 818) scale(1.0114)">
+<circle r="74" fill="#fdf2d7" stroke="#57370d" stroke-width="2"/>
+<image x="-88" y="-88" width="176" height="176" xlink:href="../../../design/objects/diagram-gear.png" preserveAspectRatio="xMidYMid meet"/>
+<image x="-66" y="-66" width="132" height="132" xlink:href="../../../design/objects/passage.png" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<text x="229" y="770" font-size="46" fill="#371f0d" text-anchor="start" font-weight="700" font-style="normal">Do the words match?</text>
+<text x="229" y="838" font-size="42" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">Check the quote against</text>
+<text x="229" y="892" font-size="42" fill="#142f50" text-anchor="start" font-weight="400" font-style="normal">the nonempty first line.</text>
+<g transform="translate(115 989) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<text x="174" y="1002" font-size="42" fill="#155543" text-anchor="start" font-weight="700" font-style="normal">Yes</text>
+<g transform="translate(867 967) rotate(0) scale(1.55)"><circle cx="0" cy="1" r="18" fill="url(#rim)" stroke="#653306" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="15" fill="url(#ink)" stroke="#653306" stroke-width="1.2"/>
+<path d="M-4 -9 H4 V-2 H10 L0 10 -10 -2 H-4Z" fill="#fff1bc" stroke="#f4be5d" stroke-width=".7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(225 1012)"><rect width="360" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="348" height="64" rx="10" fill="#134e40" stroke="#7f4906"/><rect x="9" y="9" width="342" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(337 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="180" y="53" font-size="48" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Verified</text>
+</g>
+<g transform="translate(643 1012)"><rect width="346" height="76" rx="14" fill="url(#rim)" stroke="#63320c" stroke-width="2"/><rect x="6" y="6" width="334" height="64" rx="10" fill="#6b301a" stroke="#7f4906"/><rect x="9" y="9" width="328" height="58" rx="7" fill="none" stroke="#ffdf87"/>
+<g transform="translate(23 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<g transform="translate(323 38)"><circle r="6" fill="url(#screw)" stroke="#63320c" stroke-width="1.2"/><path d="M-4 4L4 -4" stroke="#63320c" stroke-width="1.5"/></g>
+<text x="173" y="53" font-size="46" fill="#fff2c3" text-anchor="middle" font-weight="700" font-style="normal">Unverified</text>
+</g>
+<text x="500" y="1151" font-size="36" fill="#142f50" text-anchor="middle" font-weight="400" font-style="italic">All three checks must pass. Meaning still needs judgment.</text>
+</g>
+</svg>
