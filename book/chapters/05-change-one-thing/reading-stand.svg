@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 820" width="1000" height="820">
+<defs><linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#b47722"/><stop offset=".21" stop-color="#ffe4a0"/><stop offset=".45" stop-color="#bc761b"/><stop offset=".82" stop-color="#ffe294"/><stop offset="1" stop-color="#854106"/></linearGradient><radialGradient id="ink" cx="30%" cy="20%" r="78%"><stop stop-color="#325577"/><stop offset=".85" stop-color="#142f4d"/><stop offset="1" stop-color="#0b2239"/></radialGradient></defs>
+<defs>
+<linearGradient id="vpipe" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="hpipe" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7d3606"/><stop offset="7%" stop-color="#c9680a"/><stop offset="19%" stop-color="#fcb935"/><stop offset="24%" stop-color="#ffef95"/><stop offset="30%" stop-color="#fffbd0"/><stop offset="34%" stop-color="#fdd264"/><stop offset="47%" stop-color="#f3ab2e"/><stop offset="67%" stop-color="#cc670c"/><stop offset="81%" stop-color="#8b4006"/><stop offset="89%" stop-color="#e89826"/><stop offset="96%" stop-color="#ffdf7a"/><stop offset="100%" stop-color="#924704"/></linearGradient>
+<linearGradient id="tablet" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#36506b"/><stop offset="14%" stop-color="#203f5f"/><stop offset="52%" stop-color="#112d50"/><stop offset="84%" stop-color="#102237"/><stop offset="99%" stop-color="#254469"/></linearGradient>
+<linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#9d510e"/><stop offset="7%" stop-color="#fff1ab"/><stop offset="15%" stop-color="#d69424"/><stop offset="48%" stop-color="#955410"/><stop offset="74%" stop-color="#ecac36"/><stop offset="86%" stop-color="#ffea8e"/><stop offset="100%" stop-color="#9d540b"/></linearGradient>
+<radialGradient id="screw" cx="34%" cy="22%" r="75%"><stop stop-color="#fffad1"/><stop offset=".3" stop-color="#ffc939"/><stop offset=".8" stop-color="#ba620c"/><stop offset="1" stop-color="#85400f"/></radialGradient></defs>
+
+<g font-family="Liberation Serif" text-anchor="middle" fill="#142f50">
+<rect x="82.5" y="26.0" width="255" height="80" rx="20" fill="url(#tablet)" stroke="url(#rim)" stroke-width="9"/>
+<text x="210" y="82" font-size="48" font-weight="bold" fill="#ffedc0">Offered</text>
+<rect x="372.5" y="26.0" width="255" height="80" rx="20" fill="url(#tablet)" stroke="url(#rim)" stroke-width="9"/>
+<text x="500" y="82" font-size="48" font-weight="bold" fill="#ffedc0">Spaces</text>
+<rect x="667.5" y="26.0" width="255" height="80" rx="20" fill="url(#tablet)" stroke="url(#rim)" stroke-width="9"/>
+<text x="795" y="82" font-size="48" font-weight="bold" fill="#ffedc0">In view</text>
+<text x="210" y="219" font-size="47" font-weight="bold" fill="#142f50">Chapter</text>
+<image xlink:href="../../../design/objects/token.png" x="436.0" y="140.0" width="128" height="128"/>
+<text x="500" y="221" font-size="58" font-weight="bold" fill="#142f50">2</text>
+<rect x="611.5" y="142" width="180" height="124" rx="13" fill="#ffe1b0" stroke="#935a1c" stroke-width="4" stroke-dasharray="none"/><text x="701.5" y="218" font-size="42" font-weight="bold" fill="#142f50">Chapter</text>
+<rect x="798.5" y="142" width="180" height="124" rx="13" fill="none" stroke="#935a1c" stroke-width="4" stroke-dasharray="12"/><text x="888.5" y="218" font-size="42" font-weight="bold" fill="#142f50">Empty</text>
+<path d="M45 290h910" stroke="#b98b46" stroke-width="3" stroke-dasharray="7 9"/><text x="210" y="391" font-size="47" font-weight="bold" fill="#142f50">Chapter, book</text>
+<image xlink:href="../../../design/objects/token.png" x="436.0" y="312.0" width="128" height="128"/>
+<text x="500" y="393" font-size="58" font-weight="bold" fill="#142f50">1</text>
+<rect x="705.0" y="314" width="180" height="124" rx="13" fill="#ffe1b0" stroke="#935a1c" stroke-width="4" stroke-dasharray="none"/><text x="795.0" y="390" font-size="42" font-weight="bold" fill="#142f50">Chapter</text>
+<path d="M45 462h910" stroke="#b98b46" stroke-width="3" stroke-dasharray="7 9"/><text x="210" y="563" font-size="47" font-weight="bold" fill="#142f50">Chapter, book</text>
+<image xlink:href="../../../design/objects/token.png" x="436.0" y="484.0" width="128" height="128"/>
+<text x="500" y="565" font-size="58" font-weight="bold" fill="#142f50">2</text>
+<rect x="611.5" y="486" width="180" height="124" rx="13" fill="#ffe1b0" stroke="#935a1c" stroke-width="4" stroke-dasharray="none"/><text x="701.5" y="562" font-size="42" font-weight="bold" fill="#142f50">Chapter</text>
+<rect x="798.5" y="486" width="180" height="124" rx="13" fill="#c7e6d5" stroke="#935a1c" stroke-width="4" stroke-dasharray="none"/><text x="888.5" y="562" font-size="42" font-weight="bold" fill="#142f50">Book</text>
+<path d="M45 634h910" stroke="#b98b46" stroke-width="3" stroke-dasharray="7 9"/><text x="210" y="735" font-size="47" font-weight="bold" fill="#142f50">Book</text>
+<image xlink:href="../../../design/objects/token.png" x="436.0" y="656.0" width="128" height="128"/>
+<text x="500" y="737" font-size="58" font-weight="bold" fill="#142f50">1</text>
+<rect x="705.0" y="658" width="180" height="124" rx="13" fill="#c7e6d5" stroke="#935a1c" stroke-width="4" stroke-dasharray="none"/><text x="795.0" y="734" font-size="42" font-weight="bold" fill="#142f50">Book</text>
+</g></svg>

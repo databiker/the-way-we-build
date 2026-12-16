@@ -15,14 +15,17 @@ CHAPTER = ROOT / "book/chapters/01-a-machine-that-predicts"
 CONTEXT = ROOT / "book/chapters/02-what-the-machine-sees"
 ACTION = ROOT / "book/chapters/03-a-machine-that-can-act"
 WORKBENCH = ROOT / "book/chapters/04-the-workshop"
-CHAPTERS = (CHAPTER, CONTEXT, ACTION, WORKBENCH)
+CHANGE = ROOT / "book/chapters/05-change-one-thing"
+CHAPTERS = (CHAPTER, CONTEXT, ACTION, WORKBENCH, CHANGE)
 DIAGRAMS = {
+    CHANGE: ("reading-stand", "write-gates", "three-decisions"),
     CHAPTER: ("generation", "probability", "system"),
     CONTEXT: ("two-calls", "missing-middle", "timing"),
     ACTION: ("file-request", "agent-loop", "next-move"),
     WORKBENCH: ("workshop-trip", "two-folders", "quote-check"),
 }
 SPREAD_ICONS = {
+    CHANGE: "objects/model",
     CHAPTER: "characters/robot",
     CONTEXT: "objects/cabinet",
     ACTION: "objects/apron",
@@ -61,7 +64,7 @@ def verify_publication(chapter):
         artifacts.update(chapter / f"{name}.svg" for name in DIAGRAMS[chapter])
         artifacts.update((chapter / "scenes").glob("*.png"))
         artifacts.update((chapter / "page-design.json", chapter / "replay.py"))
-    if chapter in (ACTION, WORKBENCH):
+    if chapter in (ACTION, WORKBENCH, CHANGE):
         artifacts.add(chapter / "results.txt")
     if set(receipt.get("artifacts", {})) != {
         p.relative_to(ROOT).as_posix() for p in artifacts
