@@ -24,7 +24,7 @@ Three writers started fresh with the same questions, access to public sources an
 
 Two reviewers gave every draft full marks. The third flagged limited access to one suggested model.
 
-The scores show no convincing gain on this question. Fewer writing sessions broke the tie in favor of the solo draft. We replaced the example all three drew from the issue history with [the shell check in #445](research/445-execution-environment.md) and added a fallback model choice. The revision was unscored. We didn’t test what readers learned.
+The scores show no convincing gain on this question. Fewer writing sessions broke the tie in favor of the solo draft. We replaced the example shared by all three drafts with [the shell check in #445](research/445-execution-environment.md) and added a fallback model choice. The revision was unscored. We didn’t test what readers learned.
 
 ### Checking claims
 
