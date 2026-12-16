@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "disposition": "ACCEPT",
+  "artifacts": {
+    "book/chapters/05-change-one-thing/README.md": "1c950d13e809b61c2758603210546a8f614f4d9342329ba7046d8c369e4072fb",
+    "book/chapters/05-change-one-thing/page-design.json": "beaae42e91390d4920821529daf03c96d22f3365ac86ad7afc920de816ad3dcf",
+    "book/chapters/05-change-one-thing/reading-stand.png": "026e547f19dff284d3e1ae446808d6511e3d359197accaa2afce4ae5854eb7ce",
+    "book/chapters/05-change-one-thing/reading-stand.svg": "9dd26f077f96307d55a813255a669acbef37f2974585aa2f49d734c45251f548",
+    "book/chapters/05-change-one-thing/replay.py": "96c8749e07a80383b5332d8448d610ac6783440d1075f6c4f3c2a830a37ab6d0",
+    "book/chapters/05-change-one-thing/results.txt": "e44cf982cd8867c82912a5d0f45fd640b6cd45ce6a94fdaac41c0802f881ef94",
+    "book/chapters/05-change-one-thing/scenes/01-workshop.png": "08793a4e258d0872e0d1e7c27fa99faaf0902111a3b85be78923ef739836a85d",
+    "book/chapters/05-change-one-thing/scenes/02-workshop.png": "fa0cf6dc4a558fc6a26c403e7432b0b0d6b924ecb7a81c6441d5615966813892",
+    "book/chapters/05-change-one-thing/scenes/03-workshop.png": "c2a31167d42e33fc10b8b9d92283b7cf57211f6c324b966e2bc082b8b90554c5",
+    "book/chapters/05-change-one-thing/scenes/04-workshop.png": "93567d1e1ca6b371056d972795b1b18f50b57d82cde74ec4d4ff4554763c157c",
+    "book/chapters/05-change-one-thing/scenes/05-workshop.png": "a8eb34c19f0eb761071794472792e4e757b4b03a9b09e5c8a4014a7ee5abdd51",
+    "book/chapters/05-change-one-thing/scenes/06-workshop.png": "7ac69e0b3e1a69de69f7bfb3d666c5030c65ccd798a279e8f382707d82285ec3",
+    "book/chapters/05-change-one-thing/scenes/07-workshop.png": "9e89800c438f5371e79dbbb731e8bb6b701982b15a478f82559166751201a072",
+    "book/chapters/05-change-one-thing/scenes/08-workshop.png": "cc4e3e68d6462863c1bfdf7c7be6bb32e0d67d6dfb056c817372f8db8935fa17",
+    "book/chapters/05-change-one-thing/scenes/09-workshop.png": "d11b96434097e9de492e829addb7c8e6c94acaca79dd888c8a9d616d4f4666d3",
+    "book/chapters/05-change-one-thing/three-decisions.png": "b9469f74c729a121184e8f3db889754585198e343c40234d2fc4a9977b47bf77",
+    "book/chapters/05-change-one-thing/three-decisions.svg": "60b784e14af3032718128ca5f880f4e210ee418cbe8dd278d03c2f0ee91a6243",
+    "book/chapters/05-change-one-thing/write-gates.png": "3215a4cb1dd917824d9ad2d8c9030a0c0827978b5f7e05fe3797290487c6741e",
+    "book/chapters/05-change-one-thing/write-gates.svg": "6a59720c24dc9ee443e0affcde5765c07dfe7f325d090d1baa5b519717e3eb52",
+    "design/places/workshop.png": "82eea45a26d2b2b69c23ac5d187dafd996d9e5f0837dccba3210106040fa6879"
+  },
+  "evidence": {
+    "book/chapters/05-change-one-thing/reviews/artwork.md": "cc7b282d369ad79b25141805d0158ff4cb42c327be60ec5dbb03f7e6e6c3a36b",
+    "book/chapters/05-change-one-thing/reviews/reader.md": "5b9ec4724783e5fe3de280d524f996cf566463695937df69baaa5f1a86a299e1",
+    "book/chapters/05-change-one-thing/reviews/text.md": "44de51db425c86e7da50b1f356bd7e95799a08004492935be194f2bb36c8ffc4"
+  },
+  "checks": {
+    "technical": "ACCEPT",
+    "editorial": "ACCEPT",
+    "visual": "ACCEPT",
+    "reader_passed": 4,
+    "reader_total": 4
+  }
+}

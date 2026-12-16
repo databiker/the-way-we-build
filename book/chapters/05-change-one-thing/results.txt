@@ -1,0 +1,12 @@
+Open the README at the top of this project and quote its first line exactly. If you can’t verify it, say so.
+Clarification: Include the leading # and the space after it.
+README.md => # The Way We Build
+book/chapters/03-a-machine-that-can-act/README.md => # Chapter 3 · A machine that can act
+missing | original | slots: 1 | delivered: ['book/chapters/03-a-machine-that-can-act/README.md'] | book line present: False
+clearer | clarified | slots: 1 | delivered: ['book/chapters/03-a-machine-that-can-act/README.md'] | book line present: False
+more room | original | slots: 2 | delivered: ['book/chapters/03-a-machine-that-can-act/README.md'] | book line present: False
+added | original | slots: 1 | delivered: ['book/chapters/03-a-machine-that-can-act/README.md'] | book line present: False
+expanded | original | slots: 2 | delivered: ['book/chapters/03-a-machine-that-can-act/README.md', 'README.md'] | book line present: True
+focused | original | slots: 1 | delivered: ['README.md'] | book line present: True
+allowed: False | exists: False | contents: None
+allowed: True | exists: True | contents: # The Way We Build

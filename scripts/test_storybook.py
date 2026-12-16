@@ -79,7 +79,7 @@ class StorybookTest(unittest.TestCase):
         self.assertIn('href="#lesson-3"', self.page)
         self.assertIn("The workshop", self.page)
         self.assertIn('href="#chapter-4"', self.page)
-        self.assertIn('href="#lesson-4" id="latest">Read Chapter 4', self.page)
+        self.assertIn('href="#lesson-5" id="latest">Read Chapter 5', self.page)
         for name in ("record.md#repeat-the-two-reads", "replay.py", "results.txt"):
             self.assertIn(
                 f"blob/main/book/chapters/04-the-workshop/{name}", self.articles[3]
@@ -96,7 +96,7 @@ class StorybookTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_pages_and_figures(self):
-        self.assertEqual([len(p) for p in self.designs], [9, 11, 9, 9])
+        self.assertEqual([len(p) for p in self.designs], [9, 11, 9, 9, 9])
         self.assertEqual(len(self.articles), len(self.designs))
         for i, (article, pages) in enumerate(zip(self.articles, self.designs), 1):
             keys = list(pages)
@@ -111,6 +111,7 @@ class StorybookTest(unittest.TestCase):
                 "generation", "probability", "system", "two-calls", "missing-middle", "timing",
                 "file-request", "agent-loop", "next-move",
                 "workshop-trip", "two-folders", "quote-check",
+                "reading-stand", "write-gates", "three-decisions",
             )],
         )
 
@@ -295,6 +296,13 @@ class StorybookTest(unittest.TestCase):
                     storybook.render(out)
                 self.assertFalse(out.exists())
 
+    def test_change_one_thing_replay(self):
+        chapter = storybook.CHANGE
+        output = subprocess.check_output(
+            [sys.executable, str(chapter / "replay.py")], cwd=self.out
+        )
+        self.assertEqual(output, (chapter / "results.txt").read_bytes())
+
     def test_workshop_replay_matches_the_published_result(self):
         chapter = storybook.WORKBENCH
         output = subprocess.check_output(
@@ -303,7 +311,7 @@ class StorybookTest(unittest.TestCase):
         self.assertEqual(output, (chapter / "results.txt").read_bytes())
 
     def test_chapters_with_saved_results_require_full_acceptance(self):
-        for chapter in (storybook.ACTION, storybook.WORKBENCH):
+        for chapter in (storybook.ACTION, storybook.WORKBENCH, storybook.CHANGE):
             with self.subTest(chapter=chapter.name):
                 self.check_full_acceptance(chapter)
 

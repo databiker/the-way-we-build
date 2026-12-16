@@ -1,0 +1,59 @@
+{
+  "source_sha256": "1c950d13e809b61c2758603210546a8f614f4d9342329ba7046d8c369e4072fb",
+  "pages": {
+    "chapter-5-change-one-thing": {
+      "illustration": "scenes/01-workshop.png",
+      "sha256": "08793a4e258d0872e0d1e7c27fa99faaf0902111a3b85be78923ef739836a85d",
+      "alt": "The Worker pulls a lever while holding a mountain card. A sailboat card lies on the bench.",
+      "takeaway": "Did the lever do it? I’d like another go."
+    },
+    "what-did-we-actually-send": {
+      "illustration": "scenes/02-workshop.png",
+      "sha256": "fa0cf6dc4a558fc6a26c403e7432b0b0d6b924ecb7a81c6441d5615966813892",
+      "alt": "A lens enlarges the sailboat. The mountain stays in the drawer.",
+      "takeaway": "A splendid view of the wrong card."
+    },
+    "would-a-bigger-window-help": {
+      "illustration": "scenes/03-workshop.png",
+      "sha256": "c2a31167d42e33fc10b8b9d92283b7cf57211f6c324b966e2bc082b8b90554c5",
+      "alt": "A stand holds one sailboat card beside an empty space. The mountain card lies behind it.",
+      "takeaway": "Room for two. Who’s fetching the other one?"
+    },
+    "what-does-high-change": {
+      "illustration": "scenes/04-workshop.png",
+      "sha256": "93567d1e1ca6b371056d972795b1b18f50b57d82cde74ec4d4ff4554763c157c",
+      "alt": "An hourglass stands beside a clockwork brain under glass.",
+      "takeaway": "Whose choice did we change when we picked High?"
+    },
+    "what-would-make-us-switch": {
+      "illustration": "scenes/05-workshop.png",
+      "sha256": "a8eb34c19f0eb761071794472792e4e757b4b03a9b09e5c8a4014a7ee5abdd51",
+      "alt": "Two matching mountain cards lie beside a stopwatch and coins.",
+      "takeaway": "Same answer. What did each one cost us?"
+    },
+    "where-will-it-wait-for-me": {
+      "illustration": "scenes/06-workshop.png",
+      "sha256": "7ac69e0b3e1a69de69f7bfb3d666c5030c65ccd798a279e8f382707d82285ec3",
+      "alt": "The Worker holds a plan in front of a padlocked cabinet.",
+      "takeaway": "An excellent plan. Has anyone got the key?"
+    },
+    "why-do-i-keep-explaining-this": {
+      "illustration": "scenes/07-workshop.png",
+      "sha256": "9e89800c438f5371e79dbbb731e8bb6b701982b15a478f82559166751201a072",
+      "alt": "A brass hand draws a mountain card from the drawer marked with the same peaks.",
+      "takeaway": "Could we choose the drawer before anyone asks?"
+    },
+    "would-you-keep-the-same-check": {
+      "illustration": "scenes/08-workshop.png",
+      "sha256": "cc4e3e68d6462863c1bfdf7c7be6bb32e0d67d6dfb056c817372f8db8935fa17",
+      "alt": "A landscape includes the same red sailboat pictured alone on a second card.",
+      "takeaway": "Two views. Do they disagree?"
+    },
+    "sources-and-further-reading": {
+      "illustration": "scenes/09-workshop.png",
+      "sha256": "d11b96434097e9de492e829addb7c8e6c94acaca79dd888c8a9d616d4f4666d3",
+      "alt": "The owl studies an open book by lamplight at dusk.",
+      "takeaway": "Which parts could you check for yourself?"
+    }
+  }
+}
