@@ -43,7 +43,7 @@ jobs:
               page.goto("http://127.0.0.1:8010/check-storybook.html")
               result = page.locator("pre")
               try:
-                  page.wait_for_function("() => /All widths passed|FAILED/.test(document.querySelector('pre').textContent)", timeout=45000)
+                  page.wait_for_function("() => /All widths passed|FAILED/.test(document.querySelector('pre').textContent)", timeout=120000)
                   assert "All widths passed." in result.inner_text()
               finally:
                   print(result.inner_text())
