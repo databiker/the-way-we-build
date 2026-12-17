@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="557" viewBox="0 0 1000 557" role="img">
+<rect x="0" y="0" width="1000" height="557" fill="#fffaf0" rx="14"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1 L 10 6 L 1 11 Z" fill="#ad7733"/></marker></defs>
+<text x="40" y="46" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="32" font-weight="bold" text-anchor="start">Broader verification, more work</text>
+<text x="40" y="77" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="22" font-weight="normal" text-anchor="start">SWE-bench Pro: 283 bug fixes • modified vs original Superpowers</text>
+<text x="40" y="123" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="26" font-weight="bold" text-anchor="start">Changes in which tasks succeeded</text>
+<text x="40" y="172" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="25" font-weight="normal" text-anchor="start">Failed → passed</text>
+<rect x="310" y="149" width="360" height="31" rx="4" fill="#3d6859" stroke="none" stroke-width="1.5"/>
+<text x="681" y="173" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="27" font-weight="bold" text-anchor="start">60</text>
+<text x="40" y="234" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="25" font-weight="normal" text-anchor="start">Passed → failed</text>
+<rect x="310" y="211" width="168" height="31" rx="4" fill="#a3523f" stroke="none" stroke-width="1.5"/>
+<text x="489" y="235" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="27" font-weight="bold" text-anchor="start">28</text>
+<rect x="730" y="133" width="230" height="124" rx="8" fill="#e4eee2" stroke="#3d6859" stroke-width="1.5"/>
+<text x="845" y="168" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="24" font-weight="bold" text-anchor="middle">Net gain</text>
+<text x="845" y="210" fill="#3d6859" font-family="Liberation Serif, Georgia, serif" font-size="37" font-weight="bold" text-anchor="middle">+11.3 pp</text>
+<text x="845" y="237" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="20" font-weight="normal" text-anchor="middle">32 more tasks</text>
+<line x1="40" y1="286" x2="960" y2="286" stroke="#ad7733" stroke-width="2"/>
+<text x="40" y="327" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="26" font-weight="bold" text-anchor="start">Median tool calls per task</text>
+<text x="40" y="375" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="25" font-weight="normal" text-anchor="start">No library</text>
+<rect x="310" y="352" width="175.5" height="31" rx="4" fill="#88988f" stroke="none" stroke-width="1.5"/>
+<text x="496.5" y="376" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="27" font-weight="bold" text-anchor="start">39</text>
+<text x="40" y="432" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="25" font-weight="normal" text-anchor="start">Superpowers</text>
+<rect x="310" y="409" width="292.5" height="31" rx="4" fill="#b29a6d" stroke="none" stroke-width="1.5"/>
+<text x="613.5" y="433" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="27" font-weight="bold" text-anchor="start">65</text>
+<text x="40" y="489" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="25" font-weight="normal" text-anchor="start">Modified</text>
+<rect x="310" y="466" width="558.0" height="31" rx="4" fill="#ad7733" stroke="none" stroke-width="1.5"/>
+<text x="879.0" y="490" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="27" font-weight="bold" text-anchor="start">124</text>
+<text x="40" y="536" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="20" font-weight="normal" text-anchor="start">Source: §VII-B. Calls are not monetary or token costs.</text>
+</svg>
