@@ -10,6 +10,8 @@ An illustrated book about engineering dependable systems with probabilistic AI.
 - [Chapter 4 · The workshop](https://databiker.github.io/the-way-we-build/#lesson-4)
 - [Chapter 5 · Change one thing](https://databiker.github.io/the-way-we-build/#lesson-5)
 
+**[Research articles](book/articles/)** · Illustrated readings of emerging primary research.
+
 ## Why this book exists
 
 **How do we turn machines that predict into systems that produce work we can depend on?**

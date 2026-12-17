@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" role="img">
+<rect x="0" y="0" width="1040" height="520" fill="#fffaf0" rx="14"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1 L 10 6 L 1 11 Z" fill="#ad7733"/></marker></defs>
+<text x="40" y="48" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="32" font-weight="bold" text-anchor="start">Same model, same 500 issues</text>
+<text x="40" y="80" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="22" font-weight="normal" text-anchor="start">SWE-bench Verified • motivating study</text>
+<text x="305" y="122" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="24" font-weight="bold" text-anchor="start">Issues resolved</text>
+<text x="740" y="122" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="24" font-weight="bold" text-anchor="start">Median tool calls</text>
+<line x1="305.0" y1="147" x2="305.0" y2="439" stroke="#d2bc94" stroke-width="1"/>
+<text x="305.0" y="468" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="19" font-weight="normal" text-anchor="middle">0%</text>
+<line x1="466.0" y1="147" x2="466.0" y2="439" stroke="#d2bc94" stroke-width="1"/>
+<text x="466.0" y="468" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="19" font-weight="normal" text-anchor="middle">50%</text>
+<line x1="627.0" y1="147" x2="627.0" y2="439" stroke="#d2bc94" stroke-width="1"/>
+<text x="627.0" y="468" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="19" font-weight="normal" text-anchor="middle">100%</text>
+<line x1="740.0" y1="147" x2="740.0" y2="439" stroke="#d2bc94" stroke-width="1"/>
+<text x="740.0" y="468" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="19" font-weight="normal" text-anchor="middle">0</text>
+<line x1="810.0" y1="147" x2="810.0" y2="439" stroke="#d2bc94" stroke-width="1"/>
+<text x="810.0" y="468" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="19" font-weight="normal" text-anchor="middle">10</text>
+<line x1="880.0" y1="147" x2="880.0" y2="439" stroke="#d2bc94" stroke-width="1"/>
+<text x="880.0" y="468" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="19" font-weight="normal" text-anchor="middle">20</text>
+<line x1="950.0" y1="147" x2="950.0" y2="439" stroke="#d2bc94" stroke-width="1"/>
+<text x="950.0" y="468" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="19" font-weight="normal" text-anchor="middle">30</text>
+<text x="40" y="194" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="26" font-weight="normal" text-anchor="start">No skill library</text>
+<rect x="305" y="169" width="246.00800000000004" height="30" rx="3" fill="#88988f" stroke="none" stroke-width="1.5"/>
+<text x="560.008" y="192" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">76.4%</text>
+<rect x="740" y="169" width="73.5" height="30" rx="3" fill="#b29a6d" stroke="none" stroke-width="1.5"/>
+<text x="822.5" y="192" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">10.5</text>
+<text x="40" y="266" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="26" font-weight="normal" text-anchor="start">Addy Osmani</text>
+<rect x="305" y="241" width="253.09199999999998" height="30" rx="3" fill="#88988f" stroke="none" stroke-width="1.5"/>
+<text x="567.092" y="264" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">78.6%</text>
+<rect x="740" y="241" width="154.0" height="30" rx="3" fill="#b29a6d" stroke="none" stroke-width="1.5"/>
+<text x="903.0" y="264" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">22</text>
+<text x="40" y="338" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="26" font-weight="normal" text-anchor="start">Matt Pocock</text>
+<rect x="305" y="313" width="254.38000000000002" height="30" rx="3" fill="#88988f" stroke="none" stroke-width="1.5"/>
+<text x="568.38" y="336" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">79.0%</text>
+<rect x="740" y="313" width="189.0" height="30" rx="3" fill="#b29a6d" stroke="none" stroke-width="1.5"/>
+<text x="938.0" y="336" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">27</text>
+<rect x="24" y="370" width="992" height="60" rx="8" fill="#e4eee2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="410" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="26" font-weight="bold" text-anchor="start">Superpowers</text>
+<rect x="305" y="385" width="287.22400000000005" height="30" rx="3" fill="#3d6859" stroke="none" stroke-width="1.5"/>
+<text x="601.224" y="408" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">89.2%</text>
+<rect x="740" y="385" width="182.0" height="30" rx="3" fill="#ad7733" stroke="none" stroke-width="1.5"/>
+<text x="931.0" y="408" fill="#243344" font-family="Liberation Serif, Georgia, serif" font-size="23" font-weight="bold" text-anchor="start">26</text>
+<text x="40" y="501" fill="#4e5962" font-family="Liberation Serif, Georgia, serif" font-size="20" font-weight="normal" text-anchor="start">Outcomes and activity use separate scales. Source: §II.</text>
+</svg>
